@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.100
+API version: v1.22.101
 Contact: support@ory.sh
 */
 
@@ -495,10 +495,14 @@ type NormalizedProjectRevision struct {
 	KratosSelfserviceMethodsCodeEnabled *bool `json:"kratos_selfservice_methods_code_enabled,omitempty"`
 	// Configures whether the code method can be used to fulfil MFA flows  This governs the \"selfservice.methods.code.mfa_enabled\" setting.
 	KratosSelfserviceMethodsCodeMfaEnabled *bool `json:"kratos_selfservice_methods_code_mfa_enabled,omitempty"`
+	// Configures which addresses can receive one-time codes for MFA: \"any\", \"email\", or \"sms\".  Leave empty to allow all addresses. To enable passwordless login and MFA with the code method together, set this field to \"sms\" and kratos_selfservice_methods_code_passwordless_via to \"email\", or the other way around.  This governs the \"selfservice.methods.code.mfa_via\" setting.
+	KratosSelfserviceMethodsCodeMfaVia *string `json:"kratos_selfservice_methods_code_mfa_via,omitempty"`
 	// Configures whether Ory Kratos Passwordless should use the Code Method  This governs the \"selfservice.methods.code.passwordless_enabled\" setting.
 	KratosSelfserviceMethodsCodePasswordlessEnabled *bool `json:"kratos_selfservice_methods_code_passwordless_enabled,omitempty"`
 	// This setting allows the code method to always login a user with code if they have registered with another authentication method such as password or social sign in.  This governs the \"selfservice.methods.code.passwordless_login_fallback_enabled\" setting.
 	KratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled *bool `json:"kratos_selfservice_methods_code_passwordless_login_fallback_enabled,omitempty"`
+	// Configures which addresses can receive one-time codes for passwordless login and registration: \"any\", \"email\", or \"sms\".  Leave empty to allow all addresses. To enable passwordless login and MFA with the code method together, set this field to \"email\" and kratos_selfservice_methods_code_mfa_via to \"sms\", or the other way around.  This governs the \"selfservice.methods.code.passwordless_via\" setting.
+	KratosSelfserviceMethodsCodePasswordlessVia *string `json:"kratos_selfservice_methods_code_passwordless_via,omitempty"`
 	// Configures whether Ory Kratos Device authentication accepts expired certificates in Android factory attestation chains  When enabled, Android enrollment accepts expired CA certificates in factory-provisioned attestation chains that lead to a pinned Google root key. Devices launched before 2021 ship factory keyboxes whose certificates have expired but that Google documents as still trustworthy unless revoked. Revocation, signature, and leaf-validity checks still apply, and keys enrolled this way are first-class hardware-attested keys. Defaults to false.  This governs the \"selfservice.methods.deviceauthn.config.android_allow_expired_factory_certificates\" setting.
 	KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates *bool `json:"kratos_selfservice_methods_deviceauthn_config_android_allow_expired_factory_certificates,omitempty"`
 	// Configures the allow-list of Android app signing-certificate digests that a device key may be bound to.  This governs the \"selfservice.methods.deviceauthn.config.android_app_ids\" setting.
@@ -8342,6 +8346,38 @@ func (o *NormalizedProjectRevision) SetKratosSelfserviceMethodsCodeMfaEnabled(v 
 	o.KratosSelfserviceMethodsCodeMfaEnabled = &v
 }
 
+// GetKratosSelfserviceMethodsCodeMfaVia returns the KratosSelfserviceMethodsCodeMfaVia field value if set, zero value otherwise.
+func (o *NormalizedProjectRevision) GetKratosSelfserviceMethodsCodeMfaVia() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeMfaVia) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsCodeMfaVia
+}
+
+// GetKratosSelfserviceMethodsCodeMfaViaOk returns a tuple with the KratosSelfserviceMethodsCodeMfaVia field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevision) GetKratosSelfserviceMethodsCodeMfaViaOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeMfaVia) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsCodeMfaVia, true
+}
+
+// HasKratosSelfserviceMethodsCodeMfaVia returns a boolean if a field has been set.
+func (o *NormalizedProjectRevision) HasKratosSelfserviceMethodsCodeMfaVia() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsCodeMfaVia) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsCodeMfaVia gets a reference to the given string and assigns it to the KratosSelfserviceMethodsCodeMfaVia field.
+func (o *NormalizedProjectRevision) SetKratosSelfserviceMethodsCodeMfaVia(v string) {
+	o.KratosSelfserviceMethodsCodeMfaVia = &v
+}
+
 // GetKratosSelfserviceMethodsCodePasswordlessEnabled returns the KratosSelfserviceMethodsCodePasswordlessEnabled field value if set, zero value otherwise.
 func (o *NormalizedProjectRevision) GetKratosSelfserviceMethodsCodePasswordlessEnabled() bool {
 	if o == nil || IsNil(o.KratosSelfserviceMethodsCodePasswordlessEnabled) {
@@ -8404,6 +8440,38 @@ func (o *NormalizedProjectRevision) HasKratosSelfserviceMethodsCodePasswordlessL
 // SetKratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled gets a reference to the given bool and assigns it to the KratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled field.
 func (o *NormalizedProjectRevision) SetKratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled(v bool) {
 	o.KratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled = &v
+}
+
+// GetKratosSelfserviceMethodsCodePasswordlessVia returns the KratosSelfserviceMethodsCodePasswordlessVia field value if set, zero value otherwise.
+func (o *NormalizedProjectRevision) GetKratosSelfserviceMethodsCodePasswordlessVia() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodePasswordlessVia) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsCodePasswordlessVia
+}
+
+// GetKratosSelfserviceMethodsCodePasswordlessViaOk returns a tuple with the KratosSelfserviceMethodsCodePasswordlessVia field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevision) GetKratosSelfserviceMethodsCodePasswordlessViaOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodePasswordlessVia) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsCodePasswordlessVia, true
+}
+
+// HasKratosSelfserviceMethodsCodePasswordlessVia returns a boolean if a field has been set.
+func (o *NormalizedProjectRevision) HasKratosSelfserviceMethodsCodePasswordlessVia() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsCodePasswordlessVia) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsCodePasswordlessVia gets a reference to the given string and assigns it to the KratosSelfserviceMethodsCodePasswordlessVia field.
+func (o *NormalizedProjectRevision) SetKratosSelfserviceMethodsCodePasswordlessVia(v string) {
+	o.KratosSelfserviceMethodsCodePasswordlessVia = &v
 }
 
 // GetKratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates returns the KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates field value if set, zero value otherwise.
@@ -11714,11 +11782,17 @@ func (o NormalizedProjectRevision) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.KratosSelfserviceMethodsCodeMfaEnabled) {
 		toSerialize["kratos_selfservice_methods_code_mfa_enabled"] = o.KratosSelfserviceMethodsCodeMfaEnabled
 	}
+	if !IsNil(o.KratosSelfserviceMethodsCodeMfaVia) {
+		toSerialize["kratos_selfservice_methods_code_mfa_via"] = o.KratosSelfserviceMethodsCodeMfaVia
+	}
 	if !IsNil(o.KratosSelfserviceMethodsCodePasswordlessEnabled) {
 		toSerialize["kratos_selfservice_methods_code_passwordless_enabled"] = o.KratosSelfserviceMethodsCodePasswordlessEnabled
 	}
 	if !IsNil(o.KratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled) {
 		toSerialize["kratos_selfservice_methods_code_passwordless_login_fallback_enabled"] = o.KratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled
+	}
+	if !IsNil(o.KratosSelfserviceMethodsCodePasswordlessVia) {
+		toSerialize["kratos_selfservice_methods_code_passwordless_via"] = o.KratosSelfserviceMethodsCodePasswordlessVia
 	}
 	if !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates) {
 		toSerialize["kratos_selfservice_methods_deviceauthn_config_android_allow_expired_factory_certificates"] = o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates
@@ -12242,8 +12316,10 @@ func (o *NormalizedProjectRevision) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "kratos_selfservice_methods_code_config_missing_credential_fallback_enabled")
 		delete(additionalProperties, "kratos_selfservice_methods_code_enabled")
 		delete(additionalProperties, "kratos_selfservice_methods_code_mfa_enabled")
+		delete(additionalProperties, "kratos_selfservice_methods_code_mfa_via")
 		delete(additionalProperties, "kratos_selfservice_methods_code_passwordless_enabled")
 		delete(additionalProperties, "kratos_selfservice_methods_code_passwordless_login_fallback_enabled")
+		delete(additionalProperties, "kratos_selfservice_methods_code_passwordless_via")
 		delete(additionalProperties, "kratos_selfservice_methods_deviceauthn_config_android_allow_expired_factory_certificates")
 		delete(additionalProperties, "kratos_selfservice_methods_deviceauthn_config_android_app_ids")
 		delete(additionalProperties, "kratos_selfservice_methods_deviceauthn_config_first_factor")

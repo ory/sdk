@@ -247,8 +247,10 @@ Name | Type
 `kratos_selfservice_methods_code_config_missing_credential_fallback_enabled` | boolean
 `kratos_selfservice_methods_code_enabled` | boolean
 `kratos_selfservice_methods_code_mfa_enabled` | boolean
+`kratos_selfservice_methods_code_mfa_via` | string
 `kratos_selfservice_methods_code_passwordless_enabled` | boolean
 `kratos_selfservice_methods_code_passwordless_login_fallback_enabled` | boolean
+`kratos_selfservice_methods_code_passwordless_via` | string
 `kratos_selfservice_methods_deviceauthn_config_android_allow_expired_factory_certificates` | boolean
 `kratos_selfservice_methods_deviceauthn_config_android_app_ids` | Array&lt;string&gt;
 `kratos_selfservice_methods_deviceauthn_config_first_factor` | boolean
@@ -579,8 +581,10 @@ const example = {
   "kratos_selfservice_methods_code_config_missing_credential_fallback_enabled": null,
   "kratos_selfservice_methods_code_enabled": null,
   "kratos_selfservice_methods_code_mfa_enabled": null,
+  "kratos_selfservice_methods_code_mfa_via": null,
   "kratos_selfservice_methods_code_passwordless_enabled": null,
   "kratos_selfservice_methods_code_passwordless_login_fallback_enabled": null,
+  "kratos_selfservice_methods_code_passwordless_via": null,
   "kratos_selfservice_methods_deviceauthn_config_android_allow_expired_factory_certificates": null,
   "kratos_selfservice_methods_deviceauthn_config_android_app_ids": null,
   "kratos_selfservice_methods_deviceauthn_config_first_factor": null,

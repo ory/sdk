@@ -39,7 +39,7 @@ info:
     url: https://www.apache.org/licenses/LICENSE-2.0.html
   termsOfService: /tos
   title: Ory APIs
-  version: v1.22.100
+  version: v1.22.101
 servers:
 - url: "https://{project_slug}.projects.oryapis.com/"
   variables:
@@ -13231,6 +13231,14 @@ components:
 
             This governs the "selfservice.methods.code.mfa_enabled" setting.
           type: boolean
+        kratos_selfservice_methods_code_mfa_via:
+          description: |-
+            Configures which addresses can receive one-time codes for MFA: "any", "email", or "sms".
+
+            Leave empty to allow all addresses. To enable passwordless login and MFA with the code method together, set this field to "sms" and kratos_selfservice_methods_code_passwordless_via to "email", or the other way around.
+
+            This governs the "selfservice.methods.code.mfa_via" setting.
+          type: string
         kratos_selfservice_methods_code_passwordless_enabled:
           description: |-
             Configures whether Ory Kratos Passwordless should use the Code Method
@@ -13243,6 +13251,14 @@ components:
 
             This governs the "selfservice.methods.code.passwordless_login_fallback_enabled" setting.
           type: boolean
+        kratos_selfservice_methods_code_passwordless_via:
+          description: |-
+            Configures which addresses can receive one-time codes for passwordless login and registration: "any", "email", or "sms".
+
+            Leave empty to allow all addresses. To enable passwordless login and MFA with the code method together, set this field to "email" and kratos_selfservice_methods_code_mfa_via to "sms", or the other way around.
+
+            This governs the "selfservice.methods.code.passwordless_via" setting.
+          type: string
         kratos_selfservice_methods_deviceauthn_config_android_allow_expired_factory_certificates:
           description: |-
             Configures whether Ory Kratos Device authentication accepts expired certificates in Android factory attestation chains
@@ -19649,6 +19665,7 @@ components:
         return_to: return_to
         session_token_exchange_code: session_token_exchange_code
         type: type
+        id_token_nonce: id_token_nonce
         issued_at: 2000-01-23T04:56:07.000+00:00
         request_url: request_url
         expires_at: 2000-01-23T04:56:07.000+00:00
@@ -19941,6 +19958,14 @@ components:
             ID represents the flow's unique ID. When performing the login flow, this
             represents the id in the login UI's query parameter: http://<selfservice.flows.login.ui_url>/?flow=<flow_id>
           format: uuid
+          type: string
+        id_token_nonce:
+          description: |-
+            IDTokenNonce is the nonce to request an ID token with when the ID token
+            is obtained outside of this flow, for example from the Google or Apple
+            SDK of a native app, and submitted as `id_token`. Pass it to the
+            provider unchanged. It is set when a configured social sign-in provider
+            accepts ID tokens.
           type: string
         identity_schema:
           description: |-
@@ -22466,6 +22491,14 @@ components:
 
             This governs the "selfservice.methods.code.mfa_enabled" setting.
           type: boolean
+        kratos_selfservice_methods_code_mfa_via:
+          description: |-
+            Configures which addresses can receive one-time codes for MFA: "any", "email", or "sms".
+
+            Leave empty to allow all addresses. To enable passwordless login and MFA with the code method together, set this field to "sms" and kratos_selfservice_methods_code_passwordless_via to "email", or the other way around.
+
+            This governs the "selfservice.methods.code.mfa_via" setting.
+          type: string
         kratos_selfservice_methods_code_passwordless_enabled:
           description: |-
             Configures whether Ory Kratos Passwordless should use the Code Method
@@ -22478,6 +22511,14 @@ components:
 
             This governs the "selfservice.methods.code.passwordless_login_fallback_enabled" setting.
           type: boolean
+        kratos_selfservice_methods_code_passwordless_via:
+          description: |-
+            Configures which addresses can receive one-time codes for passwordless login and registration: "any", "email", or "sms".
+
+            Leave empty to allow all addresses. To enable passwordless login and MFA with the code method together, set this field to "email" and kratos_selfservice_methods_code_mfa_via to "sms", or the other way around.
+
+            This governs the "selfservice.methods.code.passwordless_via" setting.
+          type: string
         kratos_selfservice_methods_deviceauthn_config_android_allow_expired_factory_certificates:
           description: |-
             Configures whether Ory Kratos Device authentication accepts expired certificates in Android factory attestation chains
@@ -27703,6 +27744,7 @@ components:
         return_to: return_to
         session_token_exchange_code: session_token_exchange_code
         type: type
+        id_token_nonce: id_token_nonce
         issued_at: 2000-01-23T04:56:07.000+00:00
         request_url: request_url
         expires_at: 2000-01-23T04:56:07.000+00:00
@@ -27989,6 +28031,14 @@ components:
             ID represents the flow's unique ID. When performing the registration flow, this
             represents the id in the registration ui's query parameter: http://<selfservice.flows.registration.ui_url>/?flow=<id>
           format: uuid
+          type: string
+        id_token_nonce:
+          description: |-
+            IDTokenNonce is the nonce to request an ID token with when the ID token
+            is obtained outside of this flow, for example from the Google or Apple
+            SDK of a native app, and submitted as `id_token`. Pass it to the
+            provider unchanged. It is set when a configured social sign-in provider
+            accepts ID tokens.
           type: string
         identity_schema:
           description: |-
@@ -30866,6 +30916,9 @@ components:
           description: |-
             IDTokenNonce is the nonce, used when generating the IDToken.
             If the provider supports nonce validation, the nonce will be validated against this value and required.
+
+            Request the IDToken with the `id_token_nonce` of the flow. When the project requires the nonce of the
+            flow, this value is ignored and the IDToken must carry the `id_token_nonce` of the flow.
           type: string
         method:
           description: |-
@@ -31231,6 +31284,9 @@ components:
           description: |-
             IDTokenNonce is the nonce, used when generating the IDToken.
             If the provider supports nonce validation, the nonce will be validated against this value and is required.
+
+            Request the IDToken with the `id_token_nonce` of the flow. When the project requires the nonce of the
+            flow, this value is ignored and the IDToken must carry the `id_token_nonce` of the flow.
           type: string
         method:
           description: |-

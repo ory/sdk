@@ -9,6 +9,7 @@ Name | Type
 `active` | string
 `expires_at` | Date
 `id` | string
+`id_token_nonce` | string
 `identity_schema` | string
 `issued_at` | Date
 `oauth2_login_challenge` | string
@@ -32,6 +33,7 @@ const example = {
   "active": null,
   "expires_at": null,
   "id": null,
+  "id_token_nonce": null,
   "identity_schema": null,
   "issued_at": null,
   "oauth2_login_challenge": null,

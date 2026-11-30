@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **created_at** | **string** | CreatedAt is a helper struct field for gobuffalo.pop. | [optional] [default to undefined]
 **expires_at** | **string** | ExpiresAt is the time (UTC) when the flow expires. If the user still wishes to log in, a new flow has to be initiated. | [default to undefined]
 **id** | **string** | ID represents the flow\&#39;s unique ID. When performing the login flow, this represents the id in the login UI\&#39;s query parameter: http://&lt;selfservice.flows.login.ui_url&gt;/?flow&#x3D;&lt;flow_id&gt; | [default to undefined]
+**id_token_nonce** | **string** | IDTokenNonce is the nonce to request an ID token with when the ID token is obtained outside of this flow, for example from the Google or Apple SDK of a native app, and submitted as &#x60;id_token&#x60;. Pass it to the provider unchanged. It is set when a configured social sign-in provider accepts ID tokens. | [optional] [default to undefined]
 **identity_schema** | **string** | IdentitySchema optionally holds the ID of the identity schema that is used for this flow. This value can be set by the user when creating the flow and should be retained when the flow is saved or converted to another flow. | [optional] [default to undefined]
 **issued_at** | **string** | IssuedAt is the time (UTC) when the flow started. | [default to undefined]
 **oauth2_login_challenge** | **string** | Ory OAuth 2.0 Login Challenge.  This value is set using the &#x60;login_challenge&#x60; query parameter of the registration and login endpoints. If set will cooperate with Ory OAuth2 and OpenID to act as an OAuth2 server / OpenID Provider. | [optional] [default to undefined]
@@ -37,6 +38,7 @@ const instance: LoginFlow = {
     created_at,
     expires_at,
     id,
+    id_token_nonce,
     identity_schema,
     issued_at,
     oauth2_login_challenge,

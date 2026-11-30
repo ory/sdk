@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **csrf_token** | **str** | The CSRF Token | [optional] 
 **id_token** | **str** | IDToken is an optional id token provided by an OIDC provider  If submitted, it is verified using the OIDC provider&#39;s public key set and the claims are used to populate the OIDC credentials of the identity. If the OIDC provider does not store additional claims (such as name, etc.) in the IDToken itself, you can use the &#x60;traits&#x60; field to populate the identity&#39;s traits. Note, that Apple only includes the users email in the IDToken.  Supported providers are - Apple - Google | [optional] 
-**id_token_nonce** | **str** | IDTokenNonce is the nonce, used when generating the IDToken. If the provider supports nonce validation, the nonce will be validated against this value and is required. | [optional] 
+**id_token_nonce** | **str** | IDTokenNonce is the nonce, used when generating the IDToken. If the provider supports nonce validation, the nonce will be validated against this value and is required.  Request the IDToken with the &#x60;id_token_nonce&#x60; of the flow. When the project requires the nonce of the flow, this value is ignored and the IDToken must carry the &#x60;id_token_nonce&#x60; of the flow. | [optional] 
 **method** | **str** | Method to use  This field must be set to &#x60;oidc&#x60; when using the oidc method. | 
 **provider** | **str** | The provider to register with | 
 **traits** | **object** | The identity traits | [optional] 

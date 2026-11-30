@@ -244,8 +244,10 @@ Name | Type | Description | Notes
 **KratosSelfserviceMethodsCodeConfigMissingCredentialFallbackEnabled** | Pointer to **bool** | Enables a fallback method required in certain legacy use cases.  This governs the \&quot;selfservice.methods.code.config.missing_credential_fallback_enabled\&quot; setting. | [optional] 
 **KratosSelfserviceMethodsCodeEnabled** | Pointer to **bool** | Configures whether Ory Kratos Code Method is enabled  This governs the \&quot;selfservice.methods.code.enabled\&quot; setting. | [optional] 
 **KratosSelfserviceMethodsCodeMfaEnabled** | Pointer to **bool** | Configures whether the code method can be used to fulfil MFA flows  This governs the \&quot;selfservice.methods.code.mfa_enabled\&quot; setting. | [optional] 
+**KratosSelfserviceMethodsCodeMfaVia** | Pointer to **string** | Configures which addresses can receive one-time codes for MFA: \&quot;any\&quot;, \&quot;email\&quot;, or \&quot;sms\&quot;.  Leave empty to allow all addresses. To enable passwordless login and MFA with the code method together, set this field to \&quot;sms\&quot; and kratos_selfservice_methods_code_passwordless_via to \&quot;email\&quot;, or the other way around.  This governs the \&quot;selfservice.methods.code.mfa_via\&quot; setting. | [optional] 
 **KratosSelfserviceMethodsCodePasswordlessEnabled** | Pointer to **bool** | Configures whether Ory Kratos Passwordless should use the Code Method  This governs the \&quot;selfservice.methods.code.passwordless_enabled\&quot; setting. | [optional] 
 **KratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled** | Pointer to **bool** | This setting allows the code method to always login a user with code if they have registered with another authentication method such as password or social sign in.  This governs the \&quot;selfservice.methods.code.passwordless_login_fallback_enabled\&quot; setting. | [optional] 
+**KratosSelfserviceMethodsCodePasswordlessVia** | Pointer to **string** | Configures which addresses can receive one-time codes for passwordless login and registration: \&quot;any\&quot;, \&quot;email\&quot;, or \&quot;sms\&quot;.  Leave empty to allow all addresses. To enable passwordless login and MFA with the code method together, set this field to \&quot;email\&quot; and kratos_selfservice_methods_code_mfa_via to \&quot;sms\&quot;, or the other way around.  This governs the \&quot;selfservice.methods.code.passwordless_via\&quot; setting. | [optional] 
 **KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates** | Pointer to **bool** | Configures whether Ory Kratos Device authentication accepts expired certificates in Android factory attestation chains  When enabled, Android enrollment accepts expired CA certificates in factory-provisioned attestation chains that lead to a pinned Google root key. Devices launched before 2021 ship factory keyboxes whose certificates have expired but that Google documents as still trustworthy unless revoked. Revocation, signature, and leaf-validity checks still apply, and keys enrolled this way are first-class hardware-attested keys. Defaults to false.  This governs the \&quot;selfservice.methods.deviceauthn.config.android_allow_expired_factory_certificates\&quot; setting. | [optional] 
 **KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds** | Pointer to **[]string** | Configures the allow-list of Android app signing-certificate digests that a device key may be bound to.  This governs the \&quot;selfservice.methods.deviceauthn.config.android_app_ids\&quot; setting. | [optional] 
 **KratosSelfserviceMethodsDeviceauthnConfigFirstFactor** | Pointer to **bool** | Configures whether device authentication may be used as the sole first factor.  When enabled, a confirmed device key with PIN or platform user verification can complete an AAL2 login in a single submission, without a password or code. Defaults to false, which keeps device keys usable only as a second factor (step-up).  This governs the \&quot;selfservice.methods.deviceauthn.config.first_factor\&quot; setting. | [optional] 
@@ -6343,6 +6345,31 @@ SetKratosSelfserviceMethodsCodeMfaEnabled sets KratosSelfserviceMethodsCodeMfaEn
 
 HasKratosSelfserviceMethodsCodeMfaEnabled returns a boolean if a field has been set.
 
+### GetKratosSelfserviceMethodsCodeMfaVia
+
+`func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeMfaVia() string`
+
+GetKratosSelfserviceMethodsCodeMfaVia returns the KratosSelfserviceMethodsCodeMfaVia field if non-nil, zero value otherwise.
+
+### GetKratosSelfserviceMethodsCodeMfaViaOk
+
+`func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeMfaViaOk() (*string, bool)`
+
+GetKratosSelfserviceMethodsCodeMfaViaOk returns a tuple with the KratosSelfserviceMethodsCodeMfaVia field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKratosSelfserviceMethodsCodeMfaVia
+
+`func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodeMfaVia(v string)`
+
+SetKratosSelfserviceMethodsCodeMfaVia sets KratosSelfserviceMethodsCodeMfaVia field to given value.
+
+### HasKratosSelfserviceMethodsCodeMfaVia
+
+`func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCodeMfaVia() bool`
+
+HasKratosSelfserviceMethodsCodeMfaVia returns a boolean if a field has been set.
+
 ### GetKratosSelfserviceMethodsCodePasswordlessEnabled
 
 `func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodePasswordlessEnabled() bool`
@@ -6392,6 +6419,31 @@ SetKratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled sets KratosSelfs
 `func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled() bool`
 
 HasKratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled returns a boolean if a field has been set.
+
+### GetKratosSelfserviceMethodsCodePasswordlessVia
+
+`func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodePasswordlessVia() string`
+
+GetKratosSelfserviceMethodsCodePasswordlessVia returns the KratosSelfserviceMethodsCodePasswordlessVia field if non-nil, zero value otherwise.
+
+### GetKratosSelfserviceMethodsCodePasswordlessViaOk
+
+`func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodePasswordlessViaOk() (*string, bool)`
+
+GetKratosSelfserviceMethodsCodePasswordlessViaOk returns a tuple with the KratosSelfserviceMethodsCodePasswordlessVia field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKratosSelfserviceMethodsCodePasswordlessVia
+
+`func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodePasswordlessVia(v string)`
+
+SetKratosSelfserviceMethodsCodePasswordlessVia sets KratosSelfserviceMethodsCodePasswordlessVia field to given value.
+
+### HasKratosSelfserviceMethodsCodePasswordlessVia
+
+`func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCodePasswordlessVia() bool`
+
+HasKratosSelfserviceMethodsCodePasswordlessVia returns a boolean if a field has been set.
 
 ### GetKratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates
 

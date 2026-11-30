@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Active** | Pointer to **string** | Active, if set, contains the registration method that is being used. It is initially not set. password CredentialsTypePassword oidc CredentialsTypeOIDC totp CredentialsTypeTOTP lookup_secret CredentialsTypeLookup webauthn CredentialsTypeWebAuthn code CredentialsTypeCodeAuth passkey CredentialsTypePasskey profile CredentialsTypeProfile saml CredentialsTypeSAML deviceauthn CredentialsTypeDeviceAuthn identifier_first CredentialsTypeIdentifierFirst link_recovery CredentialsTypeRecoveryLink is a special credential type linked to the link strategy (recovery flow).  It is not used within the credentials object itself. code_recovery CredentialsTypeRecoveryCode | [optional] 
 **ExpiresAt** | **time.Time** | ExpiresAt is the time (UTC) when the flow expires. If the user still wishes to log in, a new flow has to be initiated. | 
 **Id** | **string** | ID represents the flow&#39;s unique ID. When performing the registration flow, this represents the id in the registration ui&#39;s query parameter: http://&lt;selfservice.flows.registration.ui_url&gt;/?flow&#x3D;&lt;id&gt; | 
+**IdTokenNonce** | Pointer to **string** | IDTokenNonce is the nonce to request an ID token with when the ID token is obtained outside of this flow, for example from the Google or Apple SDK of a native app, and submitted as &#x60;id_token&#x60;. Pass it to the provider unchanged. It is set when a configured social sign-in provider accepts ID tokens. | [optional] 
 **IdentitySchema** | Pointer to **string** | IdentitySchema optionally holds the ID of the identity schema that is used for this flow. This value can be set by the user when creating the flow and should be retained when the flow is saved or converted to another flow. | [optional] 
 **IssuedAt** | **time.Time** | IssuedAt is the time (UTC) when the flow occurred. | 
 **Oauth2LoginChallenge** | Pointer to **string** | Ory OAuth 2.0 Login Challenge.  This value is set using the &#x60;login_challenge&#x60; query parameter of the registration and login endpoints. If set will cooperate with Ory OAuth2 and OpenID to act as an OAuth2 server / OpenID Provider. | [optional] 
@@ -103,6 +104,31 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+
+### GetIdTokenNonce
+
+`func (o *RegistrationFlow) GetIdTokenNonce() string`
+
+GetIdTokenNonce returns the IdTokenNonce field if non-nil, zero value otherwise.
+
+### GetIdTokenNonceOk
+
+`func (o *RegistrationFlow) GetIdTokenNonceOk() (*string, bool)`
+
+GetIdTokenNonceOk returns a tuple with the IdTokenNonce field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIdTokenNonce
+
+`func (o *RegistrationFlow) SetIdTokenNonce(v string)`
+
+SetIdTokenNonce sets IdTokenNonce field to given value.
+
+### HasIdTokenNonce
+
+`func (o *RegistrationFlow) HasIdTokenNonce() bool`
+
+HasIdTokenNonce returns a boolean if a field has been set.
 
 ### GetIdentitySchema
 
