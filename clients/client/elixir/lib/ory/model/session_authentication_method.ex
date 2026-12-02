@@ -9,18 +9,24 @@ defmodule Ory.Model.SessionAuthenticationMethod do
   @derive Jason.Encoder
   defstruct [
     :aal,
+    :channel,
     :completed_at,
     :method,
     :organization,
-    :provider
+    :provider,
+    :upstream_acr,
+    :upstream_amr
   ]
 
   @type t :: %__MODULE__{
     :aal => Ory.Model.AuthenticatorAssuranceLevel.t | nil,
+    :channel => String.t | nil,
     :completed_at => DateTime.t | nil,
     :method => String.t | nil,
     :organization => String.t | nil,
-    :provider => String.t | nil
+    :provider => String.t | nil,
+    :upstream_acr => String.t | nil,
+    :upstream_amr => [String.t] | nil
   }
 
   alias Ory.Deserializer

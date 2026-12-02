@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.21
+API version: v1.22.101
 Contact: support@ory.sh
 */
 
@@ -20,10 +20,14 @@ var _ MappedNullable = &OrganizationBody{}
 
 // OrganizationBody Create B2B SSO Organization Request Body
 type OrganizationBody struct {
-	// Domains contains the list of organization's domains.
+	// DefaultRegion is the default Ory region for identities provisioned into this organization via JIT. Must be inside the project's home region.  Empty (or omitted) means the organization has no default region: each identity provisioned via JIT is then homed in the gateway region of the request that created it, constrained by the project's home region. On update, an empty string clears the value. eu-central EUCentral asia-northeast AsiaNorthEast us-east USEast us-west USWest eu EU asia Asia us US global Global
+	DefaultRegion *string `json:"default_region,omitempty"`
+	// Domains contains the list of organization's domains. Omit to leave the existing value unchanged on update; send an empty list to clear it.
 	Domains []string `json:"domains,omitempty"`
-	// Label contains the organization's label.
+	// Label contains the organization's label. Omit to leave the existing value unchanged on update.
 	Label *string `json:"label,omitempty"`
+	// SessionLifespan overrides the project-level session.lifespan for sessions issued for this organization. A Go duration string between 1m and 8760h (e.g. \"1h\", \"24h\"). Send \"\" to clear and inherit the project default. Omit to leave the existing value unchanged on update.
+	SessionLifespan *string `json:"session_lifespan,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -44,6 +48,38 @@ func NewOrganizationBody() *OrganizationBody {
 func NewOrganizationBodyWithDefaults() *OrganizationBody {
 	this := OrganizationBody{}
 	return &this
+}
+
+// GetDefaultRegion returns the DefaultRegion field value if set, zero value otherwise.
+func (o *OrganizationBody) GetDefaultRegion() string {
+	if o == nil || IsNil(o.DefaultRegion) {
+		var ret string
+		return ret
+	}
+	return *o.DefaultRegion
+}
+
+// GetDefaultRegionOk returns a tuple with the DefaultRegion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrganizationBody) GetDefaultRegionOk() (*string, bool) {
+	if o == nil || IsNil(o.DefaultRegion) {
+		return nil, false
+	}
+	return o.DefaultRegion, true
+}
+
+// HasDefaultRegion returns a boolean if a field has been set.
+func (o *OrganizationBody) HasDefaultRegion() bool {
+	if o != nil && !IsNil(o.DefaultRegion) {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultRegion gets a reference to the given string and assigns it to the DefaultRegion field.
+func (o *OrganizationBody) SetDefaultRegion(v string) {
+	o.DefaultRegion = &v
 }
 
 // GetDomains returns the Domains field value if set, zero value otherwise.
@@ -110,6 +146,38 @@ func (o *OrganizationBody) SetLabel(v string) {
 	o.Label = &v
 }
 
+// GetSessionLifespan returns the SessionLifespan field value if set, zero value otherwise.
+func (o *OrganizationBody) GetSessionLifespan() string {
+	if o == nil || IsNil(o.SessionLifespan) {
+		var ret string
+		return ret
+	}
+	return *o.SessionLifespan
+}
+
+// GetSessionLifespanOk returns a tuple with the SessionLifespan field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrganizationBody) GetSessionLifespanOk() (*string, bool) {
+	if o == nil || IsNil(o.SessionLifespan) {
+		return nil, false
+	}
+	return o.SessionLifespan, true
+}
+
+// HasSessionLifespan returns a boolean if a field has been set.
+func (o *OrganizationBody) HasSessionLifespan() bool {
+	if o != nil && !IsNil(o.SessionLifespan) {
+		return true
+	}
+
+	return false
+}
+
+// SetSessionLifespan gets a reference to the given string and assigns it to the SessionLifespan field.
+func (o *OrganizationBody) SetSessionLifespan(v string) {
+	o.SessionLifespan = &v
+}
+
 func (o OrganizationBody) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -120,11 +188,17 @@ func (o OrganizationBody) MarshalJSON() ([]byte, error) {
 
 func (o OrganizationBody) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.DefaultRegion) {
+		toSerialize["default_region"] = o.DefaultRegion
+	}
 	if !IsNil(o.Domains) {
 		toSerialize["domains"] = o.Domains
 	}
 	if !IsNil(o.Label) {
 		toSerialize["label"] = o.Label
+	}
+	if !IsNil(o.SessionLifespan) {
+		toSerialize["session_lifespan"] = o.SessionLifespan
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -148,8 +222,10 @@ func (o *OrganizationBody) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "default_region")
 		delete(additionalProperties, "domains")
 		delete(additionalProperties, "label")
+		delete(additionalProperties, "session_lifespan")
 		o.AdditionalProperties = additionalProperties
 	}
 

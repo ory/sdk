@@ -122,6 +122,7 @@ defmodule Ory.Api.Project do
     |> Connection.request(request)
     |> evaluate_response([
       {201, Ory.Model.Project},
+      {400, Ory.Model.ErrorGeneric},
       {401, Ory.Model.ErrorGeneric},
       {403, Ory.Model.ErrorGeneric},
       {404, Ory.Model.ErrorGeneric},
@@ -138,7 +139,7 @@ defmodule Ory.Api.Project do
   - `connection` (Ory.Connection): Connection to server
   - `project` (String.t): The Project ID or Project slug
   - `opts` (keyword): Optional parameters
-    - `:body` (CreateProjectApiKeyRequest): 
+    - `:body` (CreateProjectApiKeyBody): 
 
   ### Returns
 
@@ -300,6 +301,7 @@ defmodule Ory.Api.Project do
       {200, Ory.Model.GetOrganizationResponse},
       {400, Ory.Model.ErrorGeneric},
       {403, Ory.Model.ErrorGeneric},
+      {404, Ory.Model.ErrorGeneric},
       {:default, Ory.Model.ErrorGeneric}
     ])
   end
@@ -339,8 +341,8 @@ defmodule Ory.Api.Project do
   end
 
   @doc """
-  Get a Project
-  Get a project you have access to by its ID.
+  Get an Ory Network Project Configuration
+  Returns the project rendered into the configuration format the open source projects use (e.g. Ory Kratos for Identity, Ory Keto for Permissions), including the values Ory fills in for the project, such as the resolved base URLs.  The rendered configuration does not carry the operational configuration items (e.g. port, tracing, logging) available in the open source.
 
   ### Parameters
 
@@ -414,8 +416,8 @@ defmodule Ory.Api.Project do
   - `connection` (Ory.Connection): Connection to server
   - `project_id` (String.t): Project ID  The project's ID.
   - `opts` (keyword): Optional parameters
-    - `:page_size` (integer()): Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
-    - `:page_token` (String.t): Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+    - `:page_size` (integer()): Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+    - `:page_token` (String.t): Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
     - `:domain` (String.t): Domain  If set, only organizations with that domain will be returned.
 
   ### Returns
@@ -634,7 +636,7 @@ defmodule Ory.Api.Project do
 
   @doc """
   Remove a member associated with this project
-  This also sets their invite status to `REMOVED`. This endpoint requires the user to be a member of the project with the role `OWNER`.
+  This also closes their open invites to this project: accepted invites become `removed` and pending invites become `cancelled`. This endpoint requires the user to be a member of the project with the role `OWNER`.
 
   ### Parameters
 
@@ -787,6 +789,48 @@ defmodule Ory.Api.Project do
     |> Connection.request(request)
     |> evaluate_response([
       {200, Ory.Model.OnboardingPortalLink},
+      {:default, Ory.Model.ErrorGeneric}
+    ])
+  end
+
+  @doc """
+  Validate an Ory Permission Language document
+  Parses an OPL document using the same product limits and subscription entitlements applied when the project's configuration is saved.
+
+  ### Parameters
+
+  - `connection` (Ory.Connection): Connection to server
+  - `project_id` (String.t): The project's ID.
+  - `opts` (keyword): Optional parameters
+    - `:body` (String.t): 
+
+  ### Returns
+
+  - `{:ok, Ory.Model.OplValidateResult.t}` on success
+  - `{:error, Tesla.Env.t}` on failure
+  """
+  @spec validate_opl(Tesla.Env.client, String.t, keyword()) :: {:ok, Ory.Model.ErrorGeneric.t} | {:ok, Ory.Model.OplValidateResult.t} | {:error, Tesla.Env.t}
+  def validate_opl(connection, project_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+
+    request =
+      %{}
+      |> method(:post)
+      |> url("/projects/#{project_id}/opl/validate")
+      |> add_optional_params(optional_params, opts)
+      |> ensure_body()
+      |> Enum.into([])
+
+    connection
+    |> Connection.request(request)
+    |> evaluate_response([
+      {200, Ory.Model.OplValidateResult},
+      {400, Ory.Model.ErrorGeneric},
+      {401, Ory.Model.ErrorGeneric},
+      {403, Ory.Model.ErrorGeneric},
+      {404, Ory.Model.ErrorGeneric},
       {:default, Ory.Model.ErrorGeneric}
     ])
   end

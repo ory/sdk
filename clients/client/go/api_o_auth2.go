@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.21
+API version: v1.22.101
 Contact: support@ory.sh
 */
 
@@ -18,6 +18,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"reflect"
 )
 
 
@@ -152,6 +153,22 @@ Make sure that this endpoint is well protected and only callable by first-party 
 
 	// DeleteOAuth2TokenExecute executes the request
 	DeleteOAuth2TokenExecute(r OAuth2APIDeleteOAuth2TokenRequest) (*http.Response, error)
+
+	/*
+	DeleteRotatedOAuth2ClientSecrets Delete Rotated OAuth 2.0 Client Secrets
+
+	Removes all rotated secrets from an OAuth 2.0 client. This should be called after all services
+have been updated to use the new secret and the old secrets are no longer needed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id OAuth 2.0 Client ID
+	@return OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest
+	*/
+	DeleteRotatedOAuth2ClientSecrets(ctx context.Context, id string) OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest
+
+	// DeleteRotatedOAuth2ClientSecretsExecute executes the request
+	//  @return OAuth2Client
+	DeleteRotatedOAuth2ClientSecretsExecute(r OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest) (*OAuth2Client, *http.Response, error)
 
 	/*
 	DeleteTrustedOAuth2JwtGrantIssuer Delete Trusted OAuth2 JWT Bearer Grant Type Issuer
@@ -381,9 +398,12 @@ Instead, use one of the libraries linked above.
 	/*
 	PatchOAuth2Client Patch OAuth 2.0 Client
 
-	Patch an existing OAuth 2.0 Client using JSON Patch. If you pass `client_secret`
-the secret will be updated and returned via the API. This is the
-only time you will be able to retrieve the client secret, so write it down and keep it safe.
+	Patch an existing OAuth 2.0 Client using JSON Patch. If you update
+`client_secret`, the secret will be updated and returned via the API. This is
+the only time you will be able to retrieve the client secret. Passing a new
+`client_secret` will clear all rotated secrets.
+
+To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.
 
 OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
 generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
@@ -532,12 +552,38 @@ the client the token was generated for.
 	RevokeOAuth2TokenExecute(r OAuth2APIRevokeOAuth2TokenRequest) (*http.Response, error)
 
 	/*
+	RotateOAuth2ClientSecret Rotate OAuth 2.0 Client Secret
+
+	Rotates an OAuth 2.0 client's secrets. The old secret will remain valid for
+authentication, allowing for zero-downtime secret rotations. A new secret
+will be generated and returned in the response.
+
+Up to five rotated secrets are retained. Use the
+`deleteRotatedOAuth2ClientSecrets` endpoint to remove old rotated secrets
+when they are no longer needed.
+
+Supply `client_secret` in the request body to rotate to a specific value
+instead of a generated one. The request body is optional.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id OAuth 2.0 Client ID
+	@return OAuth2APIRotateOAuth2ClientSecretRequest
+	*/
+	RotateOAuth2ClientSecret(ctx context.Context, id string) OAuth2APIRotateOAuth2ClientSecretRequest
+
+	// RotateOAuth2ClientSecretExecute executes the request
+	//  @return OAuth2Client
+	RotateOAuth2ClientSecretExecute(r OAuth2APIRotateOAuth2ClientSecretRequest) (*OAuth2Client, *http.Response, error)
+
+	/*
 	SetOAuth2Client Set OAuth 2.0 Client
 
 	Replaces an existing OAuth 2.0 Client with the payload you send. If you pass `client_secret` the secret is used,
-otherwise the existing secret is used.
+otherwise the existing secret is used. Rotated secrets will be cleared if you pass a new `client_secret`.
 
 If set, the secret is echoed in the response. It is not possible to retrieve it later on.
+
+To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.
 
 OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
 generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
@@ -1244,6 +1290,13 @@ type OAuth2APIDeleteOAuth2ClientRequest struct {
 	ctx context.Context
 	ApiService OAuth2API
 	id string
+	clientId *string
+}
+
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+func (r OAuth2APIDeleteOAuth2ClientRequest) ClientId(clientId string) OAuth2APIDeleteOAuth2ClientRequest {
+	r.clientId = &clientId
+	return r
 }
 
 func (r OAuth2APIDeleteOAuth2ClientRequest) Execute() (*http.Response, error) {
@@ -1292,6 +1345,9 @@ func (a *OAuth2APIService) DeleteOAuth2ClientExecute(r OAuth2APIDeleteOAuth2Clie
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.clientId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "client_id", r.clientId, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1452,6 +1508,139 @@ func (a *OAuth2APIService) DeleteOAuth2TokenExecute(r OAuth2APIDeleteOAuth2Token
 	return localVarHTTPResponse, nil
 }
 
+type OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest struct {
+	ctx context.Context
+	ApiService OAuth2API
+	id string
+	clientId *string
+}
+
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+func (r OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest) ClientId(clientId string) OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest {
+	r.clientId = &clientId
+	return r
+}
+
+func (r OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest) Execute() (*OAuth2Client, *http.Response, error) {
+	return r.ApiService.DeleteRotatedOAuth2ClientSecretsExecute(r)
+}
+
+/*
+DeleteRotatedOAuth2ClientSecrets Delete Rotated OAuth 2.0 Client Secrets
+
+Removes all rotated secrets from an OAuth 2.0 client. This should be called after all services
+have been updated to use the new secret and the old secrets are no longer needed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id OAuth 2.0 Client ID
+ @return OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest
+*/
+func (a *OAuth2APIService) DeleteRotatedOAuth2ClientSecrets(ctx context.Context, id string) OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest {
+	return OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return OAuth2Client
+func (a *OAuth2APIService) DeleteRotatedOAuth2ClientSecretsExecute(r OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest) (*OAuth2Client, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OAuth2Client
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OAuth2APIService.DeleteRotatedOAuth2ClientSecrets")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/admin/clients/{id}/secrets/rotate"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.clientId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "client_id", r.clientId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type OAuth2APIDeleteTrustedOAuth2JwtGrantIssuerRequest struct {
 	ctx context.Context
 	ApiService OAuth2API
@@ -1560,6 +1749,13 @@ type OAuth2APIGetOAuth2ClientRequest struct {
 	ctx context.Context
 	ApiService OAuth2API
 	id string
+	clientId *string
+}
+
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+func (r OAuth2APIGetOAuth2ClientRequest) ClientId(clientId string) OAuth2APIGetOAuth2ClientRequest {
+	r.clientId = &clientId
+	return r
 }
 
 func (r OAuth2APIGetOAuth2ClientRequest) Execute() (*OAuth2Client, *http.Response, error) {
@@ -1608,6 +1804,9 @@ func (a *OAuth2APIService) GetOAuth2ClientExecute(r OAuth2APIGetOAuth2ClientRequ
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.clientId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "client_id", r.clientId, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2039,17 +2238,6 @@ func (a *OAuth2APIService) GetOAuth2LogoutRequestExecute(r OAuth2APIGetOAuth2Log
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 410 {
-			var v OAuth2RedirectTo
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2324,13 +2512,13 @@ type OAuth2APIListOAuth2ClientsRequest struct {
 	owner *string
 }
 
-// Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListOAuth2ClientsRequest) PageSize(pageSize int64) OAuth2APIListOAuth2ClientsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListOAuth2ClientsRequest) PageToken(pageToken string) OAuth2APIListOAuth2ClientsRequest {
 	r.pageToken = &pageToken
 	return r
@@ -2392,8 +2580,9 @@ func (a *OAuth2APIService) ListOAuth2ClientsExecute(r OAuth2APIListOAuth2Clients
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int64 = 250
-		r.pageSize = &defaultValue
+        var defaultValue int64 = 250
+        parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
+        r.pageSize = &defaultValue
 	}
 	if r.pageToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_token", r.pageToken, "form", "")
@@ -2481,13 +2670,13 @@ func (r OAuth2APIListOAuth2ConsentSessionsRequest) Subject(subject string) OAuth
 	return r
 }
 
-// Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListOAuth2ConsentSessionsRequest) PageSize(pageSize int64) OAuth2APIListOAuth2ConsentSessionsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListOAuth2ConsentSessionsRequest) PageToken(pageToken string) OAuth2APIListOAuth2ConsentSessionsRequest {
 	r.pageToken = &pageToken
 	return r
@@ -2547,14 +2736,12 @@ func (a *OAuth2APIService) ListOAuth2ConsentSessionsExecute(r OAuth2APIListOAuth
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int64 = 250
-		r.pageSize = &defaultValue
+        var defaultValue int64 = 250
+        parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
+        r.pageSize = &defaultValue
 	}
 	if r.pageToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_token", r.pageToken, "form", "")
-	} else {
-		var defaultValue string = "1"
-		r.pageToken = &defaultValue
 	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "subject", r.subject, "form", "")
 	if r.loginSessionId != nil {
@@ -2630,13 +2817,13 @@ type OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest struct {
 	issuer *string
 }
 
-// Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest) PageSize(pageSize int64) OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest) PageToken(pageToken string) OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest {
 	r.pageToken = &pageToken
 	return r
@@ -2691,8 +2878,9 @@ func (a *OAuth2APIService) ListTrustedOAuth2JwtGrantIssuersExecute(r OAuth2APILi
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int64 = 250
-		r.pageSize = &defaultValue
+        var defaultValue int64 = 250
+        parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
+        r.pageSize = &defaultValue
 	}
 	if r.pageToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_token", r.pageToken, "form", "")
@@ -2765,6 +2953,13 @@ func (a *OAuth2APIService) ListTrustedOAuth2JwtGrantIssuersExecute(r OAuth2APILi
 type OAuth2APIOAuth2AuthorizeRequest struct {
 	ctx context.Context
 	ApiService OAuth2API
+	resource *[]string
+}
+
+// Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment that is listed in the client&#39;s audience, and is exposed separately to consent. Other values return invalid_target. Resource indicators are enabled when feature_flags.resource_indicators_enabled is true. Otherwise, resource is an extension parameter.
+func (r OAuth2APIOAuth2AuthorizeRequest) Resource(resource []string) OAuth2APIOAuth2AuthorizeRequest {
+	r.resource = &resource
+	return r
 }
 
 func (r OAuth2APIOAuth2AuthorizeRequest) Execute() (*ErrorOAuth2, *http.Response, error) {
@@ -2811,6 +3006,17 @@ func (a *OAuth2APIService) OAuth2AuthorizeExecute(r OAuth2APIOAuth2AuthorizeRequ
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.resource != nil {
+		t := *r.resource
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "resource", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "resource", t, "form", "multi")
+		}
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2991,6 +3197,7 @@ type OAuth2APIOauth2TokenExchangeRequest struct {
 	code *string
 	redirectUri *string
 	refreshToken *string
+	resource *[]string
 }
 
 func (r OAuth2APIOauth2TokenExchangeRequest) GrantType(grantType string) OAuth2APIOauth2TokenExchangeRequest {
@@ -3015,6 +3222,12 @@ func (r OAuth2APIOauth2TokenExchangeRequest) RedirectUri(redirectUri string) OAu
 
 func (r OAuth2APIOauth2TokenExchangeRequest) RefreshToken(refreshToken string) OAuth2APIOauth2TokenExchangeRequest {
 	r.refreshToken = &refreshToken
+	return r
+}
+
+// Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment. The access token audience is narrowed to the exact authorized resource values. Invalid or unauthorized values return invalid_target. The &#x60;@ory/client&#x60; TypeScript SDK sends only the last value of this array, so use another HTTP client to request several resources at the token endpoint.
+func (r OAuth2APIOauth2TokenExchangeRequest) Resource(resource []string) OAuth2APIOauth2TokenExchangeRequest {
+	r.resource = &resource
 	return r
 }
 
@@ -3095,6 +3308,9 @@ func (a *OAuth2APIService) Oauth2TokenExchangeExecute(r OAuth2APIOauth2TokenExch
 	if r.refreshToken != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "refresh_token", r.refreshToken, "", "")
 	}
+	if r.resource != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "resource", r.resource, "form", "multi")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3145,11 +3361,18 @@ type OAuth2APIPatchOAuth2ClientRequest struct {
 	ApiService OAuth2API
 	id string
 	jsonPatch *[]JsonPatch
+	clientId *string
 }
 
 // OAuth 2.0 Client JSON Patch Body
 func (r OAuth2APIPatchOAuth2ClientRequest) JsonPatch(jsonPatch []JsonPatch) OAuth2APIPatchOAuth2ClientRequest {
 	r.jsonPatch = &jsonPatch
+	return r
+}
+
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+func (r OAuth2APIPatchOAuth2ClientRequest) ClientId(clientId string) OAuth2APIPatchOAuth2ClientRequest {
+	r.clientId = &clientId
 	return r
 }
 
@@ -3160,9 +3383,12 @@ func (r OAuth2APIPatchOAuth2ClientRequest) Execute() (*OAuth2Client, *http.Respo
 /*
 PatchOAuth2Client Patch OAuth 2.0 Client
 
-Patch an existing OAuth 2.0 Client using JSON Patch. If you pass `client_secret`
-the secret will be updated and returned via the API. This is the
-only time you will be able to retrieve the client secret, so write it down and keep it safe.
+Patch an existing OAuth 2.0 Client using JSON Patch. If you update
+`client_secret`, the secret will be updated and returned via the API. This is
+the only time you will be able to retrieve the client secret. Passing a new
+`client_secret` will clear all rotated secrets.
+
+To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.
 
 OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
 generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
@@ -3204,6 +3430,9 @@ func (a *OAuth2APIService) PatchOAuth2ClientExecute(r OAuth2APIPatchOAuth2Client
 		return localVarReturnValue, nil, reportError("jsonPatch is required and must be specified")
 	}
 
+	if r.clientId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "client_id", r.clientId, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}
 
@@ -4159,16 +4388,183 @@ func (a *OAuth2APIService) RevokeOAuth2TokenExecute(r OAuth2APIRevokeOAuth2Token
 	return localVarHTTPResponse, nil
 }
 
+type OAuth2APIRotateOAuth2ClientSecretRequest struct {
+	ctx context.Context
+	ApiService OAuth2API
+	id string
+	clientId *string
+	rotateOAuth2ClientSecretBody *RotateOAuth2ClientSecretBody
+}
+
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+func (r OAuth2APIRotateOAuth2ClientSecretRequest) ClientId(clientId string) OAuth2APIRotateOAuth2ClientSecretRequest {
+	r.clientId = &clientId
+	return r
+}
+
+func (r OAuth2APIRotateOAuth2ClientSecretRequest) RotateOAuth2ClientSecretBody(rotateOAuth2ClientSecretBody RotateOAuth2ClientSecretBody) OAuth2APIRotateOAuth2ClientSecretRequest {
+	r.rotateOAuth2ClientSecretBody = &rotateOAuth2ClientSecretBody
+	return r
+}
+
+func (r OAuth2APIRotateOAuth2ClientSecretRequest) Execute() (*OAuth2Client, *http.Response, error) {
+	return r.ApiService.RotateOAuth2ClientSecretExecute(r)
+}
+
+/*
+RotateOAuth2ClientSecret Rotate OAuth 2.0 Client Secret
+
+Rotates an OAuth 2.0 client's secrets. The old secret will remain valid for
+authentication, allowing for zero-downtime secret rotations. A new secret
+will be generated and returned in the response.
+
+Up to five rotated secrets are retained. Use the
+`deleteRotatedOAuth2ClientSecrets` endpoint to remove old rotated secrets
+when they are no longer needed.
+
+Supply `client_secret` in the request body to rotate to a specific value
+instead of a generated one. The request body is optional.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id OAuth 2.0 Client ID
+ @return OAuth2APIRotateOAuth2ClientSecretRequest
+*/
+func (a *OAuth2APIService) RotateOAuth2ClientSecret(ctx context.Context, id string) OAuth2APIRotateOAuth2ClientSecretRequest {
+	return OAuth2APIRotateOAuth2ClientSecretRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return OAuth2Client
+func (a *OAuth2APIService) RotateOAuth2ClientSecretExecute(r OAuth2APIRotateOAuth2ClientSecretRequest) (*OAuth2Client, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OAuth2Client
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OAuth2APIService.RotateOAuth2ClientSecret")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/admin/clients/{id}/secrets/rotate"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.clientId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "client_id", r.clientId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.rotateOAuth2ClientSecretBody
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type OAuth2APISetOAuth2ClientRequest struct {
 	ctx context.Context
 	ApiService OAuth2API
 	id string
 	oAuth2Client *OAuth2Client
+	clientId *string
 }
 
 // OAuth 2.0 Client Request Body
 func (r OAuth2APISetOAuth2ClientRequest) OAuth2Client(oAuth2Client OAuth2Client) OAuth2APISetOAuth2ClientRequest {
 	r.oAuth2Client = &oAuth2Client
+	return r
+}
+
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+func (r OAuth2APISetOAuth2ClientRequest) ClientId(clientId string) OAuth2APISetOAuth2ClientRequest {
+	r.clientId = &clientId
 	return r
 }
 
@@ -4180,9 +4576,11 @@ func (r OAuth2APISetOAuth2ClientRequest) Execute() (*OAuth2Client, *http.Respons
 SetOAuth2Client Set OAuth 2.0 Client
 
 Replaces an existing OAuth 2.0 Client with the payload you send. If you pass `client_secret` the secret is used,
-otherwise the existing secret is used.
+otherwise the existing secret is used. Rotated secrets will be cleared if you pass a new `client_secret`.
 
 If set, the secret is echoed in the response. It is not possible to retrieve it later on.
+
+To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.
 
 OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
 generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
@@ -4224,6 +4622,9 @@ func (a *OAuth2APIService) SetOAuth2ClientExecute(r OAuth2APISetOAuth2ClientRequ
 		return localVarReturnValue, nil, reportError("oAuth2Client is required and must be specified")
 	}
 
+	if r.clientId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "client_id", r.clientId, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}
 
@@ -4314,7 +4715,14 @@ type OAuth2APISetOAuth2ClientLifespansRequest struct {
 	ctx context.Context
 	ApiService OAuth2API
 	id string
+	clientId *string
 	oAuth2ClientTokenLifespans *OAuth2ClientTokenLifespans
+}
+
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+func (r OAuth2APISetOAuth2ClientLifespansRequest) ClientId(clientId string) OAuth2APISetOAuth2ClientLifespansRequest {
+	r.clientId = &clientId
+	return r
 }
 
 func (r OAuth2APISetOAuth2ClientLifespansRequest) OAuth2ClientTokenLifespans(oAuth2ClientTokenLifespans OAuth2ClientTokenLifespans) OAuth2APISetOAuth2ClientLifespansRequest {
@@ -4365,6 +4773,9 @@ func (a *OAuth2APIService) SetOAuth2ClientLifespansExecute(r OAuth2APISetOAuth2C
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.clientId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "client_id", r.clientId, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}
 

@@ -8,14 +8,28 @@ defmodule Ory.Model.CreateEventStreamBody do
 
   @derive Jason.Encoder
   defstruct [
+    :event_types,
+    :https_auth_header_name,
+    :https_auth_secret,
+    :https_auth_type,
+    :https_endpoint,
+    :include_security_context,
     :role_arn,
+    :status,
     :topic_arn,
     :type
   ]
 
   @type t :: %__MODULE__{
-    :role_arn => String.t,
-    :topic_arn => String.t,
+    :event_types => [String.t] | nil,
+    :https_auth_header_name => String.t | nil,
+    :https_auth_secret => String.t | nil,
+    :https_auth_type => String.t | nil,
+    :https_endpoint => String.t | nil,
+    :include_security_context => boolean() | nil,
+    :role_arn => String.t | nil,
+    :status => String.t | nil,
+    :topic_arn => String.t | nil,
     :type => String.t
   }
 

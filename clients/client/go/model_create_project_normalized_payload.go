@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.21
+API version: v1.22.101
 Contact: support@ory.sh
 */
 
@@ -22,66 +22,113 @@ var _ MappedNullable = &CreateProjectNormalizedPayload{}
 
 // CreateProjectNormalizedPayload Create project (normalized) request payload
 type CreateProjectNormalizedPayload struct {
+	// Holds the URL to the account experience's Contact page. This governs the \"contact_url\" setting.
+	AccountExperienceContactUrl *string `json:"account_experience_contact_url,omitempty"`
 	// The Account Experience's Custom Translations  Contains all Custom Translations for this project.
 	AccountExperienceCustomTranslations []RevisionAccountExperienceCustomTranslation `json:"account_experience_custom_translations,omitempty"`
-	// Holds the default locale for the account experience.
+	// Holds the default locale for the account experience. This governs the \"default_locale\" setting.
 	AccountExperienceDefaultLocale *string `json:"account_experience_default_locale,omitempty"`
+	// The Account Experience's Enabled Locales  This governs the locales that are available in the account experience. This governs the \"enabled_locales\" setting.
 	AccountExperienceEnabledLocales []string `json:"account_experience_enabled_locales,omitempty"`
-	// Holds the URL to the account experience's dark theme favicon (currently unused).
+	// Holds the URL to the account experience's dark theme favicon (currently unused). This governs the \"favicon_dark\" setting.
 	AccountExperienceFaviconDark *string `json:"account_experience_favicon_dark,omitempty"`
-	// Holds the URL to the account experience's favicon.
+	// Holds the URL to the account experience's favicon. This governs the \"favicon_light\" setting.
 	AccountExperienceFaviconLight *string `json:"account_experience_favicon_light,omitempty"`
-	// Holds the URL to the account experience's language behavior.  Can be one of: `respect_accept_language`: Respect the `Accept-Language` header. `force_default`: Force the default language.
+	// Whether to hide the Ory branding badge on the account experience. This governs the \"hide_ory_branding\" setting.
+	AccountExperienceHideOryBranding *bool `json:"account_experience_hide_ory_branding,omitempty"`
+	// Whether to hide the registration link on the account experience login card. This governs the \"hide_registration_link\" setting.
+	AccountExperienceHideRegistrationLink *bool `json:"account_experience_hide_registration_link,omitempty"`
+	// Controls what the project's domains serve at their index route \"/\".  Leave empty to answer \"/\" with a 404 error. Set to \"default_browser_return_url\" to redirect to `kratos_selfservice_default_browser_return_url`, or to \"redirect\" to redirect to `account_experience_index_route_redirect_url`. This governs the \"index_route.mode\" setting.
+	AccountExperienceIndexRouteMode *string `json:"account_experience_index_route_mode,omitempty"`
+	// The target of the index route redirect.  An absolute http(s) URL, or a path on the project's domain such as `/ui/login`. Used when `account_experience_index_route_mode` is \"redirect\". This governs the \"index_route.redirect_url\" setting.
+	AccountExperienceIndexRouteRedirectUrl *string `json:"account_experience_index_route_redirect_url,omitempty"`
+	// Holds the URL to the account experience's language behavior.  Can be one of: - `respect_accept_language`: Respect the `Accept-Language` header. - `force_default`: Force the default language. This governs the \"locale_behavior\" setting.
 	AccountExperienceLocaleBehavior *string `json:"account_experience_locale_behavior,omitempty"`
-	// Holds the URL to the account experience's dark theme logo (currently unused).
+	// Holds the URL to the account experience's dark theme logo (currently unused). This governs the \"logo_dark\" setting.
 	AccountExperienceLogoDark *string `json:"account_experience_logo_dark,omitempty"`
-	// Holds the URL to the account experience's logo.
+	// Holds the URL to the account experience's logo. This governs the \"logo_light\" setting.
 	AccountExperienceLogoLight *string `json:"account_experience_logo_light,omitempty"`
-	// Holds the URL to the account experience's dark theme variables.
+	// Holds the URL to the account experience's Privacy Policy page. This governs the \"privacy_policy_url\" setting.
+	AccountExperiencePrivacyPolicyUrl *string `json:"account_experience_privacy_policy_url,omitempty"`
+	// Whether to show a \"Last used\" badge on the social sign-in or SSO button a user chose last time on this device. This governs the \"show_last_used_method\" setting.
+	AccountExperienceShowLastUsedMethod *bool `json:"account_experience_show_last_used_method,omitempty"`
+	// Holds the URL to the account experience's Terms of Service page. This governs the \"terms_of_service_url\" setting.
+	AccountExperienceTermsOfServiceUrl *string `json:"account_experience_terms_of_service_url,omitempty"`
+	// Holds the URL to the account experience's dark theme variables. This governs the \"theme_variables_dark\" setting.
 	AccountExperienceThemeVariablesDark *string `json:"account_experience_theme_variables_dark,omitempty"`
-	// Holds the URL to the account experience's light theme variables.
+	// Holds the URL to the account experience's light theme variables. This governs the \"theme_variables_light\" setting.
 	AccountExperienceThemeVariablesLight *string `json:"account_experience_theme_variables_light,omitempty"`
 	// The Project's Revision Creation Date
 	CreatedAt *time.Time `json:"created_at,omitempty"`
-	// Whether to disable the account experience welcome screen, which is hosted under `/ui/welcome`.
+	// Whether to disable the account experience welcome screen, which is hosted under `/ui/welcome`. This governs the \"disable_welcome_screen\" setting.
 	DisableAccountExperienceWelcomeScreen *bool `json:"disable_account_experience_welcome_screen,omitempty"`
-	// Whether the new account experience is enabled and reachable.
+	// Whether the new account experience is enabled and reachable. This governs the \"enable_ax_v2\" setting.
 	EnableAxV2 *bool `json:"enable_ax_v2,omitempty"`
-	//  prod Production stage Staging dev Development
+	// prod Production stage Staging dev Development
 	Environment string `json:"environment"`
-	//  eu-central EUCentral asia-northeast AsiaNorthEast us-east USEast us-west USWest us US global Global
+	// The project's feature flags. Keys are catalog flag keys such as `kratos.choose_recovery_address`. Responses contain every flag with its effective value; requests may set any subset.
+	FeatureFlags *map[string]bool `json:"feature_flags,omitempty"`
+	// eu-central EUCentral asia-northeast AsiaNorthEast us-east USEast us-west USWest eu EU asia Asia us US global Global
 	HomeRegion *string `json:"home_region,omitempty"`
+	// A list of custom claims which are allowed to be added top level to the Access Token. They cannot override reserved claims.  This governs the \"oauth2.allowed_top_level_claims\" setting.
 	HydraOauth2AllowedTopLevelClaims []string `json:"hydra_oauth2_allowed_top_level_claims,omitempty"`
 	// Automatically grant authorized OAuth2 Scope in OAuth2 Client Credentials Flow.  Each OAuth2 Client is allowed to request a predefined OAuth2 Scope (for example `read write`). If this option is enabled, the full scope is automatically granted when performing the OAuth2 Client Credentials flow.  If disabled, the OAuth2 Client has to request the scope in the OAuth2 request by providing the `scope` query parameter.  Setting this option to true is common if you need compatibility with MITREid.  This governs the \"oauth2.client_credentials.default_grant_allowed_scope\" setting.
 	HydraOauth2ClientCredentialsDefaultGrantAllowedScope *bool `json:"hydra_oauth2_client_credentials_default_grant_allowed_scope,omitempty"`
-	// Set to true if you want to exclude claim `nbf (not before)` part of access token.  This governs the \"oauth2.exclude_not_before_claim\" setting.
+	// Configures the client ID metadata document URLs Ory Hydra accepts, for example \"https://app.example.com/oauth/client.json\". The host and the path match exactly, except that the last path segment may be \"*\" for one segment or \"**\" for one or more.  This governs the \"oauth2.client_id_metadata_document.allowed_url_patterns\" setting.
+	HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns []string `json:"hydra_oauth2_client_id_metadata_document_allowed_url_patterns,omitempty"`
+	// Configures the audiences an OAuth2 client resolved from a client ID metadata document may request, for example the URL of an MCP server.  This governs the \"oauth2.client_id_metadata_document.audience\" setting.
+	HydraOauth2ClientIdMetadataDocumentAudience []string `json:"hydra_oauth2_client_id_metadata_document_audience,omitempty"`
+	// Configures which client ID metadata document URLs Ory Hydra accepts as OAuth2 client IDs. \"allowlist\" accepts the URLs matching the allowed URL patterns, and \"open\" accepts any valid URL. Leave empty or \"disabled\" to accept none.  This governs the \"oauth2.client_id_metadata_document.mode\" setting.
+	HydraOauth2ClientIdMetadataDocumentMode *string `json:"hydra_oauth2_client_id_metadata_document_mode,omitempty"`
+	// Configures the scopes an OAuth2 client resolved from a client ID metadata document may request. Leave empty to keep Ory Hydra's default, \"openid\" and \"offline_access\".  This governs the \"oauth2.client_id_metadata_document.scope\" setting.
+	HydraOauth2ClientIdMetadataDocumentScope []string `json:"hydra_oauth2_client_id_metadata_document_scope,omitempty"`
+	// Configures how often a non-interactive device should poll the OAuth 2.0 Device Authorization Grant token endpoint. Purely informational — the value is reported to the device in the \"interval\" response field of the device authorization response. Hydra defaults to 5s when this is left empty.  This is an Enterprise feature.  This governs the \"oauth2.device_authorization.token_polling_interval\" setting.
+	HydraOauth2DeviceAuthorizationTokenPollingInterval *string `json:"hydra_oauth2_device_authorization_token_polling_interval,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// Picks a preset for the OAuth 2.0 Device Authorization Grant user_code length and character set. \"high\" produces the longest codes (most resistant to brute force); \"low\" the shortest (easiest for the end user to read and enter). Leave empty to keep Hydra's default preset.  This is an Enterprise feature.  This governs the \"oauth2.device_authorization.user_code.entropy_preset\" setting.
+	HydraOauth2DeviceAuthorizationUserCodeEntropyPreset *string `json:"hydra_oauth2_device_authorization_user_code_entropy_preset,omitempty"`
+	// Set to true if you want to omit the `nbf` (not valid before) claim in the access token.  This governs the \"oauth2.exclude_not_before_claim\" setting.
 	HydraOauth2ExcludeNotBeforeClaim *bool `json:"hydra_oauth2_exclude_not_before_claim,omitempty"`
 	// Configures if the issued at (`iat`) claim is required in the JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization Grants (RFC7523).  If set to `false`, the `iat` claim is required. Set this value to `true` only after careful consideration.  This governs the \"oauth2.grant.jwt.iat_optional\" setting.
 	HydraOauth2GrantJwtIatOptional *bool `json:"hydra_oauth2_grant_jwt_iat_optional,omitempty"`
 	// Configures if the JSON Web Token ID (`jti`) claim is required in the JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization Grants (RFC7523).  If set to `false`, the `jti` claim is required. Set this value to `true` only after careful consideration.  This governs the \"oauth2.grant.jwt.jti_optional\" setting.
 	HydraOauth2GrantJwtJtiOptional *bool `json:"hydra_oauth2_grant_jwt_jti_optional,omitempty"`
 	// Configures what the maximum age of a JWT assertion used in the JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization Grants (RFC7523) can be.  This feature uses the `exp` claim and `iat` claim to calculate assertion age. Assertions exceeding the max age will be denied.  Useful as a safety measure and recommended to keep below 720h.  This governs the \"oauth2.grant.jwt.max_ttl\" setting.
-	HydraOauth2GrantJwtMaxTtl *string `json:"hydra_oauth2_grant_jwt_max_ttl,omitempty" validate:"regexp=^[0-9]+(ns|us|ms|s|m|h)$"`
-	// Configures the OAuth2 Grant Refresh Token Rotation Grace Period  If set to `null` or `\"0s\"`, the graceful refresh token rotation is disabled.  This governs the \"oauth2.grant.refresh_token_rotation_grace_period\" setting.
+	HydraOauth2GrantJwtMaxTtl *string `json:"hydra_oauth2_grant_jwt_max_ttl,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// Configures whether the audience (`aud`) claim from the assertion JSON Web Token (JWT) in the JWT Profile for OAuth 2.0 Client Authentication and Authorization Grants (RFC7523) is omitted from the resulting access token.  When set to `true` (the default for new projects), the audience values from the inbound assertion JWT are not granted in the access token. Set to `false` to copy the assertion audience into the access token (the legacy behavior).  This governs the \"oauth2.grant.jwt.omit_assertion_audience\" setting.
+	HydraOauth2GrantJwtOmitAssertionAudience *bool `json:"hydra_oauth2_grant_jwt_omit_assertion_audience,omitempty"`
+	// Configures the OAuth2 Grant Refresh Token Rotation Grace Period  If set to `null` or `\"0s\"`, the graceful refresh token rotation is disabled.  This governs the \"oauth2.grant.refresh_token.rotation_grace_period\" setting.
 	HydraOauth2GrantRefreshTokenRotationGracePeriod *string `json:"hydra_oauth2_grant_refresh_token_rotation_grace_period,omitempty"`
+	// Configures the OAuth2 Grant Refresh Token Rotation Grace Reuse Count.  The maximum number of times a refresh token can be reused within the grace period. If set to `null` or `0`, the limit is disabled.  This governs the \"oauth2.grant.refresh_token.rotation_grace_reuse_count\" setting.
+	HydraOauth2GrantRefreshTokenRotationGraceReuseCount *int64 `json:"hydra_oauth2_grant_refresh_token_rotation_grace_reuse_count,omitempty"`
 	// Set to false if you don't want to mirror custom claims under 'ext'.  This governs the \"oauth2.mirror_top_level_claims\" setting.
 	HydraOauth2MirrorTopLevelClaims *bool `json:"hydra_oauth2_mirror_top_level_claims,omitempty"`
 	// Configures whether PKCE should be enforced for all OAuth2 Clients.  This governs the \"oauth2.pkce.enforced\" setting.
 	HydraOauth2PkceEnforced *bool `json:"hydra_oauth2_pkce_enforced,omitempty"`
 	// Configures whether PKCE should be enforced for OAuth2 Clients without a client secret (public clients).  This governs the \"oauth2.pkce.enforced_for_public_clients\" setting.
 	HydraOauth2PkceEnforcedForPublicClients *bool `json:"hydra_oauth2_pkce_enforced_for_public_clients,omitempty"`
+	// Set to true to keep custom claims that are not promoted to the top level in the 'ext' claim. Only applies when mirror_top_level_claims is false.  This governs the \"oauth2.preserve_ext_claims\" setting.
+	HydraOauth2PreserveExtClaims *bool `json:"hydra_oauth2_preserve_ext_claims,omitempty"`
 	// Sets the Refresh Token Hook Endpoint. If set this endpoint will be called during the OAuth2 Token Refresh grant update the OAuth2 Access Token claims.  This governs the \"oauth2.refresh_token_hook\" setting.
 	HydraOauth2RefreshTokenHook *string `json:"hydra_oauth2_refresh_token_hook,omitempty"`
 	// Sets the token hook endpoint for all grant types. If set it will be called while providing token to customize claims.  This governs the \"oauth2.token_hook.url\" setting.
 	HydraOauth2TokenHook *string `json:"hydra_oauth2_token_hook,omitempty"`
+	// Sets a per-project Access Token, Refresh Token, and Authorization Code prefix. The literal \"%s\" is replaced at issuance time with the token kind: \"at\" (access token), \"rt\" (refresh token), or \"ac\" (authorization code). For example, \"acme_%s_\" yields \"acme_at_…\", \"acme_rt_…\", and \"acme_ac_…\".  Must be a fmt.Sprintf template with exactly one \"%s\" substitution. The rendered prefix may contain only ASCII letters, digits, and underscores — no other \"%\" directives (\"%d\", \"%%\", positional or width-flagged verbs), no hyphens, dots, slashes, whitespace, quotes, or non-ASCII characters. Leave empty to keep the default \"ory_%s_\" prefix.  This is an Enterprise feature.  This governs the \"oauth2.token_prefix\" setting.
+	HydraOauth2TokenPrefix *string `json:"hydra_oauth2_token_prefix,omitempty"`
+	// The audience allow list assigned during OpenID Connect Dynamic Client Registration when audience is omitted or null. An explicit audience, including an empty list, takes precedence. Defaults apply only during registration.  This governs the \"oidc.dynamic_client_registration.default_audience\" setting.
+	HydraOidcDynamicClientRegistrationDefaultAudience []string `json:"hydra_oidc_dynamic_client_registration_default_audience,omitempty"`
+	// The OpenID Connect Dynamic Client Registration specification has no concept of whitelisting OAuth 2.0 Scope. If you want to expose Dynamic Client Registration, you should set the default scope enabled for newly registered clients. Keep in mind that users can overwrite this default by setting the \"scope\" key in the registration payload, effectively disabling the concept of whitelisted scopes.  This governs the \"oidc.dynamic_client_registration.default_scope\" setting.
 	HydraOidcDynamicClientRegistrationDefaultScope []string `json:"hydra_oidc_dynamic_client_registration_default_scope,omitempty"`
 	// Configures OpenID Connect Dynamic Client Registration.  This governs the \"oidc.dynamic_client_registration.enabled\" setting.
 	HydraOidcDynamicClientRegistrationEnabled *bool `json:"hydra_oidc_dynamic_client_registration_enabled,omitempty"`
 	// Configures OpenID Connect Discovery and overwrites the pairwise algorithm  This governs the \"oidc.subject_identifiers.pairwise_salt\" setting.
 	HydraOidcSubjectIdentifiersPairwiseSalt *string `json:"hydra_oidc_subject_identifiers_pairwise_salt,omitempty"`
+	// Configures OpenID Connect Discovery and overwrites the list of Subject Identifier Algorithms to enable.  This governs the \"oidc.subject_identifiers.supported_types\" setting.
 	HydraOidcSubjectIdentifiersSupportedTypes []string `json:"hydra_oidc_subject_identifiers_supported_types,omitempty"`
+	// Configures the Ory Hydra Cookie Secret  This governs the \"secrets.cookie\" setting.
 	HydraSecretsCookie []string `json:"hydra_secrets_cookie,omitempty"`
+	// Configures the Ory Hydra Pagination Secret  This governs the \"secrets.pagination\" setting.
 	HydraSecretsPagination []string `json:"hydra_secrets_pagination,omitempty"`
+	// Configures the Ory Hydra System Secret  This governs the \"secrets.system\" setting.
 	HydraSecretsSystem []string `json:"hydra_secrets_system,omitempty"`
 	// Configures the Ory Hydra Cookie Same Site Legacy Workaround  This governs the \"serve.cookies.same_site_legacy_workaround\" setting.
 	HydraServeCookiesSameSiteLegacyWorkaround *bool `json:"hydra_serve_cookies_same_site_legacy_workaround,omitempty"`
@@ -89,22 +136,28 @@ type CreateProjectNormalizedPayload struct {
 	HydraServeCookiesSameSiteMode *string `json:"hydra_serve_cookies_same_site_mode,omitempty"`
 	// Defines access token type  This governs the \"strategies.access_token\" setting. opaque Oauth2AccessTokenStrategyOpaque jwt Oauth2AccessTokenStrategyJwt
 	HydraStrategiesAccessToken *string `json:"hydra_strategies_access_token,omitempty"`
-	// Define the claim to use as the scope in the access token.  This governs the \"strategies.jwt.scope_claim\" setting:  list: The scope claim is an array of strings named `scope`: `{ \"scope\": [\"read\", \"write\"] }` string: The scope claim is a space delimited list of strings named `scp`: `{ \"scp\": \"read write\" }` both: The scope claim is both a space delimited list and an array of strings named `scope` and `scp`: `{ \"scope\": [\"read\", \"write\"], \"scp\": \"read write\" }` list OAuth2JWTScopeClaimList string OAuth2JWTScopeClaimString both OAuth2JWTScopeClaimBoth
+	// Define the claim to use as the scope in the access token.  This governs the \"strategies.jwt.scope_claim\" setting.  - list: The scope claim is an array of strings named `scope`: `{ \"scope\": [\"read\", \"write\"] }` - string: The scope claim is a space delimited list of strings named `scp`: `{ \"scp\": \"read write\" }` - both: The scope claim is both a space delimited list and an array of strings named `scope` and `scp`: `{ \"scope\": [\"read\", \"write\"], \"scp\": \"read write\" }` list OAuth2JWTScopeClaimList string OAuth2JWTScopeClaimString both OAuth2JWTScopeClaimBoth
 	HydraStrategiesJwtScopeClaim *string `json:"hydra_strategies_jwt_scope_claim,omitempty"`
 	// Defines how scopes are matched. For more details have a look at https://github.com/ory/fosite#scopes  This governs the \"strategies.scope\" setting. exact Oauth2ScopeStrategyExact wildcard Oauth2ScopeStrategyWildcard
 	HydraStrategiesScope *string `json:"hydra_strategies_scope,omitempty"`
 	// This governs the \"ttl.access_token\" setting.
-	HydraTtlAccessToken *string `json:"hydra_ttl_access_token,omitempty" validate:"regexp=^[0-9]+(ns|us|ms|s|m|h)$"`
+	HydraTtlAccessToken *string `json:"hydra_ttl_access_token,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
 	// Configures how long refresh tokens are valid.  Set to -1 for refresh tokens to never expire. This is not recommended!  This governs the \"ttl.auth_code\" setting.
-	HydraTtlAuthCode *string `json:"hydra_ttl_auth_code,omitempty" validate:"regexp=^[0-9]+(ns|us|ms|s|m|h)$"`
+	HydraTtlAuthCode *string `json:"hydra_ttl_auth_code,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// Configures how long the device_code and user_code in the OAuth 2.0 Device Authorization Grant remain valid. Larger values mean more database storage; shorter values mean users have less time to complete the second-device verification. Hydra defaults to 10m when this is left empty.  This is an Enterprise feature.  This governs the \"ttl.device_user_code\" setting.
+	HydraTtlDeviceUserCode *string `json:"hydra_ttl_device_user_code,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
 	// This governs the \"ttl.id_token\" setting.
-	HydraTtlIdToken *string `json:"hydra_ttl_id_token,omitempty" validate:"regexp=^[0-9]+(ns|us|ms|s|m|h)$"`
+	HydraTtlIdToken *string `json:"hydra_ttl_id_token,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
 	// Configures how long a user login and consent flow may take.  This governs the \"ttl.login_consent_request\" setting.
-	HydraTtlLoginConsentRequest *string `json:"hydra_ttl_login_consent_request,omitempty" validate:"regexp=^[0-9]+(ns|us|ms|s|m|h)$"`
+	HydraTtlLoginConsentRequest *string `json:"hydra_ttl_login_consent_request,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
 	// Configures how long refresh tokens are valid.  Set to -1 for refresh tokens to never expire. This is not recommended!  This governs the \"ttl.refresh_token\" setting.
-	HydraTtlRefreshToken *string `json:"hydra_ttl_refresh_token,omitempty" validate:"regexp=^([0-9]+(ns|us|ms|s|m|h)|-1)$"`
+	HydraTtlRefreshToken *string `json:"hydra_ttl_refresh_token,omitempty" validate:"regexp=^(([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+|-1)$"`
 	// Sets the OAuth2 Consent Endpoint URL of the OAuth2 User Login & Consent flow.  Defaults to the Ory Account Experience if left empty.  This governs the \"urls.consent\" setting.
 	HydraUrlsConsent *string `json:"hydra_urls_consent,omitempty"`
+	// Sets the URL the user is redirected to after successfully completing the OAuth 2.0 Device Authorization Grant user verification step. Defaults to the Ory Account Experience fallback page if left empty.  This is an Enterprise feature.  This governs the \"urls.device.success\" setting.
+	HydraUrlsDeviceSuccess *string `json:"hydra_urls_device_success,omitempty"`
+	// Sets the URL of the user verification page for the OAuth 2.0 Device Authorization Grant (RFC 8628). End users are redirected to this URL to enter the user_code shown on their device. Defaults to the Ory Account Experience fallback page if left empty.  This is an Enterprise feature.  This governs the \"urls.device.verification\" setting.
+	HydraUrlsDeviceVerification *string `json:"hydra_urls_device_verification,omitempty"`
 	// Sets the OAuth2 Error URL of the OAuth2 User Login & Consent flow.  Defaults to the Ory Account Experience if left empty.  This governs the \"urls.error\" setting.
 	HydraUrlsError *string `json:"hydra_urls_error,omitempty"`
 	// Sets the OAuth2 Login Endpoint URL of the OAuth2 User Login & Consent flow.  Defaults to the Ory Account Experience if left empty.  This governs the \"urls.login\" setting.
@@ -117,49 +170,59 @@ type CreateProjectNormalizedPayload struct {
 	HydraUrlsRegistration *string `json:"hydra_urls_registration,omitempty"`
 	// This value will be used as the issuer in access and ID tokens. It must be specified and using HTTPS protocol, unless the development mode is enabled.  On the Ory Network it will be very rare that you want to modify this value. If left empty, it will default to the correct value for the Ory Network.  This governs the \"urls.self.issuer\" setting.
 	HydraUrlsSelfIssuer *string `json:"hydra_urls_self_issuer,omitempty"`
+	// A list of JSON Web Keys that should be exposed at that endpoint. This is usually the public key for verifying OpenID Connect ID Tokens. However, you might want to add additional keys here as well.  This governs the \"webfinger.jwks.broadcast_keys\" setting.
 	HydraWebfingerJwksBroadcastKeys []string `json:"hydra_webfinger_jwks_broadcast_keys,omitempty"`
-	// Configures OpenID Connect Discovery and overwrites the OAuth2 Authorization URL.  This governs the \"webfinger.oidc.discovery.auth_url\" setting.
+	// Configures OpenID Connect Discovery and overwrites the OAuth2 Authorization URL.  This governs the \"webfinger.oidc_discovery.auth_url\" setting.
 	HydraWebfingerOidcDiscoveryAuthUrl *string `json:"hydra_webfinger_oidc_discovery_auth_url,omitempty"`
-	// Configures OpenID Connect Discovery and overwrites the OpenID Connect Dynamic Client Registration Endpoint.  This governs the \"webfinger.oidc.discovery.client_registration_url\" setting.
+	// Configures OpenID Connect Discovery and overwrites the OpenID Connect Dynamic Client Registration Endpoint.  This governs the \"webfinger.oidc_discovery.client_registration_url\" setting.
 	HydraWebfingerOidcDiscoveryClientRegistrationUrl *string `json:"hydra_webfinger_oidc_discovery_client_registration_url,omitempty"`
-	// Configures OpenID Connect Discovery and overwrites the JWKS URL.  This governs the \"webfinger.oidc.discovery.jwks_url\" setting.
+	// Override the OAuth 2.0 Device Authorization Endpoint URL that is advertised in the OpenID Connect discovery document (/.well-known/openid-configuration). Defaults to the project's public base URL + /oauth2/device/auth.  This is an Enterprise feature.  This governs the \"webfinger.oidc_discovery.device_authorization_url\" setting.
+	HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl *string `json:"hydra_webfinger_oidc_discovery_device_authorization_url,omitempty"`
+	// Configures OpenID Connect Discovery and overwrites the JWKS URL.  This governs the \"webfinger.oidc_discovery.jwks_url\" setting.
 	HydraWebfingerOidcDiscoveryJwksUrl *string `json:"hydra_webfinger_oidc_discovery_jwks_url,omitempty"`
+	// Configures OpenID Connect Discovery and overwrites a list of supported claims to be broadcasted. Claim \"sub\" is always included.  This governs the \"webfinger.oidc_discovery.supported_claims\" setting.
 	HydraWebfingerOidcDiscoverySupportedClaims []string `json:"hydra_webfinger_oidc_discovery_supported_claims,omitempty"`
+	// Configures OpenID Connect Discovery and overwrites the scope OAuth 2.0 Clients may request. Scope `offline`, `offline_access`, and `openid` are always included.  This governs the \"webfinger.oidc_discovery.supported_scope\" setting.
 	HydraWebfingerOidcDiscoverySupportedScope []string `json:"hydra_webfinger_oidc_discovery_supported_scope,omitempty"`
-	// Configures OpenID Connect Discovery and overwrites the OAuth2 Token URL.  This governs the \"webfinger.oidc.discovery.token_url\" setting.
+	// Configures OpenID Connect Discovery and overwrites the OAuth2 Token URL.  This governs the \"webfinger.oidc_discovery.token_url\" setting.
 	HydraWebfingerOidcDiscoveryTokenUrl *string `json:"hydra_webfinger_oidc_discovery_token_url,omitempty"`
-	// Configures OpenID Connect Discovery and overwrites userinfo endpoint to be advertised at the OpenID Connect Discovery endpoint /.well-known/openid-configuration. Defaults to Ory Hydra's userinfo endpoint at /userinfo. Set this value if you want to handle this endpoint yourself.  This governs the \"webfinger.oidc.discovery.userinfo_url\" setting.
+	// Configures OpenID Connect Discovery and overwrites userinfo endpoint to be advertised at the OpenID Connect Discovery endpoint /.well-known/openid-configuration. Defaults to Ory Hydra's userinfo endpoint at /userinfo. Set this value if you want to handle this endpoint yourself.  This governs the \"webfinger.oidc_discovery.userinfo_url\" setting.
 	HydraWebfingerOidcDiscoveryUserinfoUrl *string `json:"hydra_webfinger_oidc_discovery_userinfo_url,omitempty"`
 	// The revision ID.
 	Id *string `json:"id,omitempty"`
-	// The Revisions' Keto Namespace Configuration  The string is a URL pointing to an OPL file with the configuration.
+	// Configures Keto's strict mode.  This governs the \"feature_flags.strict_mode\" setting.
+	KetoFeatureFlagsStrictMode *bool `json:"keto_feature_flags_strict_mode,omitempty"`
+	// The Revisions' Keto Namespace Configuration  The string is a URL pointing to an OPL file with the configuration.  This governs the \"namespaces.location\" setting.
 	KetoNamespaceConfiguration *string `json:"keto_namespace_configuration,omitempty"`
 	KetoNamespaces []KetoNamespace `json:"keto_namespaces,omitempty"`
+	// Configures Keto's pagination secrets.  This governs the \"secrets.pagination\" setting.
 	KetoSecretsPagination []string `json:"keto_secrets_pagination,omitempty"`
+	// When true, strict mode is locked: changes to it are rejected from any client (API, Console, config import), and the Console hides the toggle. NULL and false mean strict mode can be changed (existing projects during migration). New projects are created with this set to true, permanently enabling strict mode. This flag is backoffice metadata and is not part of the rendered Keto configuration.
+	KetoStrictModeReadonly *bool `json:"keto_strict_mode_readonly,omitempty"`
 	// Configures the Ory Kratos Cookie SameSite Attribute  This governs the \"cookies.same_site\" setting.
 	KratosCookiesSameSite *string `json:"kratos_cookies_same_site,omitempty"`
 	KratosCourierChannels []NormalizedProjectRevisionCourierChannel `json:"kratos_courier_channels,omitempty"`
-	// The delivery strategy to use when sending emails  `smtp`: Use SMTP server `http`: Use the built in HTTP client to send the email to some remote service
+	// The delivery strategy to use when sending emails  This governs the \"courier.delivery_strategy\" setting.  - `smtp`: Use SMTP server - `http`: Use the built in HTTP client to send the email to some remote service
 	KratosCourierDeliveryStrategy *string `json:"kratos_courier_delivery_strategy,omitempty"`
-	// The location of the API key to use in the HTTP email sending service's authentication  `header`: Send the key value pair as a header `cookie`: Send the key value pair as a cookie This governs the \"courier.http.auth.config.in\" setting
+	// The location of the API key to use in the HTTP email sending service's authentication  - `header`: Send the key value pair as a header - `cookie`: Send the key value pair as a cookie This governs the \"courier.http.request_config.auth.config.in\" setting.
 	KratosCourierHttpRequestConfigAuthApiKeyIn *string `json:"kratos_courier_http_request_config_auth_api_key_in,omitempty"`
-	// The name of the API key to use in the HTTP email sending service's authentication  This governs the \"courier.http.auth.config.name\" setting
+	// The name of the API key to use in the HTTP email sending service's authentication  This governs the \"courier.http.request_config.auth.config.name\" setting.
 	KratosCourierHttpRequestConfigAuthApiKeyName *string `json:"kratos_courier_http_request_config_auth_api_key_name,omitempty"`
-	// The value of the API key to use in the HTTP email sending service's authentication  This governs the \"courier.http.auth.config.value\" setting
+	// The value of the API key to use in the HTTP email sending service's authentication  This governs the \"courier.http.request_config.auth.config.value\" setting.
 	KratosCourierHttpRequestConfigAuthApiKeyValue *string `json:"kratos_courier_http_request_config_auth_api_key_value,omitempty"`
-	// The password to use for basic auth in the HTTP email sending service's authentication  This governs the \"courier.http.auth.config.password\" setting
+	// The password to use for basic auth in the HTTP email sending service's authentication  This governs the \"courier.http.request_config.auth.config.password\" setting.
 	KratosCourierHttpRequestConfigAuthBasicAuthPassword *string `json:"kratos_courier_http_request_config_auth_basic_auth_password,omitempty"`
-	// The user to use for basic auth in the HTTP email sending service's authentication  This governs the \"courier.http.auth.config.user\" setting
+	// The user to use for basic auth in the HTTP email sending service's authentication  This governs the \"courier.http.request_config.auth.config.user\" setting.
 	KratosCourierHttpRequestConfigAuthBasicAuthUser *string `json:"kratos_courier_http_request_config_auth_basic_auth_user,omitempty"`
-	// The authentication type to use while contacting the remote HTTP email sending service  `basic_auth`: Use Basic Authentication `api_key`: Use API Key Authentication in a header or cookie
+	// The authentication type to use while contacting the remote HTTP email sending service  This governs the \"courier.http.request_config.auth.type\" setting.  - `basic_auth`: Use Basic Authentication - `api_key`: Use API Key Authentication in a header or cookie
 	KratosCourierHttpRequestConfigAuthType *string `json:"kratos_courier_http_request_config_auth_type,omitempty"`
-	// The Jsonnet template to generate the body to send to the remote HTTP email sending service  Should be valid Jsonnet and base64 encoded  This governs the \"courier.http.body\" setting
+	// The Jsonnet template to generate the body to send to the remote HTTP email sending service  Should be valid Jsonnet and base64 encoded  This governs the \"courier.http.request_config.body\" setting.
 	KratosCourierHttpRequestConfigBody *string `json:"kratos_courier_http_request_config_body,omitempty"`
-	// NullJSONRawMessage represents a json.RawMessage that works well with JSON, SQL, and Swagger and is NULLable-
+	// Any additional headers to send to the remote HTTP email sending service  This governs the \"courier.http.request_config.headers\" setting.
 	KratosCourierHttpRequestConfigHeaders map[string]interface{} `json:"kratos_courier_http_request_config_headers,omitempty"`
-	// The http METHOD to use when calling the remote HTTP email sending service
+	// The http METHOD to use when calling the remote HTTP email sending service  This governs the \"courier.http.request_config.method\" setting.
 	KratosCourierHttpRequestConfigMethod *string `json:"kratos_courier_http_request_config_method,omitempty"`
-	// The URL of the remote HTTP email sending service  This governs the \"courier.http.url\" setting
+	// The URL of the remote HTTP email sending service  This governs the \"courier.http.request_config.url\" setting.
 	KratosCourierHttpRequestConfigUrl *string `json:"kratos_courier_http_request_config_url,omitempty"`
 	// Configures the Ory Kratos SMTP Connection URI  This governs the \"courier.smtp.connection_uri\" setting.
 	KratosCourierSmtpConnectionUri *string `json:"kratos_courier_smtp_connection_uri,omitempty"`
@@ -167,75 +230,83 @@ type CreateProjectNormalizedPayload struct {
 	KratosCourierSmtpFromAddress *string `json:"kratos_courier_smtp_from_address,omitempty"`
 	// Configures the Ory Kratos SMTP From Name  This governs the \"courier.smtp.from_name\" setting.
 	KratosCourierSmtpFromName *string `json:"kratos_courier_smtp_from_name,omitempty"`
-	// NullJSONRawMessage represents a json.RawMessage that works well with JSON, SQL, and Swagger and is NULLable-
+	// Configures the Ory Kratos SMTP Connection Headers  This governs the \"courier.smtp.headers\" setting.
 	KratosCourierSmtpHeaders map[string]interface{} `json:"kratos_courier_smtp_headers,omitempty"`
 	// Configures the local_name to use in SMTP connections  This governs the \"courier.smtp.local_name\" setting.
 	KratosCourierSmtpLocalName *string `json:"kratos_courier_smtp_local_name,omitempty"`
-	// Configures the Ory Kratos Valid Login via Code Email Body HTML Template  This governs the \"courier.smtp.templates.login_code.valid.email.body.html\" setting.
+	// Configures the Ory Kratos Valid Login via Code Email Body HTML Template  This governs the \"courier.templates.login_code.valid.email.body.html\" setting.
 	KratosCourierTemplatesLoginCodeValidEmailBodyHtml *string `json:"kratos_courier_templates_login_code_valid_email_body_html,omitempty"`
-	// Configures the Ory Kratos Valid Login via Code Email Body Plaintext Template  This governs the \"courier.smtp.templates.login_code.valid.email.body.plaintext\" setting.
+	// Configures the Ory Kratos Valid Login via Code Email Body Plaintext Template  This governs the \"courier.templates.login_code.valid.email.body.plaintext\" setting.
 	KratosCourierTemplatesLoginCodeValidEmailBodyPlaintext *string `json:"kratos_courier_templates_login_code_valid_email_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Valid Login via Code Email Subject Template  This governs the \"courier.smtp.templates.login_code.valid.email.subject\" setting.
+	// Configures the Ory Kratos Valid Login via Code Email Subject Template  This governs the \"courier.templates.login_code.valid.email.subject\" setting.
 	KratosCourierTemplatesLoginCodeValidEmailSubject *string `json:"kratos_courier_templates_login_code_valid_email_subject,omitempty"`
-	// Configures the Ory Kratos Valid Login via Code SMS plain text body  This governs the \"courier.smtp.templates.login_code.valid.sms.plaintext\" setting.
+	// Configures the Ory Kratos Valid Login via Code SMS plain text body  This governs the \"courier.templates.login_code.valid.sms.body.plaintext\" setting.
 	KratosCourierTemplatesLoginCodeValidSmsBodyPlaintext *string `json:"kratos_courier_templates_login_code_valid_sms_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Invalid Recovery via Code Email Body HTML Template  This governs the \"courier.smtp.templates.recovery_code.invalid.email.body.html\" setting.
+	// Configures the Ory Kratos Invalid Recovery via Code Email Body HTML Template  This governs the \"courier.templates.recovery_code.invalid.email.body.html\" setting.
 	KratosCourierTemplatesRecoveryCodeInvalidEmailBodyHtml *string `json:"kratos_courier_templates_recovery_code_invalid_email_body_html,omitempty"`
-	// Configures the Ory Kratos Invalid Recovery via Code Email Body Plaintext Template  This governs the \"courier.smtp.templates.recovery_code.invalid.email.body.plaintext\" setting.
+	// Configures the Ory Kratos Invalid Recovery via Code Email Body Plaintext Template  This governs the \"courier.templates.recovery_code.invalid.email.body.plaintext\" setting.
 	KratosCourierTemplatesRecoveryCodeInvalidEmailBodyPlaintext *string `json:"kratos_courier_templates_recovery_code_invalid_email_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Invalid Recovery via Code Email Subject Template  This governs the \"courier.smtp.templates.recovery_code.invalid.email.body.html\" setting.
+	// Configures the Ory Kratos Invalid Recovery via Code Email Subject Template  This governs the \"courier.templates.recovery_code.invalid.email.subject\" setting.
 	KratosCourierTemplatesRecoveryCodeInvalidEmailSubject *string `json:"kratos_courier_templates_recovery_code_invalid_email_subject,omitempty"`
-	// Configures the Ory Kratos Valid Recovery via Code Email Body HTML Template  This governs the \"courier.smtp.templates.recovery_code.valid.email.body.html\" setting.
+	// Configures the Ory Kratos Valid Recovery via Code Email Body HTML Template  This governs the \"courier.templates.recovery_code.valid.email.body.html\" setting.
 	KratosCourierTemplatesRecoveryCodeValidEmailBodyHtml *string `json:"kratos_courier_templates_recovery_code_valid_email_body_html,omitempty"`
-	// Configures the Ory Kratos Valid Recovery via Code Email Body Plaintext Template  This governs the \"courier.smtp.templates.recovery_code.valid.email.body.plaintext\" setting.
+	// Configures the Ory Kratos Valid Recovery via Code Email Body Plaintext Template  This governs the \"courier.templates.recovery_code.valid.email.body.plaintext\" setting.
 	KratosCourierTemplatesRecoveryCodeValidEmailBodyPlaintext *string `json:"kratos_courier_templates_recovery_code_valid_email_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Valid Recovery via Code Email Subject Template  This governs the \"courier.smtp.templates.recovery_code.valid.email.subject\" setting.
+	// Configures the Ory Kratos Valid Recovery via Code Email Subject Template  This governs the \"courier.templates.recovery_code.valid.email.subject\" setting.
 	KratosCourierTemplatesRecoveryCodeValidEmailSubject *string `json:"kratos_courier_templates_recovery_code_valid_email_subject,omitempty"`
-	// Configures the Ory Kratos Invalid Recovery Email Body HTML Template  This governs the \"courier.smtp.templates.recovery.invalid.email.body.html\" setting.
+	// Configures the Ory Kratos Invalid Recovery Email Body HTML Template  This governs the \"courier.templates.recovery.invalid.email.body.html\" setting.
 	KratosCourierTemplatesRecoveryInvalidEmailBodyHtml *string `json:"kratos_courier_templates_recovery_invalid_email_body_html,omitempty"`
-	// Configures the Ory Kratos Invalid Recovery Email Body Plaintext Template  This governs the \"courier.smtp.templates.recovery.invalid.email.body.plaintext\" setting.
+	// Configures the Ory Kratos Invalid Recovery Email Body Plaintext Template  This governs the \"courier.templates.recovery.invalid.email.body.plaintext\" setting.
 	KratosCourierTemplatesRecoveryInvalidEmailBodyPlaintext *string `json:"kratos_courier_templates_recovery_invalid_email_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Invalid Recovery Email Subject Template  This governs the \"courier.smtp.templates.recovery.invalid.email.body.html\" setting.
+	// Configures the Ory Kratos Invalid Recovery Email Subject Template  This governs the \"courier.templates.recovery.invalid.email.subject\" setting.
 	KratosCourierTemplatesRecoveryInvalidEmailSubject *string `json:"kratos_courier_templates_recovery_invalid_email_subject,omitempty"`
-	// Configures the Ory Kratos Valid Recovery Email Body HTML Template  This governs the \"courier.smtp.templates.recovery.valid.email.body.html\" setting.
+	// Configures the Ory Kratos Valid Recovery Email Body HTML Template  This governs the \"courier.templates.recovery.valid.email.body.html\" setting.
 	KratosCourierTemplatesRecoveryValidEmailBodyHtml *string `json:"kratos_courier_templates_recovery_valid_email_body_html,omitempty"`
-	// Configures the Ory Kratos Valid Recovery Email Body Plaintext Template  This governs the \"courier.smtp.templates.recovery.valid.email.body.plaintext\" setting.
+	// Configures the Ory Kratos Valid Recovery Email Body Plaintext Template  This governs the \"courier.templates.recovery.valid.email.body.plaintext\" setting.
 	KratosCourierTemplatesRecoveryValidEmailBodyPlaintext *string `json:"kratos_courier_templates_recovery_valid_email_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Valid Recovery Email Subject Template  This governs the \"courier.smtp.templates.recovery.valid.email.subject\" setting.
+	// Configures the Ory Kratos Valid Recovery Email Subject Template  This governs the \"courier.templates.recovery.valid.email.subject\" setting.
 	KratosCourierTemplatesRecoveryValidEmailSubject *string `json:"kratos_courier_templates_recovery_valid_email_subject,omitempty"`
-	// Configures the Ory Kratos Valid Registration via Code Email Body HTML Template  This governs the \"courier.smtp.templates.registration_code.valid.email.body.html\" setting.
+	// Configures the Ory Kratos Valid Registration via Code Email Body HTML Template  This governs the \"courier.templates.registration_code.valid.email.body.html\" setting.
 	KratosCourierTemplatesRegistrationCodeValidEmailBodyHtml *string `json:"kratos_courier_templates_registration_code_valid_email_body_html,omitempty"`
-	// Configures the Ory Kratos Valid Registration via Code Email Body Plaintext Template  This governs the \"courier.smtp.templates.registration_code.valid.email.body.plaintext\" setting.
+	// Configures the Ory Kratos Valid Registration via Code Email Body Plaintext Template  This governs the \"courier.templates.registration_code.valid.email.body.plaintext\" setting.
 	KratosCourierTemplatesRegistrationCodeValidEmailBodyPlaintext *string `json:"kratos_courier_templates_registration_code_valid_email_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Valid Registration via Code Email Subject Template  This governs the \"courier.smtp.templates.registration_code.valid.email.subject\" setting.
+	// Configures the Ory Kratos Valid Registration via Code Email Subject Template  This governs the \"courier.templates.registration_code.valid.email.subject\" setting.
 	KratosCourierTemplatesRegistrationCodeValidEmailSubject *string `json:"kratos_courier_templates_registration_code_valid_email_subject,omitempty"`
-	// Configures the Ory Kratos Valid Registration via Code Email Subject Template  This governs the \"courier.smtp.templates.registration_code.valid.sms.body.plaintext\" setting.
+	// Configures the Ory Kratos Valid Registration via Code SMS Body Plaintext Template  This governs the \"courier.templates.registration_code.valid.sms.body.plaintext\" setting.
 	KratosCourierTemplatesRegistrationCodeValidSmsBodyPlaintext *string `json:"kratos_courier_templates_registration_code_valid_sms_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Invalid Verification via Code Email Body HTML Template  This governs the \"courier.smtp.templates.verification_code.invalid.email.body.html\" setting.
+	// Configures the Ory Kratos Verifiable Address Changed Email Body HTML Template  This governs the \"courier.templates.verifiable_address_changed.email.body.html\" setting.
+	KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml *string `json:"kratos_courier_templates_verifiable_address_changed_email_body_html,omitempty"`
+	// Configures the Ory Kratos Verifiable Address Changed Email Body Plaintext Template  This governs the \"courier.templates.verifiable_address_changed.email.body.plaintext\" setting.
+	KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext *string `json:"kratos_courier_templates_verifiable_address_changed_email_body_plaintext,omitempty"`
+	// Configures the Ory Kratos Verifiable Address Changed Email Subject Template  This governs the \"courier.templates.verifiable_address_changed.email.subject\" setting.
+	KratosCourierTemplatesVerifiableAddressChangedEmailSubject *string `json:"kratos_courier_templates_verifiable_address_changed_email_subject,omitempty"`
+	// Configures the Ory Kratos Verifiable Address Changed SMS Body Plaintext Template  This governs the \"courier.templates.verifiable_address_changed.sms.body.plaintext\" setting.
+	KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext *string `json:"kratos_courier_templates_verifiable_address_changed_sms_body_plaintext,omitempty"`
+	// Configures the Ory Kratos Invalid Verification via Code Email Body HTML Template  This governs the \"courier.templates.verification_code.invalid.email.body.html\" setting.
 	KratosCourierTemplatesVerificationCodeInvalidEmailBodyHtml *string `json:"kratos_courier_templates_verification_code_invalid_email_body_html,omitempty"`
-	// Configures the Ory Kratos Invalid Verification via Code Email Body Plaintext Template  This governs the \"courier.smtp.templates.verification_code.invalid.email.body.plaintext\" setting.
+	// Configures the Ory Kratos Invalid Verification via Code Email Body Plaintext Template  This governs the \"courier.templates.verification_code.invalid.email.body.plaintext\" setting.
 	KratosCourierTemplatesVerificationCodeInvalidEmailBodyPlaintext *string `json:"kratos_courier_templates_verification_code_invalid_email_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Invalid Verification via Code Email Subject Template  This governs the \"courier.smtp.templates.verification_code.invalid.email.subject\" setting.
+	// Configures the Ory Kratos Invalid Verification via Code Email Subject Template  This governs the \"courier.templates.verification_code.invalid.email.subject\" setting.
 	KratosCourierTemplatesVerificationCodeInvalidEmailSubject *string `json:"kratos_courier_templates_verification_code_invalid_email_subject,omitempty"`
-	// Configures the Ory Kratos Valid Verification via Code Email Body HTML Template  This governs the \"courier.smtp.templates.verification_code.valid.email.body.html\" setting.
+	// Configures the Ory Kratos Valid Verification via Code Email Body HTML Template  This governs the \"courier.templates.verification_code.valid.email.body.html\" setting.
 	KratosCourierTemplatesVerificationCodeValidEmailBodyHtml *string `json:"kratos_courier_templates_verification_code_valid_email_body_html,omitempty"`
-	// Configures the Ory Kratos Valid Verification via Code Email Body Plaintext Template  This governs the \"courier.smtp.templates.verification_code.valid.email.body.plaintext\" setting.
+	// Configures the Ory Kratos Valid Verification via Code Email Body Plaintext Template  This governs the \"courier.templates.verification_code.valid.email.body.plaintext\" setting.
 	KratosCourierTemplatesVerificationCodeValidEmailBodyPlaintext *string `json:"kratos_courier_templates_verification_code_valid_email_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Valid Verification via Code Email Subject Template  This governs the \"courier.smtp.templates.verification_code.valid.email.subject\" setting.
+	// Configures the Ory Kratos Valid Verification via Code Email Subject Template  This governs the \"courier.templates.verification_code.valid.email.subject\" setting.
 	KratosCourierTemplatesVerificationCodeValidEmailSubject *string `json:"kratos_courier_templates_verification_code_valid_email_subject,omitempty"`
-	// Configures the Ory Kratos Valid Verification via Code SMS Body Plaintext  This governs the \"courier.smtp.templates.verification_code.valid.sms.body.plaintext\" setting.
+	// Configures the Ory Kratos Valid Verification via Code SMS Body Plaintext  This governs the \"courier.templates.verification_code.valid.sms.body.plaintext\" setting.
 	KratosCourierTemplatesVerificationCodeValidSmsBodyPlaintext *string `json:"kratos_courier_templates_verification_code_valid_sms_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Invalid Verification Email Body HTML Template  This governs the \"courier.smtp.templates.verification.invalid.email.body.html\" setting.
+	// Configures the Ory Kratos Invalid Verification Email Body HTML Template  This governs the \"courier.templates.verification.invalid.email.body.html\" setting.
 	KratosCourierTemplatesVerificationInvalidEmailBodyHtml *string `json:"kratos_courier_templates_verification_invalid_email_body_html,omitempty"`
-	// Configures the Ory Kratos Invalid Verification Email Body Plaintext Template  This governs the \"courier.smtp.templates.verification.invalid.email.body.plaintext\" setting.
+	// Configures the Ory Kratos Invalid Verification Email Body Plaintext Template  This governs the \"courier.templates.verification.invalid.email.body.plaintext\" setting.
 	KratosCourierTemplatesVerificationInvalidEmailBodyPlaintext *string `json:"kratos_courier_templates_verification_invalid_email_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Invalid Verification Email Subject Template  This governs the \"courier.smtp.templates.verification.invalid.email.subject\" setting.
+	// Configures the Ory Kratos Invalid Verification Email Subject Template  This governs the \"courier.templates.verification.invalid.email.subject\" setting.
 	KratosCourierTemplatesVerificationInvalidEmailSubject *string `json:"kratos_courier_templates_verification_invalid_email_subject,omitempty"`
-	// Configures the Ory Kratos Valid Verification Email Body HTML Template  This governs the \"courier.smtp.templates.verification.valid.email.body.html\" setting.
+	// Configures the Ory Kratos Valid Verification Email Body HTML Template  This governs the \"courier.templates.verification.valid.email.body.html\" setting.
 	KratosCourierTemplatesVerificationValidEmailBodyHtml *string `json:"kratos_courier_templates_verification_valid_email_body_html,omitempty"`
-	// Configures the Ory Kratos Valid Verification Email Body Plaintext Template  This governs the \"courier.smtp.templates.verification.valid.email.body.plaintext\" setting.
+	// Configures the Ory Kratos Valid Verification Email Body Plaintext Template  This governs the \"courier.templates.verification.valid.email.body.plaintext\" setting.
 	KratosCourierTemplatesVerificationValidEmailBodyPlaintext *string `json:"kratos_courier_templates_verification_valid_email_body_plaintext,omitempty"`
-	// Configures the Ory Kratos Valid Verification Email Subject Template  This governs the \"courier.smtp.templates.verification.valid.email.subject\" setting.
+	// Configures the Ory Kratos Valid Verification Email Subject Template  This governs the \"courier.templates.verification.valid.email.subject\" setting.
 	KratosCourierTemplatesVerificationValidEmailSubject *string `json:"kratos_courier_templates_verification_valid_email_subject,omitempty"`
 	// Configures the Ory Kratos Session caching feature flag  This governs the \"feature_flags.cacheable_sessions\" setting.
 	KratosFeatureFlagsCacheableSessions *bool `json:"kratos_feature_flags_cacheable_sessions,omitempty"`
@@ -243,7 +314,7 @@ type CreateProjectNormalizedPayload struct {
 	KratosFeatureFlagsCacheableSessionsMaxAge *string `json:"kratos_feature_flags_cacheable_sessions_max_age,omitempty"`
 	// This governs the \"feature_flags.choose_recovery_address\" setting.
 	KratosFeatureFlagsChooseRecoveryAddress *bool `json:"kratos_feature_flags_choose_recovery_address,omitempty"`
-	// Configures the Ory Kratos Faster Session Extend setting  If enabled allows faster session extension by skipping the session lookup and returning 201 instead of 200. Disabling this feature will be deprecated in the future.  This governs the \"feature_flags.faster_session_extend\" setting.
+	// Configures the Ory Kratos Faster Session Extend setting  If enabled allows faster session extension by skipping the session lookup and returning 204 instead of 200. Disabling this feature will be deprecated in the future.  This governs the \"feature_flags.faster_session_extend\" setting.
 	KratosFeatureFlagsFasterSessionExtend *bool `json:"kratos_feature_flags_faster_session_extend,omitempty"`
 	// Always include show_verification_ui in continue_with  If true, restores the legacy behavior of always including `show_verification_ui` in the registration flow's `continue_with` when verification is enabled. If set to false, `show_verification_ui` is only set in `continue_with` if the `show_verification_ui` hook is used. This flag will be removed in the future.  This governs the \"feature_flags.legacy_continue_with_verification_ui\" setting.
 	KratosFeatureFlagsLegacyContinueWithVerificationUi *bool `json:"kratos_feature_flags_legacy_continue_with_verification_ui,omitempty"`
@@ -251,35 +322,46 @@ type CreateProjectNormalizedPayload struct {
 	KratosFeatureFlagsLegacyOidcRegistrationNodeGroup *bool `json:"kratos_feature_flags_legacy_oidc_registration_node_group,omitempty"`
 	// Return a form error if the login identifier is not verified  If true, the login flow will return a form error if the login identifier is not verified, which restores legacy behavior. If this value is false, the `continue_with` array will contain a `show_verification_ui` hook instead.  This flag is deprecated and will be removed in the future.  This governs the \"feature_flags.legacy_require_verified_login_error\" setting.
 	KratosFeatureFlagsLegacyRequireVerifiedLoginError *bool `json:"kratos_feature_flags_legacy_require_verified_login_error,omitempty"`
-	// Configures the group for the password method in the registration flow.  If true, it sets the password method group value to \"password\" if it is the only method available. This is the legacy behavior. If false is, it sets the password method group value to \"default\".
-	KratosFeatureFlagsPasswordProfileRegistrationNodeGroup *bool `json:"kratos_feature_flags_password_profile_registration_node_group,omitempty"`
+	// Render an address picker on the code refresh login screen  If true, a code-strategy refresh (privileged re-authentication) login renders a \"Send code to <address>\" button per available code address instead of re-asking for the identifier. The identity is already fixed by the active session, so re-entering the identifier is unnecessary. It is safe to toggle this back and forth.  This governs the \"feature_flags.refresh_login_choose_address\" setting.
+	KratosFeatureFlagsRefreshLoginChooseAddress *bool `json:"kratos_feature_flags_refresh_login_choose_address,omitempty"`
 	// Configures the Ory Kratos Session use_continue_with_transitions flag  This governs the \"feature_flags.use_continue_with_transitions\" setting.
 	KratosFeatureFlagsUseContinueWithTransitions *bool `json:"kratos_feature_flags_use_continue_with_transitions,omitempty"`
+	// Honor flow directives in web hook responses  If true, a login `after` web hook whose `response.parse` is enabled may return `{\"required_aal\":\"aal2\"}` to require step-up for that login. Identities without a second factor are routed to enrollment. Off by default, because a web hook that already returns a `required_aal` field has it ignored today and enabling that silently would change how existing logins end.  This governs the \"feature_flags.webhook_response_directives\" setting.
+	KratosFeatureFlagsWebhookResponseDirectives *bool `json:"kratos_feature_flags_webhook_response_directives,omitempty"`
 	KratosIdentitySchemas []NormalizedProjectRevisionIdentitySchema `json:"kratos_identity_schemas,omitempty"`
-	// NullJSONRawMessage represents a json.RawMessage that works well with JSON, SQL, and Swagger and is NULLable-
+	// Configures the OAuth2 Provider Integration HTTP Headers  This governs the \"oauth2_provider.headers\" setting.
 	KratosOauth2ProviderHeaders map[string]interface{} `json:"kratos_oauth2_provider_headers,omitempty"`
-	// Kratos OAuth2 Provider Override Return To  Enabling this allows Kratos to set the return_to parameter automatically to the OAuth2 request URL on the login flow, allowing complex flows such as recovery to continue to the initial OAuth2 flow.
+	// Kratos OAuth2 Provider Override Return To  Enabling this allows Kratos to set the return_to parameter automatically to the OAuth2 request URL on the login flow, allowing complex flows such as recovery to continue to the initial OAuth2 flow.  This governs the \"oauth2_provider.override_return_to\" setting.
 	KratosOauth2ProviderOverrideReturnTo *bool `json:"kratos_oauth2_provider_override_return_to,omitempty"`
 	// The Revisions' OAuth2 Provider Integration URL  This governs the \"oauth2_provider.url\" setting.
 	KratosOauth2ProviderUrl *string `json:"kratos_oauth2_provider_url,omitempty"`
-	// Configures the default read consistency level for identity APIs  This governs the `preview.default_read_consistency_level` setting.  The read consistency level determines the consistency guarantee for reads:  strong (slow): The read is guaranteed to return the most recent data committed at the start of the read. eventual (very fast): The result will return data that is about 4.8 seconds old.  Setting the default consistency level to `eventual` may cause regressions in the future as we add consistency controls to more APIs. Currently, the following APIs will be affected by this setting:  `GET /admin/identities`  Defaults to \"strong\" for new and existing projects. This feature is in preview. Use with caution.
+	// Configures the default read consistency level for identity APIs  The read consistency level determines the consistency guarantee for reads:  - strong (slow): The read is guaranteed to return the most recent data committed at the start of the read. - eventual (very fast): The result will return data that is about 4.8 seconds old.  Setting the default consistency level to `eventual` may cause regressions in the future as we add consistency controls to more APIs. Currently, the following APIs will be affected by this setting:  - `GET /admin/identities`  Defaults to \"strong\" for new and existing projects. This feature is in preview. Use with caution. This governs the \"preview.default_read_consistency_level\" setting.
 	KratosPreviewDefaultReadConsistencyLevel *string `json:"kratos_preview_default_read_consistency_level,omitempty"`
+	// Configures whether the native Ory Kratos SAML engine is enabled (preview).  This is the preview flag that gates the native SAML engine. While it is false or unset, native SAML providers are inert and the native endpoints respond with 404. In Ory Network, turning it on requires the native_saml_engine feature.  This governs the \"preview.enable_native_saml_engine\" setting.
+	KratosPreviewEnableNativeSamlEngine *bool `json:"kratos_preview_enable_native_saml_engine,omitempty"`
+	// Configures the Ory Kratos Cipher Secret  This governs the \"secrets.cipher\" setting.
 	KratosSecretsCipher []string `json:"kratos_secrets_cipher,omitempty"`
+	// Configures the Ory Kratos Cookie Secret  This governs the \"secrets.cookie\" setting.
 	KratosSecretsCookie []string `json:"kratos_secrets_cookie,omitempty"`
+	// Configures the Ory Kratos Default Secret  This governs the \"secrets.default\" setting.
 	KratosSecretsDefault []string `json:"kratos_secrets_default,omitempty"`
+	// Configures the Ory Kratos Pagination Secret  This governs the \"secrets.pagination\" setting.
 	KratosSecretsPagination []string `json:"kratos_secrets_pagination,omitempty"`
-	// Configures if account enumeration should be mitigated when using identifier first login.
+	// Configures if account enumeration should be mitigated when using identifier first login.  This governs the \"security.account_enumeration.mitigate\" setting.
 	KratosSecurityAccountEnumerationMitigate *bool `json:"kratos_security_account_enumeration_mitigate,omitempty"`
+	// Configures the Restricted Origins  Origins that may only check the session, use FedCM, and log out, such as pages that run third-party scripts. Responses to these origins never contain identity data. To let these origins read responses, also add them to the CORS allowed origins.  This governs the \"security.restricted_origins\" setting.
+	KratosSecurityRestrictedOrigins []string `json:"kratos_security_restricted_origins,omitempty"`
+	// Configures the Ory Kratos Allowed Return URLs  This governs the \"selfservice.allowed_return_urls\" setting.
 	KratosSelfserviceAllowedReturnUrls []string `json:"kratos_selfservice_allowed_return_urls,omitempty"`
-	// Configures the Ory Kratos Default Return URL  This governs the \"selfservice.allowed_return_urls\" setting.
+	// Configures the Ory Kratos Default Return URL  This governs the \"selfservice.default_browser_return_url\" setting.
 	KratosSelfserviceDefaultBrowserReturnUrl *string `json:"kratos_selfservice_default_browser_return_url,omitempty"`
 	// Configures the Ory Kratos Error UI URL  This governs the \"selfservice.flows.error.ui_url\" setting.
 	KratosSelfserviceFlowsErrorUiUrl *string `json:"kratos_selfservice_flows_error_ui_url,omitempty"`
-	// Configures the Ory Kratos Login After Password Default Return URL  This governs the \"selfservice.flows.code.after.password.default_browser_return_url\" setting.
+	// Configures the Ory Kratos Login After Code Default Return URL  This governs the \"selfservice.flows.login.after.code.default_browser_return_url\" setting.
 	KratosSelfserviceFlowsLoginAfterCodeDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_login_after_code_default_browser_return_url,omitempty"`
 	// Configures the Ory Kratos Login Default Return URL  This governs the \"selfservice.flows.login.after.default_browser_return_url\" setting.
 	KratosSelfserviceFlowsLoginAfterDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_login_after_default_browser_return_url,omitempty"`
-	// Configures the Ory Kratos Login After Password Default Return URL  This governs the \"selfservice.flows.lookup_secret.after.password.default_browser_return_url\" setting.
+	// Configures the Ory Kratos Login After Lookup Secret Default Return URL  This governs the \"selfservice.flows.login.after.lookup_secret.default_browser_return_url\" setting.
 	KratosSelfserviceFlowsLoginAfterLookupSecretDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_login_after_lookup_secret_default_browser_return_url,omitempty"`
 	// Configures the Ory Kratos Login After OIDC Default Return URL  This governs the \"selfservice.flows.login.after.oidc.default_browser_return_url\" setting.
 	KratosSelfserviceFlowsLoginAfterOidcDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_login_after_oidc_default_browser_return_url,omitempty"`
@@ -287,12 +369,32 @@ type CreateProjectNormalizedPayload struct {
 	KratosSelfserviceFlowsLoginAfterPasskeyDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_login_after_passkey_default_browser_return_url,omitempty"`
 	// Configures the Ory Kratos Login After Password Default Return URL  This governs the \"selfservice.flows.login.after.password.default_browser_return_url\" setting.
 	KratosSelfserviceFlowsLoginAfterPasswordDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_login_after_password_default_browser_return_url,omitempty"`
-	// Configures the Ory Kratos Login After Password Default Return URL  This governs the \"selfservice.flows.totp.after.password.default_browser_return_url\" setting.
+	// Configures the Ory Kratos Login After TOTP Default Return URL  This governs the \"selfservice.flows.login.after.totp.default_browser_return_url\" setting.
 	KratosSelfserviceFlowsLoginAfterTotpDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_login_after_totp_default_browser_return_url,omitempty"`
 	// Configures the Ory Kratos Login After WebAuthn Default Return URL  This governs the \"selfservice.flows.login.after.webauthn.default_browser_return_url\" setting.
 	KratosSelfserviceFlowsLoginAfterWebauthnDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_login_after_webauthn_default_browser_return_url,omitempty"`
+	// Configures whether failed sign-ins are throttled with exponential backoff  Turning it off keeps the thresholds, so it can be turned back on without entering them again. Requires an Enterprise plan.  This governs the \"selfservice.flows.login.brute_force_protection.enabled\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionEnabled *bool `json:"kratos_selfservice_flows_login_brute_force_protection_enabled,omitempty"`
+	// Configures the first delay for an identifier once its threshold is exceeded, for example \"1s\"  The delay doubles with every further failure.  This governs the \"selfservice.flows.login.brute_force_protection.identifier.exponential_backoff.initial\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial *string `json:"kratos_selfservice_flows_login_brute_force_protection_identifier_exponential_backoff_initial,omitempty"`
+	// Configures the longest delay for an identifier, for example \"15m\", at most \"8760h\"  This governs the \"selfservice.flows.login.brute_force_protection.identifier.exponential_backoff.max\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax *string `json:"kratos_selfservice_flows_login_brute_force_protection_identifier_exponential_backoff_max,omitempty"`
+	// Configures how many failed sign-ins per identifier the window tolerates before delays start  This governs the \"selfservice.flows.login.brute_force_protection.identifier.max_failures\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures *int64 `json:"kratos_selfservice_flows_login_brute_force_protection_identifier_max_failures,omitempty"`
+	// Configures how long the failure count of an identifier lives after its first failure, for example \"5m\"  This governs the \"selfservice.flows.login.brute_force_protection.identifier.window\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow *string `json:"kratos_selfservice_flows_login_brute_force_protection_identifier_window,omitempty"`
+	// Configures the first delay for a client IP once its threshold is exceeded, for example \"1s\"  The delay doubles with every further failure.  This governs the \"selfservice.flows.login.brute_force_protection.ip.exponential_backoff.initial\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial *string `json:"kratos_selfservice_flows_login_brute_force_protection_ip_exponential_backoff_initial,omitempty"`
+	// Configures the longest delay for a client IP, for example \"15m\", at most \"8760h\"  This governs the \"selfservice.flows.login.brute_force_protection.ip.exponential_backoff.max\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax *string `json:"kratos_selfservice_flows_login_brute_force_protection_ip_exponential_backoff_max,omitempty"`
+	// Configures how many failed sign-ins per client IP the window tolerates before delays start  This governs the \"selfservice.flows.login.brute_force_protection.ip.max_failures\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures *int64 `json:"kratos_selfservice_flows_login_brute_force_protection_ip_max_failures,omitempty"`
+	// Configures how long the failure count of a client IP lives after its first failure, for example \"1m\"  This governs the \"selfservice.flows.login.brute_force_protection.ip.window\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow *string `json:"kratos_selfservice_flows_login_brute_force_protection_ip_window,omitempty"`
 	// Configures the Ory Kratos Login Lifespan  This governs the \"selfservice.flows.login.lifespan\" setting.
 	KratosSelfserviceFlowsLoginLifespan *string `json:"kratos_selfservice_flows_login_lifespan,omitempty"`
+	// Configures the Ory Kratos Login Flow Style  This governs the \"selfservice.flows.login.style\" setting. Possible values are \"unified\" and \"identifier_first\".
+	KratosSelfserviceFlowsLoginStyle *string `json:"kratos_selfservice_flows_login_style,omitempty"`
 	// Configures the Ory Kratos Login UI URL  This governs the \"selfservice.flows.login.ui_url\" setting.
 	KratosSelfserviceFlowsLoginUiUrl *string `json:"kratos_selfservice_flows_login_ui_url,omitempty"`
 	// Configures the Ory Kratos Logout Default Return URL  This governs the \"selfservice.flows.logout.after.default_browser_return_url\" setting.
@@ -315,7 +417,7 @@ type CreateProjectNormalizedPayload struct {
 	KratosSelfserviceFlowsRegistrationAfterDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_registration_after_default_browser_return_url,omitempty"`
 	// Configures the Ory Kratos Registration After OIDC Default Return URL  This governs the \"selfservice.flows.registration.after.oidc.default_browser_return_url\" setting.
 	KratosSelfserviceFlowsRegistrationAfterOidcDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_registration_after_oidc_default_browser_return_url,omitempty"`
-	// Configures the Ory Kratos Registration After Passkey Default Return URL  This governs the \"selfservice.flows.registration.after.password.default_browser_return_url\" setting.
+	// Configures the Ory Kratos Registration After Passkey Default Return URL  This governs the \"selfservice.flows.registration.after.passkey.default_browser_return_url\" setting.
 	KratosSelfserviceFlowsRegistrationAfterPasskeyDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_registration_after_passkey_default_browser_return_url,omitempty"`
 	// Configures the Ory Kratos Registration After Password Default Return URL  This governs the \"selfservice.flows.registration.after.password.default_browser_return_url\" setting.
 	KratosSelfserviceFlowsRegistrationAfterPasswordDefaultBrowserReturnUrl *string `json:"kratos_selfservice_flows_registration_after_password_default_browser_return_url,omitempty"`
@@ -367,28 +469,60 @@ type CreateProjectNormalizedPayload struct {
 	KratosSelfserviceFlowsVerificationUiUrl *string `json:"kratos_selfservice_flows_verification_ui_url,omitempty"`
 	// Configures the Ory Kratos Strategy to use for Verification  This governs the \"selfservice.flows.verification.use\" setting. link SelfServiceMessageVerificationStrategyLink code SelfServiceMessageVerificationStrategyCode
 	KratosSelfserviceFlowsVerificationUse *string `json:"kratos_selfservice_flows_verification_use,omitempty"`
+	// Configures the CAPTCHA allowed domains list  This governs the \"selfservice.methods.captcha.config.allowed_domains\" setting.
 	KratosSelfserviceMethodsCaptchaConfigAllowedDomains []string `json:"kratos_selfservice_methods_captcha_config_allowed_domains,omitempty"`
-	// Configures the Cloudflare Turnstile site secret for CAPTCHA protection  The site secret is private and will be never be shared with the client. This key is write only and the value will not be returned in response to a read request.  Reach out to your account manager to enable this feature.
+	// Configures whether to use BYO or managed widget  Reach out to your account manager to enable this feature.  This governs the \"selfservice.methods.captcha.config.byo\" setting.
+	KratosSelfserviceMethodsCaptchaConfigByo *bool `json:"kratos_selfservice_methods_captcha_config_byo,omitempty"`
+	// Configures the Cloudflare Turnstile site secret for Ory BYO CAPTCHA protection  The site secret is private and will be never be shared with the client. This key is write only and the value will not be returned in response to a read request.  Reach out to your account manager to enable this feature.  This governs the \"selfservice.methods.captcha.config.cf_turnstile.secret\" setting.
+	KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret *string `json:"kratos_selfservice_methods_captcha_config_cf_turnstile_byo_secret,omitempty"`
+	// Configures the Cloudflare Turnstile site key for Ory BYO CAPTCHA protection  The site key is public and will be shared with the client.  Reach out to your account manager to enable this feature.  This governs the \"selfservice.methods.captcha.config.cf_turnstile.sitekey\" setting.
+	KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey *string `json:"kratos_selfservice_methods_captcha_config_cf_turnstile_byo_sitekey,omitempty"`
+	// Configures the Cloudflare Turnstile site secret for managed CAPTCHA protection  The site secret is private and will be never be shared with the client. This key is write only and the value will not be returned in response to a read request.  Reach out to your account manager to enable this feature.  This governs the \"selfservice.methods.captcha.config.cf_turnstile.secret\" setting.
 	KratosSelfserviceMethodsCaptchaConfigCfTurnstileSecret *string `json:"kratos_selfservice_methods_captcha_config_cf_turnstile_secret,omitempty"`
-	// Configures the Cloudflare Turnstile site key for CAPTCHA protection  The site key is public and will be shared with the client.  Reach out to your account manager to enable this feature.
+	// Configures the Cloudflare Turnstile site key for managed CAPTCHA protection  The site key is public and will be shared with the client.  Reach out to your account manager to enable this feature.  This governs the \"selfservice.methods.captcha.config.cf_turnstile.sitekey\" setting.
 	KratosSelfserviceMethodsCaptchaConfigCfTurnstileSitekey *string `json:"kratos_selfservice_methods_captcha_config_cf_turnstile_sitekey,omitempty"`
-	// Configures the Ory Kratos Self-Service Methods' Captcha Enabled Setting  Reach out to your account manager to enable this feature.
+	// Configures legacy CAPTCHA node injection behavior  Reach out to your account manager to enable this feature.  This governs the \"selfservice.methods.captcha.config.legacy_inject_node\" setting.
 	KratosSelfserviceMethodsCaptchaConfigLegacyInjectNode *bool `json:"kratos_selfservice_methods_captcha_config_legacy_inject_node,omitempty"`
-	// Configures the Ory Kratos Self-Service Methods' Captcha Enabled Setting  Reach out to your account manager to enable this feature.
+	// Configures the Ory Kratos Self-Service Methods' Captcha Enabled Setting  Reach out to your account manager to enable this feature.  This governs the \"selfservice.methods.captcha.enabled\" setting.
 	KratosSelfserviceMethodsCaptchaEnabled *bool `json:"kratos_selfservice_methods_captcha_enabled,omitempty"`
+	// Configures the characters that one-time codes sent by the code method are made of.  This governs the \"selfservice.methods.code.config.alphabet\" setting.
+	KratosSelfserviceMethodsCodeConfigAlphabet *string `json:"kratos_selfservice_methods_code_config_alphabet,omitempty"`
+	// Configures the number of characters in one-time codes sent by the code method.  This governs the \"selfservice.methods.code.config.length\" setting.
+	KratosSelfserviceMethodsCodeConfigLength *int64 `json:"kratos_selfservice_methods_code_config_length,omitempty"`
 	// Configures the Ory Kratos Code Method's lifespan  This governs the \"selfservice.methods.code.config.lifespan\" setting.
 	KratosSelfserviceMethodsCodeConfigLifespan *string `json:"kratos_selfservice_methods_code_config_lifespan,omitempty"`
-	KratosSelfserviceMethodsCodeConfigMaxSubmissions NullableInt32 `json:"kratos_selfservice_methods_code_config_max_submissions,omitempty"`
+	// Configures the maximum number of attempts to submit a one-time code in kratos.  This governs the \"selfservice.methods.code.max_submissions\" setting.
+	KratosSelfserviceMethodsCodeConfigMaxSubmissions *int64 `json:"kratos_selfservice_methods_code_config_max_submissions,omitempty"`
 	// Enables a fallback method required in certain legacy use cases.  This governs the \"selfservice.methods.code.config.missing_credential_fallback_enabled\" setting.
 	KratosSelfserviceMethodsCodeConfigMissingCredentialFallbackEnabled *bool `json:"kratos_selfservice_methods_code_config_missing_credential_fallback_enabled,omitempty"`
 	// Configures whether Ory Kratos Code Method is enabled  This governs the \"selfservice.methods.code.enabled\" setting.
 	KratosSelfserviceMethodsCodeEnabled *bool `json:"kratos_selfservice_methods_code_enabled,omitempty"`
 	// Configures whether the code method can be used to fulfil MFA flows  This governs the \"selfservice.methods.code.mfa_enabled\" setting.
 	KratosSelfserviceMethodsCodeMfaEnabled *bool `json:"kratos_selfservice_methods_code_mfa_enabled,omitempty"`
+	// Configures which addresses can receive one-time codes for MFA: \"any\", \"email\", or \"sms\".  Leave empty to allow all addresses. To enable passwordless login and MFA with the code method together, set this field to \"sms\" and kratos_selfservice_methods_code_passwordless_via to \"email\", or the other way around.  This governs the \"selfservice.methods.code.mfa_via\" setting.
+	KratosSelfserviceMethodsCodeMfaVia *string `json:"kratos_selfservice_methods_code_mfa_via,omitempty"`
 	// Configures whether Ory Kratos Passwordless should use the Code Method  This governs the \"selfservice.methods.code.passwordless_enabled\" setting.
 	KratosSelfserviceMethodsCodePasswordlessEnabled *bool `json:"kratos_selfservice_methods_code_passwordless_enabled,omitempty"`
 	// This setting allows the code method to always login a user with code if they have registered with another authentication method such as password or social sign in.  This governs the \"selfservice.methods.code.passwordless_login_fallback_enabled\" setting.
 	KratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled *bool `json:"kratos_selfservice_methods_code_passwordless_login_fallback_enabled,omitempty"`
+	// Configures which addresses can receive one-time codes for passwordless login and registration: \"any\", \"email\", or \"sms\".  Leave empty to allow all addresses. To enable passwordless login and MFA with the code method together, set this field to \"email\" and kratos_selfservice_methods_code_mfa_via to \"sms\", or the other way around.  This governs the \"selfservice.methods.code.passwordless_via\" setting.
+	KratosSelfserviceMethodsCodePasswordlessVia *string `json:"kratos_selfservice_methods_code_passwordless_via,omitempty"`
+	// Configures whether Ory Kratos Device authentication accepts expired certificates in Android factory attestation chains  When enabled, Android enrollment accepts expired CA certificates in factory-provisioned attestation chains that lead to a pinned Google root key. Devices launched before 2021 ship factory keyboxes whose certificates have expired but that Google documents as still trustworthy unless revoked. Revocation, signature, and leaf-validity checks still apply, and keys enrolled this way are first-class hardware-attested keys. Defaults to false.  This governs the \"selfservice.methods.deviceauthn.config.android_allow_expired_factory_certificates\" setting.
+	KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates *bool `json:"kratos_selfservice_methods_deviceauthn_config_android_allow_expired_factory_certificates,omitempty"`
+	// Configures the allow-list of Android app signing-certificate digests that a device key may be bound to.  This governs the \"selfservice.methods.deviceauthn.config.android_app_ids\" setting.
+	KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds []string `json:"kratos_selfservice_methods_deviceauthn_config_android_app_ids,omitempty"`
+	// Configures whether device authentication may be used as the sole first factor.  When enabled, a confirmed device key with PIN or platform user verification can complete an AAL2 login in a single submission, without a password or code. Defaults to false, which keeps device keys usable only as a second factor (step-up).  This governs the \"selfservice.methods.deviceauthn.config.first_factor\" setting.
+	KratosSelfserviceMethodsDeviceauthnConfigFirstFactor *bool `json:"kratos_selfservice_methods_deviceauthn_config_first_factor,omitempty"`
+	// Configures whether Ory Kratos Device authentication accepts relaxed attestations for testing  Only allowed on development projects and forced off otherwise. Keys enrolled under relaxation are short-lived and refused once this is turned off.  This governs the \"selfservice.methods.deviceauthn.config.insecure_allow_relaxed_attestation\" setting.
+	KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation *bool `json:"kratos_selfservice_methods_deviceauthn_config_insecure_allow_relaxed_attestation,omitempty"`
+	// Configures the allow-list of Apple App IDs that a device key may be bound to.  This governs the \"selfservice.methods.deviceauthn.config.ios_app_ids\" setting.
+	KratosSelfserviceMethodsDeviceauthnConfigIosAppIds []string `json:"kratos_selfservice_methods_deviceauthn_config_ios_app_ids,omitempty"`
+	// Configures whether an iOS biometric device key may be used as the sole first factor.  Apple App Attest cannot prove biometric gating, so iOS keys with \"platform\" user verification count as a first factor only with this explicit opt-in. Android keys are unaffected, as their user verification is attestation-verified. Defaults to false.  This governs the \"selfservice.methods.deviceauthn.config.ios_biometric_first_factor\" setting.
+	KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor *bool `json:"kratos_selfservice_methods_deviceauthn_config_ios_biometric_first_factor,omitempty"`
+	// Configures the number of consecutive wrong-PIN attempts before a device key is locked.  Defaults to 5; must be between 1 and 10. Once locked, the key's pin_secret is invalidated and the key can no longer be used to log in until the user rotates its secret through the fallback login.  This governs the \"selfservice.methods.deviceauthn.config.pin_max_attempts\" setting.
+	KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts *int64 `json:"kratos_selfservice_methods_deviceauthn_config_pin_max_attempts,omitempty"`
+	// Configures whether Ory Kratos Device authentication is enabled  This governs the \"selfservice.methods.deviceauthn.enabled\" setting.
+	KratosSelfserviceMethodsDeviceauthnEnabled *bool `json:"kratos_selfservice_methods_deviceauthn_enabled,omitempty"`
 	// Configures the Base URL which Recovery, Verification, and Login Links Point to  It is recommended to leave this value empty. It will be appropriately configured to the best matching domain (e.g. when using custom domains) automatically.  This governs the \"selfservice.methods.link.config.base_url\" setting.
 	KratosSelfserviceMethodsLinkConfigBaseUrl *string `json:"kratos_selfservice_methods_link_config_base_url,omitempty"`
 	// Configures the Ory Kratos Link Method's lifespan  This governs the \"selfservice.methods.link.config.lifespan\" setting.
@@ -404,15 +538,30 @@ type CreateProjectNormalizedPayload struct {
 	KratosSelfserviceMethodsOidcEnableAutoLinkPolicy *bool `json:"kratos_selfservice_methods_oidc_enable_auto_link_policy,omitempty"`
 	// Configures whether Ory Kratos Third Party / OpenID Connect Login is enabled  This governs the \"selfservice.methods.oidc.enabled\" setting.
 	KratosSelfserviceMethodsOidcEnabled *bool `json:"kratos_selfservice_methods_oidc_enabled,omitempty"`
+	// Configures the attestation conveyance preference for passkey registration.  This governs the \"selfservice.methods.passkey.config.attestation.preference\" setting.
+	KratosSelfserviceMethodsPasskeyConfigAttestationPreference *string `json:"kratos_selfservice_methods_passkey_config_attestation_preference,omitempty"`
+	// Configures which authenticator attachment modality is eligible for passkey registration.  This governs the \"selfservice.methods.passkey.config.authenticator_selection.attachment\" setting.
+	KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment *string `json:"kratos_selfservice_methods_passkey_config_authenticator_selection_attachment,omitempty"`
+	// Configures whether the authenticator must create a client-side discoverable passkey.  This governs the \"selfservice.methods.passkey.config.authenticator_selection.resident_key\" setting.
+	KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey *string `json:"kratos_selfservice_methods_passkey_config_authenticator_selection_resident_key,omitempty"`
+	// Configures whether passkey ceremonies require user verification such as biometrics or a PIN.  This governs the \"selfservice.methods.passkey.config.authenticator_selection.user_verification\" setting.
+	KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification *string `json:"kratos_selfservice_methods_passkey_config_authenticator_selection_user_verification,omitempty"`
 	// Configures the Ory Kratos Passkey RP Display Name  This governs the \"selfservice.methods.passkey.config.rp.display_name\" setting.
 	KratosSelfserviceMethodsPasskeyConfigRpDisplayName *string `json:"kratos_selfservice_methods_passkey_config_rp_display_name,omitempty"`
 	// Configures the Ory Kratos Passkey RP ID  This governs the \"selfservice.methods.passkey.config.rp.id\" setting.
 	KratosSelfserviceMethodsPasskeyConfigRpId *string `json:"kratos_selfservice_methods_passkey_config_rp_id,omitempty"`
+	// Configures the Ory Kratos Passkey RP Origins  This governs the \"selfservice.methods.passkey.config.rp.origins\" setting.
 	KratosSelfserviceMethodsPasskeyConfigRpOrigins []string `json:"kratos_selfservice_methods_passkey_config_rp_origins,omitempty"`
+	// Configures the passkey login ceremony timeout.  This governs the \"selfservice.methods.passkey.config.timeouts.login\" setting.
+	KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin *string `json:"kratos_selfservice_methods_passkey_config_timeouts_login,omitempty"`
+	// Configures the passkey registration ceremony timeout.  This governs the \"selfservice.methods.passkey.config.timeouts.registration\" setting.
+	KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration *string `json:"kratos_selfservice_methods_passkey_config_timeouts_registration,omitempty"`
 	// Configures whether Ory Kratos Passkey authentication is enabled  This governs the \"selfservice.methods.passkey.enabled\" setting.
 	KratosSelfserviceMethodsPasskeyEnabled *bool `json:"kratos_selfservice_methods_passkey_enabled,omitempty"`
 	// Configures whether Ory Kratos Password HIBP Checks is enabled  This governs the \"selfservice.methods.password.config.haveibeenpwned_enabled\" setting.
 	KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedEnabled *bool `json:"kratos_selfservice_methods_password_config_haveibeenpwned_enabled,omitempty"`
+	// Configures whether Ory Kratos looks up passwords in Have I Been Pwned at login  This governs the \"selfservice.methods.password.config.haveibeenpwned_on_login\" setting.
+	KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin *bool `json:"kratos_selfservice_methods_password_config_haveibeenpwned_on_login,omitempty"`
 	// Configures whether Ory Kratos Password should disable the similarity policy.  This governs the \"selfservice.methods.password.config.identifier_similarity_check_enabled\" setting.
 	KratosSelfserviceMethodsPasswordConfigIdentifierSimilarityCheckEnabled *bool `json:"kratos_selfservice_methods_password_config_identifier_similarity_check_enabled,omitempty"`
 	// Configures whether Ory Kratos Password Should ignore HIBPWND Network Errors  This governs the \"selfservice.methods.password.config.ignore_network_errors\" setting.
@@ -440,6 +589,7 @@ type CreateProjectNormalizedPayload struct {
 	KratosSelfserviceMethodsWebauthnConfigRpIcon *string `json:"kratos_selfservice_methods_webauthn_config_rp_icon,omitempty"`
 	// Configures the Ory Kratos Webauthn RP ID  This governs the \"selfservice.methods.webauthn.config.rp.id\" setting.
 	KratosSelfserviceMethodsWebauthnConfigRpId *string `json:"kratos_selfservice_methods_webauthn_config_rp_id,omitempty"`
+	// Configures the Ory Kratos Webauthn RP Origins  This governs the \"selfservice.methods.webauthn.config.rp.origins\" setting.
 	KratosSelfserviceMethodsWebauthnConfigRpOrigins []string `json:"kratos_selfservice_methods_webauthn_config_rp_origins,omitempty"`
 	// Configures whether Ory Kratos Webauthn is enabled  This governs the \"selfservice.methods.webauthn.enabled\" setting.
 	KratosSelfserviceMethodsWebauthnEnabled *bool `json:"kratos_selfservice_methods_webauthn_enabled,omitempty"`
@@ -451,6 +601,8 @@ type CreateProjectNormalizedPayload struct {
 	KratosSessionLifespan *string `json:"kratos_session_lifespan,omitempty"`
 	// Configures the Ory Kratos Session Whoami AAL requirement  This governs the \"session.whoami.required_aal\" setting.
 	KratosSessionWhoamiRequiredAal *string `json:"kratos_session_whoami_required_aal,omitempty"`
+	// Rules evaluated on every session check. When several rules match, the strongest action wins.
+	KratosSessionWhoamiRules []NormalizedProjectRevisionSessionRiskRule `json:"kratos_session_whoami_rules,omitempty"`
 	KratosSessionWhoamiTokenizerTemplates []NormalizedProjectRevisionTokenizerTemplate `json:"kratos_session_whoami_tokenizer_templates,omitempty"`
 	// The project's name.
 	Name string `json:"name"`
@@ -459,14 +611,56 @@ type CreateProjectNormalizedPayload struct {
 	ProjectId *string `json:"project_id,omitempty"`
 	ProjectRevisionHooks []NormalizedProjectRevisionHook `json:"project_revision_hooks,omitempty"`
 	ScimClients []NormalizedProjectRevisionScimClient `json:"scim_clients,omitempty"`
+	// Configures the CORS Allowed Origins on admin APIs  This governs the \"serve.admin.cors.allowed_origins\" setting.
 	ServeAdminCorsAllowedOrigins []string `json:"serve_admin_cors_allowed_origins,omitempty"`
 	// Enable CORS headers on all admin APIs  This governs the \"serve.admin.cors.enabled\" setting.
 	ServeAdminCorsEnabled *bool `json:"serve_admin_cors_enabled,omitempty"`
+	// Configures the CORS Allowed Origins on public APIs  This governs the \"serve.public.cors.allowed_origins\" setting.
 	ServePublicCorsAllowedOrigins []string `json:"serve_public_cors_allowed_origins,omitempty"`
 	// Enable CORS headers on all public APIs  This governs the \"serve.public.cors.enabled\" setting.
 	ServePublicCorsEnabled *bool `json:"serve_public_cors_enabled,omitempty"`
 	// Whether the project should employ strict security measures. Setting this to true is recommended for going into production.
 	StrictSecurity *bool `json:"strict_security,omitempty"`
+	// Talos cache enabled.  When true, API key verification results are cached. Revoked keys may be accepted until the cached entry expires. When false, every verification reads the database and revocations take effect immediately.
+	TalosCacheEnabled *bool `json:"talos_cache_enabled,omitempty"`
+	// Talos cache TTL controls how long API key verification results are cached.
+	TalosCacheTtl *string `json:"talos_cache_ttl,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// Talos API keys default TTL.
+	TalosCredentialsApiKeysDefaultTtl *string `json:"talos_credentials_api_keys_default_ttl,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// Talos API keys max TTL.
+	TalosCredentialsApiKeysMaxTtl *string `json:"talos_credentials_api_keys_max_ttl,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// Talos API keys prefix (current).
+	TalosCredentialsApiKeysPrefixCurrent *string `json:"talos_credentials_api_keys_prefix_current,omitempty"`
+	// Talos API keys public prefix (current).
+	TalosCredentialsApiKeysPrefixPublicCurrent *string `json:"talos_credentials_api_keys_prefix_public_current,omitempty"`
+	// Talos API keys public prefix (retired).  Previously active public API key prefixes kept for verification of outstanding tokens. The first element of this list was the most recently retired active prefix.
+	TalosCredentialsApiKeysPrefixPublicRetired []string `json:"talos_credentials_api_keys_prefix_public_retired,omitempty"`
+	// Talos API keys prefix (retired).  Previously active API key prefixes kept for verification of outstanding tokens. The first element of this list was the most recently retired active prefix.
+	TalosCredentialsApiKeysPrefixRetired []string `json:"talos_credentials_api_keys_prefix_retired,omitempty"`
+	// Talos derived tokens default TTL (applies to both JWT and macaroon tokens).
+	TalosCredentialsDerivedTokensDefaultTtl *string `json:"talos_credentials_derived_tokens_default_ttl,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// Talos derived tokens JWT signing key ID (kid).
+	TalosCredentialsDerivedTokensJwtSigningKeyId *string `json:"talos_credentials_derived_tokens_jwt_signing_key_id,omitempty"`
+	// Talos derived tokens JWT signing key URLs.
+	TalosCredentialsDerivedTokensJwtSigningKeysUrls []string `json:"talos_credentials_derived_tokens_jwt_signing_keys_urls,omitempty"`
+	// Talos derived tokens macaroon prefix (current).
+	TalosCredentialsDerivedTokensMacaroonPrefixCurrent *string `json:"talos_credentials_derived_tokens_macaroon_prefix_current,omitempty"`
+	// Talos derived tokens macaroon prefix (retired).  Previously active macaroon prefixes kept for verification of outstanding tokens. The first element of this list was the most recently retired active prefix.
+	TalosCredentialsDerivedTokensMacaroonPrefixRetired []string `json:"talos_credentials_derived_tokens_macaroon_prefix_retired,omitempty"`
+	// Talos credentials issuer URL.
+	TalosCredentialsIssuer *string `json:"talos_credentials_issuer,omitempty"`
+	// Talos credentials retired issuer URLs (deprecated).  Deprecated: values-only view of talos_credentials_issuer_retired_entries, kept so already-released SDKs that decode this field as an array of strings keep working. It is output only: reads are derived from the entries field and writes to it are ignored. Use talos_credentials_issuer_retired_entries instead.
+	TalosCredentialsIssuerRetired []string `json:"talos_credentials_issuer_retired,omitempty"`
+	// TalosRetiredValues is the list of retired values — retired HMAC secrets or retired issuer URLs — for a Talos project. A retired value stays valid for verification until its optional expiry passes, so operators can bound how long an old credential keeps working after a rotation instead of keeping it forever. Legacy bare-string entries are accepted on write and normalized to the object form.
+	TalosCredentialsIssuerRetiredEntries []TalosRetiredValue `json:"talos_credentials_issuer_retired_entries,omitempty"`
+	// Talos rate limit enabled.  When true, server-side rate limiting is enforced for API key verifications.
+	TalosRateLimitEnabled *bool `json:"talos_rate_limit_enabled,omitempty"`
+	// TalosSecretsHMACCurrent stores the current HMAC symmetric key as a plain secret string.
+	TalosSecretsHmacCurrent *string `json:"talos_secrets_hmac_current,omitempty"`
+	// TalosSecretsHMACRetired stores previously active HMAC symmetric keys as an array of strings (deprecated).  Deprecated: values-only view of talos_secrets_hmac_retired_entries, kept so already-released SDKs that decode this field as an array of strings keep working. It is output only and writes to it are ignored. HMAC secrets are server-managed and redacted on output, so this field is always empty on the wire. Use talos_secrets_hmac_retired_entries instead.
+	TalosSecretsHmacRetired []string `json:"talos_secrets_hmac_retired,omitempty"`
+	// TalosRetiredValues is the list of retired values — retired HMAC secrets or retired issuer URLs — for a Talos project. A retired value stays valid for verification until its optional expiry passes, so operators can bound how long an old credential keeps working after a rotation instead of keeping it forever. Legacy bare-string entries are accepted on write and normalized to the object form.
+	TalosSecretsHmacRetiredEntries []TalosRetiredValue `json:"talos_secrets_hmac_retired_entries,omitempty"`
 	// Last Time Project's Revision was Updated
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	WorkspaceId *string `json:"workspace_id,omitempty"`
@@ -540,6 +734,38 @@ func NewCreateProjectNormalizedPayloadWithDefaults() *CreateProjectNormalizedPay
 	var kratosCourierHttpRequestConfigMethod string = "POST"
 	this.KratosCourierHttpRequestConfigMethod = &kratosCourierHttpRequestConfigMethod
 	return &this
+}
+
+// GetAccountExperienceContactUrl returns the AccountExperienceContactUrl field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceContactUrl() string {
+	if o == nil || IsNil(o.AccountExperienceContactUrl) {
+		var ret string
+		return ret
+	}
+	return *o.AccountExperienceContactUrl
+}
+
+// GetAccountExperienceContactUrlOk returns a tuple with the AccountExperienceContactUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceContactUrlOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountExperienceContactUrl) {
+		return nil, false
+	}
+	return o.AccountExperienceContactUrl, true
+}
+
+// HasAccountExperienceContactUrl returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasAccountExperienceContactUrl() bool {
+	if o != nil && !IsNil(o.AccountExperienceContactUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountExperienceContactUrl gets a reference to the given string and assigns it to the AccountExperienceContactUrl field.
+func (o *CreateProjectNormalizedPayload) SetAccountExperienceContactUrl(v string) {
+	o.AccountExperienceContactUrl = &v
 }
 
 // GetAccountExperienceCustomTranslations returns the AccountExperienceCustomTranslations field value if set, zero value otherwise.
@@ -702,6 +928,134 @@ func (o *CreateProjectNormalizedPayload) SetAccountExperienceFaviconLight(v stri
 	o.AccountExperienceFaviconLight = &v
 }
 
+// GetAccountExperienceHideOryBranding returns the AccountExperienceHideOryBranding field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceHideOryBranding() bool {
+	if o == nil || IsNil(o.AccountExperienceHideOryBranding) {
+		var ret bool
+		return ret
+	}
+	return *o.AccountExperienceHideOryBranding
+}
+
+// GetAccountExperienceHideOryBrandingOk returns a tuple with the AccountExperienceHideOryBranding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceHideOryBrandingOk() (*bool, bool) {
+	if o == nil || IsNil(o.AccountExperienceHideOryBranding) {
+		return nil, false
+	}
+	return o.AccountExperienceHideOryBranding, true
+}
+
+// HasAccountExperienceHideOryBranding returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasAccountExperienceHideOryBranding() bool {
+	if o != nil && !IsNil(o.AccountExperienceHideOryBranding) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountExperienceHideOryBranding gets a reference to the given bool and assigns it to the AccountExperienceHideOryBranding field.
+func (o *CreateProjectNormalizedPayload) SetAccountExperienceHideOryBranding(v bool) {
+	o.AccountExperienceHideOryBranding = &v
+}
+
+// GetAccountExperienceHideRegistrationLink returns the AccountExperienceHideRegistrationLink field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceHideRegistrationLink() bool {
+	if o == nil || IsNil(o.AccountExperienceHideRegistrationLink) {
+		var ret bool
+		return ret
+	}
+	return *o.AccountExperienceHideRegistrationLink
+}
+
+// GetAccountExperienceHideRegistrationLinkOk returns a tuple with the AccountExperienceHideRegistrationLink field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceHideRegistrationLinkOk() (*bool, bool) {
+	if o == nil || IsNil(o.AccountExperienceHideRegistrationLink) {
+		return nil, false
+	}
+	return o.AccountExperienceHideRegistrationLink, true
+}
+
+// HasAccountExperienceHideRegistrationLink returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasAccountExperienceHideRegistrationLink() bool {
+	if o != nil && !IsNil(o.AccountExperienceHideRegistrationLink) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountExperienceHideRegistrationLink gets a reference to the given bool and assigns it to the AccountExperienceHideRegistrationLink field.
+func (o *CreateProjectNormalizedPayload) SetAccountExperienceHideRegistrationLink(v bool) {
+	o.AccountExperienceHideRegistrationLink = &v
+}
+
+// GetAccountExperienceIndexRouteMode returns the AccountExperienceIndexRouteMode field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceIndexRouteMode() string {
+	if o == nil || IsNil(o.AccountExperienceIndexRouteMode) {
+		var ret string
+		return ret
+	}
+	return *o.AccountExperienceIndexRouteMode
+}
+
+// GetAccountExperienceIndexRouteModeOk returns a tuple with the AccountExperienceIndexRouteMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceIndexRouteModeOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountExperienceIndexRouteMode) {
+		return nil, false
+	}
+	return o.AccountExperienceIndexRouteMode, true
+}
+
+// HasAccountExperienceIndexRouteMode returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasAccountExperienceIndexRouteMode() bool {
+	if o != nil && !IsNil(o.AccountExperienceIndexRouteMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountExperienceIndexRouteMode gets a reference to the given string and assigns it to the AccountExperienceIndexRouteMode field.
+func (o *CreateProjectNormalizedPayload) SetAccountExperienceIndexRouteMode(v string) {
+	o.AccountExperienceIndexRouteMode = &v
+}
+
+// GetAccountExperienceIndexRouteRedirectUrl returns the AccountExperienceIndexRouteRedirectUrl field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceIndexRouteRedirectUrl() string {
+	if o == nil || IsNil(o.AccountExperienceIndexRouteRedirectUrl) {
+		var ret string
+		return ret
+	}
+	return *o.AccountExperienceIndexRouteRedirectUrl
+}
+
+// GetAccountExperienceIndexRouteRedirectUrlOk returns a tuple with the AccountExperienceIndexRouteRedirectUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceIndexRouteRedirectUrlOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountExperienceIndexRouteRedirectUrl) {
+		return nil, false
+	}
+	return o.AccountExperienceIndexRouteRedirectUrl, true
+}
+
+// HasAccountExperienceIndexRouteRedirectUrl returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasAccountExperienceIndexRouteRedirectUrl() bool {
+	if o != nil && !IsNil(o.AccountExperienceIndexRouteRedirectUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountExperienceIndexRouteRedirectUrl gets a reference to the given string and assigns it to the AccountExperienceIndexRouteRedirectUrl field.
+func (o *CreateProjectNormalizedPayload) SetAccountExperienceIndexRouteRedirectUrl(v string) {
+	o.AccountExperienceIndexRouteRedirectUrl = &v
+}
+
 // GetAccountExperienceLocaleBehavior returns the AccountExperienceLocaleBehavior field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetAccountExperienceLocaleBehavior() string {
 	if o == nil || IsNil(o.AccountExperienceLocaleBehavior) {
@@ -796,6 +1150,102 @@ func (o *CreateProjectNormalizedPayload) HasAccountExperienceLogoLight() bool {
 // SetAccountExperienceLogoLight gets a reference to the given string and assigns it to the AccountExperienceLogoLight field.
 func (o *CreateProjectNormalizedPayload) SetAccountExperienceLogoLight(v string) {
 	o.AccountExperienceLogoLight = &v
+}
+
+// GetAccountExperiencePrivacyPolicyUrl returns the AccountExperiencePrivacyPolicyUrl field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetAccountExperiencePrivacyPolicyUrl() string {
+	if o == nil || IsNil(o.AccountExperiencePrivacyPolicyUrl) {
+		var ret string
+		return ret
+	}
+	return *o.AccountExperiencePrivacyPolicyUrl
+}
+
+// GetAccountExperiencePrivacyPolicyUrlOk returns a tuple with the AccountExperiencePrivacyPolicyUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetAccountExperiencePrivacyPolicyUrlOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountExperiencePrivacyPolicyUrl) {
+		return nil, false
+	}
+	return o.AccountExperiencePrivacyPolicyUrl, true
+}
+
+// HasAccountExperiencePrivacyPolicyUrl returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasAccountExperiencePrivacyPolicyUrl() bool {
+	if o != nil && !IsNil(o.AccountExperiencePrivacyPolicyUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountExperiencePrivacyPolicyUrl gets a reference to the given string and assigns it to the AccountExperiencePrivacyPolicyUrl field.
+func (o *CreateProjectNormalizedPayload) SetAccountExperiencePrivacyPolicyUrl(v string) {
+	o.AccountExperiencePrivacyPolicyUrl = &v
+}
+
+// GetAccountExperienceShowLastUsedMethod returns the AccountExperienceShowLastUsedMethod field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceShowLastUsedMethod() bool {
+	if o == nil || IsNil(o.AccountExperienceShowLastUsedMethod) {
+		var ret bool
+		return ret
+	}
+	return *o.AccountExperienceShowLastUsedMethod
+}
+
+// GetAccountExperienceShowLastUsedMethodOk returns a tuple with the AccountExperienceShowLastUsedMethod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceShowLastUsedMethodOk() (*bool, bool) {
+	if o == nil || IsNil(o.AccountExperienceShowLastUsedMethod) {
+		return nil, false
+	}
+	return o.AccountExperienceShowLastUsedMethod, true
+}
+
+// HasAccountExperienceShowLastUsedMethod returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasAccountExperienceShowLastUsedMethod() bool {
+	if o != nil && !IsNil(o.AccountExperienceShowLastUsedMethod) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountExperienceShowLastUsedMethod gets a reference to the given bool and assigns it to the AccountExperienceShowLastUsedMethod field.
+func (o *CreateProjectNormalizedPayload) SetAccountExperienceShowLastUsedMethod(v bool) {
+	o.AccountExperienceShowLastUsedMethod = &v
+}
+
+// GetAccountExperienceTermsOfServiceUrl returns the AccountExperienceTermsOfServiceUrl field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceTermsOfServiceUrl() string {
+	if o == nil || IsNil(o.AccountExperienceTermsOfServiceUrl) {
+		var ret string
+		return ret
+	}
+	return *o.AccountExperienceTermsOfServiceUrl
+}
+
+// GetAccountExperienceTermsOfServiceUrlOk returns a tuple with the AccountExperienceTermsOfServiceUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetAccountExperienceTermsOfServiceUrlOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountExperienceTermsOfServiceUrl) {
+		return nil, false
+	}
+	return o.AccountExperienceTermsOfServiceUrl, true
+}
+
+// HasAccountExperienceTermsOfServiceUrl returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasAccountExperienceTermsOfServiceUrl() bool {
+	if o != nil && !IsNil(o.AccountExperienceTermsOfServiceUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountExperienceTermsOfServiceUrl gets a reference to the given string and assigns it to the AccountExperienceTermsOfServiceUrl field.
+func (o *CreateProjectNormalizedPayload) SetAccountExperienceTermsOfServiceUrl(v string) {
+	o.AccountExperienceTermsOfServiceUrl = &v
 }
 
 // GetAccountExperienceThemeVariablesDark returns the AccountExperienceThemeVariablesDark field value if set, zero value otherwise.
@@ -982,6 +1432,38 @@ func (o *CreateProjectNormalizedPayload) SetEnvironment(v string) {
 	o.Environment = v
 }
 
+// GetFeatureFlags returns the FeatureFlags field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetFeatureFlags() map[string]bool {
+	if o == nil || IsNil(o.FeatureFlags) {
+		var ret map[string]bool
+		return ret
+	}
+	return *o.FeatureFlags
+}
+
+// GetFeatureFlagsOk returns a tuple with the FeatureFlags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetFeatureFlagsOk() (*map[string]bool, bool) {
+	if o == nil || IsNil(o.FeatureFlags) {
+		return nil, false
+	}
+	return o.FeatureFlags, true
+}
+
+// HasFeatureFlags returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasFeatureFlags() bool {
+	if o != nil && !IsNil(o.FeatureFlags) {
+		return true
+	}
+
+	return false
+}
+
+// SetFeatureFlags gets a reference to the given map[string]bool and assigns it to the FeatureFlags field.
+func (o *CreateProjectNormalizedPayload) SetFeatureFlags(v map[string]bool) {
+	o.FeatureFlags = &v
+}
+
 // GetHomeRegion returns the HomeRegion field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetHomeRegion() string {
 	if o == nil || IsNil(o.HomeRegion) {
@@ -1076,6 +1558,198 @@ func (o *CreateProjectNormalizedPayload) HasHydraOauth2ClientCredentialsDefaultG
 // SetHydraOauth2ClientCredentialsDefaultGrantAllowedScope gets a reference to the given bool and assigns it to the HydraOauth2ClientCredentialsDefaultGrantAllowedScope field.
 func (o *CreateProjectNormalizedPayload) SetHydraOauth2ClientCredentialsDefaultGrantAllowedScope(v bool) {
 	o.HydraOauth2ClientCredentialsDefaultGrantAllowedScope = &v
+}
+
+// GetHydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns returns the HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns() []string {
+	if o == nil || IsNil(o.HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns) {
+		var ret []string
+		return ret
+	}
+	return o.HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns
+}
+
+// GetHydraOauth2ClientIdMetadataDocumentAllowedUrlPatternsOk returns a tuple with the HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2ClientIdMetadataDocumentAllowedUrlPatternsOk() ([]string, bool) {
+	if o == nil || IsNil(o.HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns) {
+		return nil, false
+	}
+	return o.HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns, true
+}
+
+// HasHydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns() bool {
+	if o != nil && !IsNil(o.HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns gets a reference to the given []string and assigns it to the HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns field.
+func (o *CreateProjectNormalizedPayload) SetHydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns(v []string) {
+	o.HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns = v
+}
+
+// GetHydraOauth2ClientIdMetadataDocumentAudience returns the HydraOauth2ClientIdMetadataDocumentAudience field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2ClientIdMetadataDocumentAudience() []string {
+	if o == nil || IsNil(o.HydraOauth2ClientIdMetadataDocumentAudience) {
+		var ret []string
+		return ret
+	}
+	return o.HydraOauth2ClientIdMetadataDocumentAudience
+}
+
+// GetHydraOauth2ClientIdMetadataDocumentAudienceOk returns a tuple with the HydraOauth2ClientIdMetadataDocumentAudience field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2ClientIdMetadataDocumentAudienceOk() ([]string, bool) {
+	if o == nil || IsNil(o.HydraOauth2ClientIdMetadataDocumentAudience) {
+		return nil, false
+	}
+	return o.HydraOauth2ClientIdMetadataDocumentAudience, true
+}
+
+// HasHydraOauth2ClientIdMetadataDocumentAudience returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraOauth2ClientIdMetadataDocumentAudience() bool {
+	if o != nil && !IsNil(o.HydraOauth2ClientIdMetadataDocumentAudience) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraOauth2ClientIdMetadataDocumentAudience gets a reference to the given []string and assigns it to the HydraOauth2ClientIdMetadataDocumentAudience field.
+func (o *CreateProjectNormalizedPayload) SetHydraOauth2ClientIdMetadataDocumentAudience(v []string) {
+	o.HydraOauth2ClientIdMetadataDocumentAudience = v
+}
+
+// GetHydraOauth2ClientIdMetadataDocumentMode returns the HydraOauth2ClientIdMetadataDocumentMode field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2ClientIdMetadataDocumentMode() string {
+	if o == nil || IsNil(o.HydraOauth2ClientIdMetadataDocumentMode) {
+		var ret string
+		return ret
+	}
+	return *o.HydraOauth2ClientIdMetadataDocumentMode
+}
+
+// GetHydraOauth2ClientIdMetadataDocumentModeOk returns a tuple with the HydraOauth2ClientIdMetadataDocumentMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2ClientIdMetadataDocumentModeOk() (*string, bool) {
+	if o == nil || IsNil(o.HydraOauth2ClientIdMetadataDocumentMode) {
+		return nil, false
+	}
+	return o.HydraOauth2ClientIdMetadataDocumentMode, true
+}
+
+// HasHydraOauth2ClientIdMetadataDocumentMode returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraOauth2ClientIdMetadataDocumentMode() bool {
+	if o != nil && !IsNil(o.HydraOauth2ClientIdMetadataDocumentMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraOauth2ClientIdMetadataDocumentMode gets a reference to the given string and assigns it to the HydraOauth2ClientIdMetadataDocumentMode field.
+func (o *CreateProjectNormalizedPayload) SetHydraOauth2ClientIdMetadataDocumentMode(v string) {
+	o.HydraOauth2ClientIdMetadataDocumentMode = &v
+}
+
+// GetHydraOauth2ClientIdMetadataDocumentScope returns the HydraOauth2ClientIdMetadataDocumentScope field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2ClientIdMetadataDocumentScope() []string {
+	if o == nil || IsNil(o.HydraOauth2ClientIdMetadataDocumentScope) {
+		var ret []string
+		return ret
+	}
+	return o.HydraOauth2ClientIdMetadataDocumentScope
+}
+
+// GetHydraOauth2ClientIdMetadataDocumentScopeOk returns a tuple with the HydraOauth2ClientIdMetadataDocumentScope field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2ClientIdMetadataDocumentScopeOk() ([]string, bool) {
+	if o == nil || IsNil(o.HydraOauth2ClientIdMetadataDocumentScope) {
+		return nil, false
+	}
+	return o.HydraOauth2ClientIdMetadataDocumentScope, true
+}
+
+// HasHydraOauth2ClientIdMetadataDocumentScope returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraOauth2ClientIdMetadataDocumentScope() bool {
+	if o != nil && !IsNil(o.HydraOauth2ClientIdMetadataDocumentScope) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraOauth2ClientIdMetadataDocumentScope gets a reference to the given []string and assigns it to the HydraOauth2ClientIdMetadataDocumentScope field.
+func (o *CreateProjectNormalizedPayload) SetHydraOauth2ClientIdMetadataDocumentScope(v []string) {
+	o.HydraOauth2ClientIdMetadataDocumentScope = v
+}
+
+// GetHydraOauth2DeviceAuthorizationTokenPollingInterval returns the HydraOauth2DeviceAuthorizationTokenPollingInterval field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2DeviceAuthorizationTokenPollingInterval() string {
+	if o == nil || IsNil(o.HydraOauth2DeviceAuthorizationTokenPollingInterval) {
+		var ret string
+		return ret
+	}
+	return *o.HydraOauth2DeviceAuthorizationTokenPollingInterval
+}
+
+// GetHydraOauth2DeviceAuthorizationTokenPollingIntervalOk returns a tuple with the HydraOauth2DeviceAuthorizationTokenPollingInterval field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2DeviceAuthorizationTokenPollingIntervalOk() (*string, bool) {
+	if o == nil || IsNil(o.HydraOauth2DeviceAuthorizationTokenPollingInterval) {
+		return nil, false
+	}
+	return o.HydraOauth2DeviceAuthorizationTokenPollingInterval, true
+}
+
+// HasHydraOauth2DeviceAuthorizationTokenPollingInterval returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraOauth2DeviceAuthorizationTokenPollingInterval() bool {
+	if o != nil && !IsNil(o.HydraOauth2DeviceAuthorizationTokenPollingInterval) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraOauth2DeviceAuthorizationTokenPollingInterval gets a reference to the given string and assigns it to the HydraOauth2DeviceAuthorizationTokenPollingInterval field.
+func (o *CreateProjectNormalizedPayload) SetHydraOauth2DeviceAuthorizationTokenPollingInterval(v string) {
+	o.HydraOauth2DeviceAuthorizationTokenPollingInterval = &v
+}
+
+// GetHydraOauth2DeviceAuthorizationUserCodeEntropyPreset returns the HydraOauth2DeviceAuthorizationUserCodeEntropyPreset field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2DeviceAuthorizationUserCodeEntropyPreset() string {
+	if o == nil || IsNil(o.HydraOauth2DeviceAuthorizationUserCodeEntropyPreset) {
+		var ret string
+		return ret
+	}
+	return *o.HydraOauth2DeviceAuthorizationUserCodeEntropyPreset
+}
+
+// GetHydraOauth2DeviceAuthorizationUserCodeEntropyPresetOk returns a tuple with the HydraOauth2DeviceAuthorizationUserCodeEntropyPreset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2DeviceAuthorizationUserCodeEntropyPresetOk() (*string, bool) {
+	if o == nil || IsNil(o.HydraOauth2DeviceAuthorizationUserCodeEntropyPreset) {
+		return nil, false
+	}
+	return o.HydraOauth2DeviceAuthorizationUserCodeEntropyPreset, true
+}
+
+// HasHydraOauth2DeviceAuthorizationUserCodeEntropyPreset returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraOauth2DeviceAuthorizationUserCodeEntropyPreset() bool {
+	if o != nil && !IsNil(o.HydraOauth2DeviceAuthorizationUserCodeEntropyPreset) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraOauth2DeviceAuthorizationUserCodeEntropyPreset gets a reference to the given string and assigns it to the HydraOauth2DeviceAuthorizationUserCodeEntropyPreset field.
+func (o *CreateProjectNormalizedPayload) SetHydraOauth2DeviceAuthorizationUserCodeEntropyPreset(v string) {
+	o.HydraOauth2DeviceAuthorizationUserCodeEntropyPreset = &v
 }
 
 // GetHydraOauth2ExcludeNotBeforeClaim returns the HydraOauth2ExcludeNotBeforeClaim field value if set, zero value otherwise.
@@ -1206,6 +1880,38 @@ func (o *CreateProjectNormalizedPayload) SetHydraOauth2GrantJwtMaxTtl(v string) 
 	o.HydraOauth2GrantJwtMaxTtl = &v
 }
 
+// GetHydraOauth2GrantJwtOmitAssertionAudience returns the HydraOauth2GrantJwtOmitAssertionAudience field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2GrantJwtOmitAssertionAudience() bool {
+	if o == nil || IsNil(o.HydraOauth2GrantJwtOmitAssertionAudience) {
+		var ret bool
+		return ret
+	}
+	return *o.HydraOauth2GrantJwtOmitAssertionAudience
+}
+
+// GetHydraOauth2GrantJwtOmitAssertionAudienceOk returns a tuple with the HydraOauth2GrantJwtOmitAssertionAudience field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2GrantJwtOmitAssertionAudienceOk() (*bool, bool) {
+	if o == nil || IsNil(o.HydraOauth2GrantJwtOmitAssertionAudience) {
+		return nil, false
+	}
+	return o.HydraOauth2GrantJwtOmitAssertionAudience, true
+}
+
+// HasHydraOauth2GrantJwtOmitAssertionAudience returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraOauth2GrantJwtOmitAssertionAudience() bool {
+	if o != nil && !IsNil(o.HydraOauth2GrantJwtOmitAssertionAudience) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraOauth2GrantJwtOmitAssertionAudience gets a reference to the given bool and assigns it to the HydraOauth2GrantJwtOmitAssertionAudience field.
+func (o *CreateProjectNormalizedPayload) SetHydraOauth2GrantJwtOmitAssertionAudience(v bool) {
+	o.HydraOauth2GrantJwtOmitAssertionAudience = &v
+}
+
 // GetHydraOauth2GrantRefreshTokenRotationGracePeriod returns the HydraOauth2GrantRefreshTokenRotationGracePeriod field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetHydraOauth2GrantRefreshTokenRotationGracePeriod() string {
 	if o == nil || IsNil(o.HydraOauth2GrantRefreshTokenRotationGracePeriod) {
@@ -1236,6 +1942,38 @@ func (o *CreateProjectNormalizedPayload) HasHydraOauth2GrantRefreshTokenRotation
 // SetHydraOauth2GrantRefreshTokenRotationGracePeriod gets a reference to the given string and assigns it to the HydraOauth2GrantRefreshTokenRotationGracePeriod field.
 func (o *CreateProjectNormalizedPayload) SetHydraOauth2GrantRefreshTokenRotationGracePeriod(v string) {
 	o.HydraOauth2GrantRefreshTokenRotationGracePeriod = &v
+}
+
+// GetHydraOauth2GrantRefreshTokenRotationGraceReuseCount returns the HydraOauth2GrantRefreshTokenRotationGraceReuseCount field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2GrantRefreshTokenRotationGraceReuseCount() int64 {
+	if o == nil || IsNil(o.HydraOauth2GrantRefreshTokenRotationGraceReuseCount) {
+		var ret int64
+		return ret
+	}
+	return *o.HydraOauth2GrantRefreshTokenRotationGraceReuseCount
+}
+
+// GetHydraOauth2GrantRefreshTokenRotationGraceReuseCountOk returns a tuple with the HydraOauth2GrantRefreshTokenRotationGraceReuseCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2GrantRefreshTokenRotationGraceReuseCountOk() (*int64, bool) {
+	if o == nil || IsNil(o.HydraOauth2GrantRefreshTokenRotationGraceReuseCount) {
+		return nil, false
+	}
+	return o.HydraOauth2GrantRefreshTokenRotationGraceReuseCount, true
+}
+
+// HasHydraOauth2GrantRefreshTokenRotationGraceReuseCount returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraOauth2GrantRefreshTokenRotationGraceReuseCount() bool {
+	if o != nil && !IsNil(o.HydraOauth2GrantRefreshTokenRotationGraceReuseCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraOauth2GrantRefreshTokenRotationGraceReuseCount gets a reference to the given int64 and assigns it to the HydraOauth2GrantRefreshTokenRotationGraceReuseCount field.
+func (o *CreateProjectNormalizedPayload) SetHydraOauth2GrantRefreshTokenRotationGraceReuseCount(v int64) {
+	o.HydraOauth2GrantRefreshTokenRotationGraceReuseCount = &v
 }
 
 // GetHydraOauth2MirrorTopLevelClaims returns the HydraOauth2MirrorTopLevelClaims field value if set, zero value otherwise.
@@ -1334,6 +2072,38 @@ func (o *CreateProjectNormalizedPayload) SetHydraOauth2PkceEnforcedForPublicClie
 	o.HydraOauth2PkceEnforcedForPublicClients = &v
 }
 
+// GetHydraOauth2PreserveExtClaims returns the HydraOauth2PreserveExtClaims field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2PreserveExtClaims() bool {
+	if o == nil || IsNil(o.HydraOauth2PreserveExtClaims) {
+		var ret bool
+		return ret
+	}
+	return *o.HydraOauth2PreserveExtClaims
+}
+
+// GetHydraOauth2PreserveExtClaimsOk returns a tuple with the HydraOauth2PreserveExtClaims field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2PreserveExtClaimsOk() (*bool, bool) {
+	if o == nil || IsNil(o.HydraOauth2PreserveExtClaims) {
+		return nil, false
+	}
+	return o.HydraOauth2PreserveExtClaims, true
+}
+
+// HasHydraOauth2PreserveExtClaims returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraOauth2PreserveExtClaims() bool {
+	if o != nil && !IsNil(o.HydraOauth2PreserveExtClaims) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraOauth2PreserveExtClaims gets a reference to the given bool and assigns it to the HydraOauth2PreserveExtClaims field.
+func (o *CreateProjectNormalizedPayload) SetHydraOauth2PreserveExtClaims(v bool) {
+	o.HydraOauth2PreserveExtClaims = &v
+}
+
 // GetHydraOauth2RefreshTokenHook returns the HydraOauth2RefreshTokenHook field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetHydraOauth2RefreshTokenHook() string {
 	if o == nil || IsNil(o.HydraOauth2RefreshTokenHook) {
@@ -1396,6 +2166,70 @@ func (o *CreateProjectNormalizedPayload) HasHydraOauth2TokenHook() bool {
 // SetHydraOauth2TokenHook gets a reference to the given string and assigns it to the HydraOauth2TokenHook field.
 func (o *CreateProjectNormalizedPayload) SetHydraOauth2TokenHook(v string) {
 	o.HydraOauth2TokenHook = &v
+}
+
+// GetHydraOauth2TokenPrefix returns the HydraOauth2TokenPrefix field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2TokenPrefix() string {
+	if o == nil || IsNil(o.HydraOauth2TokenPrefix) {
+		var ret string
+		return ret
+	}
+	return *o.HydraOauth2TokenPrefix
+}
+
+// GetHydraOauth2TokenPrefixOk returns a tuple with the HydraOauth2TokenPrefix field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraOauth2TokenPrefixOk() (*string, bool) {
+	if o == nil || IsNil(o.HydraOauth2TokenPrefix) {
+		return nil, false
+	}
+	return o.HydraOauth2TokenPrefix, true
+}
+
+// HasHydraOauth2TokenPrefix returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraOauth2TokenPrefix() bool {
+	if o != nil && !IsNil(o.HydraOauth2TokenPrefix) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraOauth2TokenPrefix gets a reference to the given string and assigns it to the HydraOauth2TokenPrefix field.
+func (o *CreateProjectNormalizedPayload) SetHydraOauth2TokenPrefix(v string) {
+	o.HydraOauth2TokenPrefix = &v
+}
+
+// GetHydraOidcDynamicClientRegistrationDefaultAudience returns the HydraOidcDynamicClientRegistrationDefaultAudience field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraOidcDynamicClientRegistrationDefaultAudience() []string {
+	if o == nil || IsNil(o.HydraOidcDynamicClientRegistrationDefaultAudience) {
+		var ret []string
+		return ret
+	}
+	return o.HydraOidcDynamicClientRegistrationDefaultAudience
+}
+
+// GetHydraOidcDynamicClientRegistrationDefaultAudienceOk returns a tuple with the HydraOidcDynamicClientRegistrationDefaultAudience field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraOidcDynamicClientRegistrationDefaultAudienceOk() ([]string, bool) {
+	if o == nil || IsNil(o.HydraOidcDynamicClientRegistrationDefaultAudience) {
+		return nil, false
+	}
+	return o.HydraOidcDynamicClientRegistrationDefaultAudience, true
+}
+
+// HasHydraOidcDynamicClientRegistrationDefaultAudience returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraOidcDynamicClientRegistrationDefaultAudience() bool {
+	if o != nil && !IsNil(o.HydraOidcDynamicClientRegistrationDefaultAudience) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraOidcDynamicClientRegistrationDefaultAudience gets a reference to the given []string and assigns it to the HydraOidcDynamicClientRegistrationDefaultAudience field.
+func (o *CreateProjectNormalizedPayload) SetHydraOidcDynamicClientRegistrationDefaultAudience(v []string) {
+	o.HydraOidcDynamicClientRegistrationDefaultAudience = v
 }
 
 // GetHydraOidcDynamicClientRegistrationDefaultScope returns the HydraOidcDynamicClientRegistrationDefaultScope field value if set, zero value otherwise.
@@ -1846,6 +2680,38 @@ func (o *CreateProjectNormalizedPayload) SetHydraTtlAuthCode(v string) {
 	o.HydraTtlAuthCode = &v
 }
 
+// GetHydraTtlDeviceUserCode returns the HydraTtlDeviceUserCode field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraTtlDeviceUserCode() string {
+	if o == nil || IsNil(o.HydraTtlDeviceUserCode) {
+		var ret string
+		return ret
+	}
+	return *o.HydraTtlDeviceUserCode
+}
+
+// GetHydraTtlDeviceUserCodeOk returns a tuple with the HydraTtlDeviceUserCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraTtlDeviceUserCodeOk() (*string, bool) {
+	if o == nil || IsNil(o.HydraTtlDeviceUserCode) {
+		return nil, false
+	}
+	return o.HydraTtlDeviceUserCode, true
+}
+
+// HasHydraTtlDeviceUserCode returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraTtlDeviceUserCode() bool {
+	if o != nil && !IsNil(o.HydraTtlDeviceUserCode) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraTtlDeviceUserCode gets a reference to the given string and assigns it to the HydraTtlDeviceUserCode field.
+func (o *CreateProjectNormalizedPayload) SetHydraTtlDeviceUserCode(v string) {
+	o.HydraTtlDeviceUserCode = &v
+}
+
 // GetHydraTtlIdToken returns the HydraTtlIdToken field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetHydraTtlIdToken() string {
 	if o == nil || IsNil(o.HydraTtlIdToken) {
@@ -1972,6 +2838,70 @@ func (o *CreateProjectNormalizedPayload) HasHydraUrlsConsent() bool {
 // SetHydraUrlsConsent gets a reference to the given string and assigns it to the HydraUrlsConsent field.
 func (o *CreateProjectNormalizedPayload) SetHydraUrlsConsent(v string) {
 	o.HydraUrlsConsent = &v
+}
+
+// GetHydraUrlsDeviceSuccess returns the HydraUrlsDeviceSuccess field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraUrlsDeviceSuccess() string {
+	if o == nil || IsNil(o.HydraUrlsDeviceSuccess) {
+		var ret string
+		return ret
+	}
+	return *o.HydraUrlsDeviceSuccess
+}
+
+// GetHydraUrlsDeviceSuccessOk returns a tuple with the HydraUrlsDeviceSuccess field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraUrlsDeviceSuccessOk() (*string, bool) {
+	if o == nil || IsNil(o.HydraUrlsDeviceSuccess) {
+		return nil, false
+	}
+	return o.HydraUrlsDeviceSuccess, true
+}
+
+// HasHydraUrlsDeviceSuccess returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraUrlsDeviceSuccess() bool {
+	if o != nil && !IsNil(o.HydraUrlsDeviceSuccess) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraUrlsDeviceSuccess gets a reference to the given string and assigns it to the HydraUrlsDeviceSuccess field.
+func (o *CreateProjectNormalizedPayload) SetHydraUrlsDeviceSuccess(v string) {
+	o.HydraUrlsDeviceSuccess = &v
+}
+
+// GetHydraUrlsDeviceVerification returns the HydraUrlsDeviceVerification field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraUrlsDeviceVerification() string {
+	if o == nil || IsNil(o.HydraUrlsDeviceVerification) {
+		var ret string
+		return ret
+	}
+	return *o.HydraUrlsDeviceVerification
+}
+
+// GetHydraUrlsDeviceVerificationOk returns a tuple with the HydraUrlsDeviceVerification field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraUrlsDeviceVerificationOk() (*string, bool) {
+	if o == nil || IsNil(o.HydraUrlsDeviceVerification) {
+		return nil, false
+	}
+	return o.HydraUrlsDeviceVerification, true
+}
+
+// HasHydraUrlsDeviceVerification returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraUrlsDeviceVerification() bool {
+	if o != nil && !IsNil(o.HydraUrlsDeviceVerification) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraUrlsDeviceVerification gets a reference to the given string and assigns it to the HydraUrlsDeviceVerification field.
+func (o *CreateProjectNormalizedPayload) SetHydraUrlsDeviceVerification(v string) {
+	o.HydraUrlsDeviceVerification = &v
 }
 
 // GetHydraUrlsError returns the HydraUrlsError field value if set, zero value otherwise.
@@ -2262,6 +3192,38 @@ func (o *CreateProjectNormalizedPayload) SetHydraWebfingerOidcDiscoveryClientReg
 	o.HydraWebfingerOidcDiscoveryClientRegistrationUrl = &v
 }
 
+// GetHydraWebfingerOidcDiscoveryDeviceAuthorizationUrl returns the HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetHydraWebfingerOidcDiscoveryDeviceAuthorizationUrl() string {
+	if o == nil || IsNil(o.HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl) {
+		var ret string
+		return ret
+	}
+	return *o.HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl
+}
+
+// GetHydraWebfingerOidcDiscoveryDeviceAuthorizationUrlOk returns a tuple with the HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetHydraWebfingerOidcDiscoveryDeviceAuthorizationUrlOk() (*string, bool) {
+	if o == nil || IsNil(o.HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl) {
+		return nil, false
+	}
+	return o.HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl, true
+}
+
+// HasHydraWebfingerOidcDiscoveryDeviceAuthorizationUrl returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasHydraWebfingerOidcDiscoveryDeviceAuthorizationUrl() bool {
+	if o != nil && !IsNil(o.HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetHydraWebfingerOidcDiscoveryDeviceAuthorizationUrl gets a reference to the given string and assigns it to the HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl field.
+func (o *CreateProjectNormalizedPayload) SetHydraWebfingerOidcDiscoveryDeviceAuthorizationUrl(v string) {
+	o.HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl = &v
+}
+
 // GetHydraWebfingerOidcDiscoveryJwksUrl returns the HydraWebfingerOidcDiscoveryJwksUrl field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetHydraWebfingerOidcDiscoveryJwksUrl() string {
 	if o == nil || IsNil(o.HydraWebfingerOidcDiscoveryJwksUrl) {
@@ -2454,6 +3416,38 @@ func (o *CreateProjectNormalizedPayload) SetId(v string) {
 	o.Id = &v
 }
 
+// GetKetoFeatureFlagsStrictMode returns the KetoFeatureFlagsStrictMode field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKetoFeatureFlagsStrictMode() bool {
+	if o == nil || IsNil(o.KetoFeatureFlagsStrictMode) {
+		var ret bool
+		return ret
+	}
+	return *o.KetoFeatureFlagsStrictMode
+}
+
+// GetKetoFeatureFlagsStrictModeOk returns a tuple with the KetoFeatureFlagsStrictMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKetoFeatureFlagsStrictModeOk() (*bool, bool) {
+	if o == nil || IsNil(o.KetoFeatureFlagsStrictMode) {
+		return nil, false
+	}
+	return o.KetoFeatureFlagsStrictMode, true
+}
+
+// HasKetoFeatureFlagsStrictMode returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKetoFeatureFlagsStrictMode() bool {
+	if o != nil && !IsNil(o.KetoFeatureFlagsStrictMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetKetoFeatureFlagsStrictMode gets a reference to the given bool and assigns it to the KetoFeatureFlagsStrictMode field.
+func (o *CreateProjectNormalizedPayload) SetKetoFeatureFlagsStrictMode(v bool) {
+	o.KetoFeatureFlagsStrictMode = &v
+}
+
 // GetKetoNamespaceConfiguration returns the KetoNamespaceConfiguration field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKetoNamespaceConfiguration() string {
 	if o == nil || IsNil(o.KetoNamespaceConfiguration) {
@@ -2548,6 +3542,38 @@ func (o *CreateProjectNormalizedPayload) HasKetoSecretsPagination() bool {
 // SetKetoSecretsPagination gets a reference to the given []string and assigns it to the KetoSecretsPagination field.
 func (o *CreateProjectNormalizedPayload) SetKetoSecretsPagination(v []string) {
 	o.KetoSecretsPagination = v
+}
+
+// GetKetoStrictModeReadonly returns the KetoStrictModeReadonly field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKetoStrictModeReadonly() bool {
+	if o == nil || IsNil(o.KetoStrictModeReadonly) {
+		var ret bool
+		return ret
+	}
+	return *o.KetoStrictModeReadonly
+}
+
+// GetKetoStrictModeReadonlyOk returns a tuple with the KetoStrictModeReadonly field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKetoStrictModeReadonlyOk() (*bool, bool) {
+	if o == nil || IsNil(o.KetoStrictModeReadonly) {
+		return nil, false
+	}
+	return o.KetoStrictModeReadonly, true
+}
+
+// HasKetoStrictModeReadonly returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKetoStrictModeReadonly() bool {
+	if o != nil && !IsNil(o.KetoStrictModeReadonly) {
+		return true
+	}
+
+	return false
+}
+
+// SetKetoStrictModeReadonly gets a reference to the given bool and assigns it to the KetoStrictModeReadonly field.
+func (o *CreateProjectNormalizedPayload) SetKetoStrictModeReadonly(v bool) {
+	o.KetoStrictModeReadonly = &v
 }
 
 // GetKratosCookiesSameSite returns the KratosCookiesSameSite field value if set, zero value otherwise.
@@ -2870,9 +3896,9 @@ func (o *CreateProjectNormalizedPayload) SetKratosCourierHttpRequestConfigBody(v
 	o.KratosCourierHttpRequestConfigBody = &v
 }
 
-// GetKratosCourierHttpRequestConfigHeaders returns the KratosCourierHttpRequestConfigHeaders field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetKratosCourierHttpRequestConfigHeaders returns the KratosCourierHttpRequestConfigHeaders field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosCourierHttpRequestConfigHeaders() map[string]interface{} {
-	if o == nil {
+	if o == nil || IsNil(o.KratosCourierHttpRequestConfigHeaders) {
 		var ret map[string]interface{}
 		return ret
 	}
@@ -2881,7 +3907,6 @@ func (o *CreateProjectNormalizedPayload) GetKratosCourierHttpRequestConfigHeader
 
 // GetKratosCourierHttpRequestConfigHeadersOk returns a tuple with the KratosCourierHttpRequestConfigHeaders field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CreateProjectNormalizedPayload) GetKratosCourierHttpRequestConfigHeadersOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.KratosCourierHttpRequestConfigHeaders) {
 		return map[string]interface{}{}, false
@@ -3063,9 +4088,9 @@ func (o *CreateProjectNormalizedPayload) SetKratosCourierSmtpFromName(v string) 
 	o.KratosCourierSmtpFromName = &v
 }
 
-// GetKratosCourierSmtpHeaders returns the KratosCourierSmtpHeaders field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetKratosCourierSmtpHeaders returns the KratosCourierSmtpHeaders field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosCourierSmtpHeaders() map[string]interface{} {
-	if o == nil {
+	if o == nil || IsNil(o.KratosCourierSmtpHeaders) {
 		var ret map[string]interface{}
 		return ret
 	}
@@ -3074,7 +4099,6 @@ func (o *CreateProjectNormalizedPayload) GetKratosCourierSmtpHeaders() map[strin
 
 // GetKratosCourierSmtpHeadersOk returns a tuple with the KratosCourierSmtpHeaders field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CreateProjectNormalizedPayload) GetKratosCourierSmtpHeadersOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.KratosCourierSmtpHeaders) {
 		return map[string]interface{}{}, false
@@ -3768,6 +4792,134 @@ func (o *CreateProjectNormalizedPayload) SetKratosCourierTemplatesRegistrationCo
 	o.KratosCourierTemplatesRegistrationCodeValidSmsBodyPlaintext = &v
 }
 
+// GetKratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml returns the KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml() string {
+	if o == nil || IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml) {
+		var ret string
+		return ret
+	}
+	return *o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml
+}
+
+// GetKratosCourierTemplatesVerifiableAddressChangedEmailBodyHtmlOk returns a tuple with the KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosCourierTemplatesVerifiableAddressChangedEmailBodyHtmlOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml) {
+		return nil, false
+	}
+	return o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml, true
+}
+
+// HasKratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml() bool {
+	if o != nil && !IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml gets a reference to the given string and assigns it to the KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml field.
+func (o *CreateProjectNormalizedPayload) SetKratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml(v string) {
+	o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml = &v
+}
+
+// GetKratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext returns the KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext() string {
+	if o == nil || IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext) {
+		var ret string
+		return ret
+	}
+	return *o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext
+}
+
+// GetKratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintextOk returns a tuple with the KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintextOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext) {
+		return nil, false
+	}
+	return o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext, true
+}
+
+// HasKratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext() bool {
+	if o != nil && !IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext gets a reference to the given string and assigns it to the KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext field.
+func (o *CreateProjectNormalizedPayload) SetKratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext(v string) {
+	o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext = &v
+}
+
+// GetKratosCourierTemplatesVerifiableAddressChangedEmailSubject returns the KratosCourierTemplatesVerifiableAddressChangedEmailSubject field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosCourierTemplatesVerifiableAddressChangedEmailSubject() string {
+	if o == nil || IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailSubject) {
+		var ret string
+		return ret
+	}
+	return *o.KratosCourierTemplatesVerifiableAddressChangedEmailSubject
+}
+
+// GetKratosCourierTemplatesVerifiableAddressChangedEmailSubjectOk returns a tuple with the KratosCourierTemplatesVerifiableAddressChangedEmailSubject field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosCourierTemplatesVerifiableAddressChangedEmailSubjectOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailSubject) {
+		return nil, false
+	}
+	return o.KratosCourierTemplatesVerifiableAddressChangedEmailSubject, true
+}
+
+// HasKratosCourierTemplatesVerifiableAddressChangedEmailSubject returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosCourierTemplatesVerifiableAddressChangedEmailSubject() bool {
+	if o != nil && !IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailSubject) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosCourierTemplatesVerifiableAddressChangedEmailSubject gets a reference to the given string and assigns it to the KratosCourierTemplatesVerifiableAddressChangedEmailSubject field.
+func (o *CreateProjectNormalizedPayload) SetKratosCourierTemplatesVerifiableAddressChangedEmailSubject(v string) {
+	o.KratosCourierTemplatesVerifiableAddressChangedEmailSubject = &v
+}
+
+// GetKratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext returns the KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext() string {
+	if o == nil || IsNil(o.KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext) {
+		var ret string
+		return ret
+	}
+	return *o.KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext
+}
+
+// GetKratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintextOk returns a tuple with the KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintextOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext) {
+		return nil, false
+	}
+	return o.KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext, true
+}
+
+// HasKratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext() bool {
+	if o != nil && !IsNil(o.KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext gets a reference to the given string and assigns it to the KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext field.
+func (o *CreateProjectNormalizedPayload) SetKratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext(v string) {
+	o.KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext = &v
+}
+
 // GetKratosCourierTemplatesVerificationCodeInvalidEmailBodyHtml returns the KratosCourierTemplatesVerificationCodeInvalidEmailBodyHtml field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosCourierTemplatesVerificationCodeInvalidEmailBodyHtml() string {
 	if o == nil || IsNil(o.KratosCourierTemplatesVerificationCodeInvalidEmailBodyHtml) {
@@ -4408,36 +5560,36 @@ func (o *CreateProjectNormalizedPayload) SetKratosFeatureFlagsLegacyRequireVerif
 	o.KratosFeatureFlagsLegacyRequireVerifiedLoginError = &v
 }
 
-// GetKratosFeatureFlagsPasswordProfileRegistrationNodeGroup returns the KratosFeatureFlagsPasswordProfileRegistrationNodeGroup field value if set, zero value otherwise.
-func (o *CreateProjectNormalizedPayload) GetKratosFeatureFlagsPasswordProfileRegistrationNodeGroup() bool {
-	if o == nil || IsNil(o.KratosFeatureFlagsPasswordProfileRegistrationNodeGroup) {
+// GetKratosFeatureFlagsRefreshLoginChooseAddress returns the KratosFeatureFlagsRefreshLoginChooseAddress field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosFeatureFlagsRefreshLoginChooseAddress() bool {
+	if o == nil || IsNil(o.KratosFeatureFlagsRefreshLoginChooseAddress) {
 		var ret bool
 		return ret
 	}
-	return *o.KratosFeatureFlagsPasswordProfileRegistrationNodeGroup
+	return *o.KratosFeatureFlagsRefreshLoginChooseAddress
 }
 
-// GetKratosFeatureFlagsPasswordProfileRegistrationNodeGroupOk returns a tuple with the KratosFeatureFlagsPasswordProfileRegistrationNodeGroup field value if set, nil otherwise
+// GetKratosFeatureFlagsRefreshLoginChooseAddressOk returns a tuple with the KratosFeatureFlagsRefreshLoginChooseAddress field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateProjectNormalizedPayload) GetKratosFeatureFlagsPasswordProfileRegistrationNodeGroupOk() (*bool, bool) {
-	if o == nil || IsNil(o.KratosFeatureFlagsPasswordProfileRegistrationNodeGroup) {
+func (o *CreateProjectNormalizedPayload) GetKratosFeatureFlagsRefreshLoginChooseAddressOk() (*bool, bool) {
+	if o == nil || IsNil(o.KratosFeatureFlagsRefreshLoginChooseAddress) {
 		return nil, false
 	}
-	return o.KratosFeatureFlagsPasswordProfileRegistrationNodeGroup, true
+	return o.KratosFeatureFlagsRefreshLoginChooseAddress, true
 }
 
-// HasKratosFeatureFlagsPasswordProfileRegistrationNodeGroup returns a boolean if a field has been set.
-func (o *CreateProjectNormalizedPayload) HasKratosFeatureFlagsPasswordProfileRegistrationNodeGroup() bool {
-	if o != nil && !IsNil(o.KratosFeatureFlagsPasswordProfileRegistrationNodeGroup) {
+// HasKratosFeatureFlagsRefreshLoginChooseAddress returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosFeatureFlagsRefreshLoginChooseAddress() bool {
+	if o != nil && !IsNil(o.KratosFeatureFlagsRefreshLoginChooseAddress) {
 		return true
 	}
 
 	return false
 }
 
-// SetKratosFeatureFlagsPasswordProfileRegistrationNodeGroup gets a reference to the given bool and assigns it to the KratosFeatureFlagsPasswordProfileRegistrationNodeGroup field.
-func (o *CreateProjectNormalizedPayload) SetKratosFeatureFlagsPasswordProfileRegistrationNodeGroup(v bool) {
-	o.KratosFeatureFlagsPasswordProfileRegistrationNodeGroup = &v
+// SetKratosFeatureFlagsRefreshLoginChooseAddress gets a reference to the given bool and assigns it to the KratosFeatureFlagsRefreshLoginChooseAddress field.
+func (o *CreateProjectNormalizedPayload) SetKratosFeatureFlagsRefreshLoginChooseAddress(v bool) {
+	o.KratosFeatureFlagsRefreshLoginChooseAddress = &v
 }
 
 // GetKratosFeatureFlagsUseContinueWithTransitions returns the KratosFeatureFlagsUseContinueWithTransitions field value if set, zero value otherwise.
@@ -4472,6 +5624,38 @@ func (o *CreateProjectNormalizedPayload) SetKratosFeatureFlagsUseContinueWithTra
 	o.KratosFeatureFlagsUseContinueWithTransitions = &v
 }
 
+// GetKratosFeatureFlagsWebhookResponseDirectives returns the KratosFeatureFlagsWebhookResponseDirectives field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosFeatureFlagsWebhookResponseDirectives() bool {
+	if o == nil || IsNil(o.KratosFeatureFlagsWebhookResponseDirectives) {
+		var ret bool
+		return ret
+	}
+	return *o.KratosFeatureFlagsWebhookResponseDirectives
+}
+
+// GetKratosFeatureFlagsWebhookResponseDirectivesOk returns a tuple with the KratosFeatureFlagsWebhookResponseDirectives field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosFeatureFlagsWebhookResponseDirectivesOk() (*bool, bool) {
+	if o == nil || IsNil(o.KratosFeatureFlagsWebhookResponseDirectives) {
+		return nil, false
+	}
+	return o.KratosFeatureFlagsWebhookResponseDirectives, true
+}
+
+// HasKratosFeatureFlagsWebhookResponseDirectives returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosFeatureFlagsWebhookResponseDirectives() bool {
+	if o != nil && !IsNil(o.KratosFeatureFlagsWebhookResponseDirectives) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosFeatureFlagsWebhookResponseDirectives gets a reference to the given bool and assigns it to the KratosFeatureFlagsWebhookResponseDirectives field.
+func (o *CreateProjectNormalizedPayload) SetKratosFeatureFlagsWebhookResponseDirectives(v bool) {
+	o.KratosFeatureFlagsWebhookResponseDirectives = &v
+}
+
 // GetKratosIdentitySchemas returns the KratosIdentitySchemas field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosIdentitySchemas() []NormalizedProjectRevisionIdentitySchema {
 	if o == nil || IsNil(o.KratosIdentitySchemas) {
@@ -4504,9 +5688,9 @@ func (o *CreateProjectNormalizedPayload) SetKratosIdentitySchemas(v []Normalized
 	o.KratosIdentitySchemas = v
 }
 
-// GetKratosOauth2ProviderHeaders returns the KratosOauth2ProviderHeaders field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetKratosOauth2ProviderHeaders returns the KratosOauth2ProviderHeaders field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosOauth2ProviderHeaders() map[string]interface{} {
-	if o == nil {
+	if o == nil || IsNil(o.KratosOauth2ProviderHeaders) {
 		var ret map[string]interface{}
 		return ret
 	}
@@ -4515,7 +5699,6 @@ func (o *CreateProjectNormalizedPayload) GetKratosOauth2ProviderHeaders() map[st
 
 // GetKratosOauth2ProviderHeadersOk returns a tuple with the KratosOauth2ProviderHeaders field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CreateProjectNormalizedPayload) GetKratosOauth2ProviderHeadersOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.KratosOauth2ProviderHeaders) {
 		return map[string]interface{}{}, false
@@ -4631,6 +5814,38 @@ func (o *CreateProjectNormalizedPayload) HasKratosPreviewDefaultReadConsistencyL
 // SetKratosPreviewDefaultReadConsistencyLevel gets a reference to the given string and assigns it to the KratosPreviewDefaultReadConsistencyLevel field.
 func (o *CreateProjectNormalizedPayload) SetKratosPreviewDefaultReadConsistencyLevel(v string) {
 	o.KratosPreviewDefaultReadConsistencyLevel = &v
+}
+
+// GetKratosPreviewEnableNativeSamlEngine returns the KratosPreviewEnableNativeSamlEngine field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosPreviewEnableNativeSamlEngine() bool {
+	if o == nil || IsNil(o.KratosPreviewEnableNativeSamlEngine) {
+		var ret bool
+		return ret
+	}
+	return *o.KratosPreviewEnableNativeSamlEngine
+}
+
+// GetKratosPreviewEnableNativeSamlEngineOk returns a tuple with the KratosPreviewEnableNativeSamlEngine field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosPreviewEnableNativeSamlEngineOk() (*bool, bool) {
+	if o == nil || IsNil(o.KratosPreviewEnableNativeSamlEngine) {
+		return nil, false
+	}
+	return o.KratosPreviewEnableNativeSamlEngine, true
+}
+
+// HasKratosPreviewEnableNativeSamlEngine returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosPreviewEnableNativeSamlEngine() bool {
+	if o != nil && !IsNil(o.KratosPreviewEnableNativeSamlEngine) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosPreviewEnableNativeSamlEngine gets a reference to the given bool and assigns it to the KratosPreviewEnableNativeSamlEngine field.
+func (o *CreateProjectNormalizedPayload) SetKratosPreviewEnableNativeSamlEngine(v bool) {
+	o.KratosPreviewEnableNativeSamlEngine = &v
 }
 
 // GetKratosSecretsCipher returns the KratosSecretsCipher field value if set, zero value otherwise.
@@ -4791,6 +6006,38 @@ func (o *CreateProjectNormalizedPayload) HasKratosSecurityAccountEnumerationMiti
 // SetKratosSecurityAccountEnumerationMitigate gets a reference to the given bool and assigns it to the KratosSecurityAccountEnumerationMitigate field.
 func (o *CreateProjectNormalizedPayload) SetKratosSecurityAccountEnumerationMitigate(v bool) {
 	o.KratosSecurityAccountEnumerationMitigate = &v
+}
+
+// GetKratosSecurityRestrictedOrigins returns the KratosSecurityRestrictedOrigins field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSecurityRestrictedOrigins() []string {
+	if o == nil || IsNil(o.KratosSecurityRestrictedOrigins) {
+		var ret []string
+		return ret
+	}
+	return o.KratosSecurityRestrictedOrigins
+}
+
+// GetKratosSecurityRestrictedOriginsOk returns a tuple with the KratosSecurityRestrictedOrigins field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSecurityRestrictedOriginsOk() ([]string, bool) {
+	if o == nil || IsNil(o.KratosSecurityRestrictedOrigins) {
+		return nil, false
+	}
+	return o.KratosSecurityRestrictedOrigins, true
+}
+
+// HasKratosSecurityRestrictedOrigins returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSecurityRestrictedOrigins() bool {
+	if o != nil && !IsNil(o.KratosSecurityRestrictedOrigins) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSecurityRestrictedOrigins gets a reference to the given []string and assigns it to the KratosSecurityRestrictedOrigins field.
+func (o *CreateProjectNormalizedPayload) SetKratosSecurityRestrictedOrigins(v []string) {
+	o.KratosSecurityRestrictedOrigins = v
 }
 
 // GetKratosSelfserviceAllowedReturnUrls returns the KratosSelfserviceAllowedReturnUrls field value if set, zero value otherwise.
@@ -5145,6 +6392,294 @@ func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginAfterWeba
 	o.KratosSelfserviceFlowsLoginAfterWebauthnDefaultBrowserReturnUrl = &v
 }
 
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionEnabled returns the KratosSelfserviceFlowsLoginBruteForceProtectionEnabled field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionEnabled() bool {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionEnabled
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionEnabledOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionEnabled) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionEnabled, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionEnabled returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionEnabled() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionEnabled gets a reference to the given bool and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionEnabled field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionEnabled(v bool) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionEnabled = &v
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial returns the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial() string {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitialOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitialOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial gets a reference to the given string and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial(v string) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial = &v
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax returns the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax() string {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMaxOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMaxOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax gets a reference to the given string and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax(v string) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax = &v
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures returns the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures() int64 {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures) {
+		var ret int64
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailuresOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailuresOk() (*int64, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures gets a reference to the given int64 and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures(v int64) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures = &v
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow returns the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow() string {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindowOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindowOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow gets a reference to the given string and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow(v string) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow = &v
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial returns the KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial() string {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitialOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitialOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial gets a reference to the given string and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial(v string) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial = &v
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax returns the KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax() string {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMaxOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMaxOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax gets a reference to the given string and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax(v string) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax = &v
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures returns the KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures() int64 {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures) {
+		var ret int64
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailuresOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailuresOk() (*int64, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures gets a reference to the given int64 and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures(v int64) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures = &v
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIpWindow returns the KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIpWindow() string {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionIpWindowOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionIpWindowOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionIpWindow returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionIpWindow() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionIpWindow gets a reference to the given string and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionIpWindow(v string) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow = &v
+}
+
 // GetKratosSelfserviceFlowsLoginLifespan returns the KratosSelfserviceFlowsLoginLifespan field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginLifespan() string {
 	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginLifespan) {
@@ -5175,6 +6710,38 @@ func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginLifespan(
 // SetKratosSelfserviceFlowsLoginLifespan gets a reference to the given string and assigns it to the KratosSelfserviceFlowsLoginLifespan field.
 func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginLifespan(v string) {
 	o.KratosSelfserviceFlowsLoginLifespan = &v
+}
+
+// GetKratosSelfserviceFlowsLoginStyle returns the KratosSelfserviceFlowsLoginStyle field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginStyle() string {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginStyle) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginStyle
+}
+
+// GetKratosSelfserviceFlowsLoginStyleOk returns a tuple with the KratosSelfserviceFlowsLoginStyle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginStyleOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginStyle) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginStyle, true
+}
+
+// HasKratosSelfserviceFlowsLoginStyle returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginStyle() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginStyle) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginStyle gets a reference to the given string and assigns it to the KratosSelfserviceFlowsLoginStyle field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginStyle(v string) {
+	o.KratosSelfserviceFlowsLoginStyle = &v
 }
 
 // GetKratosSelfserviceFlowsLoginUiUrl returns the KratosSelfserviceFlowsLoginUiUrl field value if set, zero value otherwise.
@@ -6393,6 +7960,102 @@ func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCaptchaConfi
 	o.KratosSelfserviceMethodsCaptchaConfigAllowedDomains = v
 }
 
+// GetKratosSelfserviceMethodsCaptchaConfigByo returns the KratosSelfserviceMethodsCaptchaConfigByo field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCaptchaConfigByo() bool {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCaptchaConfigByo) {
+		var ret bool
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsCaptchaConfigByo
+}
+
+// GetKratosSelfserviceMethodsCaptchaConfigByoOk returns a tuple with the KratosSelfserviceMethodsCaptchaConfigByo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCaptchaConfigByoOk() (*bool, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCaptchaConfigByo) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsCaptchaConfigByo, true
+}
+
+// HasKratosSelfserviceMethodsCaptchaConfigByo returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCaptchaConfigByo() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsCaptchaConfigByo) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsCaptchaConfigByo gets a reference to the given bool and assigns it to the KratosSelfserviceMethodsCaptchaConfigByo field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCaptchaConfigByo(v bool) {
+	o.KratosSelfserviceMethodsCaptchaConfigByo = &v
+}
+
+// GetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret returns the KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret
+}
+
+// GetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecretOk returns a tuple with the KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecretOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret, true
+}
+
+// HasKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret gets a reference to the given string and assigns it to the KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret(v string) {
+	o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret = &v
+}
+
+// GetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey returns the KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey
+}
+
+// GetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekeyOk returns a tuple with the KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekeyOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey, true
+}
+
+// HasKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey gets a reference to the given string and assigns it to the KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey(v string) {
+	o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey = &v
+}
+
 // GetKratosSelfserviceMethodsCaptchaConfigCfTurnstileSecret returns the KratosSelfserviceMethodsCaptchaConfigCfTurnstileSecret field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCaptchaConfigCfTurnstileSecret() string {
 	if o == nil || IsNil(o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileSecret) {
@@ -6521,6 +8184,70 @@ func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCaptchaEnabl
 	o.KratosSelfserviceMethodsCaptchaEnabled = &v
 }
 
+// GetKratosSelfserviceMethodsCodeConfigAlphabet returns the KratosSelfserviceMethodsCodeConfigAlphabet field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeConfigAlphabet() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeConfigAlphabet) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsCodeConfigAlphabet
+}
+
+// GetKratosSelfserviceMethodsCodeConfigAlphabetOk returns a tuple with the KratosSelfserviceMethodsCodeConfigAlphabet field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeConfigAlphabetOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeConfigAlphabet) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsCodeConfigAlphabet, true
+}
+
+// HasKratosSelfserviceMethodsCodeConfigAlphabet returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCodeConfigAlphabet() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsCodeConfigAlphabet) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsCodeConfigAlphabet gets a reference to the given string and assigns it to the KratosSelfserviceMethodsCodeConfigAlphabet field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodeConfigAlphabet(v string) {
+	o.KratosSelfserviceMethodsCodeConfigAlphabet = &v
+}
+
+// GetKratosSelfserviceMethodsCodeConfigLength returns the KratosSelfserviceMethodsCodeConfigLength field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeConfigLength() int64 {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeConfigLength) {
+		var ret int64
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsCodeConfigLength
+}
+
+// GetKratosSelfserviceMethodsCodeConfigLengthOk returns a tuple with the KratosSelfserviceMethodsCodeConfigLength field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeConfigLengthOk() (*int64, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeConfigLength) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsCodeConfigLength, true
+}
+
+// HasKratosSelfserviceMethodsCodeConfigLength returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCodeConfigLength() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsCodeConfigLength) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsCodeConfigLength gets a reference to the given int64 and assigns it to the KratosSelfserviceMethodsCodeConfigLength field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodeConfigLength(v int64) {
+	o.KratosSelfserviceMethodsCodeConfigLength = &v
+}
+
 // GetKratosSelfserviceMethodsCodeConfigLifespan returns the KratosSelfserviceMethodsCodeConfigLifespan field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeConfigLifespan() string {
 	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeConfigLifespan) {
@@ -6553,46 +8280,36 @@ func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodeConfigLi
 	o.KratosSelfserviceMethodsCodeConfigLifespan = &v
 }
 
-// GetKratosSelfserviceMethodsCodeConfigMaxSubmissions returns the KratosSelfserviceMethodsCodeConfigMaxSubmissions field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeConfigMaxSubmissions() int32 {
-	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeConfigMaxSubmissions.Get()) {
-		var ret int32
+// GetKratosSelfserviceMethodsCodeConfigMaxSubmissions returns the KratosSelfserviceMethodsCodeConfigMaxSubmissions field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeConfigMaxSubmissions() int64 {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeConfigMaxSubmissions) {
+		var ret int64
 		return ret
 	}
-	return *o.KratosSelfserviceMethodsCodeConfigMaxSubmissions.Get()
+	return *o.KratosSelfserviceMethodsCodeConfigMaxSubmissions
 }
 
 // GetKratosSelfserviceMethodsCodeConfigMaxSubmissionsOk returns a tuple with the KratosSelfserviceMethodsCodeConfigMaxSubmissions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeConfigMaxSubmissionsOk() (*int32, bool) {
-	if o == nil {
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeConfigMaxSubmissionsOk() (*int64, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeConfigMaxSubmissions) {
 		return nil, false
 	}
-	return o.KratosSelfserviceMethodsCodeConfigMaxSubmissions.Get(), o.KratosSelfserviceMethodsCodeConfigMaxSubmissions.IsSet()
+	return o.KratosSelfserviceMethodsCodeConfigMaxSubmissions, true
 }
 
 // HasKratosSelfserviceMethodsCodeConfigMaxSubmissions returns a boolean if a field has been set.
 func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCodeConfigMaxSubmissions() bool {
-	if o != nil && o.KratosSelfserviceMethodsCodeConfigMaxSubmissions.IsSet() {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsCodeConfigMaxSubmissions) {
 		return true
 	}
 
 	return false
 }
 
-// SetKratosSelfserviceMethodsCodeConfigMaxSubmissions gets a reference to the given NullableInt32 and assigns it to the KratosSelfserviceMethodsCodeConfigMaxSubmissions field.
-func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodeConfigMaxSubmissions(v int32) {
-	o.KratosSelfserviceMethodsCodeConfigMaxSubmissions.Set(&v)
-}
-// SetKratosSelfserviceMethodsCodeConfigMaxSubmissionsNil sets the value for KratosSelfserviceMethodsCodeConfigMaxSubmissions to be an explicit nil
-func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodeConfigMaxSubmissionsNil() {
-	o.KratosSelfserviceMethodsCodeConfigMaxSubmissions.Set(nil)
-}
-
-// UnsetKratosSelfserviceMethodsCodeConfigMaxSubmissions ensures that no value is present for KratosSelfserviceMethodsCodeConfigMaxSubmissions, not even an explicit nil
-func (o *CreateProjectNormalizedPayload) UnsetKratosSelfserviceMethodsCodeConfigMaxSubmissions() {
-	o.KratosSelfserviceMethodsCodeConfigMaxSubmissions.Unset()
+// SetKratosSelfserviceMethodsCodeConfigMaxSubmissions gets a reference to the given int64 and assigns it to the KratosSelfserviceMethodsCodeConfigMaxSubmissions field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodeConfigMaxSubmissions(v int64) {
+	o.KratosSelfserviceMethodsCodeConfigMaxSubmissions = &v
 }
 
 // GetKratosSelfserviceMethodsCodeConfigMissingCredentialFallbackEnabled returns the KratosSelfserviceMethodsCodeConfigMissingCredentialFallbackEnabled field value if set, zero value otherwise.
@@ -6691,6 +8408,38 @@ func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodeMfaEnabl
 	o.KratosSelfserviceMethodsCodeMfaEnabled = &v
 }
 
+// GetKratosSelfserviceMethodsCodeMfaVia returns the KratosSelfserviceMethodsCodeMfaVia field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeMfaVia() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeMfaVia) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsCodeMfaVia
+}
+
+// GetKratosSelfserviceMethodsCodeMfaViaOk returns a tuple with the KratosSelfserviceMethodsCodeMfaVia field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodeMfaViaOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodeMfaVia) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsCodeMfaVia, true
+}
+
+// HasKratosSelfserviceMethodsCodeMfaVia returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCodeMfaVia() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsCodeMfaVia) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsCodeMfaVia gets a reference to the given string and assigns it to the KratosSelfserviceMethodsCodeMfaVia field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodeMfaVia(v string) {
+	o.KratosSelfserviceMethodsCodeMfaVia = &v
+}
+
 // GetKratosSelfserviceMethodsCodePasswordlessEnabled returns the KratosSelfserviceMethodsCodePasswordlessEnabled field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodePasswordlessEnabled() bool {
 	if o == nil || IsNil(o.KratosSelfserviceMethodsCodePasswordlessEnabled) {
@@ -6753,6 +8502,294 @@ func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCodePassword
 // SetKratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled gets a reference to the given bool and assigns it to the KratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled field.
 func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled(v bool) {
 	o.KratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled = &v
+}
+
+// GetKratosSelfserviceMethodsCodePasswordlessVia returns the KratosSelfserviceMethodsCodePasswordlessVia field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodePasswordlessVia() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodePasswordlessVia) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsCodePasswordlessVia
+}
+
+// GetKratosSelfserviceMethodsCodePasswordlessViaOk returns a tuple with the KratosSelfserviceMethodsCodePasswordlessVia field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsCodePasswordlessViaOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsCodePasswordlessVia) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsCodePasswordlessVia, true
+}
+
+// HasKratosSelfserviceMethodsCodePasswordlessVia returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsCodePasswordlessVia() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsCodePasswordlessVia) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsCodePasswordlessVia gets a reference to the given string and assigns it to the KratosSelfserviceMethodsCodePasswordlessVia field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsCodePasswordlessVia(v string) {
+	o.KratosSelfserviceMethodsCodePasswordlessVia = &v
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates returns the KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates() bool {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates) {
+		var ret bool
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificatesOk returns a tuple with the KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificatesOk() (*bool, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates, true
+}
+
+// HasKratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates gets a reference to the given bool and assigns it to the KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates(v bool) {
+	o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates = &v
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds returns the KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds() []string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds) {
+		var ret []string
+		return ret
+	}
+	return o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigAndroidAppIdsOk returns a tuple with the KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigAndroidAppIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds, true
+}
+
+// HasKratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds gets a reference to the given []string and assigns it to the KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds(v []string) {
+	o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds = v
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigFirstFactor returns the KratosSelfserviceMethodsDeviceauthnConfigFirstFactor field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigFirstFactor() bool {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigFirstFactor) {
+		var ret bool
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsDeviceauthnConfigFirstFactor
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigFirstFactorOk returns a tuple with the KratosSelfserviceMethodsDeviceauthnConfigFirstFactor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigFirstFactorOk() (*bool, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigFirstFactor) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsDeviceauthnConfigFirstFactor, true
+}
+
+// HasKratosSelfserviceMethodsDeviceauthnConfigFirstFactor returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsDeviceauthnConfigFirstFactor() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigFirstFactor) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsDeviceauthnConfigFirstFactor gets a reference to the given bool and assigns it to the KratosSelfserviceMethodsDeviceauthnConfigFirstFactor field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsDeviceauthnConfigFirstFactor(v bool) {
+	o.KratosSelfserviceMethodsDeviceauthnConfigFirstFactor = &v
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation returns the KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation() bool {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation) {
+		var ret bool
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestationOk returns a tuple with the KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestationOk() (*bool, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation, true
+}
+
+// HasKratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation gets a reference to the given bool and assigns it to the KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation(v bool) {
+	o.KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation = &v
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigIosAppIds returns the KratosSelfserviceMethodsDeviceauthnConfigIosAppIds field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigIosAppIds() []string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigIosAppIds) {
+		var ret []string
+		return ret
+	}
+	return o.KratosSelfserviceMethodsDeviceauthnConfigIosAppIds
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigIosAppIdsOk returns a tuple with the KratosSelfserviceMethodsDeviceauthnConfigIosAppIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigIosAppIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigIosAppIds) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsDeviceauthnConfigIosAppIds, true
+}
+
+// HasKratosSelfserviceMethodsDeviceauthnConfigIosAppIds returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsDeviceauthnConfigIosAppIds() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigIosAppIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsDeviceauthnConfigIosAppIds gets a reference to the given []string and assigns it to the KratosSelfserviceMethodsDeviceauthnConfigIosAppIds field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsDeviceauthnConfigIosAppIds(v []string) {
+	o.KratosSelfserviceMethodsDeviceauthnConfigIosAppIds = v
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor returns the KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor() bool {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor) {
+		var ret bool
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactorOk returns a tuple with the KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactorOk() (*bool, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor, true
+}
+
+// HasKratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor gets a reference to the given bool and assigns it to the KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor(v bool) {
+	o.KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor = &v
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts returns the KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts() int64 {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts) {
+		var ret int64
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnConfigPinMaxAttemptsOk returns a tuple with the KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnConfigPinMaxAttemptsOk() (*int64, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts, true
+}
+
+// HasKratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts gets a reference to the given int64 and assigns it to the KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts(v int64) {
+	o.KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts = &v
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnEnabled returns the KratosSelfserviceMethodsDeviceauthnEnabled field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnEnabled() bool {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsDeviceauthnEnabled
+}
+
+// GetKratosSelfserviceMethodsDeviceauthnEnabledOk returns a tuple with the KratosSelfserviceMethodsDeviceauthnEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsDeviceauthnEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsDeviceauthnEnabled) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsDeviceauthnEnabled, true
+}
+
+// HasKratosSelfserviceMethodsDeviceauthnEnabled returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsDeviceauthnEnabled() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsDeviceauthnEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsDeviceauthnEnabled gets a reference to the given bool and assigns it to the KratosSelfserviceMethodsDeviceauthnEnabled field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsDeviceauthnEnabled(v bool) {
+	o.KratosSelfserviceMethodsDeviceauthnEnabled = &v
 }
 
 // GetKratosSelfserviceMethodsLinkConfigBaseUrl returns the KratosSelfserviceMethodsLinkConfigBaseUrl field value if set, zero value otherwise.
@@ -7011,6 +9048,134 @@ func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsOidcEnabled(
 	o.KratosSelfserviceMethodsOidcEnabled = &v
 }
 
+// GetKratosSelfserviceMethodsPasskeyConfigAttestationPreference returns the KratosSelfserviceMethodsPasskeyConfigAttestationPreference field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigAttestationPreference() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigAttestationPreference) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsPasskeyConfigAttestationPreference
+}
+
+// GetKratosSelfserviceMethodsPasskeyConfigAttestationPreferenceOk returns a tuple with the KratosSelfserviceMethodsPasskeyConfigAttestationPreference field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigAttestationPreferenceOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigAttestationPreference) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsPasskeyConfigAttestationPreference, true
+}
+
+// HasKratosSelfserviceMethodsPasskeyConfigAttestationPreference returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsPasskeyConfigAttestationPreference() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsPasskeyConfigAttestationPreference) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsPasskeyConfigAttestationPreference gets a reference to the given string and assigns it to the KratosSelfserviceMethodsPasskeyConfigAttestationPreference field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsPasskeyConfigAttestationPreference(v string) {
+	o.KratosSelfserviceMethodsPasskeyConfigAttestationPreference = &v
+}
+
+// GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment returns the KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment
+}
+
+// GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachmentOk returns a tuple with the KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachmentOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment, true
+}
+
+// HasKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment gets a reference to the given string and assigns it to the KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment(v string) {
+	o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment = &v
+}
+
+// GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey returns the KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey
+}
+
+// GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKeyOk returns a tuple with the KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKeyOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey, true
+}
+
+// HasKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey gets a reference to the given string and assigns it to the KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey(v string) {
+	o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey = &v
+}
+
+// GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification returns the KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification
+}
+
+// GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerificationOk returns a tuple with the KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerificationOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification, true
+}
+
+// HasKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification gets a reference to the given string and assigns it to the KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification(v string) {
+	o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification = &v
+}
+
 // GetKratosSelfserviceMethodsPasskeyConfigRpDisplayName returns the KratosSelfserviceMethodsPasskeyConfigRpDisplayName field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigRpDisplayName() string {
 	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigRpDisplayName) {
@@ -7107,6 +9272,70 @@ func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsPasskeyConfi
 	o.KratosSelfserviceMethodsPasskeyConfigRpOrigins = v
 }
 
+// GetKratosSelfserviceMethodsPasskeyConfigTimeoutsLogin returns the KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigTimeoutsLogin() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin
+}
+
+// GetKratosSelfserviceMethodsPasskeyConfigTimeoutsLoginOk returns a tuple with the KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigTimeoutsLoginOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin, true
+}
+
+// HasKratosSelfserviceMethodsPasskeyConfigTimeoutsLogin returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsPasskeyConfigTimeoutsLogin() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsPasskeyConfigTimeoutsLogin gets a reference to the given string and assigns it to the KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsPasskeyConfigTimeoutsLogin(v string) {
+	o.KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin = &v
+}
+
+// GetKratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration returns the KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration
+}
+
+// GetKratosSelfserviceMethodsPasskeyConfigTimeoutsRegistrationOk returns a tuple with the KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyConfigTimeoutsRegistrationOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration, true
+}
+
+// HasKratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration gets a reference to the given string and assigns it to the KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration(v string) {
+	o.KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration = &v
+}
+
 // GetKratosSelfserviceMethodsPasskeyEnabled returns the KratosSelfserviceMethodsPasskeyEnabled field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasskeyEnabled() bool {
 	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyEnabled) {
@@ -7169,6 +9398,38 @@ func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsPasswordConf
 // SetKratosSelfserviceMethodsPasswordConfigHaveibeenpwnedEnabled gets a reference to the given bool and assigns it to the KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedEnabled field.
 func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsPasswordConfigHaveibeenpwnedEnabled(v bool) {
 	o.KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedEnabled = &v
+}
+
+// GetKratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin returns the KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin() bool {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin) {
+		var ret bool
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin
+}
+
+// GetKratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLoginOk returns a tuple with the KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLoginOk() (*bool, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin, true
+}
+
+// HasKratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin gets a reference to the given bool and assigns it to the KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin(v bool) {
+	o.KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin = &v
 }
 
 // GetKratosSelfserviceMethodsPasswordConfigIdentifierSimilarityCheckEnabled returns the KratosSelfserviceMethodsPasswordConfigIdentifierSimilarityCheckEnabled field value if set, zero value otherwise.
@@ -7811,6 +10072,38 @@ func (o *CreateProjectNormalizedPayload) SetKratosSessionWhoamiRequiredAal(v str
 	o.KratosSessionWhoamiRequiredAal = &v
 }
 
+// GetKratosSessionWhoamiRules returns the KratosSessionWhoamiRules field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSessionWhoamiRules() []NormalizedProjectRevisionSessionRiskRule {
+	if o == nil || IsNil(o.KratosSessionWhoamiRules) {
+		var ret []NormalizedProjectRevisionSessionRiskRule
+		return ret
+	}
+	return o.KratosSessionWhoamiRules
+}
+
+// GetKratosSessionWhoamiRulesOk returns a tuple with the KratosSessionWhoamiRules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSessionWhoamiRulesOk() ([]NormalizedProjectRevisionSessionRiskRule, bool) {
+	if o == nil || IsNil(o.KratosSessionWhoamiRules) {
+		return nil, false
+	}
+	return o.KratosSessionWhoamiRules, true
+}
+
+// HasKratosSessionWhoamiRules returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSessionWhoamiRules() bool {
+	if o != nil && !IsNil(o.KratosSessionWhoamiRules) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSessionWhoamiRules gets a reference to the given []NormalizedProjectRevisionSessionRiskRule and assigns it to the KratosSessionWhoamiRules field.
+func (o *CreateProjectNormalizedPayload) SetKratosSessionWhoamiRules(v []NormalizedProjectRevisionSessionRiskRule) {
+	o.KratosSessionWhoamiRules = v
+}
+
 // GetKratosSessionWhoamiTokenizerTemplates returns the KratosSessionWhoamiTokenizerTemplates field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosSessionWhoamiTokenizerTemplates() []NormalizedProjectRevisionTokenizerTemplate {
 	if o == nil || IsNil(o.KratosSessionWhoamiTokenizerTemplates) {
@@ -8155,6 +10448,646 @@ func (o *CreateProjectNormalizedPayload) SetStrictSecurity(v bool) {
 	o.StrictSecurity = &v
 }
 
+// GetTalosCacheEnabled returns the TalosCacheEnabled field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCacheEnabled() bool {
+	if o == nil || IsNil(o.TalosCacheEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.TalosCacheEnabled
+}
+
+// GetTalosCacheEnabledOk returns a tuple with the TalosCacheEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCacheEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.TalosCacheEnabled) {
+		return nil, false
+	}
+	return o.TalosCacheEnabled, true
+}
+
+// HasTalosCacheEnabled returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCacheEnabled() bool {
+	if o != nil && !IsNil(o.TalosCacheEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCacheEnabled gets a reference to the given bool and assigns it to the TalosCacheEnabled field.
+func (o *CreateProjectNormalizedPayload) SetTalosCacheEnabled(v bool) {
+	o.TalosCacheEnabled = &v
+}
+
+// GetTalosCacheTtl returns the TalosCacheTtl field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCacheTtl() string {
+	if o == nil || IsNil(o.TalosCacheTtl) {
+		var ret string
+		return ret
+	}
+	return *o.TalosCacheTtl
+}
+
+// GetTalosCacheTtlOk returns a tuple with the TalosCacheTtl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCacheTtlOk() (*string, bool) {
+	if o == nil || IsNil(o.TalosCacheTtl) {
+		return nil, false
+	}
+	return o.TalosCacheTtl, true
+}
+
+// HasTalosCacheTtl returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCacheTtl() bool {
+	if o != nil && !IsNil(o.TalosCacheTtl) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCacheTtl gets a reference to the given string and assigns it to the TalosCacheTtl field.
+func (o *CreateProjectNormalizedPayload) SetTalosCacheTtl(v string) {
+	o.TalosCacheTtl = &v
+}
+
+// GetTalosCredentialsApiKeysDefaultTtl returns the TalosCredentialsApiKeysDefaultTtl field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysDefaultTtl() string {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysDefaultTtl) {
+		var ret string
+		return ret
+	}
+	return *o.TalosCredentialsApiKeysDefaultTtl
+}
+
+// GetTalosCredentialsApiKeysDefaultTtlOk returns a tuple with the TalosCredentialsApiKeysDefaultTtl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysDefaultTtlOk() (*string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysDefaultTtl) {
+		return nil, false
+	}
+	return o.TalosCredentialsApiKeysDefaultTtl, true
+}
+
+// HasTalosCredentialsApiKeysDefaultTtl returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsApiKeysDefaultTtl() bool {
+	if o != nil && !IsNil(o.TalosCredentialsApiKeysDefaultTtl) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsApiKeysDefaultTtl gets a reference to the given string and assigns it to the TalosCredentialsApiKeysDefaultTtl field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsApiKeysDefaultTtl(v string) {
+	o.TalosCredentialsApiKeysDefaultTtl = &v
+}
+
+// GetTalosCredentialsApiKeysMaxTtl returns the TalosCredentialsApiKeysMaxTtl field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysMaxTtl() string {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysMaxTtl) {
+		var ret string
+		return ret
+	}
+	return *o.TalosCredentialsApiKeysMaxTtl
+}
+
+// GetTalosCredentialsApiKeysMaxTtlOk returns a tuple with the TalosCredentialsApiKeysMaxTtl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysMaxTtlOk() (*string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysMaxTtl) {
+		return nil, false
+	}
+	return o.TalosCredentialsApiKeysMaxTtl, true
+}
+
+// HasTalosCredentialsApiKeysMaxTtl returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsApiKeysMaxTtl() bool {
+	if o != nil && !IsNil(o.TalosCredentialsApiKeysMaxTtl) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsApiKeysMaxTtl gets a reference to the given string and assigns it to the TalosCredentialsApiKeysMaxTtl field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsApiKeysMaxTtl(v string) {
+	o.TalosCredentialsApiKeysMaxTtl = &v
+}
+
+// GetTalosCredentialsApiKeysPrefixCurrent returns the TalosCredentialsApiKeysPrefixCurrent field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysPrefixCurrent() string {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysPrefixCurrent) {
+		var ret string
+		return ret
+	}
+	return *o.TalosCredentialsApiKeysPrefixCurrent
+}
+
+// GetTalosCredentialsApiKeysPrefixCurrentOk returns a tuple with the TalosCredentialsApiKeysPrefixCurrent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysPrefixCurrentOk() (*string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysPrefixCurrent) {
+		return nil, false
+	}
+	return o.TalosCredentialsApiKeysPrefixCurrent, true
+}
+
+// HasTalosCredentialsApiKeysPrefixCurrent returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsApiKeysPrefixCurrent() bool {
+	if o != nil && !IsNil(o.TalosCredentialsApiKeysPrefixCurrent) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsApiKeysPrefixCurrent gets a reference to the given string and assigns it to the TalosCredentialsApiKeysPrefixCurrent field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsApiKeysPrefixCurrent(v string) {
+	o.TalosCredentialsApiKeysPrefixCurrent = &v
+}
+
+// GetTalosCredentialsApiKeysPrefixPublicCurrent returns the TalosCredentialsApiKeysPrefixPublicCurrent field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysPrefixPublicCurrent() string {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysPrefixPublicCurrent) {
+		var ret string
+		return ret
+	}
+	return *o.TalosCredentialsApiKeysPrefixPublicCurrent
+}
+
+// GetTalosCredentialsApiKeysPrefixPublicCurrentOk returns a tuple with the TalosCredentialsApiKeysPrefixPublicCurrent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysPrefixPublicCurrentOk() (*string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysPrefixPublicCurrent) {
+		return nil, false
+	}
+	return o.TalosCredentialsApiKeysPrefixPublicCurrent, true
+}
+
+// HasTalosCredentialsApiKeysPrefixPublicCurrent returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsApiKeysPrefixPublicCurrent() bool {
+	if o != nil && !IsNil(o.TalosCredentialsApiKeysPrefixPublicCurrent) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsApiKeysPrefixPublicCurrent gets a reference to the given string and assigns it to the TalosCredentialsApiKeysPrefixPublicCurrent field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsApiKeysPrefixPublicCurrent(v string) {
+	o.TalosCredentialsApiKeysPrefixPublicCurrent = &v
+}
+
+// GetTalosCredentialsApiKeysPrefixPublicRetired returns the TalosCredentialsApiKeysPrefixPublicRetired field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysPrefixPublicRetired() []string {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysPrefixPublicRetired) {
+		var ret []string
+		return ret
+	}
+	return o.TalosCredentialsApiKeysPrefixPublicRetired
+}
+
+// GetTalosCredentialsApiKeysPrefixPublicRetiredOk returns a tuple with the TalosCredentialsApiKeysPrefixPublicRetired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysPrefixPublicRetiredOk() ([]string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysPrefixPublicRetired) {
+		return nil, false
+	}
+	return o.TalosCredentialsApiKeysPrefixPublicRetired, true
+}
+
+// HasTalosCredentialsApiKeysPrefixPublicRetired returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsApiKeysPrefixPublicRetired() bool {
+	if o != nil && !IsNil(o.TalosCredentialsApiKeysPrefixPublicRetired) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsApiKeysPrefixPublicRetired gets a reference to the given []string and assigns it to the TalosCredentialsApiKeysPrefixPublicRetired field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsApiKeysPrefixPublicRetired(v []string) {
+	o.TalosCredentialsApiKeysPrefixPublicRetired = v
+}
+
+// GetTalosCredentialsApiKeysPrefixRetired returns the TalosCredentialsApiKeysPrefixRetired field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysPrefixRetired() []string {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysPrefixRetired) {
+		var ret []string
+		return ret
+	}
+	return o.TalosCredentialsApiKeysPrefixRetired
+}
+
+// GetTalosCredentialsApiKeysPrefixRetiredOk returns a tuple with the TalosCredentialsApiKeysPrefixRetired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsApiKeysPrefixRetiredOk() ([]string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsApiKeysPrefixRetired) {
+		return nil, false
+	}
+	return o.TalosCredentialsApiKeysPrefixRetired, true
+}
+
+// HasTalosCredentialsApiKeysPrefixRetired returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsApiKeysPrefixRetired() bool {
+	if o != nil && !IsNil(o.TalosCredentialsApiKeysPrefixRetired) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsApiKeysPrefixRetired gets a reference to the given []string and assigns it to the TalosCredentialsApiKeysPrefixRetired field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsApiKeysPrefixRetired(v []string) {
+	o.TalosCredentialsApiKeysPrefixRetired = v
+}
+
+// GetTalosCredentialsDerivedTokensDefaultTtl returns the TalosCredentialsDerivedTokensDefaultTtl field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsDerivedTokensDefaultTtl() string {
+	if o == nil || IsNil(o.TalosCredentialsDerivedTokensDefaultTtl) {
+		var ret string
+		return ret
+	}
+	return *o.TalosCredentialsDerivedTokensDefaultTtl
+}
+
+// GetTalosCredentialsDerivedTokensDefaultTtlOk returns a tuple with the TalosCredentialsDerivedTokensDefaultTtl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsDerivedTokensDefaultTtlOk() (*string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsDerivedTokensDefaultTtl) {
+		return nil, false
+	}
+	return o.TalosCredentialsDerivedTokensDefaultTtl, true
+}
+
+// HasTalosCredentialsDerivedTokensDefaultTtl returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsDerivedTokensDefaultTtl() bool {
+	if o != nil && !IsNil(o.TalosCredentialsDerivedTokensDefaultTtl) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsDerivedTokensDefaultTtl gets a reference to the given string and assigns it to the TalosCredentialsDerivedTokensDefaultTtl field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsDerivedTokensDefaultTtl(v string) {
+	o.TalosCredentialsDerivedTokensDefaultTtl = &v
+}
+
+// GetTalosCredentialsDerivedTokensJwtSigningKeyId returns the TalosCredentialsDerivedTokensJwtSigningKeyId field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsDerivedTokensJwtSigningKeyId() string {
+	if o == nil || IsNil(o.TalosCredentialsDerivedTokensJwtSigningKeyId) {
+		var ret string
+		return ret
+	}
+	return *o.TalosCredentialsDerivedTokensJwtSigningKeyId
+}
+
+// GetTalosCredentialsDerivedTokensJwtSigningKeyIdOk returns a tuple with the TalosCredentialsDerivedTokensJwtSigningKeyId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsDerivedTokensJwtSigningKeyIdOk() (*string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsDerivedTokensJwtSigningKeyId) {
+		return nil, false
+	}
+	return o.TalosCredentialsDerivedTokensJwtSigningKeyId, true
+}
+
+// HasTalosCredentialsDerivedTokensJwtSigningKeyId returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsDerivedTokensJwtSigningKeyId() bool {
+	if o != nil && !IsNil(o.TalosCredentialsDerivedTokensJwtSigningKeyId) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsDerivedTokensJwtSigningKeyId gets a reference to the given string and assigns it to the TalosCredentialsDerivedTokensJwtSigningKeyId field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsDerivedTokensJwtSigningKeyId(v string) {
+	o.TalosCredentialsDerivedTokensJwtSigningKeyId = &v
+}
+
+// GetTalosCredentialsDerivedTokensJwtSigningKeysUrls returns the TalosCredentialsDerivedTokensJwtSigningKeysUrls field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsDerivedTokensJwtSigningKeysUrls() []string {
+	if o == nil || IsNil(o.TalosCredentialsDerivedTokensJwtSigningKeysUrls) {
+		var ret []string
+		return ret
+	}
+	return o.TalosCredentialsDerivedTokensJwtSigningKeysUrls
+}
+
+// GetTalosCredentialsDerivedTokensJwtSigningKeysUrlsOk returns a tuple with the TalosCredentialsDerivedTokensJwtSigningKeysUrls field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsDerivedTokensJwtSigningKeysUrlsOk() ([]string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsDerivedTokensJwtSigningKeysUrls) {
+		return nil, false
+	}
+	return o.TalosCredentialsDerivedTokensJwtSigningKeysUrls, true
+}
+
+// HasTalosCredentialsDerivedTokensJwtSigningKeysUrls returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsDerivedTokensJwtSigningKeysUrls() bool {
+	if o != nil && !IsNil(o.TalosCredentialsDerivedTokensJwtSigningKeysUrls) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsDerivedTokensJwtSigningKeysUrls gets a reference to the given []string and assigns it to the TalosCredentialsDerivedTokensJwtSigningKeysUrls field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsDerivedTokensJwtSigningKeysUrls(v []string) {
+	o.TalosCredentialsDerivedTokensJwtSigningKeysUrls = v
+}
+
+// GetTalosCredentialsDerivedTokensMacaroonPrefixCurrent returns the TalosCredentialsDerivedTokensMacaroonPrefixCurrent field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsDerivedTokensMacaroonPrefixCurrent() string {
+	if o == nil || IsNil(o.TalosCredentialsDerivedTokensMacaroonPrefixCurrent) {
+		var ret string
+		return ret
+	}
+	return *o.TalosCredentialsDerivedTokensMacaroonPrefixCurrent
+}
+
+// GetTalosCredentialsDerivedTokensMacaroonPrefixCurrentOk returns a tuple with the TalosCredentialsDerivedTokensMacaroonPrefixCurrent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsDerivedTokensMacaroonPrefixCurrentOk() (*string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsDerivedTokensMacaroonPrefixCurrent) {
+		return nil, false
+	}
+	return o.TalosCredentialsDerivedTokensMacaroonPrefixCurrent, true
+}
+
+// HasTalosCredentialsDerivedTokensMacaroonPrefixCurrent returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsDerivedTokensMacaroonPrefixCurrent() bool {
+	if o != nil && !IsNil(o.TalosCredentialsDerivedTokensMacaroonPrefixCurrent) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsDerivedTokensMacaroonPrefixCurrent gets a reference to the given string and assigns it to the TalosCredentialsDerivedTokensMacaroonPrefixCurrent field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsDerivedTokensMacaroonPrefixCurrent(v string) {
+	o.TalosCredentialsDerivedTokensMacaroonPrefixCurrent = &v
+}
+
+// GetTalosCredentialsDerivedTokensMacaroonPrefixRetired returns the TalosCredentialsDerivedTokensMacaroonPrefixRetired field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsDerivedTokensMacaroonPrefixRetired() []string {
+	if o == nil || IsNil(o.TalosCredentialsDerivedTokensMacaroonPrefixRetired) {
+		var ret []string
+		return ret
+	}
+	return o.TalosCredentialsDerivedTokensMacaroonPrefixRetired
+}
+
+// GetTalosCredentialsDerivedTokensMacaroonPrefixRetiredOk returns a tuple with the TalosCredentialsDerivedTokensMacaroonPrefixRetired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsDerivedTokensMacaroonPrefixRetiredOk() ([]string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsDerivedTokensMacaroonPrefixRetired) {
+		return nil, false
+	}
+	return o.TalosCredentialsDerivedTokensMacaroonPrefixRetired, true
+}
+
+// HasTalosCredentialsDerivedTokensMacaroonPrefixRetired returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsDerivedTokensMacaroonPrefixRetired() bool {
+	if o != nil && !IsNil(o.TalosCredentialsDerivedTokensMacaroonPrefixRetired) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsDerivedTokensMacaroonPrefixRetired gets a reference to the given []string and assigns it to the TalosCredentialsDerivedTokensMacaroonPrefixRetired field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsDerivedTokensMacaroonPrefixRetired(v []string) {
+	o.TalosCredentialsDerivedTokensMacaroonPrefixRetired = v
+}
+
+// GetTalosCredentialsIssuer returns the TalosCredentialsIssuer field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsIssuer() string {
+	if o == nil || IsNil(o.TalosCredentialsIssuer) {
+		var ret string
+		return ret
+	}
+	return *o.TalosCredentialsIssuer
+}
+
+// GetTalosCredentialsIssuerOk returns a tuple with the TalosCredentialsIssuer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsIssuerOk() (*string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsIssuer) {
+		return nil, false
+	}
+	return o.TalosCredentialsIssuer, true
+}
+
+// HasTalosCredentialsIssuer returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsIssuer() bool {
+	if o != nil && !IsNil(o.TalosCredentialsIssuer) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsIssuer gets a reference to the given string and assigns it to the TalosCredentialsIssuer field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsIssuer(v string) {
+	o.TalosCredentialsIssuer = &v
+}
+
+// GetTalosCredentialsIssuerRetired returns the TalosCredentialsIssuerRetired field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsIssuerRetired() []string {
+	if o == nil || IsNil(o.TalosCredentialsIssuerRetired) {
+		var ret []string
+		return ret
+	}
+	return o.TalosCredentialsIssuerRetired
+}
+
+// GetTalosCredentialsIssuerRetiredOk returns a tuple with the TalosCredentialsIssuerRetired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsIssuerRetiredOk() ([]string, bool) {
+	if o == nil || IsNil(o.TalosCredentialsIssuerRetired) {
+		return nil, false
+	}
+	return o.TalosCredentialsIssuerRetired, true
+}
+
+// HasTalosCredentialsIssuerRetired returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsIssuerRetired() bool {
+	if o != nil && !IsNil(o.TalosCredentialsIssuerRetired) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsIssuerRetired gets a reference to the given []string and assigns it to the TalosCredentialsIssuerRetired field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsIssuerRetired(v []string) {
+	o.TalosCredentialsIssuerRetired = v
+}
+
+// GetTalosCredentialsIssuerRetiredEntries returns the TalosCredentialsIssuerRetiredEntries field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsIssuerRetiredEntries() []TalosRetiredValue {
+	if o == nil || IsNil(o.TalosCredentialsIssuerRetiredEntries) {
+		var ret []TalosRetiredValue
+		return ret
+	}
+	return o.TalosCredentialsIssuerRetiredEntries
+}
+
+// GetTalosCredentialsIssuerRetiredEntriesOk returns a tuple with the TalosCredentialsIssuerRetiredEntries field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosCredentialsIssuerRetiredEntriesOk() ([]TalosRetiredValue, bool) {
+	if o == nil || IsNil(o.TalosCredentialsIssuerRetiredEntries) {
+		return nil, false
+	}
+	return o.TalosCredentialsIssuerRetiredEntries, true
+}
+
+// HasTalosCredentialsIssuerRetiredEntries returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosCredentialsIssuerRetiredEntries() bool {
+	if o != nil && !IsNil(o.TalosCredentialsIssuerRetiredEntries) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosCredentialsIssuerRetiredEntries gets a reference to the given []TalosRetiredValue and assigns it to the TalosCredentialsIssuerRetiredEntries field.
+func (o *CreateProjectNormalizedPayload) SetTalosCredentialsIssuerRetiredEntries(v []TalosRetiredValue) {
+	o.TalosCredentialsIssuerRetiredEntries = v
+}
+
+// GetTalosRateLimitEnabled returns the TalosRateLimitEnabled field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosRateLimitEnabled() bool {
+	if o == nil || IsNil(o.TalosRateLimitEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.TalosRateLimitEnabled
+}
+
+// GetTalosRateLimitEnabledOk returns a tuple with the TalosRateLimitEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosRateLimitEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.TalosRateLimitEnabled) {
+		return nil, false
+	}
+	return o.TalosRateLimitEnabled, true
+}
+
+// HasTalosRateLimitEnabled returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosRateLimitEnabled() bool {
+	if o != nil && !IsNil(o.TalosRateLimitEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosRateLimitEnabled gets a reference to the given bool and assigns it to the TalosRateLimitEnabled field.
+func (o *CreateProjectNormalizedPayload) SetTalosRateLimitEnabled(v bool) {
+	o.TalosRateLimitEnabled = &v
+}
+
+// GetTalosSecretsHmacCurrent returns the TalosSecretsHmacCurrent field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosSecretsHmacCurrent() string {
+	if o == nil || IsNil(o.TalosSecretsHmacCurrent) {
+		var ret string
+		return ret
+	}
+	return *o.TalosSecretsHmacCurrent
+}
+
+// GetTalosSecretsHmacCurrentOk returns a tuple with the TalosSecretsHmacCurrent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosSecretsHmacCurrentOk() (*string, bool) {
+	if o == nil || IsNil(o.TalosSecretsHmacCurrent) {
+		return nil, false
+	}
+	return o.TalosSecretsHmacCurrent, true
+}
+
+// HasTalosSecretsHmacCurrent returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosSecretsHmacCurrent() bool {
+	if o != nil && !IsNil(o.TalosSecretsHmacCurrent) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosSecretsHmacCurrent gets a reference to the given string and assigns it to the TalosSecretsHmacCurrent field.
+func (o *CreateProjectNormalizedPayload) SetTalosSecretsHmacCurrent(v string) {
+	o.TalosSecretsHmacCurrent = &v
+}
+
+// GetTalosSecretsHmacRetired returns the TalosSecretsHmacRetired field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosSecretsHmacRetired() []string {
+	if o == nil || IsNil(o.TalosSecretsHmacRetired) {
+		var ret []string
+		return ret
+	}
+	return o.TalosSecretsHmacRetired
+}
+
+// GetTalosSecretsHmacRetiredOk returns a tuple with the TalosSecretsHmacRetired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosSecretsHmacRetiredOk() ([]string, bool) {
+	if o == nil || IsNil(o.TalosSecretsHmacRetired) {
+		return nil, false
+	}
+	return o.TalosSecretsHmacRetired, true
+}
+
+// HasTalosSecretsHmacRetired returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosSecretsHmacRetired() bool {
+	if o != nil && !IsNil(o.TalosSecretsHmacRetired) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosSecretsHmacRetired gets a reference to the given []string and assigns it to the TalosSecretsHmacRetired field.
+func (o *CreateProjectNormalizedPayload) SetTalosSecretsHmacRetired(v []string) {
+	o.TalosSecretsHmacRetired = v
+}
+
+// GetTalosSecretsHmacRetiredEntries returns the TalosSecretsHmacRetiredEntries field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetTalosSecretsHmacRetiredEntries() []TalosRetiredValue {
+	if o == nil || IsNil(o.TalosSecretsHmacRetiredEntries) {
+		var ret []TalosRetiredValue
+		return ret
+	}
+	return o.TalosSecretsHmacRetiredEntries
+}
+
+// GetTalosSecretsHmacRetiredEntriesOk returns a tuple with the TalosSecretsHmacRetiredEntries field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetTalosSecretsHmacRetiredEntriesOk() ([]TalosRetiredValue, bool) {
+	if o == nil || IsNil(o.TalosSecretsHmacRetiredEntries) {
+		return nil, false
+	}
+	return o.TalosSecretsHmacRetiredEntries, true
+}
+
+// HasTalosSecretsHmacRetiredEntries returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasTalosSecretsHmacRetiredEntries() bool {
+	if o != nil && !IsNil(o.TalosSecretsHmacRetiredEntries) {
+		return true
+	}
+
+	return false
+}
+
+// SetTalosSecretsHmacRetiredEntries gets a reference to the given []TalosRetiredValue and assigns it to the TalosSecretsHmacRetiredEntries field.
+func (o *CreateProjectNormalizedPayload) SetTalosSecretsHmacRetiredEntries(v []TalosRetiredValue) {
+	o.TalosSecretsHmacRetiredEntries = v
+}
+
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetUpdatedAt() time.Time {
 	if o == nil || IsNil(o.UpdatedAt) {
@@ -8229,6 +11162,9 @@ func (o CreateProjectNormalizedPayload) MarshalJSON() ([]byte, error) {
 
 func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AccountExperienceContactUrl) {
+		toSerialize["account_experience_contact_url"] = o.AccountExperienceContactUrl
+	}
 	if !IsNil(o.AccountExperienceCustomTranslations) {
 		toSerialize["account_experience_custom_translations"] = o.AccountExperienceCustomTranslations
 	}
@@ -8244,6 +11180,18 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.AccountExperienceFaviconLight) {
 		toSerialize["account_experience_favicon_light"] = o.AccountExperienceFaviconLight
 	}
+	if !IsNil(o.AccountExperienceHideOryBranding) {
+		toSerialize["account_experience_hide_ory_branding"] = o.AccountExperienceHideOryBranding
+	}
+	if !IsNil(o.AccountExperienceHideRegistrationLink) {
+		toSerialize["account_experience_hide_registration_link"] = o.AccountExperienceHideRegistrationLink
+	}
+	if !IsNil(o.AccountExperienceIndexRouteMode) {
+		toSerialize["account_experience_index_route_mode"] = o.AccountExperienceIndexRouteMode
+	}
+	if !IsNil(o.AccountExperienceIndexRouteRedirectUrl) {
+		toSerialize["account_experience_index_route_redirect_url"] = o.AccountExperienceIndexRouteRedirectUrl
+	}
 	if !IsNil(o.AccountExperienceLocaleBehavior) {
 		toSerialize["account_experience_locale_behavior"] = o.AccountExperienceLocaleBehavior
 	}
@@ -8252,6 +11200,15 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.AccountExperienceLogoLight) {
 		toSerialize["account_experience_logo_light"] = o.AccountExperienceLogoLight
+	}
+	if !IsNil(o.AccountExperiencePrivacyPolicyUrl) {
+		toSerialize["account_experience_privacy_policy_url"] = o.AccountExperiencePrivacyPolicyUrl
+	}
+	if !IsNil(o.AccountExperienceShowLastUsedMethod) {
+		toSerialize["account_experience_show_last_used_method"] = o.AccountExperienceShowLastUsedMethod
+	}
+	if !IsNil(o.AccountExperienceTermsOfServiceUrl) {
+		toSerialize["account_experience_terms_of_service_url"] = o.AccountExperienceTermsOfServiceUrl
 	}
 	if !IsNil(o.AccountExperienceThemeVariablesDark) {
 		toSerialize["account_experience_theme_variables_dark"] = o.AccountExperienceThemeVariablesDark
@@ -8269,6 +11226,9 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 		toSerialize["enable_ax_v2"] = o.EnableAxV2
 	}
 	toSerialize["environment"] = o.Environment
+	if !IsNil(o.FeatureFlags) {
+		toSerialize["feature_flags"] = o.FeatureFlags
+	}
 	if !IsNil(o.HomeRegion) {
 		toSerialize["home_region"] = o.HomeRegion
 	}
@@ -8277,6 +11237,24 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.HydraOauth2ClientCredentialsDefaultGrantAllowedScope) {
 		toSerialize["hydra_oauth2_client_credentials_default_grant_allowed_scope"] = o.HydraOauth2ClientCredentialsDefaultGrantAllowedScope
+	}
+	if !IsNil(o.HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns) {
+		toSerialize["hydra_oauth2_client_id_metadata_document_allowed_url_patterns"] = o.HydraOauth2ClientIdMetadataDocumentAllowedUrlPatterns
+	}
+	if !IsNil(o.HydraOauth2ClientIdMetadataDocumentAudience) {
+		toSerialize["hydra_oauth2_client_id_metadata_document_audience"] = o.HydraOauth2ClientIdMetadataDocumentAudience
+	}
+	if !IsNil(o.HydraOauth2ClientIdMetadataDocumentMode) {
+		toSerialize["hydra_oauth2_client_id_metadata_document_mode"] = o.HydraOauth2ClientIdMetadataDocumentMode
+	}
+	if !IsNil(o.HydraOauth2ClientIdMetadataDocumentScope) {
+		toSerialize["hydra_oauth2_client_id_metadata_document_scope"] = o.HydraOauth2ClientIdMetadataDocumentScope
+	}
+	if !IsNil(o.HydraOauth2DeviceAuthorizationTokenPollingInterval) {
+		toSerialize["hydra_oauth2_device_authorization_token_polling_interval"] = o.HydraOauth2DeviceAuthorizationTokenPollingInterval
+	}
+	if !IsNil(o.HydraOauth2DeviceAuthorizationUserCodeEntropyPreset) {
+		toSerialize["hydra_oauth2_device_authorization_user_code_entropy_preset"] = o.HydraOauth2DeviceAuthorizationUserCodeEntropyPreset
 	}
 	if !IsNil(o.HydraOauth2ExcludeNotBeforeClaim) {
 		toSerialize["hydra_oauth2_exclude_not_before_claim"] = o.HydraOauth2ExcludeNotBeforeClaim
@@ -8290,8 +11268,14 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.HydraOauth2GrantJwtMaxTtl) {
 		toSerialize["hydra_oauth2_grant_jwt_max_ttl"] = o.HydraOauth2GrantJwtMaxTtl
 	}
+	if !IsNil(o.HydraOauth2GrantJwtOmitAssertionAudience) {
+		toSerialize["hydra_oauth2_grant_jwt_omit_assertion_audience"] = o.HydraOauth2GrantJwtOmitAssertionAudience
+	}
 	if !IsNil(o.HydraOauth2GrantRefreshTokenRotationGracePeriod) {
 		toSerialize["hydra_oauth2_grant_refresh_token_rotation_grace_period"] = o.HydraOauth2GrantRefreshTokenRotationGracePeriod
+	}
+	if !IsNil(o.HydraOauth2GrantRefreshTokenRotationGraceReuseCount) {
+		toSerialize["hydra_oauth2_grant_refresh_token_rotation_grace_reuse_count"] = o.HydraOauth2GrantRefreshTokenRotationGraceReuseCount
 	}
 	if !IsNil(o.HydraOauth2MirrorTopLevelClaims) {
 		toSerialize["hydra_oauth2_mirror_top_level_claims"] = o.HydraOauth2MirrorTopLevelClaims
@@ -8302,11 +11286,20 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.HydraOauth2PkceEnforcedForPublicClients) {
 		toSerialize["hydra_oauth2_pkce_enforced_for_public_clients"] = o.HydraOauth2PkceEnforcedForPublicClients
 	}
+	if !IsNil(o.HydraOauth2PreserveExtClaims) {
+		toSerialize["hydra_oauth2_preserve_ext_claims"] = o.HydraOauth2PreserveExtClaims
+	}
 	if !IsNil(o.HydraOauth2RefreshTokenHook) {
 		toSerialize["hydra_oauth2_refresh_token_hook"] = o.HydraOauth2RefreshTokenHook
 	}
 	if !IsNil(o.HydraOauth2TokenHook) {
 		toSerialize["hydra_oauth2_token_hook"] = o.HydraOauth2TokenHook
+	}
+	if !IsNil(o.HydraOauth2TokenPrefix) {
+		toSerialize["hydra_oauth2_token_prefix"] = o.HydraOauth2TokenPrefix
+	}
+	if !IsNil(o.HydraOidcDynamicClientRegistrationDefaultAudience) {
+		toSerialize["hydra_oidc_dynamic_client_registration_default_audience"] = o.HydraOidcDynamicClientRegistrationDefaultAudience
 	}
 	if !IsNil(o.HydraOidcDynamicClientRegistrationDefaultScope) {
 		toSerialize["hydra_oidc_dynamic_client_registration_default_scope"] = o.HydraOidcDynamicClientRegistrationDefaultScope
@@ -8350,6 +11343,9 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.HydraTtlAuthCode) {
 		toSerialize["hydra_ttl_auth_code"] = o.HydraTtlAuthCode
 	}
+	if !IsNil(o.HydraTtlDeviceUserCode) {
+		toSerialize["hydra_ttl_device_user_code"] = o.HydraTtlDeviceUserCode
+	}
 	if !IsNil(o.HydraTtlIdToken) {
 		toSerialize["hydra_ttl_id_token"] = o.HydraTtlIdToken
 	}
@@ -8361,6 +11357,12 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.HydraUrlsConsent) {
 		toSerialize["hydra_urls_consent"] = o.HydraUrlsConsent
+	}
+	if !IsNil(o.HydraUrlsDeviceSuccess) {
+		toSerialize["hydra_urls_device_success"] = o.HydraUrlsDeviceSuccess
+	}
+	if !IsNil(o.HydraUrlsDeviceVerification) {
+		toSerialize["hydra_urls_device_verification"] = o.HydraUrlsDeviceVerification
 	}
 	if !IsNil(o.HydraUrlsError) {
 		toSerialize["hydra_urls_error"] = o.HydraUrlsError
@@ -8389,6 +11391,9 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.HydraWebfingerOidcDiscoveryClientRegistrationUrl) {
 		toSerialize["hydra_webfinger_oidc_discovery_client_registration_url"] = o.HydraWebfingerOidcDiscoveryClientRegistrationUrl
 	}
+	if !IsNil(o.HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl) {
+		toSerialize["hydra_webfinger_oidc_discovery_device_authorization_url"] = o.HydraWebfingerOidcDiscoveryDeviceAuthorizationUrl
+	}
 	if !IsNil(o.HydraWebfingerOidcDiscoveryJwksUrl) {
 		toSerialize["hydra_webfinger_oidc_discovery_jwks_url"] = o.HydraWebfingerOidcDiscoveryJwksUrl
 	}
@@ -8407,6 +11412,9 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
+	if !IsNil(o.KetoFeatureFlagsStrictMode) {
+		toSerialize["keto_feature_flags_strict_mode"] = o.KetoFeatureFlagsStrictMode
+	}
 	if !IsNil(o.KetoNamespaceConfiguration) {
 		toSerialize["keto_namespace_configuration"] = o.KetoNamespaceConfiguration
 	}
@@ -8415,6 +11423,9 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.KetoSecretsPagination) {
 		toSerialize["keto_secrets_pagination"] = o.KetoSecretsPagination
+	}
+	if !IsNil(o.KetoStrictModeReadonly) {
+		toSerialize["keto_strict_mode_readonly"] = o.KetoStrictModeReadonly
 	}
 	if !IsNil(o.KratosCookiesSameSite) {
 		toSerialize["kratos_cookies_same_site"] = o.KratosCookiesSameSite
@@ -8446,7 +11457,7 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosCourierHttpRequestConfigBody) {
 		toSerialize["kratos_courier_http_request_config_body"] = o.KratosCourierHttpRequestConfigBody
 	}
-	if o.KratosCourierHttpRequestConfigHeaders != nil {
+	if !IsNil(o.KratosCourierHttpRequestConfigHeaders) {
 		toSerialize["kratos_courier_http_request_config_headers"] = o.KratosCourierHttpRequestConfigHeaders
 	}
 	if !IsNil(o.KratosCourierHttpRequestConfigMethod) {
@@ -8464,7 +11475,7 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosCourierSmtpFromName) {
 		toSerialize["kratos_courier_smtp_from_name"] = o.KratosCourierSmtpFromName
 	}
-	if o.KratosCourierSmtpHeaders != nil {
+	if !IsNil(o.KratosCourierSmtpHeaders) {
 		toSerialize["kratos_courier_smtp_headers"] = o.KratosCourierSmtpHeaders
 	}
 	if !IsNil(o.KratosCourierSmtpLocalName) {
@@ -8530,6 +11541,18 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosCourierTemplatesRegistrationCodeValidSmsBodyPlaintext) {
 		toSerialize["kratos_courier_templates_registration_code_valid_sms_body_plaintext"] = o.KratosCourierTemplatesRegistrationCodeValidSmsBodyPlaintext
 	}
+	if !IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml) {
+		toSerialize["kratos_courier_templates_verifiable_address_changed_email_body_html"] = o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyHtml
+	}
+	if !IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext) {
+		toSerialize["kratos_courier_templates_verifiable_address_changed_email_body_plaintext"] = o.KratosCourierTemplatesVerifiableAddressChangedEmailBodyPlaintext
+	}
+	if !IsNil(o.KratosCourierTemplatesVerifiableAddressChangedEmailSubject) {
+		toSerialize["kratos_courier_templates_verifiable_address_changed_email_subject"] = o.KratosCourierTemplatesVerifiableAddressChangedEmailSubject
+	}
+	if !IsNil(o.KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext) {
+		toSerialize["kratos_courier_templates_verifiable_address_changed_sms_body_plaintext"] = o.KratosCourierTemplatesVerifiableAddressChangedSmsBodyPlaintext
+	}
 	if !IsNil(o.KratosCourierTemplatesVerificationCodeInvalidEmailBodyHtml) {
 		toSerialize["kratos_courier_templates_verification_code_invalid_email_body_html"] = o.KratosCourierTemplatesVerificationCodeInvalidEmailBodyHtml
 	}
@@ -8590,16 +11613,19 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosFeatureFlagsLegacyRequireVerifiedLoginError) {
 		toSerialize["kratos_feature_flags_legacy_require_verified_login_error"] = o.KratosFeatureFlagsLegacyRequireVerifiedLoginError
 	}
-	if !IsNil(o.KratosFeatureFlagsPasswordProfileRegistrationNodeGroup) {
-		toSerialize["kratos_feature_flags_password_profile_registration_node_group"] = o.KratosFeatureFlagsPasswordProfileRegistrationNodeGroup
+	if !IsNil(o.KratosFeatureFlagsRefreshLoginChooseAddress) {
+		toSerialize["kratos_feature_flags_refresh_login_choose_address"] = o.KratosFeatureFlagsRefreshLoginChooseAddress
 	}
 	if !IsNil(o.KratosFeatureFlagsUseContinueWithTransitions) {
 		toSerialize["kratos_feature_flags_use_continue_with_transitions"] = o.KratosFeatureFlagsUseContinueWithTransitions
 	}
+	if !IsNil(o.KratosFeatureFlagsWebhookResponseDirectives) {
+		toSerialize["kratos_feature_flags_webhook_response_directives"] = o.KratosFeatureFlagsWebhookResponseDirectives
+	}
 	if !IsNil(o.KratosIdentitySchemas) {
 		toSerialize["kratos_identity_schemas"] = o.KratosIdentitySchemas
 	}
-	if o.KratosOauth2ProviderHeaders != nil {
+	if !IsNil(o.KratosOauth2ProviderHeaders) {
 		toSerialize["kratos_oauth2_provider_headers"] = o.KratosOauth2ProviderHeaders
 	}
 	if !IsNil(o.KratosOauth2ProviderOverrideReturnTo) {
@@ -8610,6 +11636,9 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.KratosPreviewDefaultReadConsistencyLevel) {
 		toSerialize["kratos_preview_default_read_consistency_level"] = o.KratosPreviewDefaultReadConsistencyLevel
+	}
+	if !IsNil(o.KratosPreviewEnableNativeSamlEngine) {
+		toSerialize["kratos_preview_enable_native_saml_engine"] = o.KratosPreviewEnableNativeSamlEngine
 	}
 	if !IsNil(o.KratosSecretsCipher) {
 		toSerialize["kratos_secrets_cipher"] = o.KratosSecretsCipher
@@ -8625,6 +11654,9 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.KratosSecurityAccountEnumerationMitigate) {
 		toSerialize["kratos_security_account_enumeration_mitigate"] = o.KratosSecurityAccountEnumerationMitigate
+	}
+	if !IsNil(o.KratosSecurityRestrictedOrigins) {
+		toSerialize["kratos_security_restricted_origins"] = o.KratosSecurityRestrictedOrigins
 	}
 	if !IsNil(o.KratosSelfserviceAllowedReturnUrls) {
 		toSerialize["kratos_selfservice_allowed_return_urls"] = o.KratosSelfserviceAllowedReturnUrls
@@ -8659,8 +11691,38 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosSelfserviceFlowsLoginAfterWebauthnDefaultBrowserReturnUrl) {
 		toSerialize["kratos_selfservice_flows_login_after_webauthn_default_browser_return_url"] = o.KratosSelfserviceFlowsLoginAfterWebauthnDefaultBrowserReturnUrl
 	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionEnabled) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_enabled"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionEnabled
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_identifier_exponential_backoff_initial"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffInitial
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_identifier_exponential_backoff_max"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierExponentialBackoffMax
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_identifier_max_failures"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierMaxFailures
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_identifier_window"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionIdentifierWindow
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_ip_exponential_backoff_initial"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffInitial
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_ip_exponential_backoff_max"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_ip_max_failures"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_ip_window"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow
+	}
 	if !IsNil(o.KratosSelfserviceFlowsLoginLifespan) {
 		toSerialize["kratos_selfservice_flows_login_lifespan"] = o.KratosSelfserviceFlowsLoginLifespan
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginStyle) {
+		toSerialize["kratos_selfservice_flows_login_style"] = o.KratosSelfserviceFlowsLoginStyle
 	}
 	if !IsNil(o.KratosSelfserviceFlowsLoginUiUrl) {
 		toSerialize["kratos_selfservice_flows_login_ui_url"] = o.KratosSelfserviceFlowsLoginUiUrl
@@ -8776,6 +11838,15 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosSelfserviceMethodsCaptchaConfigAllowedDomains) {
 		toSerialize["kratos_selfservice_methods_captcha_config_allowed_domains"] = o.KratosSelfserviceMethodsCaptchaConfigAllowedDomains
 	}
+	if !IsNil(o.KratosSelfserviceMethodsCaptchaConfigByo) {
+		toSerialize["kratos_selfservice_methods_captcha_config_byo"] = o.KratosSelfserviceMethodsCaptchaConfigByo
+	}
+	if !IsNil(o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret) {
+		toSerialize["kratos_selfservice_methods_captcha_config_cf_turnstile_byo_secret"] = o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSecret
+	}
+	if !IsNil(o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey) {
+		toSerialize["kratos_selfservice_methods_captcha_config_cf_turnstile_byo_sitekey"] = o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileByoSitekey
+	}
 	if !IsNil(o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileSecret) {
 		toSerialize["kratos_selfservice_methods_captcha_config_cf_turnstile_secret"] = o.KratosSelfserviceMethodsCaptchaConfigCfTurnstileSecret
 	}
@@ -8788,11 +11859,17 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosSelfserviceMethodsCaptchaEnabled) {
 		toSerialize["kratos_selfservice_methods_captcha_enabled"] = o.KratosSelfserviceMethodsCaptchaEnabled
 	}
+	if !IsNil(o.KratosSelfserviceMethodsCodeConfigAlphabet) {
+		toSerialize["kratos_selfservice_methods_code_config_alphabet"] = o.KratosSelfserviceMethodsCodeConfigAlphabet
+	}
+	if !IsNil(o.KratosSelfserviceMethodsCodeConfigLength) {
+		toSerialize["kratos_selfservice_methods_code_config_length"] = o.KratosSelfserviceMethodsCodeConfigLength
+	}
 	if !IsNil(o.KratosSelfserviceMethodsCodeConfigLifespan) {
 		toSerialize["kratos_selfservice_methods_code_config_lifespan"] = o.KratosSelfserviceMethodsCodeConfigLifespan
 	}
-	if o.KratosSelfserviceMethodsCodeConfigMaxSubmissions.IsSet() {
-		toSerialize["kratos_selfservice_methods_code_config_max_submissions"] = o.KratosSelfserviceMethodsCodeConfigMaxSubmissions.Get()
+	if !IsNil(o.KratosSelfserviceMethodsCodeConfigMaxSubmissions) {
+		toSerialize["kratos_selfservice_methods_code_config_max_submissions"] = o.KratosSelfserviceMethodsCodeConfigMaxSubmissions
 	}
 	if !IsNil(o.KratosSelfserviceMethodsCodeConfigMissingCredentialFallbackEnabled) {
 		toSerialize["kratos_selfservice_methods_code_config_missing_credential_fallback_enabled"] = o.KratosSelfserviceMethodsCodeConfigMissingCredentialFallbackEnabled
@@ -8803,11 +11880,41 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosSelfserviceMethodsCodeMfaEnabled) {
 		toSerialize["kratos_selfservice_methods_code_mfa_enabled"] = o.KratosSelfserviceMethodsCodeMfaEnabled
 	}
+	if !IsNil(o.KratosSelfserviceMethodsCodeMfaVia) {
+		toSerialize["kratos_selfservice_methods_code_mfa_via"] = o.KratosSelfserviceMethodsCodeMfaVia
+	}
 	if !IsNil(o.KratosSelfserviceMethodsCodePasswordlessEnabled) {
 		toSerialize["kratos_selfservice_methods_code_passwordless_enabled"] = o.KratosSelfserviceMethodsCodePasswordlessEnabled
 	}
 	if !IsNil(o.KratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled) {
 		toSerialize["kratos_selfservice_methods_code_passwordless_login_fallback_enabled"] = o.KratosSelfserviceMethodsCodePasswordlessLoginFallbackEnabled
+	}
+	if !IsNil(o.KratosSelfserviceMethodsCodePasswordlessVia) {
+		toSerialize["kratos_selfservice_methods_code_passwordless_via"] = o.KratosSelfserviceMethodsCodePasswordlessVia
+	}
+	if !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates) {
+		toSerialize["kratos_selfservice_methods_deviceauthn_config_android_allow_expired_factory_certificates"] = o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAllowExpiredFactoryCertificates
+	}
+	if !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds) {
+		toSerialize["kratos_selfservice_methods_deviceauthn_config_android_app_ids"] = o.KratosSelfserviceMethodsDeviceauthnConfigAndroidAppIds
+	}
+	if !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigFirstFactor) {
+		toSerialize["kratos_selfservice_methods_deviceauthn_config_first_factor"] = o.KratosSelfserviceMethodsDeviceauthnConfigFirstFactor
+	}
+	if !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation) {
+		toSerialize["kratos_selfservice_methods_deviceauthn_config_insecure_allow_relaxed_attestation"] = o.KratosSelfserviceMethodsDeviceauthnConfigInsecureAllowRelaxedAttestation
+	}
+	if !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigIosAppIds) {
+		toSerialize["kratos_selfservice_methods_deviceauthn_config_ios_app_ids"] = o.KratosSelfserviceMethodsDeviceauthnConfigIosAppIds
+	}
+	if !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor) {
+		toSerialize["kratos_selfservice_methods_deviceauthn_config_ios_biometric_first_factor"] = o.KratosSelfserviceMethodsDeviceauthnConfigIosBiometricFirstFactor
+	}
+	if !IsNil(o.KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts) {
+		toSerialize["kratos_selfservice_methods_deviceauthn_config_pin_max_attempts"] = o.KratosSelfserviceMethodsDeviceauthnConfigPinMaxAttempts
+	}
+	if !IsNil(o.KratosSelfserviceMethodsDeviceauthnEnabled) {
+		toSerialize["kratos_selfservice_methods_deviceauthn_enabled"] = o.KratosSelfserviceMethodsDeviceauthnEnabled
 	}
 	if !IsNil(o.KratosSelfserviceMethodsLinkConfigBaseUrl) {
 		toSerialize["kratos_selfservice_methods_link_config_base_url"] = o.KratosSelfserviceMethodsLinkConfigBaseUrl
@@ -8833,6 +11940,18 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosSelfserviceMethodsOidcEnabled) {
 		toSerialize["kratos_selfservice_methods_oidc_enabled"] = o.KratosSelfserviceMethodsOidcEnabled
 	}
+	if !IsNil(o.KratosSelfserviceMethodsPasskeyConfigAttestationPreference) {
+		toSerialize["kratos_selfservice_methods_passkey_config_attestation_preference"] = o.KratosSelfserviceMethodsPasskeyConfigAttestationPreference
+	}
+	if !IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment) {
+		toSerialize["kratos_selfservice_methods_passkey_config_authenticator_selection_attachment"] = o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionAttachment
+	}
+	if !IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey) {
+		toSerialize["kratos_selfservice_methods_passkey_config_authenticator_selection_resident_key"] = o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionResidentKey
+	}
+	if !IsNil(o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification) {
+		toSerialize["kratos_selfservice_methods_passkey_config_authenticator_selection_user_verification"] = o.KratosSelfserviceMethodsPasskeyConfigAuthenticatorSelectionUserVerification
+	}
 	if !IsNil(o.KratosSelfserviceMethodsPasskeyConfigRpDisplayName) {
 		toSerialize["kratos_selfservice_methods_passkey_config_rp_display_name"] = o.KratosSelfserviceMethodsPasskeyConfigRpDisplayName
 	}
@@ -8842,11 +11961,20 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosSelfserviceMethodsPasskeyConfigRpOrigins) {
 		toSerialize["kratos_selfservice_methods_passkey_config_rp_origins"] = o.KratosSelfserviceMethodsPasskeyConfigRpOrigins
 	}
+	if !IsNil(o.KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin) {
+		toSerialize["kratos_selfservice_methods_passkey_config_timeouts_login"] = o.KratosSelfserviceMethodsPasskeyConfigTimeoutsLogin
+	}
+	if !IsNil(o.KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration) {
+		toSerialize["kratos_selfservice_methods_passkey_config_timeouts_registration"] = o.KratosSelfserviceMethodsPasskeyConfigTimeoutsRegistration
+	}
 	if !IsNil(o.KratosSelfserviceMethodsPasskeyEnabled) {
 		toSerialize["kratos_selfservice_methods_passkey_enabled"] = o.KratosSelfserviceMethodsPasskeyEnabled
 	}
 	if !IsNil(o.KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedEnabled) {
 		toSerialize["kratos_selfservice_methods_password_config_haveibeenpwned_enabled"] = o.KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedEnabled
+	}
+	if !IsNil(o.KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin) {
+		toSerialize["kratos_selfservice_methods_password_config_haveibeenpwned_on_login"] = o.KratosSelfserviceMethodsPasswordConfigHaveibeenpwnedOnLogin
 	}
 	if !IsNil(o.KratosSelfserviceMethodsPasswordConfigIdentifierSimilarityCheckEnabled) {
 		toSerialize["kratos_selfservice_methods_password_config_identifier_similarity_check_enabled"] = o.KratosSelfserviceMethodsPasswordConfigIdentifierSimilarityCheckEnabled
@@ -8908,6 +12036,9 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosSessionWhoamiRequiredAal) {
 		toSerialize["kratos_session_whoami_required_aal"] = o.KratosSessionWhoamiRequiredAal
 	}
+	if !IsNil(o.KratosSessionWhoamiRules) {
+		toSerialize["kratos_session_whoami_rules"] = o.KratosSessionWhoamiRules
+	}
 	if !IsNil(o.KratosSessionWhoamiTokenizerTemplates) {
 		toSerialize["kratos_session_whoami_tokenizer_templates"] = o.KratosSessionWhoamiTokenizerTemplates
 	}
@@ -8938,6 +12069,66 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.StrictSecurity) {
 		toSerialize["strict_security"] = o.StrictSecurity
+	}
+	if !IsNil(o.TalosCacheEnabled) {
+		toSerialize["talos_cache_enabled"] = o.TalosCacheEnabled
+	}
+	if !IsNil(o.TalosCacheTtl) {
+		toSerialize["talos_cache_ttl"] = o.TalosCacheTtl
+	}
+	if !IsNil(o.TalosCredentialsApiKeysDefaultTtl) {
+		toSerialize["talos_credentials_api_keys_default_ttl"] = o.TalosCredentialsApiKeysDefaultTtl
+	}
+	if !IsNil(o.TalosCredentialsApiKeysMaxTtl) {
+		toSerialize["talos_credentials_api_keys_max_ttl"] = o.TalosCredentialsApiKeysMaxTtl
+	}
+	if !IsNil(o.TalosCredentialsApiKeysPrefixCurrent) {
+		toSerialize["talos_credentials_api_keys_prefix_current"] = o.TalosCredentialsApiKeysPrefixCurrent
+	}
+	if !IsNil(o.TalosCredentialsApiKeysPrefixPublicCurrent) {
+		toSerialize["talos_credentials_api_keys_prefix_public_current"] = o.TalosCredentialsApiKeysPrefixPublicCurrent
+	}
+	if !IsNil(o.TalosCredentialsApiKeysPrefixPublicRetired) {
+		toSerialize["talos_credentials_api_keys_prefix_public_retired"] = o.TalosCredentialsApiKeysPrefixPublicRetired
+	}
+	if !IsNil(o.TalosCredentialsApiKeysPrefixRetired) {
+		toSerialize["talos_credentials_api_keys_prefix_retired"] = o.TalosCredentialsApiKeysPrefixRetired
+	}
+	if !IsNil(o.TalosCredentialsDerivedTokensDefaultTtl) {
+		toSerialize["talos_credentials_derived_tokens_default_ttl"] = o.TalosCredentialsDerivedTokensDefaultTtl
+	}
+	if !IsNil(o.TalosCredentialsDerivedTokensJwtSigningKeyId) {
+		toSerialize["talos_credentials_derived_tokens_jwt_signing_key_id"] = o.TalosCredentialsDerivedTokensJwtSigningKeyId
+	}
+	if !IsNil(o.TalosCredentialsDerivedTokensJwtSigningKeysUrls) {
+		toSerialize["talos_credentials_derived_tokens_jwt_signing_keys_urls"] = o.TalosCredentialsDerivedTokensJwtSigningKeysUrls
+	}
+	if !IsNil(o.TalosCredentialsDerivedTokensMacaroonPrefixCurrent) {
+		toSerialize["talos_credentials_derived_tokens_macaroon_prefix_current"] = o.TalosCredentialsDerivedTokensMacaroonPrefixCurrent
+	}
+	if !IsNil(o.TalosCredentialsDerivedTokensMacaroonPrefixRetired) {
+		toSerialize["talos_credentials_derived_tokens_macaroon_prefix_retired"] = o.TalosCredentialsDerivedTokensMacaroonPrefixRetired
+	}
+	if !IsNil(o.TalosCredentialsIssuer) {
+		toSerialize["talos_credentials_issuer"] = o.TalosCredentialsIssuer
+	}
+	if !IsNil(o.TalosCredentialsIssuerRetired) {
+		toSerialize["talos_credentials_issuer_retired"] = o.TalosCredentialsIssuerRetired
+	}
+	if !IsNil(o.TalosCredentialsIssuerRetiredEntries) {
+		toSerialize["talos_credentials_issuer_retired_entries"] = o.TalosCredentialsIssuerRetiredEntries
+	}
+	if !IsNil(o.TalosRateLimitEnabled) {
+		toSerialize["talos_rate_limit_enabled"] = o.TalosRateLimitEnabled
+	}
+	if !IsNil(o.TalosSecretsHmacCurrent) {
+		toSerialize["talos_secrets_hmac_current"] = o.TalosSecretsHmacCurrent
+	}
+	if !IsNil(o.TalosSecretsHmacRetired) {
+		toSerialize["talos_secrets_hmac_retired"] = o.TalosSecretsHmacRetired
+	}
+	if !IsNil(o.TalosSecretsHmacRetiredEntries) {
+		toSerialize["talos_secrets_hmac_retired_entries"] = o.TalosSecretsHmacRetiredEntries
 	}
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updated_at"] = o.UpdatedAt
@@ -8989,33 +12180,53 @@ func (o *CreateProjectNormalizedPayload) UnmarshalJSON(data []byte) (err error) 
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "account_experience_contact_url")
 		delete(additionalProperties, "account_experience_custom_translations")
 		delete(additionalProperties, "account_experience_default_locale")
 		delete(additionalProperties, "account_experience_enabled_locales")
 		delete(additionalProperties, "account_experience_favicon_dark")
 		delete(additionalProperties, "account_experience_favicon_light")
+		delete(additionalProperties, "account_experience_hide_ory_branding")
+		delete(additionalProperties, "account_experience_hide_registration_link")
+		delete(additionalProperties, "account_experience_index_route_mode")
+		delete(additionalProperties, "account_experience_index_route_redirect_url")
 		delete(additionalProperties, "account_experience_locale_behavior")
 		delete(additionalProperties, "account_experience_logo_dark")
 		delete(additionalProperties, "account_experience_logo_light")
+		delete(additionalProperties, "account_experience_privacy_policy_url")
+		delete(additionalProperties, "account_experience_show_last_used_method")
+		delete(additionalProperties, "account_experience_terms_of_service_url")
 		delete(additionalProperties, "account_experience_theme_variables_dark")
 		delete(additionalProperties, "account_experience_theme_variables_light")
 		delete(additionalProperties, "created_at")
 		delete(additionalProperties, "disable_account_experience_welcome_screen")
 		delete(additionalProperties, "enable_ax_v2")
 		delete(additionalProperties, "environment")
+		delete(additionalProperties, "feature_flags")
 		delete(additionalProperties, "home_region")
 		delete(additionalProperties, "hydra_oauth2_allowed_top_level_claims")
 		delete(additionalProperties, "hydra_oauth2_client_credentials_default_grant_allowed_scope")
+		delete(additionalProperties, "hydra_oauth2_client_id_metadata_document_allowed_url_patterns")
+		delete(additionalProperties, "hydra_oauth2_client_id_metadata_document_audience")
+		delete(additionalProperties, "hydra_oauth2_client_id_metadata_document_mode")
+		delete(additionalProperties, "hydra_oauth2_client_id_metadata_document_scope")
+		delete(additionalProperties, "hydra_oauth2_device_authorization_token_polling_interval")
+		delete(additionalProperties, "hydra_oauth2_device_authorization_user_code_entropy_preset")
 		delete(additionalProperties, "hydra_oauth2_exclude_not_before_claim")
 		delete(additionalProperties, "hydra_oauth2_grant_jwt_iat_optional")
 		delete(additionalProperties, "hydra_oauth2_grant_jwt_jti_optional")
 		delete(additionalProperties, "hydra_oauth2_grant_jwt_max_ttl")
+		delete(additionalProperties, "hydra_oauth2_grant_jwt_omit_assertion_audience")
 		delete(additionalProperties, "hydra_oauth2_grant_refresh_token_rotation_grace_period")
+		delete(additionalProperties, "hydra_oauth2_grant_refresh_token_rotation_grace_reuse_count")
 		delete(additionalProperties, "hydra_oauth2_mirror_top_level_claims")
 		delete(additionalProperties, "hydra_oauth2_pkce_enforced")
 		delete(additionalProperties, "hydra_oauth2_pkce_enforced_for_public_clients")
+		delete(additionalProperties, "hydra_oauth2_preserve_ext_claims")
 		delete(additionalProperties, "hydra_oauth2_refresh_token_hook")
 		delete(additionalProperties, "hydra_oauth2_token_hook")
+		delete(additionalProperties, "hydra_oauth2_token_prefix")
+		delete(additionalProperties, "hydra_oidc_dynamic_client_registration_default_audience")
 		delete(additionalProperties, "hydra_oidc_dynamic_client_registration_default_scope")
 		delete(additionalProperties, "hydra_oidc_dynamic_client_registration_enabled")
 		delete(additionalProperties, "hydra_oidc_subject_identifiers_pairwise_salt")
@@ -9030,10 +12241,13 @@ func (o *CreateProjectNormalizedPayload) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "hydra_strategies_scope")
 		delete(additionalProperties, "hydra_ttl_access_token")
 		delete(additionalProperties, "hydra_ttl_auth_code")
+		delete(additionalProperties, "hydra_ttl_device_user_code")
 		delete(additionalProperties, "hydra_ttl_id_token")
 		delete(additionalProperties, "hydra_ttl_login_consent_request")
 		delete(additionalProperties, "hydra_ttl_refresh_token")
 		delete(additionalProperties, "hydra_urls_consent")
+		delete(additionalProperties, "hydra_urls_device_success")
+		delete(additionalProperties, "hydra_urls_device_verification")
 		delete(additionalProperties, "hydra_urls_error")
 		delete(additionalProperties, "hydra_urls_login")
 		delete(additionalProperties, "hydra_urls_logout")
@@ -9043,15 +12257,18 @@ func (o *CreateProjectNormalizedPayload) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "hydra_webfinger_jwks_broadcast_keys")
 		delete(additionalProperties, "hydra_webfinger_oidc_discovery_auth_url")
 		delete(additionalProperties, "hydra_webfinger_oidc_discovery_client_registration_url")
+		delete(additionalProperties, "hydra_webfinger_oidc_discovery_device_authorization_url")
 		delete(additionalProperties, "hydra_webfinger_oidc_discovery_jwks_url")
 		delete(additionalProperties, "hydra_webfinger_oidc_discovery_supported_claims")
 		delete(additionalProperties, "hydra_webfinger_oidc_discovery_supported_scope")
 		delete(additionalProperties, "hydra_webfinger_oidc_discovery_token_url")
 		delete(additionalProperties, "hydra_webfinger_oidc_discovery_userinfo_url")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "keto_feature_flags_strict_mode")
 		delete(additionalProperties, "keto_namespace_configuration")
 		delete(additionalProperties, "keto_namespaces")
 		delete(additionalProperties, "keto_secrets_pagination")
+		delete(additionalProperties, "keto_strict_mode_readonly")
 		delete(additionalProperties, "kratos_cookies_same_site")
 		delete(additionalProperties, "kratos_courier_channels")
 		delete(additionalProperties, "kratos_courier_delivery_strategy")
@@ -9090,6 +12307,10 @@ func (o *CreateProjectNormalizedPayload) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "kratos_courier_templates_registration_code_valid_email_body_plaintext")
 		delete(additionalProperties, "kratos_courier_templates_registration_code_valid_email_subject")
 		delete(additionalProperties, "kratos_courier_templates_registration_code_valid_sms_body_plaintext")
+		delete(additionalProperties, "kratos_courier_templates_verifiable_address_changed_email_body_html")
+		delete(additionalProperties, "kratos_courier_templates_verifiable_address_changed_email_body_plaintext")
+		delete(additionalProperties, "kratos_courier_templates_verifiable_address_changed_email_subject")
+		delete(additionalProperties, "kratos_courier_templates_verifiable_address_changed_sms_body_plaintext")
 		delete(additionalProperties, "kratos_courier_templates_verification_code_invalid_email_body_html")
 		delete(additionalProperties, "kratos_courier_templates_verification_code_invalid_email_body_plaintext")
 		delete(additionalProperties, "kratos_courier_templates_verification_code_invalid_email_subject")
@@ -9110,18 +12331,21 @@ func (o *CreateProjectNormalizedPayload) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "kratos_feature_flags_legacy_continue_with_verification_ui")
 		delete(additionalProperties, "kratos_feature_flags_legacy_oidc_registration_node_group")
 		delete(additionalProperties, "kratos_feature_flags_legacy_require_verified_login_error")
-		delete(additionalProperties, "kratos_feature_flags_password_profile_registration_node_group")
+		delete(additionalProperties, "kratos_feature_flags_refresh_login_choose_address")
 		delete(additionalProperties, "kratos_feature_flags_use_continue_with_transitions")
+		delete(additionalProperties, "kratos_feature_flags_webhook_response_directives")
 		delete(additionalProperties, "kratos_identity_schemas")
 		delete(additionalProperties, "kratos_oauth2_provider_headers")
 		delete(additionalProperties, "kratos_oauth2_provider_override_return_to")
 		delete(additionalProperties, "kratos_oauth2_provider_url")
 		delete(additionalProperties, "kratos_preview_default_read_consistency_level")
+		delete(additionalProperties, "kratos_preview_enable_native_saml_engine")
 		delete(additionalProperties, "kratos_secrets_cipher")
 		delete(additionalProperties, "kratos_secrets_cookie")
 		delete(additionalProperties, "kratos_secrets_default")
 		delete(additionalProperties, "kratos_secrets_pagination")
 		delete(additionalProperties, "kratos_security_account_enumeration_mitigate")
+		delete(additionalProperties, "kratos_security_restricted_origins")
 		delete(additionalProperties, "kratos_selfservice_allowed_return_urls")
 		delete(additionalProperties, "kratos_selfservice_default_browser_return_url")
 		delete(additionalProperties, "kratos_selfservice_flows_error_ui_url")
@@ -9133,7 +12357,17 @@ func (o *CreateProjectNormalizedPayload) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "kratos_selfservice_flows_login_after_password_default_browser_return_url")
 		delete(additionalProperties, "kratos_selfservice_flows_login_after_totp_default_browser_return_url")
 		delete(additionalProperties, "kratos_selfservice_flows_login_after_webauthn_default_browser_return_url")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_enabled")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_identifier_exponential_backoff_initial")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_identifier_exponential_backoff_max")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_identifier_max_failures")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_identifier_window")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_ip_exponential_backoff_initial")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_ip_exponential_backoff_max")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_ip_max_failures")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_ip_window")
 		delete(additionalProperties, "kratos_selfservice_flows_login_lifespan")
+		delete(additionalProperties, "kratos_selfservice_flows_login_style")
 		delete(additionalProperties, "kratos_selfservice_flows_login_ui_url")
 		delete(additionalProperties, "kratos_selfservice_flows_logout_after_default_browser_return_url")
 		delete(additionalProperties, "kratos_selfservice_flows_recovery_after_default_browser_return_url")
@@ -9172,17 +12406,32 @@ func (o *CreateProjectNormalizedPayload) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "kratos_selfservice_flows_verification_ui_url")
 		delete(additionalProperties, "kratos_selfservice_flows_verification_use")
 		delete(additionalProperties, "kratos_selfservice_methods_captcha_config_allowed_domains")
+		delete(additionalProperties, "kratos_selfservice_methods_captcha_config_byo")
+		delete(additionalProperties, "kratos_selfservice_methods_captcha_config_cf_turnstile_byo_secret")
+		delete(additionalProperties, "kratos_selfservice_methods_captcha_config_cf_turnstile_byo_sitekey")
 		delete(additionalProperties, "kratos_selfservice_methods_captcha_config_cf_turnstile_secret")
 		delete(additionalProperties, "kratos_selfservice_methods_captcha_config_cf_turnstile_sitekey")
 		delete(additionalProperties, "kratos_selfservice_methods_captcha_config_legacy_inject_node")
 		delete(additionalProperties, "kratos_selfservice_methods_captcha_enabled")
+		delete(additionalProperties, "kratos_selfservice_methods_code_config_alphabet")
+		delete(additionalProperties, "kratos_selfservice_methods_code_config_length")
 		delete(additionalProperties, "kratos_selfservice_methods_code_config_lifespan")
 		delete(additionalProperties, "kratos_selfservice_methods_code_config_max_submissions")
 		delete(additionalProperties, "kratos_selfservice_methods_code_config_missing_credential_fallback_enabled")
 		delete(additionalProperties, "kratos_selfservice_methods_code_enabled")
 		delete(additionalProperties, "kratos_selfservice_methods_code_mfa_enabled")
+		delete(additionalProperties, "kratos_selfservice_methods_code_mfa_via")
 		delete(additionalProperties, "kratos_selfservice_methods_code_passwordless_enabled")
 		delete(additionalProperties, "kratos_selfservice_methods_code_passwordless_login_fallback_enabled")
+		delete(additionalProperties, "kratos_selfservice_methods_code_passwordless_via")
+		delete(additionalProperties, "kratos_selfservice_methods_deviceauthn_config_android_allow_expired_factory_certificates")
+		delete(additionalProperties, "kratos_selfservice_methods_deviceauthn_config_android_app_ids")
+		delete(additionalProperties, "kratos_selfservice_methods_deviceauthn_config_first_factor")
+		delete(additionalProperties, "kratos_selfservice_methods_deviceauthn_config_insecure_allow_relaxed_attestation")
+		delete(additionalProperties, "kratos_selfservice_methods_deviceauthn_config_ios_app_ids")
+		delete(additionalProperties, "kratos_selfservice_methods_deviceauthn_config_ios_biometric_first_factor")
+		delete(additionalProperties, "kratos_selfservice_methods_deviceauthn_config_pin_max_attempts")
+		delete(additionalProperties, "kratos_selfservice_methods_deviceauthn_enabled")
 		delete(additionalProperties, "kratos_selfservice_methods_link_config_base_url")
 		delete(additionalProperties, "kratos_selfservice_methods_link_config_lifespan")
 		delete(additionalProperties, "kratos_selfservice_methods_link_enabled")
@@ -9191,11 +12440,18 @@ func (o *CreateProjectNormalizedPayload) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "kratos_selfservice_methods_oidc_config_providers")
 		delete(additionalProperties, "kratos_selfservice_methods_oidc_enable_auto_link_policy")
 		delete(additionalProperties, "kratos_selfservice_methods_oidc_enabled")
+		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_attestation_preference")
+		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_authenticator_selection_attachment")
+		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_authenticator_selection_resident_key")
+		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_authenticator_selection_user_verification")
 		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_rp_display_name")
 		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_rp_id")
 		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_rp_origins")
+		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_timeouts_login")
+		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_timeouts_registration")
 		delete(additionalProperties, "kratos_selfservice_methods_passkey_enabled")
 		delete(additionalProperties, "kratos_selfservice_methods_password_config_haveibeenpwned_enabled")
+		delete(additionalProperties, "kratos_selfservice_methods_password_config_haveibeenpwned_on_login")
 		delete(additionalProperties, "kratos_selfservice_methods_password_config_identifier_similarity_check_enabled")
 		delete(additionalProperties, "kratos_selfservice_methods_password_config_ignore_network_errors")
 		delete(additionalProperties, "kratos_selfservice_methods_password_config_max_breaches")
@@ -9216,6 +12472,7 @@ func (o *CreateProjectNormalizedPayload) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "kratos_session_cookie_same_site")
 		delete(additionalProperties, "kratos_session_lifespan")
 		delete(additionalProperties, "kratos_session_whoami_required_aal")
+		delete(additionalProperties, "kratos_session_whoami_rules")
 		delete(additionalProperties, "kratos_session_whoami_tokenizer_templates")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "organizations")
@@ -9227,6 +12484,26 @@ func (o *CreateProjectNormalizedPayload) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "serve_public_cors_allowed_origins")
 		delete(additionalProperties, "serve_public_cors_enabled")
 		delete(additionalProperties, "strict_security")
+		delete(additionalProperties, "talos_cache_enabled")
+		delete(additionalProperties, "talos_cache_ttl")
+		delete(additionalProperties, "talos_credentials_api_keys_default_ttl")
+		delete(additionalProperties, "talos_credentials_api_keys_max_ttl")
+		delete(additionalProperties, "talos_credentials_api_keys_prefix_current")
+		delete(additionalProperties, "talos_credentials_api_keys_prefix_public_current")
+		delete(additionalProperties, "talos_credentials_api_keys_prefix_public_retired")
+		delete(additionalProperties, "talos_credentials_api_keys_prefix_retired")
+		delete(additionalProperties, "talos_credentials_derived_tokens_default_ttl")
+		delete(additionalProperties, "talos_credentials_derived_tokens_jwt_signing_key_id")
+		delete(additionalProperties, "talos_credentials_derived_tokens_jwt_signing_keys_urls")
+		delete(additionalProperties, "talos_credentials_derived_tokens_macaroon_prefix_current")
+		delete(additionalProperties, "talos_credentials_derived_tokens_macaroon_prefix_retired")
+		delete(additionalProperties, "talos_credentials_issuer")
+		delete(additionalProperties, "talos_credentials_issuer_retired")
+		delete(additionalProperties, "talos_credentials_issuer_retired_entries")
+		delete(additionalProperties, "talos_rate_limit_enabled")
+		delete(additionalProperties, "talos_secrets_hmac_current")
+		delete(additionalProperties, "talos_secrets_hmac_retired")
+		delete(additionalProperties, "talos_secrets_hmac_retired_entries")
 		delete(additionalProperties, "updated_at")
 		delete(additionalProperties, "workspace_id")
 		o.AdditionalProperties = additionalProperties

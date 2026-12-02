@@ -201,6 +201,7 @@ defmodule Ory.Api.OAuth2 do
   - `connection` (Ory.Connection): Connection to server
   - `id` (String.t): The id of the OAuth 2.0 Client.
   - `opts` (keyword): Optional parameters
+    - `:client_id` (String.t): The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
 
   ### Returns
 
@@ -208,11 +209,16 @@ defmodule Ory.Api.OAuth2 do
   - `{:error, Tesla.Env.t}` on failure
   """
   @spec delete_o_auth2_client(Tesla.Env.client, String.t, keyword()) :: {:ok, nil} | {:ok, Ory.Model.GenericError.t} | {:error, Tesla.Env.t}
-  def delete_o_auth2_client(connection, id, _opts \\ []) do
+  def delete_o_auth2_client(connection, id, opts \\ []) do
+    optional_params = %{
+      :client_id => :query
+    }
+
     request =
       %{}
       |> method(:delete)
       |> url("/admin/clients/#{id}")
+      |> add_optional_params(optional_params, opts)
       |> Enum.into([])
 
     connection
@@ -251,6 +257,44 @@ defmodule Ory.Api.OAuth2 do
     |> Connection.request(request)
     |> evaluate_response([
       {204, false},
+      {:default, Ory.Model.ErrorOAuth2}
+    ])
+  end
+
+  @doc """
+  Delete Rotated OAuth 2.0 Client Secrets
+  Removes all rotated secrets from an OAuth 2.0 client. This should be called after all services have been updated to use the new secret and the old secrets are no longer needed.
+
+  ### Parameters
+
+  - `connection` (Ory.Connection): Connection to server
+  - `id` (String.t): OAuth 2.0 Client ID
+  - `opts` (keyword): Optional parameters
+    - `:client_id` (String.t): The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
+
+  ### Returns
+
+  - `{:ok, Ory.Model.OAuth2Client.t}` on success
+  - `{:error, Tesla.Env.t}` on failure
+  """
+  @spec delete_rotated_o_auth2_client_secrets(Tesla.Env.client, String.t, keyword()) :: {:ok, Ory.Model.ErrorOAuth2.t} | {:ok, Ory.Model.OAuth2Client.t} | {:error, Tesla.Env.t}
+  def delete_rotated_o_auth2_client_secrets(connection, id, opts \\ []) do
+    optional_params = %{
+      :client_id => :query
+    }
+
+    request =
+      %{}
+      |> method(:delete)
+      |> url("/admin/clients/#{id}/secrets/rotate")
+      |> add_optional_params(optional_params, opts)
+      |> Enum.into([])
+
+    connection
+    |> Connection.request(request)
+    |> evaluate_response([
+      {200, Ory.Model.OAuth2Client},
+      {404, Ory.Model.ErrorOAuth2},
       {:default, Ory.Model.ErrorOAuth2}
     ])
   end
@@ -295,6 +339,7 @@ defmodule Ory.Api.OAuth2 do
   - `connection` (Ory.Connection): Connection to server
   - `id` (String.t): The id of the OAuth 2.0 Client.
   - `opts` (keyword): Optional parameters
+    - `:client_id` (String.t): The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
 
   ### Returns
 
@@ -302,11 +347,16 @@ defmodule Ory.Api.OAuth2 do
   - `{:error, Tesla.Env.t}` on failure
   """
   @spec get_o_auth2_client(Tesla.Env.client, String.t, keyword()) :: {:ok, Ory.Model.ErrorOAuth2.t} | {:ok, Ory.Model.OAuth2Client.t} | {:error, Tesla.Env.t}
-  def get_o_auth2_client(connection, id, _opts \\ []) do
+  def get_o_auth2_client(connection, id, opts \\ []) do
+    optional_params = %{
+      :client_id => :query
+    }
+
     request =
       %{}
       |> method(:get)
       |> url("/admin/clients/#{id}")
+      |> add_optional_params(optional_params, opts)
       |> Enum.into([])
 
     connection
@@ -398,7 +448,7 @@ defmodule Ory.Api.OAuth2 do
   - `{:ok, Ory.Model.OAuth2LogoutRequest.t}` on success
   - `{:error, Tesla.Env.t}` on failure
   """
-  @spec get_o_auth2_logout_request(Tesla.Env.client, String.t, keyword()) :: {:ok, Ory.Model.ErrorOAuth2.t} | {:ok, Ory.Model.OAuth2LogoutRequest.t} | {:ok, Ory.Model.OAuth2RedirectTo.t} | {:error, Tesla.Env.t}
+  @spec get_o_auth2_logout_request(Tesla.Env.client, String.t, keyword()) :: {:ok, Ory.Model.ErrorOAuth2.t} | {:ok, Ory.Model.OAuth2LogoutRequest.t} | {:error, Tesla.Env.t}
   def get_o_auth2_logout_request(connection, logout_challenge, _opts \\ []) do
     request =
       %{}
@@ -411,7 +461,6 @@ defmodule Ory.Api.OAuth2 do
     |> Connection.request(request)
     |> evaluate_response([
       {200, Ory.Model.OAuth2LogoutRequest},
-      {410, Ory.Model.OAuth2RedirectTo},
       {:default, Ory.Model.ErrorOAuth2}
     ])
   end
@@ -493,8 +542,8 @@ defmodule Ory.Api.OAuth2 do
 
   - `connection` (Ory.Connection): Connection to server
   - `opts` (keyword): Optional parameters
-    - `:page_size` (integer()): Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
-    - `:page_token` (String.t): Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+    - `:page_size` (integer()): Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+    - `:page_token` (String.t): Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
     - `:client_name` (String.t): The name of the clients to filter by.
     - `:owner` (String.t): The owner of the clients to filter by.
 
@@ -536,8 +585,8 @@ defmodule Ory.Api.OAuth2 do
   - `connection` (Ory.Connection): Connection to server
   - `subject` (String.t): The subject to list the consent sessions for.
   - `opts` (keyword): Optional parameters
-    - `:page_size` (integer()): Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
-    - `:page_token` (String.t): Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+    - `:page_size` (integer()): Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+    - `:page_token` (String.t): Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
     - `:login_session_id` (String.t): The login session id to list the consent sessions for.
 
   ### Returns
@@ -577,8 +626,8 @@ defmodule Ory.Api.OAuth2 do
 
   - `connection` (Ory.Connection): Connection to server
   - `opts` (keyword): Optional parameters
-    - `:page_size` (integer()): Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
-    - `:page_token` (String.t): Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+    - `:page_size` (integer()): Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+    - `:page_token` (String.t): Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
     - `:issuer` (String.t): If optional \"issuer\" is supplied, only jwt-bearer grants with this issuer will be returned.
 
   ### Returns
@@ -617,6 +666,7 @@ defmodule Ory.Api.OAuth2 do
 
   - `connection` (Ory.Connection): Connection to server
   - `opts` (keyword): Optional parameters
+    - `:resource` ([String.t]): Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment that is listed in the client's audience, and is exposed separately to consent. Other values return invalid_target. Resource indicators are enabled when feature_flags.resource_indicators_enabled is true. Otherwise, resource is an extension parameter.
 
   ### Returns
 
@@ -624,11 +674,16 @@ defmodule Ory.Api.OAuth2 do
   - `{:error, Tesla.Env.t}` on failure
   """
   @spec o_auth2_authorize(Tesla.Env.client, keyword()) :: {:ok, nil} | {:ok, Ory.Model.ErrorOAuth2.t} | {:error, Tesla.Env.t}
-  def o_auth2_authorize(connection, _opts \\ []) do
+  def o_auth2_authorize(connection, opts \\ []) do
+    optional_params = %{
+      :resource => :query
+    }
+
     request =
       %{}
       |> method(:get)
       |> url("/oauth2/auth")
+      |> add_optional_params(optional_params, opts)
       |> Enum.into([])
 
     connection
@@ -683,6 +738,7 @@ defmodule Ory.Api.OAuth2 do
     - `:code` (String.t): 
     - `:redirect_uri` (String.t): 
     - `:refresh_token` (String.t): 
+    - `:resource` ([String.t]): Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment. The access token audience is narrowed to the exact authorized resource values. Invalid or unauthorized values return invalid_target. The `@ory/client` TypeScript SDK sends only the last value of this array, so use another HTTP client to request several resources at the token endpoint.
 
   ### Returns
 
@@ -695,7 +751,8 @@ defmodule Ory.Api.OAuth2 do
       :client_id => :form,
       :code => :form,
       :redirect_uri => :form,
-      :refresh_token => :form
+      :refresh_token => :form,
+      :resource => :form
     }
 
     request =
@@ -716,7 +773,7 @@ defmodule Ory.Api.OAuth2 do
 
   @doc """
   Patch OAuth 2.0 Client
-  Patch an existing OAuth 2.0 Client using JSON Patch. If you pass `client_secret` the secret will be updated and returned via the API. This is the only time you will be able to retrieve the client secret, so write it down and keep it safe.  OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+  Patch an existing OAuth 2.0 Client using JSON Patch. If you update `client_secret`, the secret will be updated and returned via the API. This is the only time you will be able to retrieve the client secret. Passing a new `client_secret` will clear all rotated secrets.  To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.  OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
 
   ### Parameters
 
@@ -724,6 +781,7 @@ defmodule Ory.Api.OAuth2 do
   - `id` (String.t): The id of the OAuth 2.0 Client.
   - `json_patch` ([Ory.Model.JsonPatch.t]): OAuth 2.0 Client JSON Patch Body
   - `opts` (keyword): Optional parameters
+    - `:client_id` (String.t): The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
 
   ### Returns
 
@@ -731,12 +789,17 @@ defmodule Ory.Api.OAuth2 do
   - `{:error, Tesla.Env.t}` on failure
   """
   @spec patch_o_auth2_client(Tesla.Env.client, String.t, list(Ory.Model.JsonPatch.t), keyword()) :: {:ok, Ory.Model.ErrorOAuth2.t} | {:ok, Ory.Model.OAuth2Client.t} | {:error, Tesla.Env.t}
-  def patch_o_auth2_client(connection, id, json_patch, _opts \\ []) do
+  def patch_o_auth2_client(connection, id, json_patch, opts \\ []) do
+    optional_params = %{
+      :client_id => :query
+    }
+
     request =
       %{}
       |> method(:patch)
       |> url("/admin/clients/#{id}")
       |> add_param(:body, :body, json_patch)
+      |> add_optional_params(optional_params, opts)
       |> Enum.into([])
 
     connection
@@ -1010,8 +1073,50 @@ defmodule Ory.Api.OAuth2 do
   end
 
   @doc """
+  Rotate OAuth 2.0 Client Secret
+  Rotates an OAuth 2.0 client's secrets. The old secret will remain valid for authentication, allowing for zero-downtime secret rotations. A new secret will be generated and returned in the response.  Up to five rotated secrets are retained. Use the `deleteRotatedOAuth2ClientSecrets` endpoint to remove old rotated secrets when they are no longer needed.  Supply `client_secret` in the request body to rotate to a specific value instead of a generated one. The request body is optional.
+
+  ### Parameters
+
+  - `connection` (Ory.Connection): Connection to server
+  - `id` (String.t): OAuth 2.0 Client ID
+  - `opts` (keyword): Optional parameters
+    - `:client_id` (String.t): The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
+    - `:body` (RotateOAuth2ClientSecretBody): 
+
+  ### Returns
+
+  - `{:ok, Ory.Model.OAuth2Client.t}` on success
+  - `{:error, Tesla.Env.t}` on failure
+  """
+  @spec rotate_o_auth2_client_secret(Tesla.Env.client, String.t, keyword()) :: {:ok, Ory.Model.ErrorOAuth2.t} | {:ok, Ory.Model.OAuth2Client.t} | {:error, Tesla.Env.t}
+  def rotate_o_auth2_client_secret(connection, id, opts \\ []) do
+    optional_params = %{
+      :client_id => :query,
+      :body => :body
+    }
+
+    request =
+      %{}
+      |> method(:post)
+      |> url("/admin/clients/#{id}/secrets/rotate")
+      |> add_optional_params(optional_params, opts)
+      |> ensure_body()
+      |> Enum.into([])
+
+    connection
+    |> Connection.request(request)
+    |> evaluate_response([
+      {200, Ory.Model.OAuth2Client},
+      {400, Ory.Model.ErrorOAuth2},
+      {404, Ory.Model.ErrorOAuth2},
+      {:default, Ory.Model.ErrorOAuth2}
+    ])
+  end
+
+  @doc """
   Set OAuth 2.0 Client
-  Replaces an existing OAuth 2.0 Client with the payload you send. If you pass `client_secret` the secret is used, otherwise the existing secret is used.  If set, the secret is echoed in the response. It is not possible to retrieve it later on.  OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+  Replaces an existing OAuth 2.0 Client with the payload you send. If you pass `client_secret` the secret is used, otherwise the existing secret is used. Rotated secrets will be cleared if you pass a new `client_secret`.  If set, the secret is echoed in the response. It is not possible to retrieve it later on.  To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.  OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
 
   ### Parameters
 
@@ -1019,6 +1124,7 @@ defmodule Ory.Api.OAuth2 do
   - `id` (String.t): OAuth 2.0 Client ID
   - `o_auth2_client` (OAuth2Client): OAuth 2.0 Client Request Body
   - `opts` (keyword): Optional parameters
+    - `:client_id` (String.t): The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
 
   ### Returns
 
@@ -1026,12 +1132,17 @@ defmodule Ory.Api.OAuth2 do
   - `{:error, Tesla.Env.t}` on failure
   """
   @spec set_o_auth2_client(Tesla.Env.client, String.t, Ory.Model.OAuth2Client.t, keyword()) :: {:ok, Ory.Model.ErrorOAuth2.t} | {:ok, Ory.Model.OAuth2Client.t} | {:error, Tesla.Env.t}
-  def set_o_auth2_client(connection, id, o_auth2_client, _opts \\ []) do
+  def set_o_auth2_client(connection, id, o_auth2_client, opts \\ []) do
+    optional_params = %{
+      :client_id => :query
+    }
+
     request =
       %{}
       |> method(:put)
       |> url("/admin/clients/#{id}")
       |> add_param(:body, :body, o_auth2_client)
+      |> add_optional_params(optional_params, opts)
       |> Enum.into([])
 
     connection
@@ -1053,6 +1164,7 @@ defmodule Ory.Api.OAuth2 do
   - `connection` (Ory.Connection): Connection to server
   - `id` (String.t): OAuth 2.0 Client ID
   - `opts` (keyword): Optional parameters
+    - `:client_id` (String.t): The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
     - `:body` (OAuth2ClientTokenLifespans): 
 
   ### Returns
@@ -1063,6 +1175,7 @@ defmodule Ory.Api.OAuth2 do
   @spec set_o_auth2_client_lifespans(Tesla.Env.client, String.t, keyword()) :: {:ok, Ory.Model.GenericError.t} | {:ok, Ory.Model.OAuth2Client.t} | {:error, Tesla.Env.t}
   def set_o_auth2_client_lifespans(connection, id, opts \\ []) do
     optional_params = %{
+      :client_id => :query,
       :body => :body
     }
 

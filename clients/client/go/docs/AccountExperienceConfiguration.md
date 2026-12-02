@@ -4,23 +4,29 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ContactUrl** | Pointer to **string** | The URL to the project&#39;s Contact page. | [optional] 
 **DefaultLocale** | **string** |  | 
 **DefaultRedirectUrl** | **string** |  | 
 **EnabledLocales** | **[]string** |  | 
 **ErrorUiUrl** | **string** |  | 
 **FaviconDarkUrl** | Pointer to **string** |  | [optional] 
 **FaviconLightUrl** | Pointer to **string** |  | [optional] 
-**LocaleBehavior** | **string** |  force_default AccountExperienceLocaleBehaviorForceDefault respect_accept_language AccountExperienceLocaleBehaviorRespectAcceptLanguage | 
+**HideOryBranding** | **bool** |  Whether to hide the Ory branding badge on the account experience. | 
+**HideRegistrationLink** | **bool** |  | 
+**LocaleBehavior** | **string** | force_default AccountExperienceLocaleBehaviorForceDefault respect_accept_language AccountExperienceLocaleBehaviorRespectAcceptLanguage | 
 **LoginUiUrl** | **string** |  | 
 **LogoDarkUrl** | Pointer to **string** |  | [optional] 
 **LogoLightUrl** | Pointer to **string** |  | [optional] 
 **Name** | **string** |  | 
+**PrivacyPolicyUrl** | Pointer to **string** | The URL to the project&#39;s Privacy Policy page. | [optional] 
 **RecoveryEnabled** | **bool** |  | 
 **RecoveryUiUrl** | **string** |  | 
 **RegistrationEnabled** | **bool** |  | 
 **RegistrationUiUrl** | **string** |  | 
 **SettingsUiUrl** | **string** |  | 
+**ShowLastUsedMethod** | **bool** |  | 
 **Stylesheet** | Pointer to **string** |  | [optional] 
+**TermsOfServiceUrl** | Pointer to **string** | The URL to the project&#39;s Terms of Service page. | [optional] 
 **Translations** | [**[]RevisionAccountExperienceCustomTranslation**](RevisionAccountExperienceCustomTranslation.md) |  | 
 **VerificationEnabled** | **bool** |  | 
 **VerificationUiUrl** | **string** |  | 
@@ -29,7 +35,7 @@ Name | Type | Description | Notes
 
 ### NewAccountExperienceConfiguration
 
-`func NewAccountExperienceConfiguration(defaultLocale string, defaultRedirectUrl string, enabledLocales []string, errorUiUrl string, localeBehavior string, loginUiUrl string, name string, recoveryEnabled bool, recoveryUiUrl string, registrationEnabled bool, registrationUiUrl string, settingsUiUrl string, translations []RevisionAccountExperienceCustomTranslation, verificationEnabled bool, verificationUiUrl string, ) *AccountExperienceConfiguration`
+`func NewAccountExperienceConfiguration(defaultLocale string, defaultRedirectUrl string, enabledLocales []string, errorUiUrl string, hideOryBranding bool, hideRegistrationLink bool, localeBehavior string, loginUiUrl string, name string, recoveryEnabled bool, recoveryUiUrl string, registrationEnabled bool, registrationUiUrl string, settingsUiUrl string, showLastUsedMethod bool, translations []RevisionAccountExperienceCustomTranslation, verificationEnabled bool, verificationUiUrl string, ) *AccountExperienceConfiguration`
 
 NewAccountExperienceConfiguration instantiates a new AccountExperienceConfiguration object
 This constructor will assign default values to properties that have it defined,
@@ -43,6 +49,31 @@ will change when the set of required properties is changed
 NewAccountExperienceConfigurationWithDefaults instantiates a new AccountExperienceConfiguration object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetContactUrl
+
+`func (o *AccountExperienceConfiguration) GetContactUrl() string`
+
+GetContactUrl returns the ContactUrl field if non-nil, zero value otherwise.
+
+### GetContactUrlOk
+
+`func (o *AccountExperienceConfiguration) GetContactUrlOk() (*string, bool)`
+
+GetContactUrlOk returns a tuple with the ContactUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContactUrl
+
+`func (o *AccountExperienceConfiguration) SetContactUrl(v string)`
+
+SetContactUrl sets ContactUrl field to given value.
+
+### HasContactUrl
+
+`func (o *AccountExperienceConfiguration) HasContactUrl() bool`
+
+HasContactUrl returns a boolean if a field has been set.
 
 ### GetDefaultLocale
 
@@ -174,6 +205,46 @@ SetFaviconLightUrl sets FaviconLightUrl field to given value.
 
 HasFaviconLightUrl returns a boolean if a field has been set.
 
+### GetHideOryBranding
+
+`func (o *AccountExperienceConfiguration) GetHideOryBranding() bool`
+
+GetHideOryBranding returns the HideOryBranding field if non-nil, zero value otherwise.
+
+### GetHideOryBrandingOk
+
+`func (o *AccountExperienceConfiguration) GetHideOryBrandingOk() (*bool, bool)`
+
+GetHideOryBrandingOk returns a tuple with the HideOryBranding field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHideOryBranding
+
+`func (o *AccountExperienceConfiguration) SetHideOryBranding(v bool)`
+
+SetHideOryBranding sets HideOryBranding field to given value.
+
+
+### GetHideRegistrationLink
+
+`func (o *AccountExperienceConfiguration) GetHideRegistrationLink() bool`
+
+GetHideRegistrationLink returns the HideRegistrationLink field if non-nil, zero value otherwise.
+
+### GetHideRegistrationLinkOk
+
+`func (o *AccountExperienceConfiguration) GetHideRegistrationLinkOk() (*bool, bool)`
+
+GetHideRegistrationLinkOk returns a tuple with the HideRegistrationLink field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHideRegistrationLink
+
+`func (o *AccountExperienceConfiguration) SetHideRegistrationLink(v bool)`
+
+SetHideRegistrationLink sets HideRegistrationLink field to given value.
+
+
 ### GetLocaleBehavior
 
 `func (o *AccountExperienceConfiguration) GetLocaleBehavior() string`
@@ -284,6 +355,31 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetPrivacyPolicyUrl
+
+`func (o *AccountExperienceConfiguration) GetPrivacyPolicyUrl() string`
+
+GetPrivacyPolicyUrl returns the PrivacyPolicyUrl field if non-nil, zero value otherwise.
+
+### GetPrivacyPolicyUrlOk
+
+`func (o *AccountExperienceConfiguration) GetPrivacyPolicyUrlOk() (*string, bool)`
+
+GetPrivacyPolicyUrlOk returns a tuple with the PrivacyPolicyUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivacyPolicyUrl
+
+`func (o *AccountExperienceConfiguration) SetPrivacyPolicyUrl(v string)`
+
+SetPrivacyPolicyUrl sets PrivacyPolicyUrl field to given value.
+
+### HasPrivacyPolicyUrl
+
+`func (o *AccountExperienceConfiguration) HasPrivacyPolicyUrl() bool`
+
+HasPrivacyPolicyUrl returns a boolean if a field has been set.
+
 ### GetRecoveryEnabled
 
 `func (o *AccountExperienceConfiguration) GetRecoveryEnabled() bool`
@@ -384,6 +480,26 @@ and a boolean to check if the value has been set.
 SetSettingsUiUrl sets SettingsUiUrl field to given value.
 
 
+### GetShowLastUsedMethod
+
+`func (o *AccountExperienceConfiguration) GetShowLastUsedMethod() bool`
+
+GetShowLastUsedMethod returns the ShowLastUsedMethod field if non-nil, zero value otherwise.
+
+### GetShowLastUsedMethodOk
+
+`func (o *AccountExperienceConfiguration) GetShowLastUsedMethodOk() (*bool, bool)`
+
+GetShowLastUsedMethodOk returns a tuple with the ShowLastUsedMethod field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShowLastUsedMethod
+
+`func (o *AccountExperienceConfiguration) SetShowLastUsedMethod(v bool)`
+
+SetShowLastUsedMethod sets ShowLastUsedMethod field to given value.
+
+
 ### GetStylesheet
 
 `func (o *AccountExperienceConfiguration) GetStylesheet() string`
@@ -408,6 +524,31 @@ SetStylesheet sets Stylesheet field to given value.
 `func (o *AccountExperienceConfiguration) HasStylesheet() bool`
 
 HasStylesheet returns a boolean if a field has been set.
+
+### GetTermsOfServiceUrl
+
+`func (o *AccountExperienceConfiguration) GetTermsOfServiceUrl() string`
+
+GetTermsOfServiceUrl returns the TermsOfServiceUrl field if non-nil, zero value otherwise.
+
+### GetTermsOfServiceUrlOk
+
+`func (o *AccountExperienceConfiguration) GetTermsOfServiceUrlOk() (*string, bool)`
+
+GetTermsOfServiceUrlOk returns a tuple with the TermsOfServiceUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTermsOfServiceUrl
+
+`func (o *AccountExperienceConfiguration) SetTermsOfServiceUrl(v string)`
+
+SetTermsOfServiceUrl sets TermsOfServiceUrl field to given value.
+
+### HasTermsOfServiceUrl
+
+`func (o *AccountExperienceConfiguration) HasTermsOfServiceUrl() bool`
+
+HasTermsOfServiceUrl returns a boolean if a field has been set.
 
 ### GetTranslations
 

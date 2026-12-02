@@ -11,6 +11,7 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 | [**createOAuth2Client**](OAuth2Api.md#createOAuth2Client) | **POST** /admin/clients | Create OAuth 2.0 Client |
 | [**deleteOAuth2Client**](OAuth2Api.md#deleteOAuth2Client) | **DELETE** /admin/clients/{id} | Delete OAuth 2.0 Client |
 | [**deleteOAuth2Token**](OAuth2Api.md#deleteOAuth2Token) | **DELETE** /admin/oauth2/tokens | Delete OAuth 2.0 Access Tokens from specific OAuth 2.0 Client |
+| [**deleteRotatedOAuth2ClientSecrets**](OAuth2Api.md#deleteRotatedOAuth2ClientSecrets) | **DELETE** /admin/clients/{id}/secrets/rotate | Delete Rotated OAuth 2.0 Client Secrets |
 | [**deleteTrustedOAuth2JwtGrantIssuer**](OAuth2Api.md#deleteTrustedOAuth2JwtGrantIssuer) | **DELETE** /admin/trust/grants/jwt-bearer/issuers/{id} | Delete Trusted OAuth2 JWT Bearer Grant Type Issuer |
 | [**getOAuth2Client**](OAuth2Api.md#getOAuth2Client) | **GET** /admin/clients/{id} | Get an OAuth 2.0 Client |
 | [**getOAuth2ConsentRequest**](OAuth2Api.md#getOAuth2ConsentRequest) | **GET** /admin/oauth2/auth/requests/consent | Get OAuth 2.0 Consent Request |
@@ -32,6 +33,7 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 | [**revokeOAuth2ConsentSessions**](OAuth2Api.md#revokeOAuth2ConsentSessions) | **DELETE** /admin/oauth2/auth/sessions/consent | Revoke OAuth 2.0 Consent Sessions of a Subject |
 | [**revokeOAuth2LoginSessions**](OAuth2Api.md#revokeOAuth2LoginSessions) | **DELETE** /admin/oauth2/auth/sessions/login | Revokes OAuth 2.0 Login Sessions by either a Subject or a SessionID |
 | [**revokeOAuth2Token**](OAuth2Api.md#revokeOAuth2Token) | **POST** /oauth2/revoke | Revoke OAuth 2.0 Access or Refresh Token |
+| [**rotateOAuth2ClientSecret**](OAuth2Api.md#rotateOAuth2ClientSecret) | **POST** /admin/clients/{id}/secrets/rotate | Rotate OAuth 2.0 Client Secret |
 | [**setOAuth2Client**](OAuth2Api.md#setOAuth2Client) | **PUT** /admin/clients/{id} | Set OAuth 2.0 Client |
 | [**setOAuth2ClientLifespans**](OAuth2Api.md#setOAuth2ClientLifespans) | **PUT** /admin/clients/{id}/lifespans | Set OAuth2 Client Token Lifespans |
 | [**trustOAuth2JwtGrantIssuer**](OAuth2Api.md#trustOAuth2JwtGrantIssuer) | **POST** /admin/trust/grants/jwt-bearer/issuers | Trust OAuth2 JWT Bearer Grant Type Issuer |
@@ -104,8 +106,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2RedirectTo |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | OAuth 2.0 Redirect Browser To |  -  |
+| **0** | Error |  -  |
 
 <a id="acceptOAuth2LoginRequest"></a>
 # **acceptOAuth2LoginRequest**
@@ -174,8 +176,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2RedirectTo |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | OAuth 2.0 Redirect Browser To |  -  |
+| **0** | Error |  -  |
 
 <a id="acceptOAuth2LogoutRequest"></a>
 # **acceptOAuth2LogoutRequest**
@@ -242,8 +244,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2RedirectTo |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | OAuth 2.0 Redirect Browser To |  -  |
+| **0** | Error |  -  |
 
 <a id="acceptUserCodeRequest"></a>
 # **acceptUserCodeRequest**
@@ -312,8 +314,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2RedirectTo |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | OAuth 2.0 Redirect Browser To |  -  |
+| **0** | Error |  -  |
 
 <a id="createOAuth2Client"></a>
 # **createOAuth2Client**
@@ -380,13 +382,13 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | oAuth2Client |  -  |
+| **201** | OAuth 2.0 Client |  -  |
 | **400** | Bad Request Error Response |  -  |
 | **0** | Default Error Response |  -  |
 
 <a id="deleteOAuth2Client"></a>
 # **deleteOAuth2Client**
-> deleteOAuth2Client(id)
+> deleteOAuth2Client(id, clientId)
 
 Delete OAuth 2.0 Client
 
@@ -413,8 +415,9 @@ public class Example {
 
     OAuth2Api apiInstance = new OAuth2Api(defaultClient);
     String id = "id_example"; // String | The id of the OAuth 2.0 Client.
+    String clientId = "clientId_example"; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
     try {
-      apiInstance.deleteOAuth2Client(id);
+      apiInstance.deleteOAuth2Client(id, clientId);
     } catch (ApiException e) {
       System.err.println("Exception when calling OAuth2Api#deleteOAuth2Client");
       System.err.println("Status code: " + e.getCode());
@@ -431,6 +434,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**| The id of the OAuth 2.0 Client. | |
+| **clientId** | **String**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
 
 ### Return type
 
@@ -449,7 +453,7 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **0** | genericError |  -  |
+| **0** | Default response |  -  |
 
 <a id="deleteOAuth2Token"></a>
 # **deleteOAuth2Token**
@@ -516,7 +520,78 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **0** | errorOAuth2 |  -  |
+| **0** | Error |  -  |
+
+<a id="deleteRotatedOAuth2ClientSecrets"></a>
+# **deleteRotatedOAuth2ClientSecrets**
+> OAuth2Client deleteRotatedOAuth2ClientSecrets(id, clientId)
+
+Delete Rotated OAuth 2.0 Client Secrets
+
+Removes all rotated secrets from an OAuth 2.0 client. This should be called after all services have been updated to use the new secret and the old secrets are no longer needed.
+
+### Example
+```java
+// Import classes:
+import sh.ory.ApiClient;
+import sh.ory.ApiException;
+import sh.ory.Configuration;
+import sh.ory.auth.*;
+import sh.ory.models.*;
+import sh.ory.api.OAuth2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://playground.projects.oryapis.com");
+    
+    // Configure HTTP bearer authorization: oryAccessToken
+    HttpBearerAuth oryAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("oryAccessToken");
+    oryAccessToken.setBearerToken("BEARER TOKEN");
+
+    OAuth2Api apiInstance = new OAuth2Api(defaultClient);
+    String id = "id_example"; // String | OAuth 2.0 Client ID
+    String clientId = "clientId_example"; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
+    try {
+      OAuth2Client result = apiInstance.deleteRotatedOAuth2ClientSecrets(id, clientId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OAuth2Api#deleteRotatedOAuth2ClientSecrets");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| OAuth 2.0 Client ID | |
+| **clientId** | **String**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
+
+### Return type
+
+[**OAuth2Client**](OAuth2Client.md)
+
+### Authorization
+
+[oryAccessToken](../README.md#oryAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OAuth 2.0 Client |  -  |
+| **404** | Not Found Error Response |  -  |
+| **0** | Default Error Response |  -  |
 
 <a id="deleteTrustedOAuth2JwtGrantIssuer"></a>
 # **deleteTrustedOAuth2JwtGrantIssuer**
@@ -583,11 +658,11 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **0** | genericError |  -  |
+| **0** | Default response |  -  |
 
 <a id="getOAuth2Client"></a>
 # **getOAuth2Client**
-> OAuth2Client getOAuth2Client(id)
+> OAuth2Client getOAuth2Client(id, clientId)
 
 Get an OAuth 2.0 Client
 
@@ -614,8 +689,9 @@ public class Example {
 
     OAuth2Api apiInstance = new OAuth2Api(defaultClient);
     String id = "id_example"; // String | The id of the OAuth 2.0 Client.
+    String clientId = "clientId_example"; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
     try {
-      OAuth2Client result = apiInstance.getOAuth2Client(id);
+      OAuth2Client result = apiInstance.getOAuth2Client(id, clientId);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OAuth2Api#getOAuth2Client");
@@ -633,6 +709,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**| The id of the OAuth 2.0 Client. | |
+| **clientId** | **String**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
 
 ### Return type
 
@@ -650,7 +727,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2Client |  -  |
+| **200** | OAuth 2.0 Client |  -  |
 | **0** | Default Error Response |  -  |
 
 <a id="getOAuth2ConsentRequest"></a>
@@ -718,9 +795,9 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2ConsentRequest |  -  |
-| **410** | oAuth2RedirectTo |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | Contains information on an ongoing consent request. |  -  |
+| **410** | OAuth 2.0 Redirect Browser To |  -  |
+| **0** | Error |  -  |
 
 <a id="getOAuth2LoginRequest"></a>
 # **getOAuth2LoginRequest**
@@ -787,9 +864,9 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2LoginRequest |  -  |
-| **410** | oAuth2RedirectTo |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | Contains information on an ongoing login request. |  -  |
+| **410** | OAuth 2.0 Redirect Browser To |  -  |
+| **0** | Error |  -  |
 
 <a id="getOAuth2LogoutRequest"></a>
 # **getOAuth2LogoutRequest**
@@ -856,9 +933,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2LogoutRequest |  -  |
-| **410** | oAuth2RedirectTo |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | Contains information about an ongoing logout request. |  -  |
+| **0** | Error |  -  |
 
 <a id="getTrustedOAuth2JwtGrantIssuer"></a>
 # **getTrustedOAuth2JwtGrantIssuer**
@@ -925,8 +1001,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | trustedOAuth2JwtGrantIssuer |  -  |
-| **0** | genericError |  -  |
+| **200** | OAuth2 JWT Bearer Grant Type Issuer Trust Relationship |  -  |
+| **0** | Default response |  -  |
 
 <a id="introspectOAuth2Token"></a>
 # **introspectOAuth2Token**
@@ -995,8 +1071,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | introspectedOAuth2Token |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | Introspection contains an access token&#39;s session data as specified by [IETF RFC 7662](https://tools.ietf.org/html/rfc7662) |  -  |
+| **0** | Error |  -  |
 
 <a id="listOAuth2Clients"></a>
 # **listOAuth2Clients**
@@ -1026,8 +1102,8 @@ public class Example {
     oryAccessToken.setBearerToken("BEARER TOKEN");
 
     OAuth2Api apiInstance = new OAuth2Api(defaultClient);
-    Long pageSize = 250L; // Long | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
-    String pageToken = "pageToken_example"; // String | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+    Long pageSize = 250L; // Long | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+    String pageToken = "pageToken_example"; // String | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
     String clientName = "clientName_example"; // String | The name of the clients to filter by.
     String owner = "owner_example"; // String | The owner of the clients to filter by.
     try {
@@ -1048,8 +1124,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **pageSize** | **Long**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
-| **pageToken** | **String**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] |
+| **pageSize** | **Long**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
+| **pageToken** | **String**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] |
 | **clientName** | **String**| The name of the clients to filter by. | [optional] |
 | **owner** | **String**| The owner of the clients to filter by. | [optional] |
 
@@ -1101,8 +1177,8 @@ public class Example {
 
     OAuth2Api apiInstance = new OAuth2Api(defaultClient);
     String subject = "subject_example"; // String | The subject to list the consent sessions for.
-    Long pageSize = 250L; // Long | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
-    String pageToken = "1"; // String | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+    Long pageSize = 250L; // Long | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+    String pageToken = "pageToken_example"; // String | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
     String loginSessionId = "loginSessionId_example"; // String | The login session id to list the consent sessions for.
     try {
       List<OAuth2ConsentSession> result = apiInstance.listOAuth2ConsentSessions(subject, pageSize, pageToken, loginSessionId);
@@ -1123,8 +1199,8 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **subject** | **String**| The subject to list the consent sessions for. | |
-| **pageSize** | **Long**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
-| **pageToken** | **String**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 1] |
+| **pageSize** | **Long**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
+| **pageToken** | **String**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] |
 | **loginSessionId** | **String**| The login session id to list the consent sessions for. | [optional] |
 
 ### Return type
@@ -1143,8 +1219,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2ConsentSessions |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | List of OAuth 2.0 Consent Sessions |  -  |
+| **0** | Error |  -  |
 
 <a id="listTrustedOAuth2JwtGrantIssuers"></a>
 # **listTrustedOAuth2JwtGrantIssuers**
@@ -1174,8 +1250,8 @@ public class Example {
     oryAccessToken.setBearerToken("BEARER TOKEN");
 
     OAuth2Api apiInstance = new OAuth2Api(defaultClient);
-    Long pageSize = 250L; // Long | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
-    String pageToken = "pageToken_example"; // String | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+    Long pageSize = 250L; // Long | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+    String pageToken = "pageToken_example"; // String | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
     String issuer = "issuer_example"; // String | If optional \"issuer\" is supplied, only jwt-bearer grants with this issuer will be returned.
     try {
       List<TrustedOAuth2JwtGrantIssuer> result = apiInstance.listTrustedOAuth2JwtGrantIssuers(pageSize, pageToken, issuer);
@@ -1195,8 +1271,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **pageSize** | **Long**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
-| **pageToken** | **String**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] |
+| **pageSize** | **Long**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
+| **pageToken** | **String**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] |
 | **issuer** | **String**| If optional \&quot;issuer\&quot; is supplied, only jwt-bearer grants with this issuer will be returned. | [optional] |
 
 ### Return type
@@ -1215,12 +1291,12 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | trustedOAuth2JwtGrantIssuers |  -  |
-| **0** | genericError |  -  |
+| **200** | OAuth2 JWT Bearer Grant Type Issuer Trust Relationships |  -  |
+| **0** | Default response |  -  |
 
 <a id="oAuth2Authorize"></a>
 # **oAuth2Authorize**
-> ErrorOAuth2 oAuth2Authorize()
+> ErrorOAuth2 oAuth2Authorize(resource)
 
 OAuth 2.0 Authorize Endpoint
 
@@ -1241,8 +1317,9 @@ public class Example {
     defaultClient.setBasePath("https://playground.projects.oryapis.com");
 
     OAuth2Api apiInstance = new OAuth2Api(defaultClient);
+    List<String> resource = Arrays.asList(); // List<String> | Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment that is listed in the client's audience, and is exposed separately to consent. Other values return invalid_target. Resource indicators are enabled when feature_flags.resource_indicators_enabled is true. Otherwise, resource is an extension parameter.
     try {
-      ErrorOAuth2 result = apiInstance.oAuth2Authorize();
+      ErrorOAuth2 result = apiInstance.oAuth2Authorize(resource);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OAuth2Api#oAuth2Authorize");
@@ -1256,7 +1333,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **resource** | [**List&lt;String&gt;**](String.md)| Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment that is listed in the client&#39;s audience, and is exposed separately to consent. Other values return invalid_target. Resource indicators are enabled when feature_flags.resource_indicators_enabled is true. Otherwise, resource is an extension parameter. | [optional] |
 
 ### Return type
 
@@ -1275,7 +1355,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **302** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **0** | errorOAuth2 |  -  |
+| **0** | Error |  -  |
 
 <a id="oAuth2DeviceFlow"></a>
 # **oAuth2DeviceFlow**
@@ -1333,12 +1413,12 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | deviceAuthorization |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | OAuth2 Device Flow |  -  |
+| **0** | Error |  -  |
 
 <a id="oauth2TokenExchange"></a>
 # **oauth2TokenExchange**
-> OAuth2TokenExchange oauth2TokenExchange(grantType, clientId, code, redirectUri, refreshToken)
+> OAuth2TokenExchange oauth2TokenExchange(grantType, clientId, code, redirectUri, refreshToken, resource)
 
 The OAuth 2.0 Token Endpoint
 
@@ -1374,8 +1454,9 @@ public class Example {
     String code = "code_example"; // String | 
     String redirectUri = "redirectUri_example"; // String | 
     String refreshToken = "refreshToken_example"; // String | 
+    List<String> resource = Arrays.asList(); // List<String> | Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment. The access token audience is narrowed to the exact authorized resource values. Invalid or unauthorized values return invalid_target. The `@ory/client` TypeScript SDK sends only the last value of this array, so use another HTTP client to request several resources at the token endpoint.
     try {
-      OAuth2TokenExchange result = apiInstance.oauth2TokenExchange(grantType, clientId, code, redirectUri, refreshToken);
+      OAuth2TokenExchange result = apiInstance.oauth2TokenExchange(grantType, clientId, code, redirectUri, refreshToken, resource);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OAuth2Api#oauth2TokenExchange");
@@ -1397,6 +1478,7 @@ public class Example {
 | **code** | **String**|  | [optional] |
 | **redirectUri** | **String**|  | [optional] |
 | **refreshToken** | **String**|  | [optional] |
+| **resource** | [**List&lt;String&gt;**](String.md)| Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment. The access token audience is narrowed to the exact authorized resource values. Invalid or unauthorized values return invalid_target. The &#x60;@ory/client&#x60; TypeScript SDK sends only the last value of this array, so use another HTTP client to request several resources at the token endpoint. | [optional] |
 
 ### Return type
 
@@ -1414,16 +1496,16 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2TokenExchange |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | OAuth2 Token Exchange Result |  -  |
+| **0** | Error |  -  |
 
 <a id="patchOAuth2Client"></a>
 # **patchOAuth2Client**
-> OAuth2Client patchOAuth2Client(id, jsonPatch)
+> OAuth2Client patchOAuth2Client(id, jsonPatch, clientId)
 
 Patch OAuth 2.0 Client
 
-Patch an existing OAuth 2.0 Client using JSON Patch. If you pass &#x60;client_secret&#x60; the secret will be updated and returned via the API. This is the only time you will be able to retrieve the client secret, so write it down and keep it safe.  OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Patch an existing OAuth 2.0 Client using JSON Patch. If you update &#x60;client_secret&#x60;, the secret will be updated and returned via the API. This is the only time you will be able to retrieve the client secret. Passing a new &#x60;client_secret&#x60; will clear all rotated secrets.  To perform a seamless client secret rotation, use the &#x60;rotateOAuth2ClientSecret&#x60; endpoint instead.  OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
 
 ### Example
 ```java
@@ -1447,8 +1529,9 @@ public class Example {
     OAuth2Api apiInstance = new OAuth2Api(defaultClient);
     String id = "id_example"; // String | The id of the OAuth 2.0 Client.
     List<JsonPatch> jsonPatch = Arrays.asList(); // List<JsonPatch> | OAuth 2.0 Client JSON Patch Body
+    String clientId = "clientId_example"; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
     try {
-      OAuth2Client result = apiInstance.patchOAuth2Client(id, jsonPatch);
+      OAuth2Client result = apiInstance.patchOAuth2Client(id, jsonPatch, clientId);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OAuth2Api#patchOAuth2Client");
@@ -1467,6 +1550,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**| The id of the OAuth 2.0 Client. | |
 | **jsonPatch** | [**List&lt;JsonPatch&gt;**](JsonPatch.md)| OAuth 2.0 Client JSON Patch Body | |
+| **clientId** | **String**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
 
 ### Return type
 
@@ -1484,7 +1568,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2Client |  -  |
+| **200** | OAuth 2.0 Client |  -  |
 | **404** | Not Found Error Response |  -  |
 | **0** | Default Error Response |  -  |
 
@@ -1545,7 +1629,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **302** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **0** | errorOAuth2 |  -  |
+| **0** | Error |  -  |
 
 <a id="rejectOAuth2ConsentRequest"></a>
 # **rejectOAuth2ConsentRequest**
@@ -1614,8 +1698,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2RedirectTo |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | OAuth 2.0 Redirect Browser To |  -  |
+| **0** | Error |  -  |
 
 <a id="rejectOAuth2LoginRequest"></a>
 # **rejectOAuth2LoginRequest**
@@ -1684,8 +1768,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2RedirectTo |  -  |
-| **0** | errorOAuth2 |  -  |
+| **200** | OAuth 2.0 Redirect Browser To |  -  |
+| **0** | Error |  -  |
 
 <a id="rejectOAuth2LogoutRequest"></a>
 # **rejectOAuth2LogoutRequest**
@@ -1752,7 +1836,7 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **0** | errorOAuth2 |  -  |
+| **0** | Error |  -  |
 
 <a id="revokeOAuth2ConsentSessions"></a>
 # **revokeOAuth2ConsentSessions**
@@ -1825,7 +1909,7 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **0** | errorOAuth2 |  -  |
+| **0** | Error |  -  |
 
 <a id="revokeOAuth2LoginSessions"></a>
 # **revokeOAuth2LoginSessions**
@@ -1894,7 +1978,7 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **0** | errorOAuth2 |  -  |
+| **0** | Error |  -  |
 
 <a id="revokeOAuth2Token"></a>
 # **revokeOAuth2Token**
@@ -1970,15 +2054,89 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **0** | errorOAuth2 |  -  |
+| **0** | Error |  -  |
+
+<a id="rotateOAuth2ClientSecret"></a>
+# **rotateOAuth2ClientSecret**
+> OAuth2Client rotateOAuth2ClientSecret(id, clientId, rotateOAuth2ClientSecretBody)
+
+Rotate OAuth 2.0 Client Secret
+
+Rotates an OAuth 2.0 client&#39;s secrets. The old secret will remain valid for authentication, allowing for zero-downtime secret rotations. A new secret will be generated and returned in the response.  Up to five rotated secrets are retained. Use the &#x60;deleteRotatedOAuth2ClientSecrets&#x60; endpoint to remove old rotated secrets when they are no longer needed.  Supply &#x60;client_secret&#x60; in the request body to rotate to a specific value instead of a generated one. The request body is optional.
+
+### Example
+```java
+// Import classes:
+import sh.ory.ApiClient;
+import sh.ory.ApiException;
+import sh.ory.Configuration;
+import sh.ory.auth.*;
+import sh.ory.models.*;
+import sh.ory.api.OAuth2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://playground.projects.oryapis.com");
+    
+    // Configure HTTP bearer authorization: oryAccessToken
+    HttpBearerAuth oryAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("oryAccessToken");
+    oryAccessToken.setBearerToken("BEARER TOKEN");
+
+    OAuth2Api apiInstance = new OAuth2Api(defaultClient);
+    String id = "id_example"; // String | OAuth 2.0 Client ID
+    String clientId = "clientId_example"; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
+    RotateOAuth2ClientSecretBody rotateOAuth2ClientSecretBody = new RotateOAuth2ClientSecretBody(); // RotateOAuth2ClientSecretBody | 
+    try {
+      OAuth2Client result = apiInstance.rotateOAuth2ClientSecret(id, clientId, rotateOAuth2ClientSecretBody);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OAuth2Api#rotateOAuth2ClientSecret");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| OAuth 2.0 Client ID | |
+| **clientId** | **String**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
+| **rotateOAuth2ClientSecretBody** | [**RotateOAuth2ClientSecretBody**](RotateOAuth2ClientSecretBody.md)|  | [optional] |
+
+### Return type
+
+[**OAuth2Client**](OAuth2Client.md)
+
+### Authorization
+
+[oryAccessToken](../README.md#oryAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OAuth 2.0 Client |  -  |
+| **400** | Bad Request Error Response |  -  |
+| **404** | Not Found Error Response |  -  |
+| **0** | Default Error Response |  -  |
 
 <a id="setOAuth2Client"></a>
 # **setOAuth2Client**
-> OAuth2Client setOAuth2Client(id, oauth2Client)
+> OAuth2Client setOAuth2Client(id, oauth2Client, clientId)
 
 Set OAuth 2.0 Client
 
-Replaces an existing OAuth 2.0 Client with the payload you send. If you pass &#x60;client_secret&#x60; the secret is used, otherwise the existing secret is used.  If set, the secret is echoed in the response. It is not possible to retrieve it later on.  OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Replaces an existing OAuth 2.0 Client with the payload you send. If you pass &#x60;client_secret&#x60; the secret is used, otherwise the existing secret is used. Rotated secrets will be cleared if you pass a new &#x60;client_secret&#x60;.  If set, the secret is echoed in the response. It is not possible to retrieve it later on.  To perform a seamless client secret rotation, use the &#x60;rotateOAuth2ClientSecret&#x60; endpoint instead.  OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
 
 ### Example
 ```java
@@ -2002,8 +2160,9 @@ public class Example {
     OAuth2Api apiInstance = new OAuth2Api(defaultClient);
     String id = "id_example"; // String | OAuth 2.0 Client ID
     OAuth2Client oauth2Client = new OAuth2Client(); // OAuth2Client | OAuth 2.0 Client Request Body
+    String clientId = "clientId_example"; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
     try {
-      OAuth2Client result = apiInstance.setOAuth2Client(id, oauth2Client);
+      OAuth2Client result = apiInstance.setOAuth2Client(id, oauth2Client, clientId);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OAuth2Api#setOAuth2Client");
@@ -2022,6 +2181,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**| OAuth 2.0 Client ID | |
 | **oauth2Client** | [**OAuth2Client**](OAuth2Client.md)| OAuth 2.0 Client Request Body | |
+| **clientId** | **String**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
 
 ### Return type
 
@@ -2039,14 +2199,14 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2Client |  -  |
+| **200** | OAuth 2.0 Client |  -  |
 | **400** | Bad Request Error Response |  -  |
 | **404** | Not Found Error Response |  -  |
 | **0** | Default Error Response |  -  |
 
 <a id="setOAuth2ClientLifespans"></a>
 # **setOAuth2ClientLifespans**
-> OAuth2Client setOAuth2ClientLifespans(id, oauth2ClientTokenLifespans)
+> OAuth2Client setOAuth2ClientLifespans(id, clientId, oauth2ClientTokenLifespans)
 
 Set OAuth2 Client Token Lifespans
 
@@ -2073,9 +2233,10 @@ public class Example {
 
     OAuth2Api apiInstance = new OAuth2Api(defaultClient);
     String id = "id_example"; // String | OAuth 2.0 Client ID
+    String clientId = "clientId_example"; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
     OAuth2ClientTokenLifespans oauth2ClientTokenLifespans = new OAuth2ClientTokenLifespans(); // OAuth2ClientTokenLifespans | 
     try {
-      OAuth2Client result = apiInstance.setOAuth2ClientLifespans(id, oauth2ClientTokenLifespans);
+      OAuth2Client result = apiInstance.setOAuth2ClientLifespans(id, clientId, oauth2ClientTokenLifespans);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OAuth2Api#setOAuth2ClientLifespans");
@@ -2093,6 +2254,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**| OAuth 2.0 Client ID | |
+| **clientId** | **String**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
 | **oauth2ClientTokenLifespans** | [**OAuth2ClientTokenLifespans**](OAuth2ClientTokenLifespans.md)|  | [optional] |
 
 ### Return type
@@ -2111,8 +2273,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | oAuth2Client |  -  |
-| **0** | genericError |  -  |
+| **200** | OAuth 2.0 Client |  -  |
+| **0** | Default response |  -  |
 
 <a id="trustOAuth2JwtGrantIssuer"></a>
 # **trustOAuth2JwtGrantIssuer**
@@ -2179,6 +2341,6 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | trustedOAuth2JwtGrantIssuer |  -  |
-| **0** | genericError |  -  |
+| **201** | OAuth2 JWT Bearer Grant Type Issuer Trust Relationship |  -  |
+| **0** | Default response |  -  |
 

@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**create_o_auth2_client**](OAuth2Api.md#create_o_auth2_client) | **POST** /admin/clients | Create OAuth 2.0 Client
 [**delete_o_auth2_client**](OAuth2Api.md#delete_o_auth2_client) | **DELETE** /admin/clients/{id} | Delete OAuth 2.0 Client
 [**delete_o_auth2_token**](OAuth2Api.md#delete_o_auth2_token) | **DELETE** /admin/oauth2/tokens | Delete OAuth 2.0 Access Tokens from specific OAuth 2.0 Client
+[**delete_rotated_o_auth2_client_secrets**](OAuth2Api.md#delete_rotated_o_auth2_client_secrets) | **DELETE** /admin/clients/{id}/secrets/rotate | Delete Rotated OAuth 2.0 Client Secrets
 [**delete_trusted_o_auth2_jwt_grant_issuer**](OAuth2Api.md#delete_trusted_o_auth2_jwt_grant_issuer) | **DELETE** /admin/trust/grants/jwt-bearer/issuers/{id} | Delete Trusted OAuth2 JWT Bearer Grant Type Issuer
 [**get_o_auth2_client**](OAuth2Api.md#get_o_auth2_client) | **GET** /admin/clients/{id} | Get an OAuth 2.0 Client
 [**get_o_auth2_consent_request**](OAuth2Api.md#get_o_auth2_consent_request) | **GET** /admin/oauth2/auth/requests/consent | Get OAuth 2.0 Consent Request
@@ -32,6 +33,7 @@ Method | HTTP request | Description
 [**revoke_o_auth2_consent_sessions**](OAuth2Api.md#revoke_o_auth2_consent_sessions) | **DELETE** /admin/oauth2/auth/sessions/consent | Revoke OAuth 2.0 Consent Sessions of a Subject
 [**revoke_o_auth2_login_sessions**](OAuth2Api.md#revoke_o_auth2_login_sessions) | **DELETE** /admin/oauth2/auth/sessions/login | Revokes OAuth 2.0 Login Sessions by either a Subject or a SessionID
 [**revoke_o_auth2_token**](OAuth2Api.md#revoke_o_auth2_token) | **POST** /oauth2/revoke | Revoke OAuth 2.0 Access or Refresh Token
+[**rotate_o_auth2_client_secret**](OAuth2Api.md#rotate_o_auth2_client_secret) | **POST** /admin/clients/{id}/secrets/rotate | Rotate OAuth 2.0 Client Secret
 [**set_o_auth2_client**](OAuth2Api.md#set_o_auth2_client) | **PUT** /admin/clients/{id} | Set OAuth 2.0 Client
 [**set_o_auth2_client_lifespans**](OAuth2Api.md#set_o_auth2_client_lifespans) | **PUT** /admin/clients/{id}/lifespans | Set OAuth2 Client Token Lifespans
 [**trust_o_auth2_jwt_grant_issuer**](OAuth2Api.md#trust_o_auth2_jwt_grant_issuer) | **POST** /admin/trust/grants/jwt-bearer/issuers | Trust OAuth2 JWT Bearer Grant Type Issuer
@@ -129,8 +131,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2RedirectTo |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | OAuth 2.0 Redirect Browser To |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -221,8 +223,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2RedirectTo |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | OAuth 2.0 Redirect Browser To |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -302,8 +304,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2RedirectTo |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | OAuth 2.0 Redirect Browser To |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -384,8 +386,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2RedirectTo |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | OAuth 2.0 Redirect Browser To |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -464,14 +466,14 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | oAuth2Client |  -  |
+**201** | OAuth 2.0 Client |  -  |
 **400** | Bad Request Error Response |  -  |
 **0** | Default Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **delete_o_auth2_client**
-> delete_o_auth2_client(id)
+> delete_o_auth2_client(id, client_id=client_id)
 
 Delete OAuth 2.0 Client
 
@@ -512,10 +514,11 @@ with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.OAuth2Api(api_client)
     id = 'id_example' # str | The id of the OAuth 2.0 Client.
+    client_id = 'client_id_example' # str | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. (optional)
 
     try:
         # Delete OAuth 2.0 Client
-        api_instance.delete_o_auth2_client(id)
+        api_instance.delete_o_auth2_client(id, client_id=client_id)
     except Exception as e:
         print("Exception when calling OAuth2Api->delete_o_auth2_client: %s\n" % e)
 ```
@@ -528,6 +531,7 @@ with ory_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| The id of the OAuth 2.0 Client. | 
+ **client_id** | **str**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] 
 
 ### Return type
 
@@ -547,7 +551,7 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | genericError |  -  |
+**0** | Default response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -623,7 +627,90 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | errorOAuth2 |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_rotated_o_auth2_client_secrets**
+> OAuth2Client delete_rotated_o_auth2_client_secrets(id, client_id=client_id)
+
+Delete Rotated OAuth 2.0 Client Secrets
+
+Removes all rotated secrets from an OAuth 2.0 client. This should be called after all services
+have been updated to use the new secret and the old secrets are no longer needed.
+
+### Example
+
+* Bearer Authentication (oryAccessToken):
+
+```python
+import ory_client
+from ory_client.models.o_auth2_client import OAuth2Client
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: oryAccessToken
+configuration = ory_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.OAuth2Api(api_client)
+    id = 'id_example' # str | OAuth 2.0 Client ID
+    client_id = 'client_id_example' # str | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. (optional)
+
+    try:
+        # Delete Rotated OAuth 2.0 Client Secrets
+        api_response = api_instance.delete_rotated_o_auth2_client_secrets(id, client_id=client_id)
+        print("The response of OAuth2Api->delete_rotated_o_auth2_client_secrets:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OAuth2Api->delete_rotated_o_auth2_client_secrets: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| OAuth 2.0 Client ID | 
+ **client_id** | **str**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] 
+
+### Return type
+
+[**OAuth2Client**](OAuth2Client.md)
+
+### Authorization
+
+[oryAccessToken](../README.md#oryAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OAuth 2.0 Client |  -  |
+**404** | Not Found Error Response |  -  |
+**0** | Default Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -703,12 +790,12 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | genericError |  -  |
+**0** | Default response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_o_auth2_client**
-> OAuth2Client get_o_auth2_client(id)
+> OAuth2Client get_o_auth2_client(id, client_id=client_id)
 
 Get an OAuth 2.0 Client
 
@@ -748,10 +835,11 @@ with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.OAuth2Api(api_client)
     id = 'id_example' # str | The id of the OAuth 2.0 Client.
+    client_id = 'client_id_example' # str | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. (optional)
 
     try:
         # Get an OAuth 2.0 Client
-        api_response = api_instance.get_o_auth2_client(id)
+        api_response = api_instance.get_o_auth2_client(id, client_id=client_id)
         print("The response of OAuth2Api->get_o_auth2_client:\n")
         pprint(api_response)
     except Exception as e:
@@ -766,6 +854,7 @@ with ory_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| The id of the OAuth 2.0 Client. | 
+ **client_id** | **str**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] 
 
 ### Return type
 
@@ -784,7 +873,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2Client |  -  |
+**200** | OAuth 2.0 Client |  -  |
 **0** | Default Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -872,9 +961,9 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2ConsentRequest |  -  |
-**410** | oAuth2RedirectTo |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | Contains information on an ongoing consent request. |  -  |
+**410** | OAuth 2.0 Redirect Browser To |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -960,9 +1049,9 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2LoginRequest |  -  |
-**410** | oAuth2RedirectTo |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | Contains information on an ongoing login request. |  -  |
+**410** | OAuth 2.0 Redirect Browser To |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1040,9 +1129,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2LogoutRequest |  -  |
-**410** | oAuth2RedirectTo |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | Contains information about an ongoing logout request. |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1121,8 +1209,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | trustedOAuth2JwtGrantIssuer |  -  |
-**0** | genericError |  -  |
+**200** | OAuth2 JWT Bearer Grant Type Issuer Trust Relationship |  -  |
+**0** | Default response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1204,8 +1292,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | introspectedOAuth2Token |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | Introspection contains an access token&#39;s session data as specified by [IETF RFC 7662](https://tools.ietf.org/html/rfc7662) |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1247,8 +1335,8 @@ configuration = ory_client.Configuration(
 with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.OAuth2Api(api_client)
-    page_size = 250 # int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). (optional) (default to 250)
-    page_token = 'page_token_example' # str | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). (optional)
+    page_size = 250 # int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional) (default to 250)
+    page_token = 'page_token_example' # str | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
     client_name = 'client_name_example' # str | The name of the clients to filter by. (optional)
     owner = 'owner_example' # str | The owner of the clients to filter by. (optional)
 
@@ -1268,8 +1356,8 @@ with ory_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page_size** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250]
- **page_token** | **str**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] 
+ **page_size** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250]
+ **page_token** | **str**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] 
  **client_name** | **str**| The name of the clients to filter by. | [optional] 
  **owner** | **str**| The owner of the clients to filter by. | [optional] 
 
@@ -1335,8 +1423,8 @@ with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.OAuth2Api(api_client)
     subject = 'subject_example' # str | The subject to list the consent sessions for.
-    page_size = 250 # int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). (optional) (default to 250)
-    page_token = '1' # str | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). (optional) (default to '1')
+    page_size = 250 # int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional) (default to 250)
+    page_token = 'page_token_example' # str | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
     login_session_id = 'login_session_id_example' # str | The login session id to list the consent sessions for. (optional)
 
     try:
@@ -1356,8 +1444,8 @@ with ory_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subject** | **str**| The subject to list the consent sessions for. | 
- **page_size** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250]
- **page_token** | **str**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to &#39;1&#39;]
+ **page_size** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250]
+ **page_token** | **str**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] 
  **login_session_id** | **str**| The login session id to list the consent sessions for. | [optional] 
 
 ### Return type
@@ -1377,8 +1465,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2ConsentSessions |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | List of OAuth 2.0 Consent Sessions |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1419,8 +1507,8 @@ configuration = ory_client.Configuration(
 with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.OAuth2Api(api_client)
-    page_size = 250 # int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). (optional) (default to 250)
-    page_token = 'page_token_example' # str | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). (optional)
+    page_size = 250 # int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional) (default to 250)
+    page_token = 'page_token_example' # str | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
     issuer = 'issuer_example' # str | If optional \"issuer\" is supplied, only jwt-bearer grants with this issuer will be returned. (optional)
 
     try:
@@ -1439,8 +1527,8 @@ with ory_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page_size** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250]
- **page_token** | **str**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] 
+ **page_size** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250]
+ **page_token** | **str**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] 
  **issuer** | **str**| If optional \&quot;issuer\&quot; is supplied, only jwt-bearer grants with this issuer will be returned. | [optional] 
 
 ### Return type
@@ -1460,13 +1548,13 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | trustedOAuth2JwtGrantIssuers |  -  |
-**0** | genericError |  -  |
+**200** | OAuth2 JWT Bearer Grant Type Issuer Trust Relationships |  -  |
+**0** | Default response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **o_auth2_authorize**
-> ErrorOAuth2 o_auth2_authorize()
+> ErrorOAuth2 o_auth2_authorize(resource=resource)
 
 OAuth 2.0 Authorize Endpoint
 
@@ -1496,10 +1584,11 @@ configuration = ory_client.Configuration(
 with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.OAuth2Api(api_client)
+    resource = ['resource_example'] # List[str] | Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment that is listed in the client's audience, and is exposed separately to consent. Other values return invalid_target. Resource indicators are enabled when feature_flags.resource_indicators_enabled is true. Otherwise, resource is an extension parameter. (optional)
 
     try:
         # OAuth 2.0 Authorize Endpoint
-        api_response = api_instance.o_auth2_authorize()
+        api_response = api_instance.o_auth2_authorize(resource=resource)
         print("The response of OAuth2Api->o_auth2_authorize:\n")
         pprint(api_response)
     except Exception as e:
@@ -1510,7 +1599,10 @@ with ory_client.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **resource** | [**List[str]**](str.md)| Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment that is listed in the client&#39;s audience, and is exposed separately to consent. Other values return invalid_target. Resource indicators are enabled when feature_flags.resource_indicators_enabled is true. Otherwise, resource is an extension parameter. | [optional] 
 
 ### Return type
 
@@ -1530,7 +1622,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **302** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | errorOAuth2 |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1597,13 +1689,13 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | deviceAuthorization |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | OAuth2 Device Flow |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **oauth2_token_exchange**
-> OAuth2TokenExchange oauth2_token_exchange(grant_type, client_id=client_id, code=code, redirect_uri=redirect_uri, refresh_token=refresh_token)
+> OAuth2TokenExchange oauth2_token_exchange(grant_type, client_id=client_id, code=code, redirect_uri=redirect_uri, refresh_token=refresh_token, resource=resource)
 
 The OAuth 2.0 Token Endpoint
 
@@ -1652,10 +1744,11 @@ with ory_client.ApiClient(configuration) as api_client:
     code = 'code_example' # str |  (optional)
     redirect_uri = 'redirect_uri_example' # str |  (optional)
     refresh_token = 'refresh_token_example' # str |  (optional)
+    resource = ['resource_example'] # List[str] | Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment. The access token audience is narrowed to the exact authorized resource values. Invalid or unauthorized values return invalid_target. The `@ory/client` TypeScript SDK sends only the last value of this array, so use another HTTP client to request several resources at the token endpoint. (optional)
 
     try:
         # The OAuth 2.0 Token Endpoint
-        api_response = api_instance.oauth2_token_exchange(grant_type, client_id=client_id, code=code, redirect_uri=redirect_uri, refresh_token=refresh_token)
+        api_response = api_instance.oauth2_token_exchange(grant_type, client_id=client_id, code=code, redirect_uri=redirect_uri, refresh_token=refresh_token, resource=resource)
         print("The response of OAuth2Api->oauth2_token_exchange:\n")
         pprint(api_response)
     except Exception as e:
@@ -1674,6 +1767,7 @@ Name | Type | Description  | Notes
  **code** | **str**|  | [optional] 
  **redirect_uri** | **str**|  | [optional] 
  **refresh_token** | **str**|  | [optional] 
+ **resource** | [**List[str]**](str.md)| Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment. The access token audience is narrowed to the exact authorized resource values. Invalid or unauthorized values return invalid_target. The &#x60;@ory/client&#x60; TypeScript SDK sends only the last value of this array, so use another HTTP client to request several resources at the token endpoint. | [optional] 
 
 ### Return type
 
@@ -1692,19 +1786,22 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2TokenExchange |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | OAuth2 Token Exchange Result |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **patch_o_auth2_client**
-> OAuth2Client patch_o_auth2_client(id, json_patch)
+> OAuth2Client patch_o_auth2_client(id, json_patch, client_id=client_id)
 
 Patch OAuth 2.0 Client
 
-Patch an existing OAuth 2.0 Client using JSON Patch. If you pass `client_secret`
-the secret will be updated and returned via the API. This is the
-only time you will be able to retrieve the client secret, so write it down and keep it safe.
+Patch an existing OAuth 2.0 Client using JSON Patch. If you update
+`client_secret`, the secret will be updated and returned via the API. This is
+the only time you will be able to retrieve the client secret. Passing a new
+`client_secret` will clear all rotated secrets.
+
+To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.
 
 OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
 generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
@@ -1742,10 +1839,11 @@ with ory_client.ApiClient(configuration) as api_client:
     api_instance = ory_client.OAuth2Api(api_client)
     id = 'id_example' # str | The id of the OAuth 2.0 Client.
     json_patch = [ory_client.JsonPatch()] # List[JsonPatch] | OAuth 2.0 Client JSON Patch Body
+    client_id = 'client_id_example' # str | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. (optional)
 
     try:
         # Patch OAuth 2.0 Client
-        api_response = api_instance.patch_o_auth2_client(id, json_patch)
+        api_response = api_instance.patch_o_auth2_client(id, json_patch, client_id=client_id)
         print("The response of OAuth2Api->patch_o_auth2_client:\n")
         pprint(api_response)
     except Exception as e:
@@ -1761,6 +1859,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| The id of the OAuth 2.0 Client. | 
  **json_patch** | [**List[JsonPatch]**](JsonPatch.md)| OAuth 2.0 Client JSON Patch Body | 
+ **client_id** | **str**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] 
 
 ### Return type
 
@@ -1779,7 +1878,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2Client |  -  |
+**200** | OAuth 2.0 Client |  -  |
 **404** | Not Found Error Response |  -  |
 **0** | Default Error Response |  -  |
 
@@ -1846,7 +1945,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **302** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | errorOAuth2 |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1941,8 +2040,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2RedirectTo |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | OAuth 2.0 Redirect Browser To |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2032,8 +2131,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2RedirectTo |  -  |
-**0** | errorOAuth2 |  -  |
+**200** | OAuth 2.0 Redirect Browser To |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2112,7 +2211,7 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | errorOAuth2 |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2195,7 +2294,7 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | errorOAuth2 |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2282,7 +2381,7 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | errorOAuth2 |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2369,19 +2468,116 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | errorOAuth2 |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **rotate_o_auth2_client_secret**
+> OAuth2Client rotate_o_auth2_client_secret(id, client_id=client_id, rotate_o_auth2_client_secret_body=rotate_o_auth2_client_secret_body)
+
+Rotate OAuth 2.0 Client Secret
+
+Rotates an OAuth 2.0 client's secrets. The old secret will remain valid for
+authentication, allowing for zero-downtime secret rotations. A new secret
+will be generated and returned in the response.
+
+Up to five rotated secrets are retained. Use the
+`deleteRotatedOAuth2ClientSecrets` endpoint to remove old rotated secrets
+when they are no longer needed.
+
+Supply `client_secret` in the request body to rotate to a specific value
+instead of a generated one. The request body is optional.
+
+### Example
+
+* Bearer Authentication (oryAccessToken):
+
+```python
+import ory_client
+from ory_client.models.o_auth2_client import OAuth2Client
+from ory_client.models.rotate_o_auth2_client_secret_body import RotateOAuth2ClientSecretBody
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: oryAccessToken
+configuration = ory_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.OAuth2Api(api_client)
+    id = 'id_example' # str | OAuth 2.0 Client ID
+    client_id = 'client_id_example' # str | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. (optional)
+    rotate_o_auth2_client_secret_body = ory_client.RotateOAuth2ClientSecretBody() # RotateOAuth2ClientSecretBody |  (optional)
+
+    try:
+        # Rotate OAuth 2.0 Client Secret
+        api_response = api_instance.rotate_o_auth2_client_secret(id, client_id=client_id, rotate_o_auth2_client_secret_body=rotate_o_auth2_client_secret_body)
+        print("The response of OAuth2Api->rotate_o_auth2_client_secret:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OAuth2Api->rotate_o_auth2_client_secret: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| OAuth 2.0 Client ID | 
+ **client_id** | **str**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] 
+ **rotate_o_auth2_client_secret_body** | [**RotateOAuth2ClientSecretBody**](RotateOAuth2ClientSecretBody.md)|  | [optional] 
+
+### Return type
+
+[**OAuth2Client**](OAuth2Client.md)
+
+### Authorization
+
+[oryAccessToken](../README.md#oryAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OAuth 2.0 Client |  -  |
+**400** | Bad Request Error Response |  -  |
+**404** | Not Found Error Response |  -  |
+**0** | Default Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **set_o_auth2_client**
-> OAuth2Client set_o_auth2_client(id, o_auth2_client)
+> OAuth2Client set_o_auth2_client(id, o_auth2_client, client_id=client_id)
 
 Set OAuth 2.0 Client
 
 Replaces an existing OAuth 2.0 Client with the payload you send. If you pass `client_secret` the secret is used,
-otherwise the existing secret is used.
+otherwise the existing secret is used. Rotated secrets will be cleared if you pass a new `client_secret`.
 
 If set, the secret is echoed in the response. It is not possible to retrieve it later on.
+
+To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.
 
 OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
 generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
@@ -2418,10 +2614,11 @@ with ory_client.ApiClient(configuration) as api_client:
     api_instance = ory_client.OAuth2Api(api_client)
     id = 'id_example' # str | OAuth 2.0 Client ID
     o_auth2_client = ory_client.OAuth2Client() # OAuth2Client | OAuth 2.0 Client Request Body
+    client_id = 'client_id_example' # str | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. (optional)
 
     try:
         # Set OAuth 2.0 Client
-        api_response = api_instance.set_o_auth2_client(id, o_auth2_client)
+        api_response = api_instance.set_o_auth2_client(id, o_auth2_client, client_id=client_id)
         print("The response of OAuth2Api->set_o_auth2_client:\n")
         pprint(api_response)
     except Exception as e:
@@ -2437,6 +2634,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| OAuth 2.0 Client ID | 
  **o_auth2_client** | [**OAuth2Client**](OAuth2Client.md)| OAuth 2.0 Client Request Body | 
+ **client_id** | **str**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] 
 
 ### Return type
 
@@ -2455,7 +2653,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2Client |  -  |
+**200** | OAuth 2.0 Client |  -  |
 **400** | Bad Request Error Response |  -  |
 **404** | Not Found Error Response |  -  |
 **0** | Default Error Response |  -  |
@@ -2463,7 +2661,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **set_o_auth2_client_lifespans**
-> OAuth2Client set_o_auth2_client_lifespans(id, o_auth2_client_token_lifespans=o_auth2_client_token_lifespans)
+> OAuth2Client set_o_auth2_client_lifespans(id, client_id=client_id, o_auth2_client_token_lifespans=o_auth2_client_token_lifespans)
 
 Set OAuth2 Client Token Lifespans
 
@@ -2501,11 +2699,12 @@ with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.OAuth2Api(api_client)
     id = 'id_example' # str | OAuth 2.0 Client ID
+    client_id = 'client_id_example' # str | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. (optional)
     o_auth2_client_token_lifespans = ory_client.OAuth2ClientTokenLifespans() # OAuth2ClientTokenLifespans |  (optional)
 
     try:
         # Set OAuth2 Client Token Lifespans
-        api_response = api_instance.set_o_auth2_client_lifespans(id, o_auth2_client_token_lifespans=o_auth2_client_token_lifespans)
+        api_response = api_instance.set_o_auth2_client_lifespans(id, client_id=client_id, o_auth2_client_token_lifespans=o_auth2_client_token_lifespans)
         print("The response of OAuth2Api->set_o_auth2_client_lifespans:\n")
         pprint(api_response)
     except Exception as e:
@@ -2520,6 +2719,7 @@ with ory_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| OAuth 2.0 Client ID | 
+ **client_id** | **str**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] 
  **o_auth2_client_token_lifespans** | [**OAuth2ClientTokenLifespans**](OAuth2ClientTokenLifespans.md)|  | [optional] 
 
 ### Return type
@@ -2539,8 +2739,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | oAuth2Client |  -  |
-**0** | genericError |  -  |
+**200** | OAuth 2.0 Client |  -  |
+**0** | Default response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2621,8 +2821,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | trustedOAuth2JwtGrantIssuer |  -  |
-**0** | genericError |  -  |
+**201** | OAuth2 JWT Bearer Grant Type Issuer Trust Relationship |  -  |
+**0** | Default response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

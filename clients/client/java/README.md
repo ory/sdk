@@ -1,8 +1,8 @@
 # client
 
 Ory APIs
-- API version: v1.22.21
-  - Build date: 2026-01-22T17:26:07.124393360Z[Etc/UTC]
+- API version: v1.22.101
+  - Build date: 2026-11-30T14:31:01.767135813Z[Etc/UTC]
   - Generator version: 7.7.0
 
 # Introduction
@@ -61,7 +61,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>sh.ory</groupId>
   <artifactId>client</artifactId>
-  <version>v1.22.21</version>
+  <version>v1.22.101</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -77,7 +77,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "sh.ory:client:v1.22.21"
+     implementation "sh.ory:client:v1.22.101"
   }
 ```
 
@@ -91,7 +91,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-* `target/client-v1.22.21.jar`
+* `target/client-v1.22.101.jar`
 * `target/lib/*.jar`
 
 ## Getting Started
@@ -106,7 +106,7 @@ import sh.ory.ApiException;
 import sh.ory.Configuration;
 import sh.ory.auth.*;
 import sh.ory.models.*;
-import sh.ory.api.CourierApi;
+import sh.ory.api.ApiKeysApi;
 
 public class Example {
   public static void main(String[] args) {
@@ -117,13 +117,13 @@ public class Example {
     HttpBearerAuth oryAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("oryAccessToken");
     oryAccessToken.setBearerToken("BEARER TOKEN");
 
-    CourierApi apiInstance = new CourierApi(defaultClient);
-    String id = "id_example"; // String | MessageID is the ID of the message.
+    ApiKeysApi apiInstance = new ApiKeysApi(defaultClient);
+    BatchCreateImportedApiKeysRequest batchCreateImportedApiKeysRequest = new BatchCreateImportedApiKeysRequest(); // BatchCreateImportedApiKeysRequest | BatchCreateImportedApiKeysRequest imports multiple external API keys in one request. The maximum batch size is 1000 keys.
     try {
-      Message result = apiInstance.getCourierMessage(id);
+      BatchCreateImportedApiKeysResponse result = apiInstance.adminBatchCreateImportedApiKeys(batchCreateImportedApiKeysRequest);
       System.out.println(result);
     } catch (ApiException e) {
-      System.err.println("Exception when calling CourierApi#getCourierMessage");
+      System.err.println("Exception when calling ApiKeysApi#adminBatchCreateImportedApiKeys");
       System.err.println("Status code: " + e.getCode());
       System.err.println("Reason: " + e.getResponseBody());
       System.err.println("Response headers: " + e.getResponseHeaders());
@@ -140,8 +140,27 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*ApiKeysApi* | [**adminBatchCreateImportedApiKeys**](docs/ApiKeysApi.md#adminBatchCreateImportedApiKeys) | **POST** /v2alpha1/admin/importedApiKeys:batchCreate | Batch Import API Keys
+*ApiKeysApi* | [**adminBatchVerifyApiKeys**](docs/ApiKeysApi.md#adminBatchVerifyApiKeys) | **POST** /v2alpha1/admin/apiKeys:batchVerify | Batch Verify API Keys
+*ApiKeysApi* | [**adminDeleteImportedApiKey**](docs/ApiKeysApi.md#adminDeleteImportedApiKey) | **DELETE** /v2alpha1/admin/importedApiKeys/{key_id} | Delete Imported API Key
+*ApiKeysApi* | [**adminDeriveToken**](docs/ApiKeysApi.md#adminDeriveToken) | **POST** /v2alpha1/admin/apiKeys:derive | Derive Token
+*ApiKeysApi* | [**adminGetImportedApiKey**](docs/ApiKeysApi.md#adminGetImportedApiKey) | **GET** /v2alpha1/admin/importedApiKeys/{key_id} | Get Imported API Key
+*ApiKeysApi* | [**adminGetIssuedApiKey**](docs/ApiKeysApi.md#adminGetIssuedApiKey) | **GET** /v2alpha1/admin/issuedApiKeys/{key_id} | Get Issued API Key
+*ApiKeysApi* | [**adminImportApiKey**](docs/ApiKeysApi.md#adminImportApiKey) | **POST** /v2alpha1/admin/importedApiKeys | Import API Key
+*ApiKeysApi* | [**adminIssueApiKey**](docs/ApiKeysApi.md#adminIssueApiKey) | **POST** /v2alpha1/admin/issuedApiKeys | Issue API Key
+*ApiKeysApi* | [**adminListImportedApiKeys**](docs/ApiKeysApi.md#adminListImportedApiKeys) | **GET** /v2alpha1/admin/importedApiKeys | List Imported API Keys
+*ApiKeysApi* | [**adminListIssuedApiKeys**](docs/ApiKeysApi.md#adminListIssuedApiKeys) | **GET** /v2alpha1/admin/issuedApiKeys | List Issued API Keys
+*ApiKeysApi* | [**adminRevokeImportedApiKey**](docs/ApiKeysApi.md#adminRevokeImportedApiKey) | **POST** /v2alpha1/admin/importedApiKeys/{key_id}:revoke | Revoke Imported API Key
+*ApiKeysApi* | [**adminRevokeIssuedApiKey**](docs/ApiKeysApi.md#adminRevokeIssuedApiKey) | **POST** /v2alpha1/admin/issuedApiKeys/{key_id}:revoke | Revoke Issued API Key
+*ApiKeysApi* | [**adminRotateIssuedApiKey**](docs/ApiKeysApi.md#adminRotateIssuedApiKey) | **POST** /v2alpha1/admin/issuedApiKeys/{key_id}:rotate | Rotate Issued API Key
+*ApiKeysApi* | [**adminUpdateImportedApiKey**](docs/ApiKeysApi.md#adminUpdateImportedApiKey) | **PATCH** /v2alpha1/admin/importedApiKeys/{key_id} | Update Imported API Key
+*ApiKeysApi* | [**adminUpdateIssuedApiKey**](docs/ApiKeysApi.md#adminUpdateIssuedApiKey) | **PATCH** /v2alpha1/admin/issuedApiKeys/{key_id} | Update Issued API Key
+*ApiKeysApi* | [**adminVerifyApiKey**](docs/ApiKeysApi.md#adminVerifyApiKey) | **POST** /v2alpha1/admin/apiKeys:verify | Verify API Key
+*ApiKeysApi* | [**getJwks**](docs/ApiKeysApi.md#getJwks) | **GET** /v2alpha1/derivedKeys/jwks.json | Get JWKS
+*ApiKeysApi* | [**revokeApiKey**](docs/ApiKeysApi.md#revokeApiKey) | **POST** /v2alpha1/apiKeys:selfRevoke | Revoke API Key (self-service)
 *CourierApi* | [**getCourierMessage**](docs/CourierApi.md#getCourierMessage) | **GET** /admin/courier/messages/{id} | Get a Message
 *CourierApi* | [**listCourierMessages**](docs/CourierApi.md#listCourierMessages) | **GET** /admin/courier/messages | List Messages
+*ElementsApi* | [**getConfiguration**](docs/ElementsApi.md#getConfiguration) | **GET** /elements/configuration | Get Ory Elements configuration
 *EventsApi* | [**createEventStream**](docs/EventsApi.md#createEventStream) | **POST** /projects/{project_id}/eventstreams | Create an event stream for your project.
 *EventsApi* | [**deleteEventStream**](docs/EventsApi.md#deleteEventStream) | **DELETE** /projects/{project_id}/eventstreams/{event_stream_id} | Remove an event stream from a project
 *EventsApi* | [**listEventStreams**](docs/EventsApi.md#listEventStreams) | **GET** /projects/{project_id}/eventstreams | List all event streams for the project. This endpoint is not paginated.
@@ -153,11 +172,13 @@ Class | Method | HTTP request | Description
 *FrontendApi* | [**createBrowserSettingsFlow**](docs/FrontendApi.md#createBrowserSettingsFlow) | **GET** /self-service/settings/browser | Create Settings Flow for Browsers
 *FrontendApi* | [**createBrowserVerificationFlow**](docs/FrontendApi.md#createBrowserVerificationFlow) | **GET** /self-service/verification/browser | Create Verification Flow for Browser Clients
 *FrontendApi* | [**createFedcmFlow**](docs/FrontendApi.md#createFedcmFlow) | **GET** /self-service/fed-cm/parameters | Get FedCM Parameters
+*FrontendApi* | [**createIdPInitiatedSamlBrowserLoginFlow**](docs/FrontendApi.md#createIdPInitiatedSamlBrowserLoginFlow) | **GET** /self-service/methods/saml/idp-initiated/{provider} | Complete IdP-Initiated SAML Login for Browsers
 *FrontendApi* | [**createNativeLoginFlow**](docs/FrontendApi.md#createNativeLoginFlow) | **GET** /self-service/login/api | Create Login Flow for Native Apps
 *FrontendApi* | [**createNativeRecoveryFlow**](docs/FrontendApi.md#createNativeRecoveryFlow) | **GET** /self-service/recovery/api | Create Recovery Flow for Native Apps
 *FrontendApi* | [**createNativeRegistrationFlow**](docs/FrontendApi.md#createNativeRegistrationFlow) | **GET** /self-service/registration/api | Create Registration Flow for Native Apps
 *FrontendApi* | [**createNativeSettingsFlow**](docs/FrontendApi.md#createNativeSettingsFlow) | **GET** /self-service/settings/api | Create Settings Flow for Native Apps
 *FrontendApi* | [**createNativeVerificationFlow**](docs/FrontendApi.md#createNativeVerificationFlow) | **GET** /self-service/verification/api | Create Verification Flow for Native Apps
+*FrontendApi* | [**deleteTestLoginFlow**](docs/FrontendApi.md#deleteTestLoginFlow) | **DELETE** /self-service/login/test | Delete a test OIDC login flow
 *FrontendApi* | [**disableMyOtherSessions**](docs/FrontendApi.md#disableMyOtherSessions) | **DELETE** /sessions | Disable my other sessions
 *FrontendApi* | [**disableMySession**](docs/FrontendApi.md#disableMySession) | **DELETE** /sessions/{id} | Disable one of my sessions
 *FrontendApi* | [**exchangeSessionToken**](docs/FrontendApi.md#exchangeSessionToken) | **GET** /sessions/token-exchange | Exchange Session Token
@@ -165,11 +186,18 @@ Class | Method | HTTP request | Description
 *FrontendApi* | [**getLoginFlow**](docs/FrontendApi.md#getLoginFlow) | **GET** /self-service/login/flows | Get Login Flow
 *FrontendApi* | [**getRecoveryFlow**](docs/FrontendApi.md#getRecoveryFlow) | **GET** /self-service/recovery/flows | Get Recovery Flow
 *FrontendApi* | [**getRegistrationFlow**](docs/FrontendApi.md#getRegistrationFlow) | **GET** /self-service/registration/flows | Get Registration Flow
+*FrontendApi* | [**getSamlMetadata**](docs/FrontendApi.md#getSamlMetadata) | **GET** /self-service/methods/saml/metadata | Get SAML SP Metadata
+*FrontendApi* | [**getSamlProviderMetadata**](docs/FrontendApi.md#getSamlProviderMetadata) | **GET** /self-service/methods/saml/metadata/{provider} | Get Per-Connection SAML SP Metadata
 *FrontendApi* | [**getSettingsFlow**](docs/FrontendApi.md#getSettingsFlow) | **GET** /self-service/settings/flows | Get Settings Flow
 *FrontendApi* | [**getVerificationFlow**](docs/FrontendApi.md#getVerificationFlow) | **GET** /self-service/verification/flows | Get Verification Flow
 *FrontendApi* | [**getWebAuthnJavaScript**](docs/FrontendApi.md#getWebAuthnJavaScript) | **GET** /.well-known/ory/webauthn.js | Get WebAuthn JavaScript
+*FrontendApi* | [**getWebAuthnRelatedOrigins**](docs/FrontendApi.md#getWebAuthnRelatedOrigins) | **GET** /.well-known/webauthn | Get WebAuthn Related Origins
+*FrontendApi* | [**getWellKnownChangePassword**](docs/FrontendApi.md#getWellKnownChangePassword) | **GET** /.well-known/change-password | Change Password URL
+*FrontendApi* | [**initSamlLogin**](docs/FrontendApi.md#initSamlLogin) | **GET** /self-service/methods/saml/init/{provider} | Initiate Native SAML Sign-In
+*FrontendApi* | [**initSamlLoginRequest**](docs/FrontendApi.md#initSamlLoginRequest) | **POST** /self-service/methods/saml/init/{provider} | Initiate Native SAML Sign-In (Direct POST)
 *FrontendApi* | [**listMySessions**](docs/FrontendApi.md#listMySessions) | **GET** /sessions | Get My Active Sessions
 *FrontendApi* | [**performNativeLogout**](docs/FrontendApi.md#performNativeLogout) | **DELETE** /self-service/logout/api | Perform Logout for Native Apps
+*FrontendApi* | [**submitSamlAssertion**](docs/FrontendApi.md#submitSamlAssertion) | **POST** /self-service/methods/saml/acs/{provider} | Native SAML Assertion Consumer Service (ACS)
 *FrontendApi* | [**toSession**](docs/FrontendApi.md#toSession) | **GET** /sessions/whoami | Check Who the Current HTTP Session Belongs To
 *FrontendApi* | [**updateFedcmFlow**](docs/FrontendApi.md#updateFedcmFlow) | **POST** /self-service/fed-cm/token | Submit a FedCM token
 *FrontendApi* | [**updateLoginFlow**](docs/FrontendApi.md#updateLoginFlow) | **POST** /self-service/login | Submit a Login Flow
@@ -182,6 +210,7 @@ Class | Method | HTTP request | Description
 *IdentityApi* | [**createIdentity**](docs/IdentityApi.md#createIdentity) | **POST** /admin/identities | Create an Identity
 *IdentityApi* | [**createRecoveryCodeForIdentity**](docs/IdentityApi.md#createRecoveryCodeForIdentity) | **POST** /admin/recovery/code | Create a Recovery Code
 *IdentityApi* | [**createRecoveryLinkForIdentity**](docs/IdentityApi.md#createRecoveryLinkForIdentity) | **POST** /admin/recovery/link | Create a Recovery Link
+*IdentityApi* | [**createTestLoginFlow**](docs/IdentityApi.md#createTestLoginFlow) | **POST** /admin/test-login-flows | Create a test OIDC login flow
 *IdentityApi* | [**deleteIdentity**](docs/IdentityApi.md#deleteIdentity) | **DELETE** /admin/identities/{id} | Delete an Identity
 *IdentityApi* | [**deleteIdentityCredentials**](docs/IdentityApi.md#deleteIdentityCredentials) | **DELETE** /admin/identities/{id}/credentials/{type} | Delete a credential for a specific identity
 *IdentityApi* | [**deleteIdentitySessions**](docs/IdentityApi.md#deleteIdentitySessions) | **DELETE** /admin/identities/{id}/sessions | Delete &amp; Invalidate an Identity&#39;s Sessions
@@ -195,6 +224,7 @@ Class | Method | HTTP request | Description
 *IdentityApi* | [**listIdentitySchemas**](docs/IdentityApi.md#listIdentitySchemas) | **GET** /schemas | Get all Identity Schemas
 *IdentityApi* | [**listIdentitySessions**](docs/IdentityApi.md#listIdentitySessions) | **GET** /admin/identities/{id}/sessions | List an Identity&#39;s Sessions
 *IdentityApi* | [**listSessions**](docs/IdentityApi.md#listSessions) | **GET** /admin/sessions | List All Sessions
+*IdentityApi* | [**manageSessions**](docs/IdentityApi.md#manageSessions) | **POST** /admin/sessions | Manage sessions in bulk
 *IdentityApi* | [**patchIdentity**](docs/IdentityApi.md#patchIdentity) | **PATCH** /admin/identities/{id} | Patch an Identity
 *IdentityApi* | [**updateIdentity**](docs/IdentityApi.md#updateIdentity) | **PUT** /admin/identities/{id} | Update an Identity
 *JwkApi* | [**createJsonWebKeySet**](docs/JwkApi.md#createJsonWebKeySet) | **POST** /admin/keys/{set} | Create JSON Web Key
@@ -212,6 +242,7 @@ Class | Method | HTTP request | Description
 *OAuth2Api* | [**createOAuth2Client**](docs/OAuth2Api.md#createOAuth2Client) | **POST** /admin/clients | Create OAuth 2.0 Client
 *OAuth2Api* | [**deleteOAuth2Client**](docs/OAuth2Api.md#deleteOAuth2Client) | **DELETE** /admin/clients/{id} | Delete OAuth 2.0 Client
 *OAuth2Api* | [**deleteOAuth2Token**](docs/OAuth2Api.md#deleteOAuth2Token) | **DELETE** /admin/oauth2/tokens | Delete OAuth 2.0 Access Tokens from specific OAuth 2.0 Client
+*OAuth2Api* | [**deleteRotatedOAuth2ClientSecrets**](docs/OAuth2Api.md#deleteRotatedOAuth2ClientSecrets) | **DELETE** /admin/clients/{id}/secrets/rotate | Delete Rotated OAuth 2.0 Client Secrets
 *OAuth2Api* | [**deleteTrustedOAuth2JwtGrantIssuer**](docs/OAuth2Api.md#deleteTrustedOAuth2JwtGrantIssuer) | **DELETE** /admin/trust/grants/jwt-bearer/issuers/{id} | Delete Trusted OAuth2 JWT Bearer Grant Type Issuer
 *OAuth2Api* | [**getOAuth2Client**](docs/OAuth2Api.md#getOAuth2Client) | **GET** /admin/clients/{id} | Get an OAuth 2.0 Client
 *OAuth2Api* | [**getOAuth2ConsentRequest**](docs/OAuth2Api.md#getOAuth2ConsentRequest) | **GET** /admin/oauth2/auth/requests/consent | Get OAuth 2.0 Consent Request
@@ -233,6 +264,7 @@ Class | Method | HTTP request | Description
 *OAuth2Api* | [**revokeOAuth2ConsentSessions**](docs/OAuth2Api.md#revokeOAuth2ConsentSessions) | **DELETE** /admin/oauth2/auth/sessions/consent | Revoke OAuth 2.0 Consent Sessions of a Subject
 *OAuth2Api* | [**revokeOAuth2LoginSessions**](docs/OAuth2Api.md#revokeOAuth2LoginSessions) | **DELETE** /admin/oauth2/auth/sessions/login | Revokes OAuth 2.0 Login Sessions by either a Subject or a SessionID
 *OAuth2Api* | [**revokeOAuth2Token**](docs/OAuth2Api.md#revokeOAuth2Token) | **POST** /oauth2/revoke | Revoke OAuth 2.0 Access or Refresh Token
+*OAuth2Api* | [**rotateOAuth2ClientSecret**](docs/OAuth2Api.md#rotateOAuth2ClientSecret) | **POST** /admin/clients/{id}/secrets/rotate | Rotate OAuth 2.0 Client Secret
 *OAuth2Api* | [**setOAuth2Client**](docs/OAuth2Api.md#setOAuth2Client) | **PUT** /admin/clients/{id} | Set OAuth 2.0 Client
 *OAuth2Api* | [**setOAuth2ClientLifespans**](docs/OAuth2Api.md#setOAuth2ClientLifespans) | **PUT** /admin/clients/{id}/lifespans | Set OAuth2 Client Token Lifespans
 *OAuth2Api* | [**trustOAuth2JwtGrantIssuer**](docs/OAuth2Api.md#trustOAuth2JwtGrantIssuer) | **POST** /admin/trust/grants/jwt-bearer/issuers | Trust OAuth2 JWT Bearer Grant Type Issuer
@@ -259,7 +291,7 @@ Class | Method | HTTP request | Description
 *ProjectApi* | [**deleteProjectApiKey**](docs/ProjectApi.md#deleteProjectApiKey) | **DELETE** /projects/{project}/tokens/{token_id} | Delete project API key
 *ProjectApi* | [**getOrganization**](docs/ProjectApi.md#getOrganization) | **GET** /projects/{project_id}/organizations/{organization_id} | Get Enterprise SSO Organization by ID
 *ProjectApi* | [**getOrganizationOnboardingPortalLinks**](docs/ProjectApi.md#getOrganizationOnboardingPortalLinks) | **GET** /projects/{project_id}/organizations/{organization_id}/onboarding-portal-links | Get the organization onboarding portal links
-*ProjectApi* | [**getProject**](docs/ProjectApi.md#getProject) | **GET** /projects/{project_id} | Get a Project
+*ProjectApi* | [**getProject**](docs/ProjectApi.md#getProject) | **GET** /projects/{project_id} | Get an Ory Network Project Configuration
 *ProjectApi* | [**getProjectMembers**](docs/ProjectApi.md#getProjectMembers) | **GET** /projects/{project}/members | Get all members associated with this project
 *ProjectApi* | [**listOrganizations**](docs/ProjectApi.md#listOrganizations) | **GET** /projects/{project_id}/organizations | List all Enterprise SSO organizations
 *ProjectApi* | [**listProjectApiKeys**](docs/ProjectApi.md#listProjectApiKeys) | **GET** /projects/{project}/tokens | List a project&#39;s API keys
@@ -271,6 +303,7 @@ Class | Method | HTTP request | Description
 *ProjectApi* | [**setProject**](docs/ProjectApi.md#setProject) | **PUT** /projects/{project_id} | Update an Ory Network Project Configuration
 *ProjectApi* | [**updateOrganization**](docs/ProjectApi.md#updateOrganization) | **PUT** /projects/{project_id}/organizations/{organization_id} | Update an Enterprise SSO Organization
 *ProjectApi* | [**updateOrganizationOnboardingPortalLink**](docs/ProjectApi.md#updateOrganizationOnboardingPortalLink) | **POST** /projects/{project_id}/organizations/{organization_id}/onboarding-portal-links/{onboarding_portal_link_id} | Update organization onboarding portal link
+*ProjectApi* | [**validateOpl**](docs/ProjectApi.md#validateOpl) | **POST** /projects/{project_id}/opl/validate | Validate an Ory Permission Language document
 *RelationshipApi* | [**checkOplSyntax**](docs/RelationshipApi.md#checkOplSyntax) | **POST** /opl/syntax/check | Check the syntax of an OPL file
 *RelationshipApi* | [**createRelationship**](docs/RelationshipApi.md#createRelationship) | **PUT** /admin/relation-tuples | Create a Relationship
 *RelationshipApi* | [**deleteRelationships**](docs/RelationshipApi.md#deleteRelationships) | **DELETE** /admin/relation-tuples | Delete Relationships
@@ -296,8 +329,17 @@ Class | Method | HTTP request | Description
  - [AcceptOAuth2LoginRequest](docs/AcceptOAuth2LoginRequest.md)
  - [AccountExperienceColors](docs/AccountExperienceColors.md)
  - [AccountExperienceConfiguration](docs/AccountExperienceConfiguration.md)
- - [ActiveProjectInConsole](docs/ActiveProjectInConsole.md)
  - [AddProjectToWorkspaceBody](docs/AddProjectToWorkspaceBody.md)
+ - [AddWorkspaceOrganizationDomainBody](docs/AddWorkspaceOrganizationDomainBody.md)
+ - [AdminIdentityImportCredentialsLookupSecret](docs/AdminIdentityImportCredentialsLookupSecret.md)
+ - [AdminIdentityImportCredentialsLookupSecretConfig](docs/AdminIdentityImportCredentialsLookupSecretConfig.md)
+ - [AdminRevokeImportedApiKeyBody](docs/AdminRevokeImportedApiKeyBody.md)
+ - [AdminRevokeIssuedApiKeyBody](docs/AdminRevokeIssuedApiKeyBody.md)
+ - [AdminRotateIssuedApiKeyBody](docs/AdminRotateIssuedApiKeyBody.md)
+ - [AdminUpdateImportedApiKeyRequest](docs/AdminUpdateImportedApiKeyRequest.md)
+ - [AdminUpdateIssuedApiKeyRequest](docs/AdminUpdateIssuedApiKeyRequest.md)
+ - [AiAssistantSessionToken](docs/AiAssistantSessionToken.md)
+ - [Any](docs/Any.md)
  - [Attribute](docs/Attribute.md)
  - [AttributeFilter](docs/AttributeFilter.md)
  - [AttributesCountDatapoint](docs/AttributesCountDatapoint.md)
@@ -305,14 +347,21 @@ Class | Method | HTTP request | Description
  - [BasicOrganization](docs/BasicOrganization.md)
  - [BatchCheckPermissionBody](docs/BatchCheckPermissionBody.md)
  - [BatchCheckPermissionResult](docs/BatchCheckPermissionResult.md)
+ - [BatchCreateImportedApiKeysErrorCode](docs/BatchCreateImportedApiKeysErrorCode.md)
+ - [BatchCreateImportedApiKeysRequest](docs/BatchCreateImportedApiKeysRequest.md)
+ - [BatchCreateImportedApiKeysResponse](docs/BatchCreateImportedApiKeysResponse.md)
+ - [BatchCreateImportedApiKeysResult](docs/BatchCreateImportedApiKeysResult.md)
  - [BatchPatchIdentitiesResponse](docs/BatchPatchIdentitiesResponse.md)
+ - [BatchVerifyApiKeysRequest](docs/BatchVerifyApiKeysRequest.md)
+ - [BatchVerifyApiKeysResponse](docs/BatchVerifyApiKeysResponse.md)
  - [BillingPeriodBucket](docs/BillingPeriodBucket.md)
  - [CheckOplSyntaxResult](docs/CheckOplSyntaxResult.md)
  - [CheckPermissionResult](docs/CheckPermissionResult.md)
  - [CheckPermissionResultWithError](docs/CheckPermissionResultWithError.md)
  - [CloudAccount](docs/CloudAccount.md)
- - [ConsistencyRequestParameters](docs/ConsistencyRequestParameters.md)
  - [ContinueWith](docs/ContinueWith.md)
+ - [ContinueWithDeviceAuthnPinEntryUi](docs/ContinueWithDeviceAuthnPinEntryUi.md)
+ - [ContinueWithDeviceAuthnPinEntryUiData](docs/ContinueWithDeviceAuthnPinEntryUiData.md)
  - [ContinueWithRecoveryUi](docs/ContinueWithRecoveryUi.md)
  - [ContinueWithRecoveryUiFlow](docs/ContinueWithRecoveryUiFlow.md)
  - [ContinueWithRedirectBrowserTo](docs/ContinueWithRedirectBrowserTo.md)
@@ -329,8 +378,9 @@ Class | Method | HTTP request | Description
  - [CreateIdentityBody](docs/CreateIdentityBody.md)
  - [CreateInviteResponse](docs/CreateInviteResponse.md)
  - [CreateJsonWebKeySet](docs/CreateJsonWebKeySet.md)
+ - [CreateOnboardingLinkResponse](docs/CreateOnboardingLinkResponse.md)
  - [CreateOrganizationOnboardingPortalLinkBody](docs/CreateOrganizationOnboardingPortalLinkBody.md)
- - [CreateProjectApiKeyRequest](docs/CreateProjectApiKeyRequest.md)
+ - [CreateProjectApiKeyBody](docs/CreateProjectApiKeyBody.md)
  - [CreateProjectBody](docs/CreateProjectBody.md)
  - [CreateProjectBranding](docs/CreateProjectBranding.md)
  - [CreateProjectMemberInviteBody](docs/CreateProjectMemberInviteBody.md)
@@ -340,16 +390,33 @@ Class | Method | HTTP request | Description
  - [CreateRelationshipBody](docs/CreateRelationshipBody.md)
  - [CreateSubscriptionBody](docs/CreateSubscriptionBody.md)
  - [CreateSubscriptionCommon](docs/CreateSubscriptionCommon.md)
+ - [CreateTestLoginFlowBody](docs/CreateTestLoginFlowBody.md)
+ - [CreateTestLoginFlowFromOnboardingPortalLinkBody](docs/CreateTestLoginFlowFromOnboardingPortalLinkBody.md)
  - [CreateVerifiableCredentialRequestBody](docs/CreateVerifiableCredentialRequestBody.md)
  - [CreateWorkspaceApiKeyBody](docs/CreateWorkspaceApiKeyBody.md)
  - [CreateWorkspaceBody](docs/CreateWorkspaceBody.md)
+ - [CreateWorkspaceContactBody](docs/CreateWorkspaceContactBody.md)
  - [CreateWorkspaceMemberInviteBody](docs/CreateWorkspaceMemberInviteBody.md)
+ - [CreateWorkspaceOrganizationBody](docs/CreateWorkspaceOrganizationBody.md)
  - [CreateWorkspaceSubscriptionBody](docs/CreateWorkspaceSubscriptionBody.md)
  - [CredentialSupportedDraft00](docs/CredentialSupportedDraft00.md)
  - [CustomDomain](docs/CustomDomain.md)
+ - [CustomerPortalAvailability](docs/CustomerPortalAvailability.md)
  - [DeleteMySessionsCount](docs/DeleteMySessionsCount.md)
+ - [DeriveTokenRequest](docs/DeriveTokenRequest.md)
+ - [DeriveTokenResponse](docs/DeriveTokenResponse.md)
+ - [DeviceAuthnAndroidAuthorizationList](docs/DeviceAuthnAndroidAuthorizationList.md)
+ - [DeviceAuthnAndroidKeyDescription](docs/DeviceAuthnAndroidKeyDescription.md)
+ - [DeviceAuthnAndroidRootOfTrust](docs/DeviceAuthnAndroidRootOfTrust.md)
+ - [DeviceAuthnAttestation](docs/DeviceAuthnAttestation.md)
+ - [DeviceAuthnIOSAttStmt](docs/DeviceAuthnIOSAttStmt.md)
+ - [DeviceAuthnIOSAttestation](docs/DeviceAuthnIOSAttestation.md)
+ - [DeviceAuthnKey](docs/DeviceAuthnKey.md)
  - [DeviceAuthorization](docs/DeviceAuthorization.md)
+ - [DeviceType](docs/DeviceType.md)
  - [DeviceUserAuthRequest](docs/DeviceUserAuthRequest.md)
+ - [DomainVerificationStatus](docs/DomainVerificationStatus.md)
+ - [ElementsConfiguration](docs/ElementsConfiguration.md)
  - [EmailTemplateData](docs/EmailTemplateData.md)
  - [EmailTemplateDataBody](docs/EmailTemplateDataBody.md)
  - [ErrorAuthenticatorAssuranceLevelNotSatisfied](docs/ErrorAuthenticatorAssuranceLevelNotSatisfied.md)
@@ -359,16 +426,22 @@ Class | Method | HTTP request | Description
  - [ErrorOAuth2](docs/ErrorOAuth2.md)
  - [EventStream](docs/EventStream.md)
  - [ExpandedPermissionTree](docs/ExpandedPermissionTree.md)
+ - [FeatureFlagsCatalogEntry](docs/FeatureFlagsCatalogEntry.md)
  - [FlowError](docs/FlowError.md)
  - [GenericError](docs/GenericError.md)
  - [GenericErrorContent](docs/GenericErrorContent.md)
+ - [GenericOIDCProvider](docs/GenericOIDCProvider.md)
  - [GenericUsage](docs/GenericUsage.md)
  - [GetAttributesCount](docs/GetAttributesCount.md)
+ - [GetJWKSResponse](docs/GetJWKSResponse.md)
+ - [GetJWKSResponseJwks](docs/GetJWKSResponseJwks.md)
+ - [GetJWKSResponseJwksKeysInner](docs/GetJWKSResponseJwksKeysInner.md)
  - [GetManagedIdentitySchemaLocation](docs/GetManagedIdentitySchemaLocation.md)
  - [GetMetricsCount](docs/GetMetricsCount.md)
  - [GetMetricsEventAttributes](docs/GetMetricsEventAttributes.md)
  - [GetMetricsEventTypes](docs/GetMetricsEventTypes.md)
  - [GetOrganizationResponse](docs/GetOrganizationResponse.md)
+ - [GetOrganizationsByHostnameResponse](docs/GetOrganizationsByHostnameResponse.md)
  - [GetProjectEvents](docs/GetProjectEvents.md)
  - [GetProjectEventsBody](docs/GetProjectEventsBody.md)
  - [GetProjectMetrics](docs/GetProjectMetrics.md)
@@ -376,13 +449,19 @@ Class | Method | HTTP request | Description
  - [GetVersion200Response](docs/GetVersion200Response.md)
  - [HealthNotReadyStatus](docs/HealthNotReadyStatus.md)
  - [HealthStatus](docs/HealthStatus.md)
+ - [IPRestriction](docs/IPRestriction.md)
  - [Identity](docs/Identity.md)
  - [IdentityCredentials](docs/IdentityCredentials.md)
  - [IdentityCredentialsCode](docs/IdentityCredentialsCode.md)
  - [IdentityCredentialsCodeAddress](docs/IdentityCredentialsCodeAddress.md)
+ - [IdentityCredentialsLookupSecretCode](docs/IdentityCredentialsLookupSecretCode.md)
  - [IdentityCredentialsOidc](docs/IdentityCredentialsOidc.md)
  - [IdentityCredentialsOidcProvider](docs/IdentityCredentialsOidcProvider.md)
  - [IdentityCredentialsPassword](docs/IdentityCredentialsPassword.md)
+ - [IdentityCredentialsWebAuthn](docs/IdentityCredentialsWebAuthn.md)
+ - [IdentityCredentialsWebAuthnAttestation](docs/IdentityCredentialsWebAuthnAttestation.md)
+ - [IdentityCredentialsWebAuthnAuthenticator](docs/IdentityCredentialsWebAuthnAuthenticator.md)
+ - [IdentityCredentialsWebAuthnFlags](docs/IdentityCredentialsWebAuthnFlags.md)
  - [IdentityPatch](docs/IdentityPatch.md)
  - [IdentityPatchResponse](docs/IdentityPatchResponse.md)
  - [IdentitySchemaContainer](docs/IdentitySchemaContainer.md)
@@ -391,42 +470,66 @@ Class | Method | HTTP request | Description
  - [IdentityWithCredentialsOidc](docs/IdentityWithCredentialsOidc.md)
  - [IdentityWithCredentialsOidcConfig](docs/IdentityWithCredentialsOidcConfig.md)
  - [IdentityWithCredentialsOidcConfigProvider](docs/IdentityWithCredentialsOidcConfigProvider.md)
+ - [IdentityWithCredentialsPasskey](docs/IdentityWithCredentialsPasskey.md)
+ - [IdentityWithCredentialsPasskeyConfig](docs/IdentityWithCredentialsPasskeyConfig.md)
  - [IdentityWithCredentialsPassword](docs/IdentityWithCredentialsPassword.md)
  - [IdentityWithCredentialsPasswordConfig](docs/IdentityWithCredentialsPasswordConfig.md)
  - [IdentityWithCredentialsSaml](docs/IdentityWithCredentialsSaml.md)
  - [IdentityWithCredentialsSamlConfig](docs/IdentityWithCredentialsSamlConfig.md)
  - [IdentityWithCredentialsSamlConfigProvider](docs/IdentityWithCredentialsSamlConfigProvider.md)
+ - [IdentityWithCredentialsTotp](docs/IdentityWithCredentialsTotp.md)
+ - [IdentityWithCredentialsTotpConfig](docs/IdentityWithCredentialsTotpConfig.md)
+ - [IdentityWithCredentialsWebAuthn](docs/IdentityWithCredentialsWebAuthn.md)
+ - [IdentityWithCredentialsWebAuthnConfig](docs/IdentityWithCredentialsWebAuthnConfig.md)
+ - [ImportApiKeyRequest](docs/ImportApiKeyRequest.md)
+ - [ImportedApiKey](docs/ImportedApiKey.md)
  - [InternalGetProjectBrandingBody](docs/InternalGetProjectBrandingBody.md)
  - [InternalIsAXWelcomeScreenEnabledForProjectBody](docs/InternalIsAXWelcomeScreenEnabledForProjectBody.md)
  - [InternalIsOwnerForProjectBySlug](docs/InternalIsOwnerForProjectBySlug.md)
  - [InternalIsOwnerForProjectBySlugBody](docs/InternalIsOwnerForProjectBySlugBody.md)
  - [IntrospectedOAuth2Token](docs/IntrospectedOAuth2Token.md)
+ - [IntrospectedOAuth2TokenConfirmation](docs/IntrospectedOAuth2TokenConfirmation.md)
  - [InviteTokenBody](docs/InviteTokenBody.md)
  - [Invoice](docs/Invoice.md)
  - [InvoiceDataV1](docs/InvoiceDataV1.md)
  - [IsOwnerForProjectBySlug](docs/IsOwnerForProjectBySlug.md)
+ - [IssueApiKeyRequest](docs/IssueApiKeyRequest.md)
+ - [IssueApiKeyResponse](docs/IssueApiKeyResponse.md)
+ - [IssuedApiKey](docs/IssuedApiKey.md)
  - [JsonPatch](docs/JsonPatch.md)
  - [JsonWebKey](docs/JsonWebKey.md)
  - [JsonWebKeySet](docs/JsonWebKeySet.md)
  - [KetoNamespace](docs/KetoNamespace.md)
+ - [KeyState](docs/KeyState.md)
+ - [KeyStatus](docs/KeyStatus.md)
+ - [KeyVisibility](docs/KeyVisibility.md)
  - [KeysetPaginationRequestParameters](docs/KeysetPaginationRequestParameters.md)
  - [KeysetPaginationResponseHeaders](docs/KeysetPaginationResponseHeaders.md)
  - [LineItemV1](docs/LineItemV1.md)
  - [ListEventStreams](docs/ListEventStreams.md)
+ - [ListImportedApiKeysResponse](docs/ListImportedApiKeysResponse.md)
  - [ListInvoicesResponse](docs/ListInvoicesResponse.md)
+ - [ListIssuedApiKeysResponse](docs/ListIssuedApiKeysResponse.md)
  - [ListOrganizationsResponse](docs/ListOrganizationsResponse.md)
+ - [ListWorkspaceContacts](docs/ListWorkspaceContacts.md)
  - [ListWorkspaceProjects](docs/ListWorkspaceProjects.md)
  - [ListWorkspaces](docs/ListWorkspaces.md)
  - [LoginFlow](docs/LoginFlow.md)
  - [LoginFlowState](docs/LoginFlowState.md)
+ - [LoginFlowTestContext](docs/LoginFlowTestContext.md)
+ - [LoginFlowTestDebugPayload](docs/LoginFlowTestDebugPayload.md)
+ - [LoginFlowTestSchemaValidationError](docs/LoginFlowTestSchemaValidationError.md)
+ - [LoginFlowTestStepError](docs/LoginFlowTestStepError.md)
  - [LogoutFlow](docs/LogoutFlow.md)
+ - [LookupSecretUsage](docs/LookupSecretUsage.md)
+ - [ManageSessionsBody](docs/ManageSessionsBody.md)
+ - [ManageSessionsResponse](docs/ManageSessionsResponse.md)
  - [ManagedIdentitySchema](docs/ManagedIdentitySchema.md)
  - [ManagedIdentitySchemaValidationResult](docs/ManagedIdentitySchemaValidationResult.md)
  - [MemberInvite](docs/MemberInvite.md)
  - [Message](docs/Message.md)
  - [MessageDispatch](docs/MessageDispatch.md)
  - [MetricsDatapoint](docs/MetricsDatapoint.md)
- - [Money](docs/Money.md)
  - [Namespace](docs/Namespace.md)
  - [NeedsPrivilegedSessionError](docs/NeedsPrivilegedSessionError.md)
  - [NormalizedProject](docs/NormalizedProject.md)
@@ -436,8 +539,10 @@ Class | Method | HTTP request | Description
  - [NormalizedProjectRevisionIdentitySchema](docs/NormalizedProjectRevisionIdentitySchema.md)
  - [NormalizedProjectRevisionSAMLProvider](docs/NormalizedProjectRevisionSAMLProvider.md)
  - [NormalizedProjectRevisionScimClient](docs/NormalizedProjectRevisionScimClient.md)
+ - [NormalizedProjectRevisionSessionRiskRule](docs/NormalizedProjectRevisionSessionRiskRule.md)
  - [NormalizedProjectRevisionThirdPartyProvider](docs/NormalizedProjectRevisionThirdPartyProvider.md)
  - [NormalizedProjectRevisionTokenizerTemplate](docs/NormalizedProjectRevisionTokenizerTemplate.md)
+ - [NullValue](docs/NullValue.md)
  - [OAuth2Client](docs/OAuth2Client.md)
  - [OAuth2ClientTokenLifespans](docs/OAuth2ClientTokenLifespans.md)
  - [OAuth2ConsentRequest](docs/OAuth2ConsentRequest.md)
@@ -451,14 +556,21 @@ Class | Method | HTTP request | Description
  - [OidcUserInfo](docs/OidcUserInfo.md)
  - [OnboardingPortalLink](docs/OnboardingPortalLink.md)
  - [OnboardingPortalOrganization](docs/OnboardingPortalOrganization.md)
+ - [OnboardingPortalTestLoginFlow](docs/OnboardingPortalTestLoginFlow.md)
+ - [OplParseError](docs/OplParseError.md)
+ - [OplSourcePosition](docs/OplSourcePosition.md)
+ - [OplValidateResult](docs/OplValidateResult.md)
  - [Organization](docs/Organization.md)
  - [OrganizationBody](docs/OrganizationBody.md)
+ - [OrganizationByHostname](docs/OrganizationByHostname.md)
  - [OrganizationOnboardingPortalLinksResponse](docs/OrganizationOnboardingPortalLinksResponse.md)
+ - [PINConfig](docs/PINConfig.md)
  - [ParseError](docs/ParseError.md)
  - [PatchIdentitiesBody](docs/PatchIdentitiesBody.md)
+ - [PatchWorkspaceContactBody](docs/PatchWorkspaceContactBody.md)
+ - [PatchWorkspaceMemberBody](docs/PatchWorkspaceMemberBody.md)
  - [PerformNativeLogoutBody](docs/PerformNativeLogoutBody.md)
  - [PermissionsOnWorkspace](docs/PermissionsOnWorkspace.md)
- - [Plan](docs/Plan.md)
  - [PlanDetails](docs/PlanDetails.md)
  - [PostCheckPermissionBody](docs/PostCheckPermissionBody.md)
  - [PostCheckPermissionOrErrorBody](docs/PostCheckPermissionOrErrorBody.md)
@@ -476,10 +588,13 @@ Class | Method | HTTP request | Description
  - [ProjectServiceIdentity](docs/ProjectServiceIdentity.md)
  - [ProjectServiceOAuth2](docs/ProjectServiceOAuth2.md)
  - [ProjectServicePermission](docs/ProjectServicePermission.md)
+ - [ProjectServiceTalos](docs/ProjectServiceTalos.md)
  - [ProjectServices](docs/ProjectServices.md)
  - [Provider](docs/Provider.md)
+ - [PublicMemberInvite](docs/PublicMemberInvite.md)
  - [QuotaUsage](docs/QuotaUsage.md)
  - [RFC6749ErrorJson](docs/RFC6749ErrorJson.md)
+ - [RateLimitPolicy](docs/RateLimitPolicy.md)
  - [RecoveryCodeForIdentity](docs/RecoveryCodeForIdentity.md)
  - [RecoveryFlow](docs/RecoveryFlow.md)
  - [RecoveryFlowState](docs/RecoveryFlowState.md)
@@ -494,13 +609,17 @@ Class | Method | HTTP request | Description
  - [RelationshipPatch](docs/RelationshipPatch.md)
  - [Relationships](docs/Relationships.md)
  - [RevisionAccountExperienceCustomTranslation](docs/RevisionAccountExperienceCustomTranslation.md)
+ - [RevocationReason](docs/RevocationReason.md)
+ - [RotateIssuedApiKeyResponse](docs/RotateIssuedApiKeyResponse.md)
+ - [RotateOAuth2ClientSecretBody](docs/RotateOAuth2ClientSecretBody.md)
+ - [RotateTalosKeyBody](docs/RotateTalosKeyBody.md)
  - [SchemaPatch](docs/SchemaPatch.md)
+ - [SelfRevokeApiKeyRequest](docs/SelfRevokeApiKeyRequest.md)
  - [SelfServiceFlowExpiredError](docs/SelfServiceFlowExpiredError.md)
  - [Session](docs/Session.md)
  - [SessionActivityDatapoint](docs/SessionActivityDatapoint.md)
  - [SessionAuthenticationMethod](docs/SessionAuthenticationMethod.md)
  - [SessionDevice](docs/SessionDevice.md)
- - [SetActiveProjectInConsoleBody](docs/SetActiveProjectInConsoleBody.md)
  - [SetCustomDomainBody](docs/SetCustomDomainBody.md)
  - [SetEventStreamBody](docs/SetEventStreamBody.md)
  - [SetOrganizationFromOnboardingPortalLinkBody](docs/SetOrganizationFromOnboardingPortalLinkBody.md)
@@ -509,14 +628,18 @@ Class | Method | HTTP request | Description
  - [SettingsFlow](docs/SettingsFlow.md)
  - [SettingsFlowState](docs/SettingsFlowState.md)
  - [SourcePosition](docs/SourcePosition.md)
+ - [Status](docs/Status.md)
  - [SubjectSet](docs/SubjectSet.md)
  - [Subscription](docs/Subscription.md)
  - [SuccessfulCodeExchangeResponse](docs/SuccessfulCodeExchangeResponse.md)
  - [SuccessfulNativeLogin](docs/SuccessfulNativeLogin.md)
  - [SuccessfulNativeRegistration](docs/SuccessfulNativeRegistration.md)
  - [SuccessfulProjectUpdate](docs/SuccessfulProjectUpdate.md)
+ - [TalosRetiredValue](docs/TalosRetiredValue.md)
  - [TaxLineItem](docs/TaxLineItem.md)
  - [TimeInterval](docs/TimeInterval.md)
+ - [Token](docs/Token.md)
+ - [TokenAlgorithm](docs/TokenAlgorithm.md)
  - [TokenPagination](docs/TokenPagination.md)
  - [TokenPaginationHeaders](docs/TokenPaginationHeaders.md)
  - [TokenPaginationRequestParameters](docs/TokenPaginationRequestParameters.md)
@@ -531,6 +654,7 @@ Class | Method | HTTP request | Description
  - [UiNodeDivisionAttributes](docs/UiNodeDivisionAttributes.md)
  - [UiNodeImageAttributes](docs/UiNodeImageAttributes.md)
  - [UiNodeInputAttributes](docs/UiNodeInputAttributes.md)
+ - [UiNodeInputAttributesOption](docs/UiNodeInputAttributesOption.md)
  - [UiNodeMeta](docs/UiNodeMeta.md)
  - [UiNodeScriptAttributes](docs/UiNodeScriptAttributes.md)
  - [UiNodeTextAttributes](docs/UiNodeTextAttributes.md)
@@ -539,6 +663,7 @@ Class | Method | HTTP request | Description
  - [UpdateIdentityBody](docs/UpdateIdentityBody.md)
  - [UpdateLoginFlowBody](docs/UpdateLoginFlowBody.md)
  - [UpdateLoginFlowWithCodeMethod](docs/UpdateLoginFlowWithCodeMethod.md)
+ - [UpdateLoginFlowWithDeviceAuthnMethod](docs/UpdateLoginFlowWithDeviceAuthnMethod.md)
  - [UpdateLoginFlowWithIdentifierFirstMethod](docs/UpdateLoginFlowWithIdentifierFirstMethod.md)
  - [UpdateLoginFlowWithLookupSecretMethod](docs/UpdateLoginFlowWithLookupSecretMethod.md)
  - [UpdateLoginFlowWithOidcMethod](docs/UpdateLoginFlowWithOidcMethod.md)
@@ -560,6 +685,9 @@ Class | Method | HTTP request | Description
  - [UpdateRegistrationFlowWithSamlMethod](docs/UpdateRegistrationFlowWithSamlMethod.md)
  - [UpdateRegistrationFlowWithWebAuthnMethod](docs/UpdateRegistrationFlowWithWebAuthnMethod.md)
  - [UpdateSettingsFlowBody](docs/UpdateSettingsFlowBody.md)
+ - [UpdateSettingsFlowWithDeviceAuthnMethod](docs/UpdateSettingsFlowWithDeviceAuthnMethod.md)
+ - [UpdateSettingsFlowWithDeviceAuthnMethodRegister](docs/UpdateSettingsFlowWithDeviceAuthnMethodRegister.md)
+ - [UpdateSettingsFlowWithDeviceAuthnMethodRotateSecret](docs/UpdateSettingsFlowWithDeviceAuthnMethodRotateSecret.md)
  - [UpdateSettingsFlowWithLookupMethod](docs/UpdateSettingsFlowWithLookupMethod.md)
  - [UpdateSettingsFlowWithOidcMethod](docs/UpdateSettingsFlowWithOidcMethod.md)
  - [UpdateSettingsFlowWithPasskeyMethod](docs/UpdateSettingsFlowWithPasskeyMethod.md)
@@ -573,18 +701,30 @@ Class | Method | HTTP request | Description
  - [UpdateVerificationFlowWithCodeMethod](docs/UpdateVerificationFlowWithCodeMethod.md)
  - [UpdateVerificationFlowWithLinkMethod](docs/UpdateVerificationFlowWithLinkMethod.md)
  - [UpdateWorkspaceBody](docs/UpdateWorkspaceBody.md)
+ - [UpdateWorkspaceOrganizationBody](docs/UpdateWorkspaceOrganizationBody.md)
  - [Usage](docs/Usage.md)
+ - [UserVerification](docs/UserVerification.md)
+ - [ValidateBaseURLRewriteRequest](docs/ValidateBaseURLRewriteRequest.md)
+ - [ValidateBaseURLRewriteResponse](docs/ValidateBaseURLRewriteResponse.md)
  - [VerifiableCredentialPrimingResponse](docs/VerifiableCredentialPrimingResponse.md)
  - [VerifiableCredentialProof](docs/VerifiableCredentialProof.md)
  - [VerifiableCredentialResponse](docs/VerifiableCredentialResponse.md)
  - [VerifiableIdentityAddress](docs/VerifiableIdentityAddress.md)
+ - [VerificationErrorCode](docs/VerificationErrorCode.md)
  - [VerificationFlow](docs/VerificationFlow.md)
  - [VerificationFlowState](docs/VerificationFlowState.md)
+ - [VerifyApiKeyRequest](docs/VerifyApiKeyRequest.md)
+ - [VerifyApiKeyResponse](docs/VerifyApiKeyResponse.md)
  - [VerifyUserCodeRequest](docs/VerifyUserCodeRequest.md)
  - [Version](docs/Version.md)
  - [Warning](docs/Warning.md)
+ - [WebAuthnRelatedOrigins](docs/WebAuthnRelatedOrigins.md)
  - [Workspace](docs/Workspace.md)
  - [WorkspaceApiKey](docs/WorkspaceApiKey.md)
+ - [WorkspaceContact](docs/WorkspaceContact.md)
+ - [WorkspaceContactRecipient](docs/WorkspaceContactRecipient.md)
+ - [WorkspaceContactRecipientInput](docs/WorkspaceContactRecipientInput.md)
+ - [WorkspaceOrganization](docs/WorkspaceOrganization.md)
 
 
 <a id="documentation-for-authorization"></a>

@@ -4,7 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AdditionalIdTokenAudiences** | Pointer to **[]string** |  | [optional] 
+**Aal2AcrValues** | Pointer to **[]string** | AAL2ACRValues lists upstream OIDC &#x60;acr&#x60; claim values that should elevate the resulting Kratos session to AAL2. Empty means the upstream &#x60;acr&#x60; claim is ignored when deciding session AAL. | [optional] 
+**Aal2AmrValues** | Pointer to **[]string** | AAL2AMRValues lists upstream OIDC &#x60;amr&#x60; claim values that should elevate the resulting Kratos session to AAL2 when any of them appears in the upstream &#x60;amr&#x60; array. Empty means the upstream &#x60;amr&#x60; claim is ignored when deciding session AAL. | [optional] 
+**AccountLinkingMode** | Pointer to **string** | AccountLinkingMode controls how account conflicts are resolved for this provider.  Possible values are &#x60;confirm_with_existing_credential&#x60; (default) and &#x60;automatic&#x60;. &#x60;automatic&#x60; silently links accounts when the provider verifies email ownership. Only supported for &#x60;apple&#x60; and &#x60;google&#x60; providers. automatic AccountLinkingModeAutomatic silently links accounts if the provider verifies email ownership. confirm_with_existing_credential AccountLinkingModeConfirmWithExistingCredential requires the user to confirm the account linking by providing an existing credential. | [optional] 
+**AdditionalIdTokenAudiences** | Pointer to **[]string** | AdditionalIDTokenAudiences is a list of additional audiences allowed in the ID Token.  This is only relevant in OIDC flows that submit an IDToken instead of using the callback from the OIDC provider. | [optional] 
 **ApplePrivateKey** | Pointer to **NullableString** |  | [optional] 
 **ApplePrivateKeyId** | Pointer to **string** | Apple Private Key Identifier  Sign In with Apple Private Key Identifier needed for generating a JWT token for client secret | [optional] 
 **AppleTeamId** | Pointer to **string** | Apple Developer Team ID  Apple Developer Team ID needed for generating a JWT token for client secret | [optional] 
@@ -15,6 +18,7 @@ Name | Type | Description | Notes
 **ClientSecret** | Pointer to **NullableString** |  | [optional] 
 **CreatedAt** | Pointer to **time.Time** | The Project&#39;s Revision Creation Date | [optional] [readonly] 
 **FedcmConfigUrl** | Pointer to **NullableString** |  | [optional] 
+**FrontChannelLogout** | Pointer to **bool** | FrontChannelLogout enables OpenID Connect Front-Channel Logout for this provider: a login issues a companion cookie that lets the provider end the resulting Ory session from its own sign-out page.  Requires the provider to return the &#x60;sid&#x60; claim in the ID token. | [optional] 
 **Id** | Pointer to **string** |  | [optional] 
 **IssuerUrl** | Pointer to **string** | IssuerURL is the OpenID Connect Server URL. You can leave this empty if &#x60;provider&#x60; is not set to &#x60;generic&#x60;. If set, neither &#x60;auth_url&#x60; nor &#x60;token_url&#x60; are required. | [optional] 
 **Label** | Pointer to **string** | Label represents an optional label which can be used in the UI generation. | [optional] 
@@ -22,15 +26,17 @@ Name | Type | Description | Notes
 **NetIdTokenOriginHeader** | Pointer to **NullableString** |  | [optional] 
 **OrganizationId** | Pointer to **NullableString** |  | [optional] 
 **Pkce** | Pointer to **NullableString** |  | [optional] 
-**ProjectRevisionId** | Pointer to **string** | The Revision&#39;s ID this schema belongs to | [optional] 
-**Provider** | Pointer to **string** | Provider is either \&quot;generic\&quot; for a generic OAuth 2.0 / OpenID Connect Provider or one of: generic google github gitlab microsoft discord slack facebook vk yandex apple | [optional] 
+**ProjectRevisionId** | Pointer to **string** | The Revision&#39;s ID this provider belongs to | [optional] 
+**Provider** | Pointer to **string** | Provider is either \&quot;generic\&quot; for a generic OAuth 2.0 / OpenID Connect Provider or one of: - generic - google - github - gitlab - microsoft - discord - slack - facebook - vk - yandex - apple | [optional] 
 **ProviderId** | Pointer to **string** | ID is the provider&#39;s ID | [optional] 
 **ProxyOidcRedirectUrl** | Pointer to **string** | Proxy OIDC Redirect URL if overriding with a customer-controlled URL | [optional] [readonly] 
 **RequestedClaims** | Pointer to **map[string]interface{}** |  | [optional] 
-**Scope** | Pointer to **[]string** |  | [optional] 
+**Scope** | Pointer to **[]string** | Scope specifies optional requested permissions. | [optional] 
 **State** | Pointer to **string** | State indicates the state of the provider  Only providers with state &#x60;enabled&#x60; will be used for authentication enabled ThirdPartyProviderStateEnabled disabled ThirdPartyProviderStateDisabled | [optional] 
 **SubjectSource** | Pointer to **NullableString** |  | [optional] 
 **TokenUrl** | Pointer to **string** | TokenURL is the token url, typically something like: https://example.org/oauth2/token  Should only be used when the OAuth2 / OpenID Connect server is not supporting OpenID Connect Discovery and when &#x60;provider&#x60; is set to &#x60;generic&#x60;. | [optional] 
+**UpdateIdentityOnLogin** | Pointer to **string** | UpdateIdentityOnLogin controls whether the identity is updated from OIDC claims on each login.  Possible values are \&quot;never\&quot; (default) and \&quot;automatic\&quot;. never UpdateIdentityOnLoginNever disables identity updates on login (default). automatic UpdateIdentityOnLoginAutomatic re-runs the Jsonnet claims mapper on every login and updates the identity&#39;s traits and metadata automatically. | [optional] 
+**UpdateTokensOnLogin** | Pointer to **string** | UpdateTokensOnLogin controls whether the upstream OAuth2 tokens stored for the identity are replaced on each login.  Possible values are \&quot;never\&quot; (default) and \&quot;automatic\&quot;. never UpdateTokensOnLoginNever keeps the upstream tokens stored when the provider was linked (default). automatic UpdateTokensOnLoginAutomatic replaces the stored upstream tokens on every OIDC login. | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | Last Time Project&#39;s Revision was Updated | [optional] [readonly] 
 
 ## Methods
@@ -51,6 +57,81 @@ will change when the set of required properties is changed
 NewNormalizedProjectRevisionThirdPartyProviderWithDefaults instantiates a new NormalizedProjectRevisionThirdPartyProvider object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAal2AcrValues
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetAal2AcrValues() []string`
+
+GetAal2AcrValues returns the Aal2AcrValues field if non-nil, zero value otherwise.
+
+### GetAal2AcrValuesOk
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetAal2AcrValuesOk() (*[]string, bool)`
+
+GetAal2AcrValuesOk returns a tuple with the Aal2AcrValues field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAal2AcrValues
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) SetAal2AcrValues(v []string)`
+
+SetAal2AcrValues sets Aal2AcrValues field to given value.
+
+### HasAal2AcrValues
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) HasAal2AcrValues() bool`
+
+HasAal2AcrValues returns a boolean if a field has been set.
+
+### GetAal2AmrValues
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetAal2AmrValues() []string`
+
+GetAal2AmrValues returns the Aal2AmrValues field if non-nil, zero value otherwise.
+
+### GetAal2AmrValuesOk
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetAal2AmrValuesOk() (*[]string, bool)`
+
+GetAal2AmrValuesOk returns a tuple with the Aal2AmrValues field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAal2AmrValues
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) SetAal2AmrValues(v []string)`
+
+SetAal2AmrValues sets Aal2AmrValues field to given value.
+
+### HasAal2AmrValues
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) HasAal2AmrValues() bool`
+
+HasAal2AmrValues returns a boolean if a field has been set.
+
+### GetAccountLinkingMode
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetAccountLinkingMode() string`
+
+GetAccountLinkingMode returns the AccountLinkingMode field if non-nil, zero value otherwise.
+
+### GetAccountLinkingModeOk
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetAccountLinkingModeOk() (*string, bool)`
+
+GetAccountLinkingModeOk returns a tuple with the AccountLinkingMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountLinkingMode
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) SetAccountLinkingMode(v string)`
+
+SetAccountLinkingMode sets AccountLinkingMode field to given value.
+
+### HasAccountLinkingMode
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) HasAccountLinkingMode() bool`
+
+HasAccountLinkingMode returns a boolean if a field has been set.
 
 ### GetAdditionalIdTokenAudiences
 
@@ -367,6 +448,31 @@ HasFedcmConfigUrl returns a boolean if a field has been set.
 `func (o *NormalizedProjectRevisionThirdPartyProvider) UnsetFedcmConfigUrl()`
 
 UnsetFedcmConfigUrl ensures that no value is present for FedcmConfigUrl, not even an explicit nil
+### GetFrontChannelLogout
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetFrontChannelLogout() bool`
+
+GetFrontChannelLogout returns the FrontChannelLogout field if non-nil, zero value otherwise.
+
+### GetFrontChannelLogoutOk
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetFrontChannelLogoutOk() (*bool, bool)`
+
+GetFrontChannelLogoutOk returns a tuple with the FrontChannelLogout field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFrontChannelLogout
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) SetFrontChannelLogout(v bool)`
+
+SetFrontChannelLogout sets FrontChannelLogout field to given value.
+
+### HasFrontChannelLogout
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) HasFrontChannelLogout() bool`
+
+HasFrontChannelLogout returns a boolean if a field has been set.
+
 ### GetId
 
 `func (o *NormalizedProjectRevisionThirdPartyProvider) GetId() string`
@@ -806,6 +912,56 @@ SetTokenUrl sets TokenUrl field to given value.
 `func (o *NormalizedProjectRevisionThirdPartyProvider) HasTokenUrl() bool`
 
 HasTokenUrl returns a boolean if a field has been set.
+
+### GetUpdateIdentityOnLogin
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetUpdateIdentityOnLogin() string`
+
+GetUpdateIdentityOnLogin returns the UpdateIdentityOnLogin field if non-nil, zero value otherwise.
+
+### GetUpdateIdentityOnLoginOk
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetUpdateIdentityOnLoginOk() (*string, bool)`
+
+GetUpdateIdentityOnLoginOk returns a tuple with the UpdateIdentityOnLogin field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUpdateIdentityOnLogin
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) SetUpdateIdentityOnLogin(v string)`
+
+SetUpdateIdentityOnLogin sets UpdateIdentityOnLogin field to given value.
+
+### HasUpdateIdentityOnLogin
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) HasUpdateIdentityOnLogin() bool`
+
+HasUpdateIdentityOnLogin returns a boolean if a field has been set.
+
+### GetUpdateTokensOnLogin
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetUpdateTokensOnLogin() string`
+
+GetUpdateTokensOnLogin returns the UpdateTokensOnLogin field if non-nil, zero value otherwise.
+
+### GetUpdateTokensOnLoginOk
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) GetUpdateTokensOnLoginOk() (*string, bool)`
+
+GetUpdateTokensOnLoginOk returns a tuple with the UpdateTokensOnLogin field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUpdateTokensOnLogin
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) SetUpdateTokensOnLogin(v string)`
+
+SetUpdateTokensOnLogin sets UpdateTokensOnLogin field to given value.
+
+### HasUpdateTokensOnLogin
+
+`func (o *NormalizedProjectRevisionThirdPartyProvider) HasUpdateTokensOnLogin() bool`
+
+HasUpdateTokensOnLogin returns a boolean if a field has been set.
 
 ### GetUpdatedAt
 

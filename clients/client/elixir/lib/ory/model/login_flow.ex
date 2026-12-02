@@ -12,6 +12,7 @@ defmodule Ory.Model.LoginFlow do
     :created_at,
     :expires_at,
     :id,
+    :id_token_nonce,
     :identity_schema,
     :issued_at,
     :oauth2_login_challenge,
@@ -23,6 +24,7 @@ defmodule Ory.Model.LoginFlow do
     :return_to,
     :session_token_exchange_code,
     :state,
+    :test_context,
     :transient_payload,
     :type,
     :ui,
@@ -34,6 +36,7 @@ defmodule Ory.Model.LoginFlow do
     :created_at => DateTime.t | nil,
     :expires_at => DateTime.t,
     :id => String.t,
+    :id_token_nonce => String.t | nil,
     :identity_schema => String.t | nil,
     :issued_at => DateTime.t,
     :oauth2_login_challenge => String.t | nil,
@@ -44,7 +47,8 @@ defmodule Ory.Model.LoginFlow do
     :requested_aal => Ory.Model.AuthenticatorAssuranceLevel.t | nil,
     :return_to => String.t | nil,
     :session_token_exchange_code => String.t | nil,
-    :state => any() | nil,
+    :state => Ory.Model.LoginFlowState.t,
+    :test_context => Ory.Model.LoginFlowTestContext.t | nil,
     :transient_payload => map() | nil,
     :type => String.t,
     :ui => Ory.Model.UiContainer.t,
@@ -60,6 +64,8 @@ defmodule Ory.Model.LoginFlow do
      |> Deserializer.deserialize(:issued_at, :datetime, nil)
      |> Deserializer.deserialize(:oauth2_login_request, :struct, Ory.Model.OAuth2LoginRequest)
      |> Deserializer.deserialize(:requested_aal, :struct, Ory.Model.AuthenticatorAssuranceLevel)
+     |> Deserializer.deserialize(:state, :struct, Ory.Model.LoginFlowState)
+     |> Deserializer.deserialize(:test_context, :struct, Ory.Model.LoginFlowTestContext)
      |> Deserializer.deserialize(:ui, :struct, Ory.Model.UiContainer)
      |> Deserializer.deserialize(:updated_at, :datetime, nil)
   end

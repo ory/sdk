@@ -171,7 +171,7 @@ golang() {
 
 python() {
   dir="clients/${PROJECT}/python"
-  (cd "${dir}"; rm -rf "dist" || true; pip install wheel; python3 setup.py sdist bdist_wheel; twine upload "dist/*")
+  (cd "${dir}"; rm -rf "dist" && pip install setuptools wheel twine && python3 setup.py sdist bdist_wheel && twine upload "dist/*") || return 1
   to_git "python" "yes"
 }
 
@@ -229,12 +229,11 @@ run_all() {
   php || { let "FAIL+=1" && FAIL_REASON="${FAIL_REASON} php,"; }
   typescript || { let "FAIL+=1" && FAIL_REASON="${FAIL_REASON} typescript,"; }
   typescript_fetch || { let "FAIL+=1" && FAIL_REASON="${FAIL_REASON} typescript_fetch,"; }
-  dart || { let "FAIL+=1" && FAIL_REASON="${FAIL_REASON} dart,"; }
+  # dart || { let "FAIL+=1" && FAIL_REASON="${FAIL_REASON} dart,"; }
   rust || { let "FAIL+=1" && FAIL_REASON="${FAIL_REASON} rust,"; }
   elixir || { let "FAIL+=1" && FAIL_REASON="${FAIL_REASON} elixir,"; }
   java || { let "FAIL+=1" && FAIL_REASON="${FAIL_REASON} java,"; }
-  # TODO: https://github.com/ory/sdk/issues/434
-  # dotnet || { let "FAIL+=1" && FAIL_REASON="${FAIL_REASON} dotnet,"; }
+  dotnet || { let "FAIL+=1" && FAIL_REASON="${FAIL_REASON} dotnet,"; }
   upstream || { let "FAIL+=1" && FAIL_REASON="${FAIL_REASON} upstream,"; }
 }
 

@@ -3,20 +3,34 @@
 
 defmodule Ory.Model.SetEventStreamBody do
   @moduledoc """
-  Update Event Stream Body
+  All fields are optional. Omitted fields keep their current value, so a caller can change only the status (pause/resume) without resubmitting the destination. API responses mask secrets; a masked value sent back is rejected, so omit the field to keep the stored value.
   """
 
   @derive Jason.Encoder
   defstruct [
+    :event_types,
+    :https_auth_header_name,
+    :https_auth_secret,
+    :https_auth_type,
+    :https_endpoint,
+    :include_security_context,
     :role_arn,
+    :status,
     :topic_arn,
     :type
   ]
 
   @type t :: %__MODULE__{
-    :role_arn => String.t,
-    :topic_arn => String.t,
-    :type => String.t
+    :event_types => [String.t] | nil,
+    :https_auth_header_name => String.t | nil,
+    :https_auth_secret => String.t | nil,
+    :https_auth_type => String.t | nil,
+    :https_endpoint => String.t | nil,
+    :include_security_context => boolean() | nil,
+    :role_arn => String.t | nil,
+    :status => String.t | nil,
+    :topic_arn => String.t | nil,
+    :type => String.t | nil
   }
 
   def decode(value) do

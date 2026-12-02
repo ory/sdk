@@ -7,7 +7,10 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**additionalIdTokenAudiences** | **List&lt;String&gt;** |  |  [optional] |
+|**aal2AcrValues** | **List&lt;String&gt;** | AAL2ACRValues lists upstream OIDC &#x60;acr&#x60; claim values that should elevate the resulting Kratos session to AAL2. Empty means the upstream &#x60;acr&#x60; claim is ignored when deciding session AAL. |  [optional] |
+|**aal2AmrValues** | **List&lt;String&gt;** | AAL2AMRValues lists upstream OIDC &#x60;amr&#x60; claim values that should elevate the resulting Kratos session to AAL2 when any of them appears in the upstream &#x60;amr&#x60; array. Empty means the upstream &#x60;amr&#x60; claim is ignored when deciding session AAL. |  [optional] |
+|**accountLinkingMode** | [**AccountLinkingModeEnum**](#AccountLinkingModeEnum) | AccountLinkingMode controls how account conflicts are resolved for this provider.  Possible values are &#x60;confirm_with_existing_credential&#x60; (default) and &#x60;automatic&#x60;. &#x60;automatic&#x60; silently links accounts when the provider verifies email ownership. Only supported for &#x60;apple&#x60; and &#x60;google&#x60; providers. automatic AccountLinkingModeAutomatic silently links accounts if the provider verifies email ownership. confirm_with_existing_credential AccountLinkingModeConfirmWithExistingCredential requires the user to confirm the account linking by providing an existing credential. |  [optional] |
+|**additionalIdTokenAudiences** | **List&lt;String&gt;** | AdditionalIDTokenAudiences is a list of additional audiences allowed in the ID Token.  This is only relevant in OIDC flows that submit an IDToken instead of using the callback from the OIDC provider. |  [optional] |
 |**applePrivateKey** | **String** |  |  [optional] |
 |**applePrivateKeyId** | **String** | Apple Private Key Identifier  Sign In with Apple Private Key Identifier needed for generating a JWT token for client secret |  [optional] |
 |**appleTeamId** | **String** | Apple Developer Team ID  Apple Developer Team ID needed for generating a JWT token for client secret |  [optional] |
@@ -18,6 +21,7 @@
 |**clientSecret** | **String** |  |  [optional] |
 |**createdAt** | **OffsetDateTime** | The Project&#39;s Revision Creation Date |  [optional] [readonly] |
 |**fedcmConfigUrl** | **String** |  |  [optional] |
+|**frontChannelLogout** | **Boolean** | FrontChannelLogout enables OpenID Connect Front-Channel Logout for this provider: a login issues a companion cookie that lets the provider end the resulting Ory session from its own sign-out page.  Requires the provider to return the &#x60;sid&#x60; claim in the ID token. |  [optional] |
 |**id** | **String** |  |  [optional] |
 |**issuerUrl** | **String** | IssuerURL is the OpenID Connect Server URL. You can leave this empty if &#x60;provider&#x60; is not set to &#x60;generic&#x60;. If set, neither &#x60;auth_url&#x60; nor &#x60;token_url&#x60; are required. |  [optional] |
 |**label** | **String** | Label represents an optional label which can be used in the UI generation. |  [optional] |
@@ -25,16 +29,27 @@
 |**netIdTokenOriginHeader** | **String** |  |  [optional] |
 |**organizationId** | **String** |  |  [optional] |
 |**pkce** | [**PkceEnum**](#PkceEnum) |  |  [optional] |
-|**projectRevisionId** | **String** | The Revision&#39;s ID this schema belongs to |  [optional] |
-|**provider** | **String** | Provider is either \&quot;generic\&quot; for a generic OAuth 2.0 / OpenID Connect Provider or one of: generic google github gitlab microsoft discord slack facebook vk yandex apple |  [optional] |
+|**projectRevisionId** | **String** | The Revision&#39;s ID this provider belongs to |  [optional] |
+|**provider** | **String** | Provider is either \&quot;generic\&quot; for a generic OAuth 2.0 / OpenID Connect Provider or one of: - generic - google - github - gitlab - microsoft - discord - slack - facebook - vk - yandex - apple |  [optional] |
 |**providerId** | **String** | ID is the provider&#39;s ID |  [optional] |
 |**proxyOidcRedirectUrl** | **String** | Proxy OIDC Redirect URL if overriding with a customer-controlled URL |  [optional] [readonly] |
 |**requestedClaims** | **Object** |  |  [optional] |
-|**scope** | **List&lt;String&gt;** |  |  [optional] |
+|**scope** | **List&lt;String&gt;** | Scope specifies optional requested permissions. |  [optional] |
 |**state** | [**StateEnum**](#StateEnum) | State indicates the state of the provider  Only providers with state &#x60;enabled&#x60; will be used for authentication enabled ThirdPartyProviderStateEnabled disabled ThirdPartyProviderStateDisabled |  [optional] |
 |**subjectSource** | **String** |  |  [optional] |
 |**tokenUrl** | **String** | TokenURL is the token url, typically something like: https://example.org/oauth2/token  Should only be used when the OAuth2 / OpenID Connect server is not supporting OpenID Connect Discovery and when &#x60;provider&#x60; is set to &#x60;generic&#x60;. |  [optional] |
+|**updateIdentityOnLogin** | [**UpdateIdentityOnLoginEnum**](#UpdateIdentityOnLoginEnum) | UpdateIdentityOnLogin controls whether the identity is updated from OIDC claims on each login.  Possible values are \&quot;never\&quot; (default) and \&quot;automatic\&quot;. never UpdateIdentityOnLoginNever disables identity updates on login (default). automatic UpdateIdentityOnLoginAutomatic re-runs the Jsonnet claims mapper on every login and updates the identity&#39;s traits and metadata automatically. |  [optional] |
+|**updateTokensOnLogin** | [**UpdateTokensOnLoginEnum**](#UpdateTokensOnLoginEnum) | UpdateTokensOnLogin controls whether the upstream OAuth2 tokens stored for the identity are replaced on each login.  Possible values are \&quot;never\&quot; (default) and \&quot;automatic\&quot;. never UpdateTokensOnLoginNever keeps the upstream tokens stored when the provider was linked (default). automatic UpdateTokensOnLoginAutomatic replaces the stored upstream tokens on every OIDC login. |  [optional] |
 |**updatedAt** | **OffsetDateTime** | Last Time Project&#39;s Revision was Updated |  [optional] [readonly] |
+
+
+
+## Enum: AccountLinkingModeEnum
+
+| Name | Value |
+|---- | -----|
+| AUTOMATIC | &quot;automatic&quot; |
+| CONFIRM_WITH_EXISTING_CREDENTIAL | &quot;confirm_with_existing_credential&quot; |
 
 
 
@@ -54,6 +69,24 @@
 |---- | -----|
 | ENABLED | &quot;enabled&quot; |
 | DISABLED | &quot;disabled&quot; |
+
+
+
+## Enum: UpdateIdentityOnLoginEnum
+
+| Name | Value |
+|---- | -----|
+| NEVER | &quot;never&quot; |
+| AUTOMATIC | &quot;automatic&quot; |
+
+
+
+## Enum: UpdateTokensOnLoginEnum
+
+| Name | Value |
+|---- | -----|
+| NEVER | &quot;never&quot; |
+| AUTOMATIC | &quot;automatic&quot; |
 
 
 

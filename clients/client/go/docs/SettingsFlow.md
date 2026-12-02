@@ -10,9 +10,10 @@ Name | Type | Description | Notes
 **Id** | **string** | ID represents the flow&#39;s unique ID. When performing the settings flow, this represents the id in the settings ui&#39;s query parameter: http://&lt;selfservice.flows.settings.ui_url&gt;?flow&#x3D;&lt;id&gt; | 
 **Identity** | [**Identity**](Identity.md) |  | 
 **IssuedAt** | **time.Time** | IssuedAt is the time (UTC) when the flow occurred. | 
+**OrganizationId** | Pointer to **NullableString** |  | [optional] 
 **RequestUrl** | **string** | RequestURL is the initial URL that was requested from Ory Kratos. It can be used to forward information contained in the URL&#39;s path or query for example. | 
 **ReturnTo** | Pointer to **string** | ReturnTo contains the requested return_to URL. | [optional] 
-**State** | **interface{}** | State represents the state of this flow. It knows two states:  show_form: No user data has been collected, or it is invalid, and thus the form should be shown. success: Indicates that the settings flow has been updated successfully with the provided data. Done will stay true when repeatedly checking. If set to true, done will revert back to false only when a flow with invalid (e.g. \&quot;please use a valid phone number\&quot;) data was sent. | 
+**State** | [**SettingsFlowState**](SettingsFlowState.md) |  | 
 **TransientPayload** | Pointer to **map[string]interface{}** | TransientPayload is used to pass data from the settings flow to hooks and email templates | [optional] 
 **Type** | **string** | The flow type can either be &#x60;api&#x60; or &#x60;browser&#x60;. | 
 **Ui** | [**UiContainer**](UiContainer.md) |  | 
@@ -21,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewSettingsFlow
 
-`func NewSettingsFlow(expiresAt time.Time, id string, identity Identity, issuedAt time.Time, requestUrl string, state interface{}, type_ string, ui UiContainer, ) *SettingsFlow`
+`func NewSettingsFlow(expiresAt time.Time, id string, identity Identity, issuedAt time.Time, requestUrl string, state SettingsFlowState, type_ string, ui UiContainer, ) *SettingsFlow`
 
 NewSettingsFlow instantiates a new SettingsFlow object
 This constructor will assign default values to properties that have it defined,
@@ -166,6 +167,41 @@ and a boolean to check if the value has been set.
 SetIssuedAt sets IssuedAt field to given value.
 
 
+### GetOrganizationId
+
+`func (o *SettingsFlow) GetOrganizationId() string`
+
+GetOrganizationId returns the OrganizationId field if non-nil, zero value otherwise.
+
+### GetOrganizationIdOk
+
+`func (o *SettingsFlow) GetOrganizationIdOk() (*string, bool)`
+
+GetOrganizationIdOk returns a tuple with the OrganizationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOrganizationId
+
+`func (o *SettingsFlow) SetOrganizationId(v string)`
+
+SetOrganizationId sets OrganizationId field to given value.
+
+### HasOrganizationId
+
+`func (o *SettingsFlow) HasOrganizationId() bool`
+
+HasOrganizationId returns a boolean if a field has been set.
+
+### SetOrganizationIdNil
+
+`func (o *SettingsFlow) SetOrganizationIdNil(b bool)`
+
+ SetOrganizationIdNil sets the value for OrganizationId to be an explicit nil
+
+### UnsetOrganizationId
+`func (o *SettingsFlow) UnsetOrganizationId()`
+
+UnsetOrganizationId ensures that no value is present for OrganizationId, not even an explicit nil
 ### GetRequestUrl
 
 `func (o *SettingsFlow) GetRequestUrl() string`
@@ -213,34 +249,24 @@ HasReturnTo returns a boolean if a field has been set.
 
 ### GetState
 
-`func (o *SettingsFlow) GetState() interface{}`
+`func (o *SettingsFlow) GetState() SettingsFlowState`
 
 GetState returns the State field if non-nil, zero value otherwise.
 
 ### GetStateOk
 
-`func (o *SettingsFlow) GetStateOk() (*interface{}, bool)`
+`func (o *SettingsFlow) GetStateOk() (*SettingsFlowState, bool)`
 
 GetStateOk returns a tuple with the State field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetState
 
-`func (o *SettingsFlow) SetState(v interface{})`
+`func (o *SettingsFlow) SetState(v SettingsFlowState)`
 
 SetState sets State field to given value.
 
 
-### SetStateNil
-
-`func (o *SettingsFlow) SetStateNil(b bool)`
-
- SetStateNil sets the value for State to be an explicit nil
-
-### UnsetState
-`func (o *SettingsFlow) UnsetState()`
-
-UnsetState ensures that no value is present for State, not even an explicit nil
 ### GetTransientPayload
 
 `func (o *SettingsFlow) GetTransientPayload() map[string]interface{}`

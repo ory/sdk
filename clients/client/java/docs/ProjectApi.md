@@ -13,7 +13,7 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 | [**deleteProjectApiKey**](ProjectApi.md#deleteProjectApiKey) | **DELETE** /projects/{project}/tokens/{token_id} | Delete project API key |
 | [**getOrganization**](ProjectApi.md#getOrganization) | **GET** /projects/{project_id}/organizations/{organization_id} | Get Enterprise SSO Organization by ID |
 | [**getOrganizationOnboardingPortalLinks**](ProjectApi.md#getOrganizationOnboardingPortalLinks) | **GET** /projects/{project_id}/organizations/{organization_id}/onboarding-portal-links | Get the organization onboarding portal links |
-| [**getProject**](ProjectApi.md#getProject) | **GET** /projects/{project_id} | Get a Project |
+| [**getProject**](ProjectApi.md#getProject) | **GET** /projects/{project_id} | Get an Ory Network Project Configuration |
 | [**getProjectMembers**](ProjectApi.md#getProjectMembers) | **GET** /projects/{project}/members | Get all members associated with this project |
 | [**listOrganizations**](ProjectApi.md#listOrganizations) | **GET** /projects/{project_id}/organizations | List all Enterprise SSO organizations |
 | [**listProjectApiKeys**](ProjectApi.md#listProjectApiKeys) | **GET** /projects/{project}/tokens | List a project&#39;s API keys |
@@ -25,6 +25,7 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 | [**setProject**](ProjectApi.md#setProject) | **PUT** /projects/{project_id} | Update an Ory Network Project Configuration |
 | [**updateOrganization**](ProjectApi.md#updateOrganization) | **PUT** /projects/{project_id}/organizations/{organization_id} | Update an Enterprise SSO Organization |
 | [**updateOrganizationOnboardingPortalLink**](ProjectApi.md#updateOrganizationOnboardingPortalLink) | **POST** /projects/{project_id}/organizations/{organization_id}/onboarding-portal-links/{onboarding_portal_link_id} | Update organization onboarding portal link |
+| [**validateOpl**](ProjectApi.md#validateOpl) | **POST** /projects/{project_id}/opl/validate | Validate an Ory Permission Language document |
 
 
 <a id="createOrganization"></a>
@@ -94,11 +95,11 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | organization |  -  |
-| **400** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **409** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **201** | B2B SSO Organization |  -  |
+| **400** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **409** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="createOrganizationOnboardingPortalLink"></a>
 # **createOrganizationOnboardingPortalLink**
@@ -169,8 +170,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | onboardingPortalLink |  -  |
-| **0** | errorGeneric |  -  |
+| **201** | Created |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="createProject"></a>
 # **createProject**
@@ -237,15 +238,16 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | project |  -  |
-| **401** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **404** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **201** | Created |  -  |
+| **400** | JSON API Error Response |  -  |
+| **401** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **404** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="createProjectApiKey"></a>
 # **createProjectApiKey**
-> ProjectApiKey createProjectApiKey(project, createProjectApiKeyRequest)
+> ProjectApiKey createProjectApiKey(project, createProjectApiKeyBody)
 
 Create project API key
 
@@ -272,9 +274,9 @@ public class Example {
 
     ProjectApi apiInstance = new ProjectApi(defaultClient);
     String project = "project_example"; // String | The Project ID or Project slug
-    CreateProjectApiKeyRequest createProjectApiKeyRequest = new CreateProjectApiKeyRequest(); // CreateProjectApiKeyRequest | 
+    CreateProjectApiKeyBody createProjectApiKeyBody = new CreateProjectApiKeyBody(); // CreateProjectApiKeyBody | 
     try {
-      ProjectApiKey result = apiInstance.createProjectApiKey(project, createProjectApiKeyRequest);
+      ProjectApiKey result = apiInstance.createProjectApiKey(project, createProjectApiKeyBody);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProjectApi#createProjectApiKey");
@@ -292,7 +294,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **project** | **String**| The Project ID or Project slug | |
-| **createProjectApiKeyRequest** | [**CreateProjectApiKeyRequest**](CreateProjectApiKeyRequest.md)|  | [optional] |
+| **createProjectApiKeyBody** | [**CreateProjectApiKeyBody**](CreateProjectApiKeyBody.md)|  | [optional] |
 
 ### Return type
 
@@ -310,8 +312,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | projectApiKey |  -  |
-| **0** | errorGeneric |  -  |
+| **201** | Created |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="deleteOrganization"></a>
 # **deleteOrganization**
@@ -380,11 +382,11 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **400** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **404** | errorGeneric |  -  |
-| **409** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **400** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **404** | JSON API Error Response |  -  |
+| **409** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="deleteOrganizationOnboardingPortalLink"></a>
 # **deleteOrganizationOnboardingPortalLink**
@@ -455,9 +457,9 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **400** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **400** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="deleteProjectApiKey"></a>
 # **deleteProjectApiKey**
@@ -526,7 +528,7 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **0** | errorGeneric |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="getOrganization"></a>
 # **getOrganization**
@@ -595,10 +597,11 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | getOrganizationResponse |  -  |
-| **400** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **200** | getOrganizationResponse represents a B2B SSO Organization. |  -  |
+| **400** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **404** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="getOrganizationOnboardingPortalLinks"></a>
 # **getOrganizationOnboardingPortalLinks**
@@ -667,18 +670,18 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | organizationOnboardingPortalLinksResponse |  -  |
-| **400** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **200** | OK |  -  |
+| **400** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="getProject"></a>
 # **getProject**
 > Project getProject(projectId)
 
-Get a Project
+Get an Ory Network Project Configuration
 
-Get a project you have access to by its ID.
+Returns the project rendered into the configuration format the open source projects use (e.g. Ory Kratos for Identity, Ory Keto for Permissions), including the values Ory fills in for the project, such as the resolved base URLs.  The rendered configuration does not carry the operational configuration items (e.g. port, tracing, logging) available in the open source.
 
 ### Example
 ```java
@@ -737,11 +740,11 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | project |  -  |
-| **401** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **404** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **200** | OK |  -  |
+| **401** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **404** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="getProjectMembers"></a>
 # **getProjectMembers**
@@ -808,10 +811,10 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | projectMembers |  -  |
-| **401** | genericError |  -  |
-| **406** | genericError |  -  |
-| **0** | genericError |  -  |
+| **200** | OK |  -  |
+| **401** | Error response |  -  |
+| **406** | Error response |  -  |
+| **0** | Error response |  -  |
 
 <a id="listOrganizations"></a>
 # **listOrganizations**
@@ -842,8 +845,8 @@ public class Example {
 
     ProjectApi apiInstance = new ProjectApi(defaultClient);
     String projectId = "projectId_example"; // String | Project ID  The project's ID.
-    Long pageSize = 250L; // Long | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
-    String pageToken = "pageToken_example"; // String | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+    Long pageSize = 250L; // Long | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+    String pageToken = "pageToken_example"; // String | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
     String domain = "domain_example"; // String | Domain  If set, only organizations with that domain will be returned.
     try {
       ListOrganizationsResponse result = apiInstance.listOrganizations(projectId, pageSize, pageToken, domain);
@@ -864,8 +867,8 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **projectId** | **String**| Project ID  The project&#39;s ID. | |
-| **pageSize** | **Long**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
-| **pageToken** | **String**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] |
+| **pageSize** | **Long**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
+| **pageToken** | **String**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] |
 | **domain** | **String**| Domain  If set, only organizations with that domain will be returned. | [optional] |
 
 ### Return type
@@ -884,10 +887,10 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | listOrganizationsResponse |  -  |
-| **400** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **200** | B2B SSO Organization List |  -  |
+| **400** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="listProjectApiKeys"></a>
 # **listProjectApiKeys**
@@ -954,8 +957,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | projectApiKeys |  -  |
-| **0** | errorGeneric |  -  |
+| **200** | OK |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="listProjects"></a>
 # **listProjects**
@@ -1018,11 +1021,11 @@ This endpoint does not need any parameter.
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | projectMetadataList |  -  |
-| **401** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **404** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **200** | OK |  -  |
+| **401** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **404** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="patchProject"></a>
 # **patchProject**
@@ -1091,12 +1094,12 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | successfulProjectUpdate |  -  |
-| **400** | errorGeneric |  -  |
-| **401** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **404** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **200** | OK |  -  |
+| **400** | JSON API Error Response |  -  |
+| **401** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **404** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="patchProjectWithRevision"></a>
 # **patchProjectWithRevision**
@@ -1167,13 +1170,13 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | successfulProjectUpdate |  -  |
-| **400** | errorGeneric |  -  |
-| **401** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **404** | errorGeneric |  -  |
-| **409** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **200** | OK |  -  |
+| **400** | JSON API Error Response |  -  |
+| **401** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **404** | JSON API Error Response |  -  |
+| **409** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="purgeProject"></a>
 # **purgeProject**
@@ -1240,10 +1243,10 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **401** | genericError |  -  |
-| **403** | genericError |  -  |
-| **404** | genericError |  -  |
-| **0** | genericError |  -  |
+| **401** | Error response |  -  |
+| **403** | Error response |  -  |
+| **404** | Error response |  -  |
+| **0** | Error response |  -  |
 
 <a id="removeProjectMember"></a>
 # **removeProjectMember**
@@ -1251,7 +1254,7 @@ null (empty response body)
 
 Remove a member associated with this project
 
-This also sets their invite status to &#x60;REMOVED&#x60;. This endpoint requires the user to be a member of the project with the role &#x60;OWNER&#x60;.
+This also closes their open invites to this project: accepted invites become &#x60;removed&#x60; and pending invites become &#x60;cancelled&#x60;. This endpoint requires the user to be a member of the project with the role &#x60;OWNER&#x60;.
 
 ### Example
 ```java
@@ -1312,9 +1315,9 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **401** | genericError |  -  |
-| **406** | genericError |  -  |
-| **0** | genericError |  -  |
+| **401** | Error response |  -  |
+| **406** | Error response |  -  |
+| **0** | Error response |  -  |
 
 <a id="setProject"></a>
 # **setProject**
@@ -1383,12 +1386,12 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | successfulProjectUpdate |  -  |
-| **400** | errorGeneric |  -  |
-| **401** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **404** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **200** | OK |  -  |
+| **400** | JSON API Error Response |  -  |
+| **401** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **404** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="updateOrganization"></a>
 # **updateOrganization**
@@ -1459,12 +1462,12 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | organization |  -  |
-| **400** | errorGeneric |  -  |
-| **403** | errorGeneric |  -  |
-| **404** | errorGeneric |  -  |
-| **409** | errorGeneric |  -  |
-| **0** | errorGeneric |  -  |
+| **200** | B2B SSO Organization |  -  |
+| **400** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **404** | JSON API Error Response |  -  |
+| **409** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 
 <a id="updateOrganizationOnboardingPortalLink"></a>
 # **updateOrganizationOnboardingPortalLink**
@@ -1537,6 +1540,80 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | onboardingPortalLink |  -  |
-| **0** | errorGeneric |  -  |
+| **200** | OK |  -  |
+| **0** | JSON API Error Response |  -  |
+
+<a id="validateOpl"></a>
+# **validateOpl**
+> OplValidateResult validateOpl(projectId, body)
+
+Validate an Ory Permission Language document
+
+Parses an OPL document using the same product limits and subscription entitlements applied when the project&#39;s configuration is saved.
+
+### Example
+```java
+// Import classes:
+import sh.ory.ApiClient;
+import sh.ory.ApiException;
+import sh.ory.Configuration;
+import sh.ory.auth.*;
+import sh.ory.models.*;
+import sh.ory.api.ProjectApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://playground.projects.oryapis.com");
+    
+    // Configure HTTP bearer authorization: oryWorkspaceApiKey
+    HttpBearerAuth oryWorkspaceApiKey = (HttpBearerAuth) defaultClient.getAuthentication("oryWorkspaceApiKey");
+    oryWorkspaceApiKey.setBearerToken("BEARER TOKEN");
+
+    ProjectApi apiInstance = new ProjectApi(defaultClient);
+    String projectId = "projectId_example"; // String | The project's ID.
+    String body = "body_example"; // String | 
+    try {
+      OplValidateResult result = apiInstance.validateOpl(projectId, body);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling ProjectApi#validateOpl");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **projectId** | **String**| The project&#39;s ID. | |
+| **body** | **String**|  | [optional] |
+
+### Return type
+
+[**OplValidateResult**](OplValidateResult.md)
+
+### Authorization
+
+[oryWorkspaceApiKey](../README.md#oryWorkspaceApiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: text/plain
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | oplValidateResult is returned by OPL validation. |  -  |
+| **400** | JSON API Error Response |  -  |
+| **401** | JSON API Error Response |  -  |
+| **403** | JSON API Error Response |  -  |
+| **404** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
 

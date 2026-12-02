@@ -11,6 +11,7 @@ defmodule Ory.Model.RegistrationFlow do
     :active,
     :expires_at,
     :id,
+    :id_token_nonce,
     :identity_schema,
     :issued_at,
     :oauth2_login_challenge,
@@ -29,6 +30,7 @@ defmodule Ory.Model.RegistrationFlow do
     :active => String.t | nil,
     :expires_at => DateTime.t,
     :id => String.t,
+    :id_token_nonce => String.t | nil,
     :identity_schema => String.t | nil,
     :issued_at => DateTime.t,
     :oauth2_login_challenge => String.t | nil,
@@ -37,7 +39,7 @@ defmodule Ory.Model.RegistrationFlow do
     :request_url => String.t,
     :return_to => String.t | nil,
     :session_token_exchange_code => String.t | nil,
-    :state => any() | nil,
+    :state => Ory.Model.RegistrationFlowState.t,
     :transient_payload => map() | nil,
     :type => String.t,
     :ui => Ory.Model.UiContainer.t
@@ -50,6 +52,7 @@ defmodule Ory.Model.RegistrationFlow do
      |> Deserializer.deserialize(:expires_at, :datetime, nil)
      |> Deserializer.deserialize(:issued_at, :datetime, nil)
      |> Deserializer.deserialize(:oauth2_login_request, :struct, Ory.Model.OAuth2LoginRequest)
+     |> Deserializer.deserialize(:state, :struct, Ory.Model.RegistrationFlowState)
      |> Deserializer.deserialize(:ui, :struct, Ory.Model.UiContainer)
   end
 end

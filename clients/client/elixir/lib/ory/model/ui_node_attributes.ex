@@ -10,6 +10,7 @@ defmodule Ory.Model.UiNodeAttributes do
   defstruct [
     :autocomplete,
     :disabled,
+    :inputmode,
     :label,
     :maxlength,
     :name,
@@ -18,6 +19,7 @@ defmodule Ory.Model.UiNodeAttributes do
     :onclickTrigger,
     :onload,
     :onloadTrigger,
+    :options,
     :pattern,
     :required,
     :type,
@@ -41,6 +43,7 @@ defmodule Ory.Model.UiNodeAttributes do
   @type t :: %__MODULE__{
     :autocomplete => String.t | nil,
     :disabled => boolean(),
+    :inputmode => String.t | nil,
     :label => Ory.Model.UiText.t | nil,
     :maxlength => integer() | nil,
     :name => String.t,
@@ -49,6 +52,7 @@ defmodule Ory.Model.UiNodeAttributes do
     :onclickTrigger => String.t | nil,
     :onload => String.t | nil,
     :onloadTrigger => String.t | nil,
+    :options => [Ory.Model.UiNodeInputAttributesOption.t] | nil,
     :pattern => String.t | nil,
     :required => boolean() | nil,
     :type => String.t,
@@ -74,6 +78,7 @@ defmodule Ory.Model.UiNodeAttributes do
   def decode(value) do
     value
      |> Deserializer.deserialize(:label, :struct, Ory.Model.UiText)
+     |> Deserializer.deserialize(:options, :list, Ory.Model.UiNodeInputAttributesOption)
      |> Deserializer.deserialize(:text, :struct, Ory.Model.UiText)
      |> Deserializer.deserialize(:title, :struct, Ory.Model.UiText)
   end

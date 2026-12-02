@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.21
+API version: v1.22.101
 Contact: support@ory.sh
 */
 
@@ -21,11 +21,25 @@ var _ MappedNullable = &CreateEventStreamBody{}
 
 // CreateEventStreamBody Create Event Stream Request Body
 type CreateEventStreamBody struct {
-	// The AWS IAM role ARN to assume when publishing to the SNS topic.
-	RoleArn string `json:"role_arn"`
-	// The AWS SNS topic ARN.
-	TopicArn string `json:"topic_arn"`
-	// The type of the event stream (AWS SNS, GCP Pub/Sub, etc).
+	// The events to deliver, as exact event names or patterns such as Session* or *Failed, in which * matches any characters, using the names listed in the event streams documentation. Omit it or send an empty list to deliver every event.
+	EventTypes []string `json:"event_types,omitempty"`
+	// The header that carries the API key. Required if https_auth_type is api_key. It must not be a header Ory sets itself, or a connection-specific header such as Connection, Keep-Alive, Upgrade, or TE, which HTTP/2 does not allow.
+	HttpsAuthHeaderName *string `json:"https_auth_header_name,omitempty"`
+	// The API key or bearer token. Required if https_auth_type is api_key or bearer. At most 4096 bytes.
+	HttpsAuthSecret *string `json:"https_auth_secret,omitempty"`
+	// How deliveries to the HTTPS endpoint authenticate. Defaults to none. `api_key` sends https_auth_secret in the header named by https_auth_header_name. `bearer` sends it as `Authorization: Bearer`.
+	HttpsAuthType *string `json:"https_auth_type,omitempty"`
+	// The HTTPS endpoint URL to send events to. Required if type is https.
+	HttpsEndpoint *string `json:"https_endpoint,omitempty"`
+	// Whether events include the security context of the request that caused them: the client IP address, user agent, HTTP method, host, and path. Defaults to false.
+	IncludeSecurityContext *bool `json:"include_security_context,omitempty"`
+	// The AWS IAM role ARN to assume when publishing to the SNS topic. Required if type is sns.
+	RoleArn *string `json:"role_arn,omitempty"`
+	// The status of the event stream. Defaults to active. A paused stream is created but does not forward any events until it is set to active.
+	Status *string `json:"status,omitempty"`
+	// The AWS SNS topic ARN. Required if type is sns.
+	TopicArn *string `json:"topic_arn,omitempty"`
+	// The type of the event stream (AWS SNS or HTTPS webhook).
 	Type string `json:"type"`
 	AdditionalProperties map[string]interface{}
 }
@@ -36,10 +50,8 @@ type _CreateEventStreamBody CreateEventStreamBody
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateEventStreamBody(roleArn string, topicArn string, type_ string) *CreateEventStreamBody {
+func NewCreateEventStreamBody(type_ string) *CreateEventStreamBody {
 	this := CreateEventStreamBody{}
-	this.RoleArn = roleArn
-	this.TopicArn = topicArn
 	this.Type = type_
 	return &this
 }
@@ -52,52 +64,292 @@ func NewCreateEventStreamBodyWithDefaults() *CreateEventStreamBody {
 	return &this
 }
 
-// GetRoleArn returns the RoleArn field value
-func (o *CreateEventStreamBody) GetRoleArn() string {
-	if o == nil {
+// GetEventTypes returns the EventTypes field value if set, zero value otherwise.
+func (o *CreateEventStreamBody) GetEventTypes() []string {
+	if o == nil || IsNil(o.EventTypes) {
+		var ret []string
+		return ret
+	}
+	return o.EventTypes
+}
+
+// GetEventTypesOk returns a tuple with the EventTypes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventStreamBody) GetEventTypesOk() ([]string, bool) {
+	if o == nil || IsNil(o.EventTypes) {
+		return nil, false
+	}
+	return o.EventTypes, true
+}
+
+// HasEventTypes returns a boolean if a field has been set.
+func (o *CreateEventStreamBody) HasEventTypes() bool {
+	if o != nil && !IsNil(o.EventTypes) {
+		return true
+	}
+
+	return false
+}
+
+// SetEventTypes gets a reference to the given []string and assigns it to the EventTypes field.
+func (o *CreateEventStreamBody) SetEventTypes(v []string) {
+	o.EventTypes = v
+}
+
+// GetHttpsAuthHeaderName returns the HttpsAuthHeaderName field value if set, zero value otherwise.
+func (o *CreateEventStreamBody) GetHttpsAuthHeaderName() string {
+	if o == nil || IsNil(o.HttpsAuthHeaderName) {
 		var ret string
 		return ret
 	}
-
-	return o.RoleArn
+	return *o.HttpsAuthHeaderName
 }
 
-// GetRoleArnOk returns a tuple with the RoleArn field value
+// GetHttpsAuthHeaderNameOk returns a tuple with the HttpsAuthHeaderName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventStreamBody) GetHttpsAuthHeaderNameOk() (*string, bool) {
+	if o == nil || IsNil(o.HttpsAuthHeaderName) {
+		return nil, false
+	}
+	return o.HttpsAuthHeaderName, true
+}
+
+// HasHttpsAuthHeaderName returns a boolean if a field has been set.
+func (o *CreateEventStreamBody) HasHttpsAuthHeaderName() bool {
+	if o != nil && !IsNil(o.HttpsAuthHeaderName) {
+		return true
+	}
+
+	return false
+}
+
+// SetHttpsAuthHeaderName gets a reference to the given string and assigns it to the HttpsAuthHeaderName field.
+func (o *CreateEventStreamBody) SetHttpsAuthHeaderName(v string) {
+	o.HttpsAuthHeaderName = &v
+}
+
+// GetHttpsAuthSecret returns the HttpsAuthSecret field value if set, zero value otherwise.
+func (o *CreateEventStreamBody) GetHttpsAuthSecret() string {
+	if o == nil || IsNil(o.HttpsAuthSecret) {
+		var ret string
+		return ret
+	}
+	return *o.HttpsAuthSecret
+}
+
+// GetHttpsAuthSecretOk returns a tuple with the HttpsAuthSecret field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventStreamBody) GetHttpsAuthSecretOk() (*string, bool) {
+	if o == nil || IsNil(o.HttpsAuthSecret) {
+		return nil, false
+	}
+	return o.HttpsAuthSecret, true
+}
+
+// HasHttpsAuthSecret returns a boolean if a field has been set.
+func (o *CreateEventStreamBody) HasHttpsAuthSecret() bool {
+	if o != nil && !IsNil(o.HttpsAuthSecret) {
+		return true
+	}
+
+	return false
+}
+
+// SetHttpsAuthSecret gets a reference to the given string and assigns it to the HttpsAuthSecret field.
+func (o *CreateEventStreamBody) SetHttpsAuthSecret(v string) {
+	o.HttpsAuthSecret = &v
+}
+
+// GetHttpsAuthType returns the HttpsAuthType field value if set, zero value otherwise.
+func (o *CreateEventStreamBody) GetHttpsAuthType() string {
+	if o == nil || IsNil(o.HttpsAuthType) {
+		var ret string
+		return ret
+	}
+	return *o.HttpsAuthType
+}
+
+// GetHttpsAuthTypeOk returns a tuple with the HttpsAuthType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventStreamBody) GetHttpsAuthTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.HttpsAuthType) {
+		return nil, false
+	}
+	return o.HttpsAuthType, true
+}
+
+// HasHttpsAuthType returns a boolean if a field has been set.
+func (o *CreateEventStreamBody) HasHttpsAuthType() bool {
+	if o != nil && !IsNil(o.HttpsAuthType) {
+		return true
+	}
+
+	return false
+}
+
+// SetHttpsAuthType gets a reference to the given string and assigns it to the HttpsAuthType field.
+func (o *CreateEventStreamBody) SetHttpsAuthType(v string) {
+	o.HttpsAuthType = &v
+}
+
+// GetHttpsEndpoint returns the HttpsEndpoint field value if set, zero value otherwise.
+func (o *CreateEventStreamBody) GetHttpsEndpoint() string {
+	if o == nil || IsNil(o.HttpsEndpoint) {
+		var ret string
+		return ret
+	}
+	return *o.HttpsEndpoint
+}
+
+// GetHttpsEndpointOk returns a tuple with the HttpsEndpoint field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventStreamBody) GetHttpsEndpointOk() (*string, bool) {
+	if o == nil || IsNil(o.HttpsEndpoint) {
+		return nil, false
+	}
+	return o.HttpsEndpoint, true
+}
+
+// HasHttpsEndpoint returns a boolean if a field has been set.
+func (o *CreateEventStreamBody) HasHttpsEndpoint() bool {
+	if o != nil && !IsNil(o.HttpsEndpoint) {
+		return true
+	}
+
+	return false
+}
+
+// SetHttpsEndpoint gets a reference to the given string and assigns it to the HttpsEndpoint field.
+func (o *CreateEventStreamBody) SetHttpsEndpoint(v string) {
+	o.HttpsEndpoint = &v
+}
+
+// GetIncludeSecurityContext returns the IncludeSecurityContext field value if set, zero value otherwise.
+func (o *CreateEventStreamBody) GetIncludeSecurityContext() bool {
+	if o == nil || IsNil(o.IncludeSecurityContext) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeSecurityContext
+}
+
+// GetIncludeSecurityContextOk returns a tuple with the IncludeSecurityContext field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventStreamBody) GetIncludeSecurityContextOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludeSecurityContext) {
+		return nil, false
+	}
+	return o.IncludeSecurityContext, true
+}
+
+// HasIncludeSecurityContext returns a boolean if a field has been set.
+func (o *CreateEventStreamBody) HasIncludeSecurityContext() bool {
+	if o != nil && !IsNil(o.IncludeSecurityContext) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeSecurityContext gets a reference to the given bool and assigns it to the IncludeSecurityContext field.
+func (o *CreateEventStreamBody) SetIncludeSecurityContext(v bool) {
+	o.IncludeSecurityContext = &v
+}
+
+// GetRoleArn returns the RoleArn field value if set, zero value otherwise.
+func (o *CreateEventStreamBody) GetRoleArn() string {
+	if o == nil || IsNil(o.RoleArn) {
+		var ret string
+		return ret
+	}
+	return *o.RoleArn
+}
+
+// GetRoleArnOk returns a tuple with the RoleArn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *CreateEventStreamBody) GetRoleArnOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.RoleArn) {
 		return nil, false
 	}
-	return &o.RoleArn, true
+	return o.RoleArn, true
 }
 
-// SetRoleArn sets field value
+// HasRoleArn returns a boolean if a field has been set.
+func (o *CreateEventStreamBody) HasRoleArn() bool {
+	if o != nil && !IsNil(o.RoleArn) {
+		return true
+	}
+
+	return false
+}
+
+// SetRoleArn gets a reference to the given string and assigns it to the RoleArn field.
 func (o *CreateEventStreamBody) SetRoleArn(v string) {
-	o.RoleArn = v
+	o.RoleArn = &v
 }
 
-// GetTopicArn returns the TopicArn field value
-func (o *CreateEventStreamBody) GetTopicArn() string {
-	if o == nil {
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *CreateEventStreamBody) GetStatus() string {
+	if o == nil || IsNil(o.Status) {
 		var ret string
 		return ret
 	}
-
-	return o.TopicArn
+	return *o.Status
 }
 
-// GetTopicArnOk returns a tuple with the TopicArn field value
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateEventStreamBody) GetTopicArnOk() (*string, bool) {
-	if o == nil {
+func (o *CreateEventStreamBody) GetStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.Status) {
 		return nil, false
 	}
-	return &o.TopicArn, true
+	return o.Status, true
 }
 
-// SetTopicArn sets field value
+// HasStatus returns a boolean if a field has been set.
+func (o *CreateEventStreamBody) HasStatus() bool {
+	if o != nil && !IsNil(o.Status) {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *CreateEventStreamBody) SetStatus(v string) {
+	o.Status = &v
+}
+
+// GetTopicArn returns the TopicArn field value if set, zero value otherwise.
+func (o *CreateEventStreamBody) GetTopicArn() string {
+	if o == nil || IsNil(o.TopicArn) {
+		var ret string
+		return ret
+	}
+	return *o.TopicArn
+}
+
+// GetTopicArnOk returns a tuple with the TopicArn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventStreamBody) GetTopicArnOk() (*string, bool) {
+	if o == nil || IsNil(o.TopicArn) {
+		return nil, false
+	}
+	return o.TopicArn, true
+}
+
+// HasTopicArn returns a boolean if a field has been set.
+func (o *CreateEventStreamBody) HasTopicArn() bool {
+	if o != nil && !IsNil(o.TopicArn) {
+		return true
+	}
+
+	return false
+}
+
+// SetTopicArn gets a reference to the given string and assigns it to the TopicArn field.
 func (o *CreateEventStreamBody) SetTopicArn(v string) {
-	o.TopicArn = v
+	o.TopicArn = &v
 }
 
 // GetType returns the Type field value
@@ -134,8 +386,33 @@ func (o CreateEventStreamBody) MarshalJSON() ([]byte, error) {
 
 func (o CreateEventStreamBody) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["role_arn"] = o.RoleArn
-	toSerialize["topic_arn"] = o.TopicArn
+	if !IsNil(o.EventTypes) {
+		toSerialize["event_types"] = o.EventTypes
+	}
+	if !IsNil(o.HttpsAuthHeaderName) {
+		toSerialize["https_auth_header_name"] = o.HttpsAuthHeaderName
+	}
+	if !IsNil(o.HttpsAuthSecret) {
+		toSerialize["https_auth_secret"] = o.HttpsAuthSecret
+	}
+	if !IsNil(o.HttpsAuthType) {
+		toSerialize["https_auth_type"] = o.HttpsAuthType
+	}
+	if !IsNil(o.HttpsEndpoint) {
+		toSerialize["https_endpoint"] = o.HttpsEndpoint
+	}
+	if !IsNil(o.IncludeSecurityContext) {
+		toSerialize["include_security_context"] = o.IncludeSecurityContext
+	}
+	if !IsNil(o.RoleArn) {
+		toSerialize["role_arn"] = o.RoleArn
+	}
+	if !IsNil(o.Status) {
+		toSerialize["status"] = o.Status
+	}
+	if !IsNil(o.TopicArn) {
+		toSerialize["topic_arn"] = o.TopicArn
+	}
 	toSerialize["type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
@@ -150,8 +427,6 @@ func (o *CreateEventStreamBody) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"role_arn",
-		"topic_arn",
 		"type",
 	}
 
@@ -182,7 +457,14 @@ func (o *CreateEventStreamBody) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "event_types")
+		delete(additionalProperties, "https_auth_header_name")
+		delete(additionalProperties, "https_auth_secret")
+		delete(additionalProperties, "https_auth_type")
+		delete(additionalProperties, "https_endpoint")
+		delete(additionalProperties, "include_security_context")
 		delete(additionalProperties, "role_arn")
+		delete(additionalProperties, "status")
 		delete(additionalProperties, "topic_arn")
 		delete(additionalProperties, "type")
 		o.AdditionalProperties = additionalProperties

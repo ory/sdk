@@ -13,7 +13,7 @@ Method | HTTP request | Description
 [**delete_project_api_key**](ProjectApi.md#delete_project_api_key) | **DELETE** /projects/{project}/tokens/{token_id} | Delete project API key
 [**get_organization**](ProjectApi.md#get_organization) | **GET** /projects/{project_id}/organizations/{organization_id} | Get Enterprise SSO Organization by ID
 [**get_organization_onboarding_portal_links**](ProjectApi.md#get_organization_onboarding_portal_links) | **GET** /projects/{project_id}/organizations/{organization_id}/onboarding-portal-links | Get the organization onboarding portal links
-[**get_project**](ProjectApi.md#get_project) | **GET** /projects/{project_id} | Get a Project
+[**get_project**](ProjectApi.md#get_project) | **GET** /projects/{project_id} | Get an Ory Network Project Configuration
 [**get_project_members**](ProjectApi.md#get_project_members) | **GET** /projects/{project}/members | Get all members associated with this project
 [**list_organizations**](ProjectApi.md#list_organizations) | **GET** /projects/{project_id}/organizations | List all Enterprise SSO organizations
 [**list_project_api_keys**](ProjectApi.md#list_project_api_keys) | **GET** /projects/{project}/tokens | List a project&#39;s API keys
@@ -25,6 +25,7 @@ Method | HTTP request | Description
 [**set_project**](ProjectApi.md#set_project) | **PUT** /projects/{project_id} | Update an Ory Network Project Configuration
 [**update_organization**](ProjectApi.md#update_organization) | **PUT** /projects/{project_id}/organizations/{organization_id} | Update an Enterprise SSO Organization
 [**update_organization_onboarding_portal_link**](ProjectApi.md#update_organization_onboarding_portal_link) | **POST** /projects/{project_id}/organizations/{organization_id}/onboarding-portal-links/{onboarding_portal_link_id} | Update organization onboarding portal link
+[**validate_opl**](ProjectApi.md#validate_opl) | **POST** /projects/{project_id}/opl/validate | Validate an Ory Permission Language document
 
 
 # **create_organization**
@@ -106,11 +107,11 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | organization |  -  |
-**400** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**409** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**201** | B2B SSO Organization |  -  |
+**400** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**409** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -193,8 +194,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | onboardingPortalLink |  -  |
-**0** | errorGeneric |  -  |
+**201** | Created |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -273,16 +274,17 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | project |  -  |
-**401** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**201** | Created |  -  |
+**400** | JSON API Error Response |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_project_api_key**
-> ProjectApiKey create_project_api_key(project, create_project_api_key_request=create_project_api_key_request)
+> ProjectApiKey create_project_api_key(project, create_project_api_key_body=create_project_api_key_body)
 
 Create project API key
 
@@ -294,7 +296,7 @@ Create an API key for a project.
 
 ```python
 import ory_client
-from ory_client.models.create_project_api_key_request import CreateProjectApiKeyRequest
+from ory_client.models.create_project_api_key_body import CreateProjectApiKeyBody
 from ory_client.models.project_api_key import ProjectApiKey
 from ory_client.rest import ApiException
 from pprint import pprint
@@ -320,11 +322,11 @@ with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.ProjectApi(api_client)
     project = 'project_example' # str | The Project ID or Project slug
-    create_project_api_key_request = ory_client.CreateProjectApiKeyRequest() # CreateProjectApiKeyRequest |  (optional)
+    create_project_api_key_body = ory_client.CreateProjectApiKeyBody() # CreateProjectApiKeyBody |  (optional)
 
     try:
         # Create project API key
-        api_response = api_instance.create_project_api_key(project, create_project_api_key_request=create_project_api_key_request)
+        api_response = api_instance.create_project_api_key(project, create_project_api_key_body=create_project_api_key_body)
         print("The response of ProjectApi->create_project_api_key:\n")
         pprint(api_response)
     except Exception as e:
@@ -339,7 +341,7 @@ with ory_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **project** | **str**| The Project ID or Project slug | 
- **create_project_api_key_request** | [**CreateProjectApiKeyRequest**](CreateProjectApiKeyRequest.md)|  | [optional] 
+ **create_project_api_key_body** | [**CreateProjectApiKeyBody**](CreateProjectApiKeyBody.md)|  | [optional] 
 
 ### Return type
 
@@ -358,8 +360,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | projectApiKey |  -  |
-**0** | errorGeneric |  -  |
+**201** | Created |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -439,11 +441,11 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**409** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**400** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**409** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -523,9 +525,9 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**400** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -603,7 +605,7 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | errorGeneric |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -685,10 +687,11 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | getOrganizationResponse |  -  |
-**400** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | getOrganizationResponse represents a B2B SSO Organization. |  -  |
+**400** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -768,19 +771,24 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | organizationOnboardingPortalLinksResponse |  -  |
-**400** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | OK |  -  |
+**400** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_project**
 > Project get_project(project_id)
 
-Get a Project
+Get an Ory Network Project Configuration
 
-Get a project you have access to by its ID.
+Returns the project rendered into the configuration format the open source
+projects use (e.g. Ory Kratos for Identity, Ory Keto for Permissions), including
+the values Ory fills in for the project, such as the resolved base URLs.
+
+The rendered configuration does not carry the operational configuration items
+(e.g. port, tracing, logging) available in the open source.
 
 ### Example
 
@@ -815,7 +823,7 @@ with ory_client.ApiClient(configuration) as api_client:
     project_id = 'project_id_example' # str | Project ID  The project's ID.
 
     try:
-        # Get a Project
+        # Get an Ory Network Project Configuration
         api_response = api_instance.get_project(project_id)
         print("The response of ProjectApi->get_project:\n")
         pprint(api_response)
@@ -849,11 +857,11 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | project |  -  |
-**401** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | OK |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -931,10 +939,10 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | projectMembers |  -  |
-**401** | genericError |  -  |
-**406** | genericError |  -  |
-**0** | genericError |  -  |
+**200** | OK |  -  |
+**401** | Error response |  -  |
+**406** | Error response |  -  |
+**0** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -978,8 +986,8 @@ with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.ProjectApi(api_client)
     project_id = 'project_id_example' # str | Project ID  The project's ID.
-    page_size = 250 # int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). (optional) (default to 250)
-    page_token = 'page_token_example' # str | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). (optional)
+    page_size = 250 # int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional) (default to 250)
+    page_token = 'page_token_example' # str | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
     domain = 'domain_example' # str | Domain  If set, only organizations with that domain will be returned. (optional)
 
     try:
@@ -999,8 +1007,8 @@ with ory_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **project_id** | **str**| Project ID  The project&#39;s ID. | 
- **page_size** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250]
- **page_token** | **str**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] 
+ **page_size** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250]
+ **page_token** | **str**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] 
  **domain** | **str**| Domain  If set, only organizations with that domain will be returned. | [optional] 
 
 ### Return type
@@ -1020,10 +1028,10 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | listOrganizationsResponse |  -  |
-**400** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | B2B SSO Organization List |  -  |
+**400** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1101,8 +1109,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | projectApiKeys |  -  |
-**0** | errorGeneric |  -  |
+**200** | OK |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1176,11 +1184,11 @@ This endpoint does not need any parameter.
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | projectMetadataList |  -  |
-**401** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | OK |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1277,12 +1285,12 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | successfulProjectUpdate |  -  |
-**400** | errorGeneric |  -  |
-**401** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | OK |  -  |
+**400** | JSON API Error Response |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1379,13 +1387,13 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | successfulProjectUpdate |  -  |
-**400** | errorGeneric |  -  |
-**401** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**409** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | OK |  -  |
+**400** | JSON API Error Response |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**409** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1468,10 +1476,10 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**401** | genericError |  -  |
-**403** | genericError |  -  |
-**404** | genericError |  -  |
-**0** | genericError |  -  |
+**401** | Error response |  -  |
+**403** | Error response |  -  |
+**404** | Error response |  -  |
+**0** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1480,7 +1488,7 @@ void (empty response body)
 
 Remove a member associated with this project
 
-This also sets their invite status to `REMOVED`.
+This also closes their open invites to this project: accepted invites become `removed` and pending invites become `cancelled`.
 This endpoint requires the user to be a member of the project with the role `OWNER`.
 
 ### Example
@@ -1550,9 +1558,9 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**401** | genericError |  -  |
-**406** | genericError |  -  |
-**0** | genericError |  -  |
+**401** | Error response |  -  |
+**406** | Error response |  -  |
+**0** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1650,12 +1658,12 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | successfulProjectUpdate |  -  |
-**400** | errorGeneric |  -  |
-**401** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | OK |  -  |
+**400** | JSON API Error Response |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1740,12 +1748,12 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | organization |  -  |
-**400** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**409** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | B2B SSO Organization |  -  |
+**400** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**409** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1830,8 +1838,94 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | onboardingPortalLink |  -  |
-**0** | errorGeneric |  -  |
+**200** | OK |  -  |
+**0** | JSON API Error Response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **validate_opl**
+> OplValidateResult validate_opl(project_id, body=body)
+
+Validate an Ory Permission Language document
+
+Parses an OPL document using the same product limits and subscription
+entitlements applied when the project's configuration is saved.
+
+### Example
+
+* Bearer Authentication (oryWorkspaceApiKey):
+
+```python
+import ory_client
+from ory_client.models.opl_validate_result import OplValidateResult
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: oryWorkspaceApiKey
+configuration = ory_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.ProjectApi(api_client)
+    project_id = 'project_id_example' # str | The project's ID.
+    body = 'body_example' # str |  (optional)
+
+    try:
+        # Validate an Ory Permission Language document
+        api_response = api_instance.validate_opl(project_id, body=body)
+        print("The response of ProjectApi->validate_opl:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ProjectApi->validate_opl: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **project_id** | **str**| The project&#39;s ID. | 
+ **body** | **str**|  | [optional] 
+
+### Return type
+
+[**OplValidateResult**](OplValidateResult.md)
+
+### Authorization
+
+[oryWorkspaceApiKey](../README.md#oryWorkspaceApiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: text/plain
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | oplValidateResult is returned by OPL validation. |  -  |
+**400** | JSON API Error Response |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

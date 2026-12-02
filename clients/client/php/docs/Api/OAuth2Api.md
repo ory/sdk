@@ -1,5 +1,7 @@
 # Ory\Client\OAuth2Api
 
+
+
 All URIs are relative to https://playground.projects.oryapis.com, except if the operation defines another base path.
 
 | Method | HTTP request | Description |
@@ -11,6 +13,7 @@ All URIs are relative to https://playground.projects.oryapis.com, except if the 
 | [**createOAuth2Client()**](OAuth2Api.md#createOAuth2Client) | **POST** /admin/clients | Create OAuth 2.0 Client |
 | [**deleteOAuth2Client()**](OAuth2Api.md#deleteOAuth2Client) | **DELETE** /admin/clients/{id} | Delete OAuth 2.0 Client |
 | [**deleteOAuth2Token()**](OAuth2Api.md#deleteOAuth2Token) | **DELETE** /admin/oauth2/tokens | Delete OAuth 2.0 Access Tokens from specific OAuth 2.0 Client |
+| [**deleteRotatedOAuth2ClientSecrets()**](OAuth2Api.md#deleteRotatedOAuth2ClientSecrets) | **DELETE** /admin/clients/{id}/secrets/rotate | Delete Rotated OAuth 2.0 Client Secrets |
 | [**deleteTrustedOAuth2JwtGrantIssuer()**](OAuth2Api.md#deleteTrustedOAuth2JwtGrantIssuer) | **DELETE** /admin/trust/grants/jwt-bearer/issuers/{id} | Delete Trusted OAuth2 JWT Bearer Grant Type Issuer |
 | [**getOAuth2Client()**](OAuth2Api.md#getOAuth2Client) | **GET** /admin/clients/{id} | Get an OAuth 2.0 Client |
 | [**getOAuth2ConsentRequest()**](OAuth2Api.md#getOAuth2ConsentRequest) | **GET** /admin/oauth2/auth/requests/consent | Get OAuth 2.0 Consent Request |
@@ -32,6 +35,7 @@ All URIs are relative to https://playground.projects.oryapis.com, except if the 
 | [**revokeOAuth2ConsentSessions()**](OAuth2Api.md#revokeOAuth2ConsentSessions) | **DELETE** /admin/oauth2/auth/sessions/consent | Revoke OAuth 2.0 Consent Sessions of a Subject |
 | [**revokeOAuth2LoginSessions()**](OAuth2Api.md#revokeOAuth2LoginSessions) | **DELETE** /admin/oauth2/auth/sessions/login | Revokes OAuth 2.0 Login Sessions by either a Subject or a SessionID |
 | [**revokeOAuth2Token()**](OAuth2Api.md#revokeOAuth2Token) | **POST** /oauth2/revoke | Revoke OAuth 2.0 Access or Refresh Token |
+| [**rotateOAuth2ClientSecret()**](OAuth2Api.md#rotateOAuth2ClientSecret) | **POST** /admin/clients/{id}/secrets/rotate | Rotate OAuth 2.0 Client Secret |
 | [**setOAuth2Client()**](OAuth2Api.md#setOAuth2Client) | **PUT** /admin/clients/{id} | Set OAuth 2.0 Client |
 | [**setOAuth2ClientLifespans()**](OAuth2Api.md#setOAuth2ClientLifespans) | **PUT** /admin/clients/{id}/lifespans | Set OAuth2 Client Token Lifespans |
 | [**trustOAuth2JwtGrantIssuer()**](OAuth2Api.md#trustOAuth2JwtGrantIssuer) | **POST** /admin/trust/grants/jwt-bearer/issuers | Trust OAuth2 JWT Bearer Grant Type Issuer |
@@ -346,7 +350,7 @@ try {
 ## `deleteOAuth2Client()`
 
 ```php
-deleteOAuth2Client($id)
+deleteOAuth2Client($id, $clientId)
 ```
 
 Delete OAuth 2.0 Client
@@ -371,9 +375,10 @@ $apiInstance = new Ory\Client\Api\OAuth2Api(
     $config
 );
 $id = 'id_example'; // string | The id of the OAuth 2.0 Client.
+$clientId = 'clientId_example'; // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
 
 try {
-    $apiInstance->deleteOAuth2Client($id);
+    $apiInstance->deleteOAuth2Client($id, $clientId);
 } catch (Exception $e) {
     echo 'Exception when calling OAuth2Api->deleteOAuth2Client: ', $e->getMessage(), PHP_EOL;
 }
@@ -384,6 +389,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| The id of the OAuth 2.0 Client. | |
+| **clientId** | **string**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
 
 ### Return type
 
@@ -461,6 +467,68 @@ void (empty response body)
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `deleteRotatedOAuth2ClientSecrets()`
+
+```php
+deleteRotatedOAuth2ClientSecrets($id, $clientId): \Ory\Client\Model\OAuth2Client
+```
+
+Delete Rotated OAuth 2.0 Client Secrets
+
+Removes all rotated secrets from an OAuth 2.0 client. This should be called after all services have been updated to use the new secret and the old secrets are no longer needed.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: oryAccessToken
+$config = Ory\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Ory\Client\Api\OAuth2Api(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | OAuth 2.0 Client ID
+$clientId = 'clientId_example'; // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
+
+try {
+    $result = $apiInstance->deleteRotatedOAuth2ClientSecrets($id, $clientId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OAuth2Api->deleteRotatedOAuth2ClientSecrets: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| OAuth 2.0 Client ID | |
+| **clientId** | **string**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
+
+### Return type
+
+[**\Ory\Client\Model\OAuth2Client**](../Model/OAuth2Client.md)
+
+### Authorization
+
+[oryAccessToken](../../README.md#oryAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `deleteTrustedOAuth2JwtGrantIssuer()`
 
 ```php
@@ -523,7 +591,7 @@ void (empty response body)
 ## `getOAuth2Client()`
 
 ```php
-getOAuth2Client($id): \Ory\Client\Model\OAuth2Client
+getOAuth2Client($id, $clientId): \Ory\Client\Model\OAuth2Client
 ```
 
 Get an OAuth 2.0 Client
@@ -548,9 +616,10 @@ $apiInstance = new Ory\Client\Api\OAuth2Api(
     $config
 );
 $id = 'id_example'; // string | The id of the OAuth 2.0 Client.
+$clientId = 'clientId_example'; // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
 
 try {
-    $result = $apiInstance->getOAuth2Client($id);
+    $result = $apiInstance->getOAuth2Client($id, $clientId);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OAuth2Api->getOAuth2Client: ', $e->getMessage(), PHP_EOL;
@@ -562,6 +631,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| The id of the OAuth 2.0 Client. | |
+| **clientId** | **string**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
 
 ### Return type
 
@@ -909,8 +979,8 @@ $apiInstance = new Ory\Client\Api\OAuth2Api(
     new GuzzleHttp\Client(),
     $config
 );
-$pageSize = 250; // int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
-$pageToken = 'pageToken_example'; // string | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+$pageSize = 250; // int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+$pageToken = 'pageToken_example'; // string | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 $clientName = 'clientName_example'; // string | The name of the clients to filter by.
 $owner = 'owner_example'; // string | The owner of the clients to filter by.
 
@@ -926,8 +996,8 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **pageSize** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
-| **pageToken** | **string**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] |
+| **pageSize** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
+| **pageToken** | **string**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] |
 | **clientName** | **string**| The name of the clients to filter by. | [optional] |
 | **owner** | **string**| The owner of the clients to filter by. | [optional] |
 
@@ -976,8 +1046,8 @@ $apiInstance = new Ory\Client\Api\OAuth2Api(
     $config
 );
 $subject = 'subject_example'; // string | The subject to list the consent sessions for.
-$pageSize = 250; // int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
-$pageToken = '1'; // string | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+$pageSize = 250; // int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+$pageToken = 'pageToken_example'; // string | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 $loginSessionId = 'loginSessionId_example'; // string | The login session id to list the consent sessions for.
 
 try {
@@ -993,8 +1063,8 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **subject** | **string**| The subject to list the consent sessions for. | |
-| **pageSize** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
-| **pageToken** | **string**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to &#39;1&#39;] |
+| **pageSize** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
+| **pageToken** | **string**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] |
 | **loginSessionId** | **string**| The login session id to list the consent sessions for. | [optional] |
 
 ### Return type
@@ -1041,8 +1111,8 @@ $apiInstance = new Ory\Client\Api\OAuth2Api(
     new GuzzleHttp\Client(),
     $config
 );
-$pageSize = 250; // int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
-$pageToken = 'pageToken_example'; // string | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+$pageSize = 250; // int | Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+$pageToken = 'pageToken_example'; // string | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 $issuer = 'issuer_example'; // string | If optional \"issuer\" is supplied, only jwt-bearer grants with this issuer will be returned.
 
 try {
@@ -1057,8 +1127,8 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **pageSize** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
-| **pageToken** | **string**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] |
+| **pageSize** | **int**| Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250] |
+| **pageToken** | **string**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] |
 | **issuer** | **string**| If optional \&quot;issuer\&quot; is supplied, only jwt-bearer grants with this issuer will be returned. | [optional] |
 
 ### Return type
@@ -1081,7 +1151,7 @@ try {
 ## `oAuth2Authorize()`
 
 ```php
-oAuth2Authorize(): \Ory\Client\Model\ErrorOAuth2
+oAuth2Authorize($resource): \Ory\Client\Model\ErrorOAuth2
 ```
 
 OAuth 2.0 Authorize Endpoint
@@ -1101,9 +1171,10 @@ $apiInstance = new Ory\Client\Api\OAuth2Api(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
+$resource = array('resource_example'); // string[] | Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment that is listed in the client's audience, and is exposed separately to consent. Other values return invalid_target. Resource indicators are enabled when feature_flags.resource_indicators_enabled is true. Otherwise, resource is an extension parameter.
 
 try {
-    $result = $apiInstance->oAuth2Authorize();
+    $result = $apiInstance->oAuth2Authorize($resource);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OAuth2Api->oAuth2Authorize: ', $e->getMessage(), PHP_EOL;
@@ -1112,7 +1183,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **resource** | [**string[]**](../Model/string.md)| Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment that is listed in the client&#39;s audience, and is exposed separately to consent. Other values return invalid_target. Resource indicators are enabled when feature_flags.resource_indicators_enabled is true. Otherwise, resource is an extension parameter. | [optional] |
 
 ### Return type
 
@@ -1187,7 +1260,7 @@ No authorization required
 ## `oauth2TokenExchange()`
 
 ```php
-oauth2TokenExchange($grantType, $clientId, $code, $redirectUri, $refreshToken): \Ory\Client\Model\OAuth2TokenExchange
+oauth2TokenExchange($grantType, $clientId, $code, $redirectUri, $refreshToken, $resource): \Ory\Client\Model\OAuth2TokenExchange
 ```
 
 The OAuth 2.0 Token Endpoint
@@ -1221,9 +1294,10 @@ $clientId = 'clientId_example'; // string
 $code = 'code_example'; // string
 $redirectUri = 'redirectUri_example'; // string
 $refreshToken = 'refreshToken_example'; // string
+$resource = array('resource_example'); // string[] | Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment. The access token audience is narrowed to the exact authorized resource values. Invalid or unauthorized values return invalid_target. The `@ory/client` TypeScript SDK sends only the last value of this array, so use another HTTP client to request several resources at the token endpoint.
 
 try {
-    $result = $apiInstance->oauth2TokenExchange($grantType, $clientId, $code, $redirectUri, $refreshToken);
+    $result = $apiInstance->oauth2TokenExchange($grantType, $clientId, $code, $redirectUri, $refreshToken, $resource);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OAuth2Api->oauth2TokenExchange: ', $e->getMessage(), PHP_EOL;
@@ -1239,6 +1313,7 @@ try {
 | **code** | **string**|  | [optional] |
 | **redirectUri** | **string**|  | [optional] |
 | **refreshToken** | **string**|  | [optional] |
+| **resource** | [**string[]**](../Model/string.md)| Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment. The access token audience is narrowed to the exact authorized resource values. Invalid or unauthorized values return invalid_target. The &#x60;@ory/client&#x60; TypeScript SDK sends only the last value of this array, so use another HTTP client to request several resources at the token endpoint. | [optional] |
 
 ### Return type
 
@@ -1260,12 +1335,12 @@ try {
 ## `patchOAuth2Client()`
 
 ```php
-patchOAuth2Client($id, $jsonPatch): \Ory\Client\Model\OAuth2Client
+patchOAuth2Client($id, $jsonPatch, $clientId): \Ory\Client\Model\OAuth2Client
 ```
 
 Patch OAuth 2.0 Client
 
-Patch an existing OAuth 2.0 Client using JSON Patch. If you pass `client_secret` the secret will be updated and returned via the API. This is the only time you will be able to retrieve the client secret, so write it down and keep it safe.  OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Patch an existing OAuth 2.0 Client using JSON Patch. If you update `client_secret`, the secret will be updated and returned via the API. This is the only time you will be able to retrieve the client secret. Passing a new `client_secret` will clear all rotated secrets.  To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.  OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
 
 ### Example
 
@@ -1286,9 +1361,10 @@ $apiInstance = new Ory\Client\Api\OAuth2Api(
 );
 $id = 'id_example'; // string | The id of the OAuth 2.0 Client.
 $jsonPatch = array(new \Ory\Client\Model\JsonPatch()); // \Ory\Client\Model\JsonPatch[] | OAuth 2.0 Client JSON Patch Body
+$clientId = 'clientId_example'; // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
 
 try {
-    $result = $apiInstance->patchOAuth2Client($id, $jsonPatch);
+    $result = $apiInstance->patchOAuth2Client($id, $jsonPatch, $clientId);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OAuth2Api->patchOAuth2Client: ', $e->getMessage(), PHP_EOL;
@@ -1301,6 +1377,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| The id of the OAuth 2.0 Client. | |
 | **jsonPatch** | [**\Ory\Client\Model\JsonPatch[]**](../Model/JsonPatch.md)| OAuth 2.0 Client JSON Patch Body | |
+| **clientId** | **string**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
 
 ### Return type
 
@@ -1749,15 +1826,79 @@ void (empty response body)
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `rotateOAuth2ClientSecret()`
+
+```php
+rotateOAuth2ClientSecret($id, $clientId, $rotateOAuth2ClientSecretBody): \Ory\Client\Model\OAuth2Client
+```
+
+Rotate OAuth 2.0 Client Secret
+
+Rotates an OAuth 2.0 client's secrets. The old secret will remain valid for authentication, allowing for zero-downtime secret rotations. A new secret will be generated and returned in the response.  Up to five rotated secrets are retained. Use the `deleteRotatedOAuth2ClientSecrets` endpoint to remove old rotated secrets when they are no longer needed.  Supply `client_secret` in the request body to rotate to a specific value instead of a generated one. The request body is optional.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: oryAccessToken
+$config = Ory\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Ory\Client\Api\OAuth2Api(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | OAuth 2.0 Client ID
+$clientId = 'clientId_example'; // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
+$rotateOAuth2ClientSecretBody = new \Ory\Client\Model\RotateOAuth2ClientSecretBody(); // \Ory\Client\Model\RotateOAuth2ClientSecretBody
+
+try {
+    $result = $apiInstance->rotateOAuth2ClientSecret($id, $clientId, $rotateOAuth2ClientSecretBody);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OAuth2Api->rotateOAuth2ClientSecret: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| OAuth 2.0 Client ID | |
+| **clientId** | **string**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
+| **rotateOAuth2ClientSecretBody** | [**\Ory\Client\Model\RotateOAuth2ClientSecretBody**](../Model/RotateOAuth2ClientSecretBody.md)|  | [optional] |
+
+### Return type
+
+[**\Ory\Client\Model\OAuth2Client**](../Model/OAuth2Client.md)
+
+### Authorization
+
+[oryAccessToken](../../README.md#oryAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `setOAuth2Client()`
 
 ```php
-setOAuth2Client($id, $oAuth2Client): \Ory\Client\Model\OAuth2Client
+setOAuth2Client($id, $oAuth2Client, $clientId): \Ory\Client\Model\OAuth2Client
 ```
 
 Set OAuth 2.0 Client
 
-Replaces an existing OAuth 2.0 Client with the payload you send. If you pass `client_secret` the secret is used, otherwise the existing secret is used.  If set, the secret is echoed in the response. It is not possible to retrieve it later on.  OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Replaces an existing OAuth 2.0 Client with the payload you send. If you pass `client_secret` the secret is used, otherwise the existing secret is used. Rotated secrets will be cleared if you pass a new `client_secret`.  If set, the secret is echoed in the response. It is not possible to retrieve it later on.  To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.  OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
 
 ### Example
 
@@ -1778,9 +1919,10 @@ $apiInstance = new Ory\Client\Api\OAuth2Api(
 );
 $id = 'id_example'; // string | OAuth 2.0 Client ID
 $oAuth2Client = new \Ory\Client\Model\OAuth2Client(); // \Ory\Client\Model\OAuth2Client | OAuth 2.0 Client Request Body
+$clientId = 'clientId_example'; // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
 
 try {
-    $result = $apiInstance->setOAuth2Client($id, $oAuth2Client);
+    $result = $apiInstance->setOAuth2Client($id, $oAuth2Client, $clientId);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OAuth2Api->setOAuth2Client: ', $e->getMessage(), PHP_EOL;
@@ -1793,6 +1935,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| OAuth 2.0 Client ID | |
 | **oAuth2Client** | [**\Ory\Client\Model\OAuth2Client**](../Model/OAuth2Client.md)| OAuth 2.0 Client Request Body | |
+| **clientId** | **string**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
 
 ### Return type
 
@@ -1814,7 +1957,7 @@ try {
 ## `setOAuth2ClientLifespans()`
 
 ```php
-setOAuth2ClientLifespans($id, $oAuth2ClientTokenLifespans): \Ory\Client\Model\OAuth2Client
+setOAuth2ClientLifespans($id, $clientId, $oAuth2ClientTokenLifespans): \Ory\Client\Model\OAuth2Client
 ```
 
 Set OAuth2 Client Token Lifespans
@@ -1839,10 +1982,11 @@ $apiInstance = new Ory\Client\Api\OAuth2Api(
     $config
 );
 $id = 'id_example'; // string | OAuth 2.0 Client ID
+$clientId = 'clientId_example'; // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter.
 $oAuth2ClientTokenLifespans = new \Ory\Client\Model\OAuth2ClientTokenLifespans(); // \Ory\Client\Model\OAuth2ClientTokenLifespans
 
 try {
-    $result = $apiInstance->setOAuth2ClientLifespans($id, $oAuth2ClientTokenLifespans);
+    $result = $apiInstance->setOAuth2ClientLifespans($id, $clientId, $oAuth2ClientTokenLifespans);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OAuth2Api->setOAuth2ClientLifespans: ', $e->getMessage(), PHP_EOL;
@@ -1854,6 +1998,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| OAuth 2.0 Client ID | |
+| **clientId** | **string**| The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. | [optional] |
 | **oAuth2ClientTokenLifespans** | [**\Ory\Client\Model\OAuth2ClientTokenLifespans**](../Model/OAuth2ClientTokenLifespans.md)|  | [optional] |
 
 ### Return type

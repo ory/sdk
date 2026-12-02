@@ -9,8 +9,16 @@ defmodule Ory.Model.EventStream do
   @derive Jason.Encoder
   defstruct [
     :created_at,
+    :event_types,
+    :http_protocol_major_version,
+    :https_auth_header_name,
+    :https_auth_secret,
+    :https_auth_type,
+    :https_endpoint,
     :id,
+    :include_security_context,
     :role_arn,
+    :status,
     :topic_arn,
     :type,
     :updated_at
@@ -18,8 +26,16 @@ defmodule Ory.Model.EventStream do
 
   @type t :: %__MODULE__{
     :created_at => DateTime.t | nil,
+    :event_types => [String.t] | nil,
+    :http_protocol_major_version => integer() | nil,
+    :https_auth_header_name => String.t | nil,
+    :https_auth_secret => String.t | nil,
+    :https_auth_type => String.t | nil,
+    :https_endpoint => String.t | nil,
     :id => String.t | nil,
+    :include_security_context => boolean() | nil,
     :role_arn => String.t | nil,
+    :status => String.t | nil,
     :topic_arn => String.t | nil,
     :type => String.t | nil,
     :updated_at => DateTime.t | nil

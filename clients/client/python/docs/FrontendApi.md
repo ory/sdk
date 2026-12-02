@@ -11,11 +11,13 @@ Method | HTTP request | Description
 [**create_browser_settings_flow**](FrontendApi.md#create_browser_settings_flow) | **GET** /self-service/settings/browser | Create Settings Flow for Browsers
 [**create_browser_verification_flow**](FrontendApi.md#create_browser_verification_flow) | **GET** /self-service/verification/browser | Create Verification Flow for Browser Clients
 [**create_fedcm_flow**](FrontendApi.md#create_fedcm_flow) | **GET** /self-service/fed-cm/parameters | Get FedCM Parameters
+[**create_id_p_initiated_saml_browser_login_flow**](FrontendApi.md#create_id_p_initiated_saml_browser_login_flow) | **GET** /self-service/methods/saml/idp-initiated/{provider} | Complete IdP-Initiated SAML Login for Browsers
 [**create_native_login_flow**](FrontendApi.md#create_native_login_flow) | **GET** /self-service/login/api | Create Login Flow for Native Apps
 [**create_native_recovery_flow**](FrontendApi.md#create_native_recovery_flow) | **GET** /self-service/recovery/api | Create Recovery Flow for Native Apps
 [**create_native_registration_flow**](FrontendApi.md#create_native_registration_flow) | **GET** /self-service/registration/api | Create Registration Flow for Native Apps
 [**create_native_settings_flow**](FrontendApi.md#create_native_settings_flow) | **GET** /self-service/settings/api | Create Settings Flow for Native Apps
 [**create_native_verification_flow**](FrontendApi.md#create_native_verification_flow) | **GET** /self-service/verification/api | Create Verification Flow for Native Apps
+[**delete_test_login_flow**](FrontendApi.md#delete_test_login_flow) | **DELETE** /self-service/login/test | Delete a test OIDC login flow
 [**disable_my_other_sessions**](FrontendApi.md#disable_my_other_sessions) | **DELETE** /sessions | Disable my other sessions
 [**disable_my_session**](FrontendApi.md#disable_my_session) | **DELETE** /sessions/{id} | Disable one of my sessions
 [**exchange_session_token**](FrontendApi.md#exchange_session_token) | **GET** /sessions/token-exchange | Exchange Session Token
@@ -23,11 +25,18 @@ Method | HTTP request | Description
 [**get_login_flow**](FrontendApi.md#get_login_flow) | **GET** /self-service/login/flows | Get Login Flow
 [**get_recovery_flow**](FrontendApi.md#get_recovery_flow) | **GET** /self-service/recovery/flows | Get Recovery Flow
 [**get_registration_flow**](FrontendApi.md#get_registration_flow) | **GET** /self-service/registration/flows | Get Registration Flow
+[**get_saml_metadata**](FrontendApi.md#get_saml_metadata) | **GET** /self-service/methods/saml/metadata | Get SAML SP Metadata
+[**get_saml_provider_metadata**](FrontendApi.md#get_saml_provider_metadata) | **GET** /self-service/methods/saml/metadata/{provider} | Get Per-Connection SAML SP Metadata
 [**get_settings_flow**](FrontendApi.md#get_settings_flow) | **GET** /self-service/settings/flows | Get Settings Flow
 [**get_verification_flow**](FrontendApi.md#get_verification_flow) | **GET** /self-service/verification/flows | Get Verification Flow
 [**get_web_authn_java_script**](FrontendApi.md#get_web_authn_java_script) | **GET** /.well-known/ory/webauthn.js | Get WebAuthn JavaScript
+[**get_web_authn_related_origins**](FrontendApi.md#get_web_authn_related_origins) | **GET** /.well-known/webauthn | Get WebAuthn Related Origins
+[**get_well_known_change_password**](FrontendApi.md#get_well_known_change_password) | **GET** /.well-known/change-password | Change Password URL
+[**init_saml_login**](FrontendApi.md#init_saml_login) | **GET** /self-service/methods/saml/init/{provider} | Initiate Native SAML Sign-In
+[**init_saml_login_request**](FrontendApi.md#init_saml_login_request) | **POST** /self-service/methods/saml/init/{provider} | Initiate Native SAML Sign-In (Direct POST)
 [**list_my_sessions**](FrontendApi.md#list_my_sessions) | **GET** /sessions | Get My Active Sessions
 [**perform_native_logout**](FrontendApi.md#perform_native_logout) | **DELETE** /self-service/logout/api | Perform Logout for Native Apps
+[**submit_saml_assertion**](FrontendApi.md#submit_saml_assertion) | **POST** /self-service/methods/saml/acs/{provider} | Native SAML Assertion Consumer Service (ACS)
 [**to_session**](FrontendApi.md#to_session) | **GET** /sessions/whoami | Check Who the Current HTTP Session Belongs To
 [**update_fedcm_flow**](FrontendApi.md#update_fedcm_flow) | **POST** /self-service/fed-cm/token | Submit a FedCM token
 [**update_login_flow**](FrontendApi.md#update_login_flow) | **POST** /self-service/login | Submit a Login Flow
@@ -54,10 +63,11 @@ exists already, the browser will be redirected to `urls.default_redirect_url` un
 If this endpoint is called via an AJAX request, the response contains the flow without a redirect. In the
 case of an error, the `error.id` of the JSON response body can be one of:
 
-`session_already_available`: The user is already signed in.
-`session_aal1_required`: Multi-factor auth (e.g. 2fa) was requested but the user has no session yet.
-`security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
-`security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
+- `session_already_available`: The user is already signed in.
+- `session_aal1_required`: Multi-factor auth (e.g. 2fa) was requested but the user has no session yet.
+- `session_aal2_enrollment_required`: Second-factor auth is required but the identity has no second factor enrolled. Follow `redirect_browser_to` to the settings flow to enroll one.
+- `security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
+- `security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
 
 The optional query parameter login_challenge is set when using Kratos with
 Hydra in an OAuth2 flow. See the oauth2_provider.url configuration
@@ -65,7 +75,7 @@ option.
 
 This endpoint is NOT INTENDED for clients that do not have a browser (Chrome, Firefox, ...) as cookies are needed.
 
-More information can be found at [Ory Kratos User Login](https://www.ory.sh/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.sh/docs/kratos/self-service/flows/user-registration).
+More information can be found at [Ory Kratos User Login](https://www.ory.com/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.com/docs/kratos/self-service/flows/user-registration).
 
 ### Example
 
@@ -138,10 +148,11 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | loginFlow |  -  |
+**200** | Login Flow |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**400** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -220,15 +231,15 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | logoutFlow |  -  |
-**400** | errorGeneric |  -  |
-**401** | errorGeneric |  -  |
-**500** | errorGeneric |  -  |
+**200** | Logout Flow |  -  |
+**400** | JSON API Error Response |  -  |
+**401** | JSON API Error Response |  -  |
+**500** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_browser_recovery_flow**
-> RecoveryFlow create_browser_recovery_flow(return_to=return_to)
+> RecoveryFlow create_browser_recovery_flow(return_to=return_to, skip_settings=skip_settings)
 
 Create Recovery Flow for Browsers
 
@@ -264,10 +275,11 @@ with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.FrontendApi(api_client)
     return_to = 'return_to_example' # str | The URL to return the browser to after the flow was completed. (optional)
+    skip_settings = 'skip_settings_example' # str | Skip redirection to the settings UI after the recovery flow was completed. Instead, the user will be redirected to the URL specified in `return_to` query parameter or the default return URL if `return_to` is not set. (optional)
 
     try:
         # Create Recovery Flow for Browsers
-        api_response = api_instance.create_browser_recovery_flow(return_to=return_to)
+        api_response = api_instance.create_browser_recovery_flow(return_to=return_to, skip_settings=skip_settings)
         print("The response of FrontendApi->create_browser_recovery_flow:\n")
         pprint(api_response)
     except Exception as e:
@@ -282,6 +294,7 @@ with ory_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **return_to** | **str**| The URL to return the browser to after the flow was completed. | [optional] 
+ **skip_settings** | **str**| Skip redirection to the settings UI after the recovery flow was completed. Instead, the user will be redirected to the URL specified in &#x60;return_to&#x60; query parameter or the default return URL if &#x60;return_to&#x60; is not set. | [optional] 
 
 ### Return type
 
@@ -300,10 +313,10 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | recoveryFlow |  -  |
+**200** | A Recovery Flow |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**400** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -322,15 +335,15 @@ exists already, the browser will be redirected to `urls.default_redirect_url`.
 If this endpoint is called via an AJAX request, the response contains the flow without a redirect. In the
 case of an error, the `error.id` of the JSON response body can be one of:
 
-`session_already_available`: The user is already signed in.
-`security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
-`security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
+- `session_already_available`: The user is already signed in.
+- `security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
+- `security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
 
 If this endpoint is called via an AJAX request, the response contains the registration flow without a redirect.
 
 This endpoint is NOT INTENDED for clients that do not have a browser (Chrome, Firefox, ...) as cookies are needed.
 
-More information can be found at [Ory Kratos User Login](https://www.ory.sh/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.sh/docs/kratos/self-service/flows/user-registration).
+More information can be found at [Ory Kratos User Login](https://www.ory.com/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.com/docs/kratos/self-service/flows/user-registration).
 
 ### Example
 
@@ -397,14 +410,14 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | registrationFlow |  -  |
+**200** | OK |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | errorGeneric |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_browser_settings_flow**
-> SettingsFlow create_browser_settings_flow(return_to=return_to, cookie=cookie)
+> SettingsFlow create_browser_settings_flow(return_to=return_to, cookie=cookie, organization=organization)
 
 Create Settings Flow for Browsers
 
@@ -427,9 +440,10 @@ to sign in with the second factor (happens automatically for server-side browser
 If this endpoint is called via an AJAX request, the response contains the flow without a redirect. In the
 case of an error, the `error.id` of the JSON response body can be one of:
 
-`security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
-`session_inactive`: No Ory Session was found - sign in a user first.
-`security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
+- `security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
+- `session_inactive`: No Ory Session was found - sign in a user first.
+- `session_credential_required`: The session must be authenticated with a specific credential first. Follow `redirect_browser_to` to the login flow to sign in with it.
+- `security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
 
 This endpoint is NOT INTENDED for clients that do not have a browser (Chrome, Firefox, ...) as cookies are needed.
 
@@ -457,10 +471,11 @@ with ory_client.ApiClient(configuration) as api_client:
     api_instance = ory_client.FrontendApi(api_client)
     return_to = 'return_to_example' # str | The URL to return the browser to after the flow was completed. (optional)
     cookie = 'cookie_example' # str | HTTP Cookies  When using the SDK in a browser app, on the server side you must include the HTTP Cookie Header sent by the client to your server here. This ensures that CSRF and session cookies are respected. (optional)
+    organization = 'organization_example' # str | An optional organization ID that scopes the settings flow to providers of that organization. This parameter is only effective in the Ory Network. (optional)
 
     try:
         # Create Settings Flow for Browsers
-        api_response = api_instance.create_browser_settings_flow(return_to=return_to, cookie=cookie)
+        api_response = api_instance.create_browser_settings_flow(return_to=return_to, cookie=cookie, organization=organization)
         print("The response of FrontendApi->create_browser_settings_flow:\n")
         pprint(api_response)
     except Exception as e:
@@ -476,6 +491,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **return_to** | **str**| The URL to return the browser to after the flow was completed. | [optional] 
  **cookie** | **str**| HTTP Cookies  When using the SDK in a browser app, on the server side you must include the HTTP Cookie Header sent by the client to your server here. This ensures that CSRF and session cookies are respected. | [optional] 
+ **organization** | **str**| An optional organization ID that scopes the settings flow to providers of that organization. This parameter is only effective in the Ory Network. | [optional] 
 
 ### Return type
 
@@ -494,12 +510,12 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | settingsFlow |  -  |
+**200** | Flow represents a Settings Flow |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | errorGeneric |  -  |
-**401** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**400** | JSON API Error Response |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -515,7 +531,7 @@ If this endpoint is called via an AJAX request, the response contains the recove
 
 This endpoint is NOT INTENDED for API clients and only works with browsers (Chrome, Firefox, ...).
 
-More information can be found at [Ory Kratos Email and Phone Verification Documentation](https://www.ory.sh/docs/kratos/self-service/flows/verify-email-account-activation).
+More information can be found at [Ory Kratos Email and Phone Verification Documentation](https://www.ory.com/docs/kratos/self-service/flows/verify-email-account-activation).
 
 ### Example
 
@@ -574,9 +590,9 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | verificationFlow |  -  |
+**200** | A Verification Flow |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | errorGeneric |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -640,9 +656,89 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | createFedcmFlowResponse |  -  |
-**400** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | CreateFedcmFlowResponse |  -  |
+**400** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **create_id_p_initiated_saml_browser_login_flow**
+> ErrorGeneric create_id_p_initiated_saml_browser_login_flow(provider, code)
+
+Complete IdP-Initiated SAML Login for Browsers
+
+This endpoint is the entry point for IdP-initiated login through Ory Polis.
+Ory Polis redirects the browser here with a single-use authorization code
+after validating an unsolicited SAML response; Kratos then starts a regular
+browser login flow and forwards the code as a `code_hint` so Polis can
+complete the flow without a second round-trip to the identity provider.
+
+The provider must be a `jackson` provider with
+`idp_initiated_login_enabled` set to `true` in its configuration.
+
+This endpoint is NOT INTENDED for API clients and only works with browsers.
+
+### Example
+
+
+```python
+import ory_client
+from ory_client.models.error_generic import ErrorGeneric
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.FrontendApi(api_client)
+    provider = 'provider_example' # str | The SAML provider ID as configured in the Ory Kratos configuration.
+    code = 'code_example' # str | The single-use authorization code issued by Ory Polis for the unsolicited SAML response.
+
+    try:
+        # Complete IdP-Initiated SAML Login for Browsers
+        api_response = api_instance.create_id_p_initiated_saml_browser_login_flow(provider, code)
+        print("The response of FrontendApi->create_id_p_initiated_saml_browser_login_flow:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FrontendApi->create_id_p_initiated_saml_browser_login_flow: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **provider** | **str**| The SAML provider ID as configured in the Ory Kratos configuration. | 
+ **code** | **str**| The single-use authorization code issued by Ory Polis for the unsolicited SAML response. | 
+
+### Return type
+
+[**ErrorGeneric**](ErrorGeneric.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -664,13 +760,14 @@ you vulnerable to a variety of CSRF attacks, including CSRF login attacks.
 
 In the case of an error, the `error.id` of the JSON response body can be one of:
 
-`session_already_available`: The user is already signed in.
-`session_aal1_required`: Multi-factor auth (e.g. 2fa) was requested but the user has no session yet.
-`security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
+- `session_already_available`: The user is already signed in.
+- `session_aal1_required`: Multi-factor auth (e.g. 2fa) was requested but the user has no session yet.
+- `session_aal2_enrollment_required`: Second-factor auth is required but the identity has no second factor enrolled. Follow `redirect_browser_to` to the settings flow to enroll one.
+- `security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
 
 This endpoint MUST ONLY be used in scenarios such as native mobile apps (React Native, Objective C, Swift, Java, ...).
 
-More information can be found at [Ory Kratos User Login](https://www.ory.sh/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.sh/docs/kratos/self-service/flows/user-registration).
+More information can be found at [Ory Kratos User Login](https://www.ory.com/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.com/docs/kratos/self-service/flows/user-registration).
 
 ### Example
 
@@ -743,9 +840,10 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | loginFlow |  -  |
-**400** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | Login Flow |  -  |
+**400** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -821,9 +919,9 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | recoveryFlow |  -  |
-**400** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | A Recovery Flow |  -  |
+**400** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -845,12 +943,12 @@ you vulnerable to a variety of CSRF attacks.
 
 In the case of an error, the `error.id` of the JSON response body can be one of:
 
-`session_already_available`: The user is already signed in.
-`security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
+- `session_already_available`: The user is already signed in.
+- `security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
 
 This endpoint MUST ONLY be used in scenarios such as native mobile apps (React Native, Objective C, Swift, Java, ...).
 
-More information can be found at [Ory Kratos User Login](https://www.ory.sh/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.sh/docs/kratos/self-service/flows/user-registration).
+More information can be found at [Ory Kratos User Login](https://www.ory.com/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.com/docs/kratos/self-service/flows/user-registration).
 
 ### Example
 
@@ -915,14 +1013,14 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | registrationFlow |  -  |
-**400** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | OK |  -  |
+**400** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_native_settings_flow**
-> SettingsFlow create_native_settings_flow(x_session_token=x_session_token)
+> SettingsFlow create_native_settings_flow(x_session_token=x_session_token, organization=organization)
 
 Create Settings Flow for Native Apps
 
@@ -942,8 +1040,9 @@ to sign in with the second factor or change the configuration.
 
 In the case of an error, the `error.id` of the JSON response body can be one of:
 
-`security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
-`session_inactive`: No Ory Session was found - sign in a user first.
+- `security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
+- `session_inactive`: No Ory Session was found - sign in a user first.
+- `session_credential_required`: The session must be authenticated with a specific credential first. Follow `redirect_browser_to` to the login flow to sign in with it.
 
 This endpoint MUST ONLY be used in scenarios such as native mobile apps (React Native, Objective C, Swift, Java, ...).
 
@@ -970,10 +1069,11 @@ with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.FrontendApi(api_client)
     x_session_token = 'x_session_token_example' # str | The Session Token of the Identity performing the settings flow. (optional)
+    organization = 'organization_example' # str | An optional organization ID that scopes the settings flow to providers of that organization. This parameter is only effective in the Ory Network. (optional)
 
     try:
         # Create Settings Flow for Native Apps
-        api_response = api_instance.create_native_settings_flow(x_session_token=x_session_token)
+        api_response = api_instance.create_native_settings_flow(x_session_token=x_session_token, organization=organization)
         print("The response of FrontendApi->create_native_settings_flow:\n")
         pprint(api_response)
     except Exception as e:
@@ -988,6 +1088,7 @@ with ory_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **x_session_token** | **str**| The Session Token of the Identity performing the settings flow. | [optional] 
+ **organization** | **str**| An optional organization ID that scopes the settings flow to providers of that organization. This parameter is only effective in the Ory Network. | [optional] 
 
 ### Return type
 
@@ -1006,9 +1107,9 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | settingsFlow |  -  |
-**400** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | Flow represents a Settings Flow |  -  |
+**400** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1027,7 +1128,7 @@ you vulnerable to a variety of CSRF attacks.
 
 This endpoint MUST ONLY be used in scenarios such as native mobile apps (React Native, Objective C, Swift, Java, ...).
 
-More information can be found at [Ory Email and Phone Verification Documentation](https://www.ory.sh/docs/kratos/self-service/flows/verify-email-account-activation).
+More information can be found at [Ory Email and Phone Verification Documentation](https://www.ory.com/docs/kratos/self-service/flows/verify-email-account-activation).
 
 ### Example
 
@@ -1086,9 +1187,83 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | verificationFlow |  -  |
-**400** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | A Verification Flow |  -  |
+**400** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_test_login_flow**
+> delete_test_login_flow(id, cookie=cookie)
+
+Delete a test OIDC login flow
+
+Deletes a dry-run OIDC test login flow. A flow whose debug payload has
+been captured requires the HMAC cookie set by the OIDC callback; a flow
+still in the initial choose-method state is deletable with just the flow
+ID (it carries no PII, and the admin may want to abandon it).
+
+### Example
+
+
+```python
+import ory_client
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.FrontendApi(api_client)
+    id = 'id_example' # str | ID of the test login flow to delete.
+    cookie = 'cookie_example' # str | HTTP Cookies. A captured test flow requires the ory_kratos_test_flow cookie set by the OIDC callback; a flow still in the initial choose-method state does not. (optional)
+
+    try:
+        # Delete a test OIDC login flow
+        api_instance.delete_test_login_flow(id, cookie=cookie)
+    except Exception as e:
+        print("Exception when calling FrontendApi->delete_test_login_flow: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| ID of the test login flow to delete. | 
+ **cookie** | **str**| HTTP Cookies. A captured test flow requires the ory_kratos_test_flow cookie set by the OIDC callback; a flow still in the initial choose-method state does not. | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+**400** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1159,10 +1334,10 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | deleteMySessionsCount |  -  |
-**400** | errorGeneric |  -  |
-**401** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | Deleted Session Count |  -  |
+**400** | JSON API Error Response |  -  |
+**401** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1233,9 +1408,9 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | errorGeneric |  -  |
-**401** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**400** | JSON API Error Response |  -  |
+**401** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1303,11 +1478,12 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | successfulNativeLogin |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**410** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | The Response for Login Flows via API |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**410** | JSON API Error Response |  -  |
+**422** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1320,9 +1496,9 @@ This endpoint returns the error associated with a user-facing self service error
 
 This endpoint supports stub values to help you implement the error UI:
 
-`?id=stub:500` - returns a stub 500 (Internal Server Error) error.
+- `?id=stub:500` - returns a stub 500 (Internal Server Error) error.
 
-More information can be found at [Ory Kratos User User Facing Error Documentation](https://www.ory.sh/docs/kratos/self-service/flows/user-facing-errors).
+More information can be found at [Ory Kratos User User Facing Error Documentation](https://www.ory.com/docs/kratos/self-service/flows/user-facing-errors).
 
 ### Example
 
@@ -1381,10 +1557,10 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | flowError |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**500** | errorGeneric |  -  |
+**200** | OK |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**500** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1412,10 +1588,10 @@ res.render('login', flow)
 
 This request may fail due to several reasons. The `error.id` can be one of:
 
-`session_already_available`: The user is already signed in.
-`self_service_flow_expired`: The flow is expired and you should request a new one.
+- `session_already_available`: The user is already signed in.
+- `self_service_flow_expired`: The flow is expired and you should request a new one.
 
-More information can be found at [Ory Kratos User Login](https://www.ory.sh/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.sh/docs/kratos/self-service/flows/user-registration).
+More information can be found at [Ory Kratos User Login](https://www.ory.com/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.com/docs/kratos/self-service/flows/user-registration).
 
 ### Example
 
@@ -1476,11 +1652,11 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | loginFlow |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**410** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | Login Flow |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**410** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1567,10 +1743,10 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | recoveryFlow |  -  |
-**404** | errorGeneric |  -  |
-**410** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | A Recovery Flow |  -  |
+**404** | JSON API Error Response |  -  |
+**410** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1598,10 +1774,10 @@ res.render('registration', flow)
 
 This request may fail due to several reasons. The `error.id` can be one of:
 
-`session_already_available`: The user is already signed in.
-`self_service_flow_expired`: The flow is expired and you should request a new one.
+- `session_already_available`: The user is already signed in.
+- `self_service_flow_expired`: The flow is expired and you should request a new one.
 
-More information can be found at [Ory Kratos User Login](https://www.ory.sh/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.sh/docs/kratos/self-service/flows/user-registration).
+More information can be found at [Ory Kratos User Login](https://www.ory.com/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.com/docs/kratos/self-service/flows/user-registration).
 
 ### Example
 
@@ -1662,11 +1838,169 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | registrationFlow |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**410** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | OK |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**410** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_saml_metadata**
+> str get_saml_metadata()
+
+Get SAML SP Metadata
+
+This endpoint serves the per-project SAML Service Provider metadata
+document: the SP entity ID and certificates this Ory Network project
+presents to every SAML identity provider by default, and the Assertion
+Consumer Service (ACS) URL of every native connection that uses that SP
+entity ID. It is a public, unauthenticated, cacheable endpoint and never
+contains a private key.
+
+By SAML SP convention, the returned entity ID is this endpoint's own URL.
+The native engine derives and uses it automatically as the default SP entity
+ID for every connection, so there is nothing to copy; share it with an
+identity provider administrator setting up SSO. A connection can present a
+different SP entity ID via `sp_entity_id`.
+
+This endpoint 404s if no native SAML connection uses the project's default SP
+entity ID: either none is configured yet, or every one sets a different
+`sp_entity_id`.
+
+### Example
+
+
+```python
+import ory_client
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.FrontendApi(api_client)
+
+    try:
+        # Get SAML SP Metadata
+        api_response = api_instance.get_saml_metadata()
+        print("The response of FrontendApi->get_saml_metadata:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FrontendApi->get_saml_metadata: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**str**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The SP metadata document (a SAML EntityDescriptor, serialized as XML). It never contains a private key -- see SPMetadataSigningCertificates&#39;s doc comment -- so it is safe to serve publicly and cache. |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_saml_provider_metadata**
+> str get_saml_provider_metadata(provider)
+
+Get Per-Connection SAML SP Metadata
+
+This endpoint serves per-connection SAML Service Provider metadata: the
+identity and certificate a single native connection presents to its identity
+provider, including the connection's own Assertion Consumer Service (ACS)
+URL. It serves a document for any native connection; when the connection sets
+`sp_entity_id` the SP entity ID is that value, otherwise it is the project
+default.
+
+It 404s -- with the identical generic response -- for an unknown connection
+ID, a connection disabled by invalid configuration, and a non-native
+connection, which manages its SP identity out of band.
+
+### Example
+
+
+```python
+import ory_client
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.FrontendApi(api_client)
+    provider = 'provider_example' # str | The SAML connection ID to get metadata for.
+
+    try:
+        # Get Per-Connection SAML SP Metadata
+        api_response = api_instance.get_saml_provider_metadata(provider)
+        print("The response of FrontendApi->get_saml_provider_metadata:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FrontendApi->get_saml_provider_metadata: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **provider** | **str**| The SAML connection ID to get metadata for. | 
+
+### Return type
+
+**str**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The SP metadata document (a SAML EntityDescriptor, serialized as XML). It never contains a private key -- see SPMetadataSigningCertificates&#39;s doc comment -- so it is safe to serve publicly and cache. |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1688,9 +2022,10 @@ You can access this endpoint without credentials when using Ory Kratos' Admin AP
 If this endpoint is called via an AJAX request, the response contains the flow without a redirect. In the
 case of an error, the `error.id` of the JSON response body can be one of:
 
-`security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
-`session_inactive`: No Ory Session was found - sign in a user first.
-`security_identity_mismatch`: The flow was interrupted with `session_refresh_required` but apparently some other
+- `security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
+- `session_inactive`: No Ory Session was found - sign in a user first.
+- `session_credential_required`: The session must be authenticated with a specific credential first. Follow `redirect_browser_to` to the login flow to sign in with it.
+- `security_identity_mismatch`: The flow was interrupted with `session_refresh_required` but apparently some other
 identity logged in instead.
 
 More information can be found at [Ory Kratos User Settings & Profile Management Documentation](../self-service/flows/user-settings).
@@ -1756,12 +2091,12 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | settingsFlow |  -  |
-**401** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**410** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | Flow represents a Settings Flow |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**410** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1787,7 +2122,7 @@ res.render('verification', flow)
 })
 ```
 
-More information can be found at [Ory Kratos Email and Phone Verification Documentation](https://www.ory.sh/docs/kratos/self-service/flows/verify-email-account-activation).
+More information can be found at [Ory Kratos Email and Phone Verification Documentation](https://www.ory.com/docs/kratos/self-service/flows/verify-email-account-activation).
 
 ### Example
 
@@ -1848,10 +2183,10 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | verificationFlow |  -  |
-**403** | errorGeneric |  -  |
-**404** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | A Verification Flow |  -  |
+**403** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1868,7 +2203,7 @@ If you are building a JavaScript Browser App (e.g. in ReactJS or AngularJS) you 
 <script src="https://public-kratos.example.org/.well-known/ory/webauthn.js" type="script" async />
 ```
 
-More information can be found at [Ory Kratos User Login](https://www.ory.sh/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.sh/docs/kratos/self-service/flows/user-registration).
+More information can be found at [Ory Kratos User Login](https://www.ory.com/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.com/docs/kratos/self-service/flows/user-registration).
 
 ### Example
 
@@ -1922,7 +2257,307 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | webAuthnJavaScript |  -  |
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_web_authn_related_origins**
+> WebAuthnRelatedOrigins get_web_authn_related_origins()
+
+Get WebAuthn Related Origins
+
+This endpoint serves the WebAuthn Related Origin Requests document specified in
+https://www.w3.org/TR/webauthn-3/#sctn-related-origins. It lists the web origins
+allowed to use this domain as their WebAuthn relying party ID. Browsers fetch it
+when a page requests a relying party ID that does not match the page's own origin.
+
+The document contains the relying party origins configured for the enabled
+WebAuthn and passkey methods.
+
+### Example
+
+
+```python
+import ory_client
+from ory_client.models.web_authn_related_origins import WebAuthnRelatedOrigins
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.FrontendApi(api_client)
+
+    try:
+        # Get WebAuthn Related Origins
+        api_response = api_instance.get_web_authn_related_origins()
+        print("The response of FrontendApi->get_web_authn_related_origins:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FrontendApi->get_web_authn_related_origins: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**WebAuthnRelatedOrigins**](WebAuthnRelatedOrigins.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | WebAuthn Related Origins |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_well_known_change_password**
+> ErrorGeneric get_well_known_change_password()
+
+Change Password URL
+
+This endpoint implements the W3C "change password URL" well-known location by
+redirecting the browser to the configured settings UI. Password managers follow
+this redirect to take users straight to the page where they can change their
+password.
+
+### Example
+
+
+```python
+import ory_client
+from ory_client.models.error_generic import ErrorGeneric
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.FrontendApi(api_client)
+
+    try:
+        # Change Password URL
+        api_response = api_instance.get_well_known_change_password()
+        print("The response of FrontendApi->get_well_known_change_password:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FrontendApi->get_well_known_change_password: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**ErrorGeneric**](ErrorGeneric.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+**0** | JSON API Error Response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **init_saml_login**
+> str init_saml_login(provider, flow, purpose)
+
+Initiate Native SAML Sign-In
+
+This endpoint starts a native SP-initiated SAML sign-in for the given
+connection. It checks that the flow named by the `flow` query parameter
+exists as the kind named by `purpose`, builds a SAML AuthnRequest, and
+forwards the browser to the identity provider's Single Sign-On endpoint -- either with
+an HTTP 302 redirect (HTTP-Redirect binding) or by returning a
+self-submitting HTML form (HTTP-POST binding).
+
+A login, registration, or settings flow redirects here as a browser
+navigation once a SAML connection has been selected. This endpoint is NOT
+INTENDED to be called directly by API clients: it is a browser navigation
+target, not a JSON API.
+
+### Example
+
+
+```python
+import ory_client
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.FrontendApi(api_client)
+    provider = 'provider_example' # str | The SAML connection ID to start a native SP-initiated sign-in for.
+    flow = 'flow_example' # str | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
+    purpose = 'purpose_example' # str | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+
+    try:
+        # Initiate Native SAML Sign-In
+        api_response = api_instance.init_saml_login(provider, flow, purpose)
+        print("The response of FrontendApi->init_saml_login:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FrontendApi->init_saml_login: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **provider** | **str**| The SAML connection ID to start a native SP-initiated sign-in for. | 
+ **flow** | **str**| The Login, Registration, or Settings Flow ID this SAML sign-in continues. | 
+ **purpose** | **str**| The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | 
+
+### Return type
+
+**str**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The self-submitting HTML form the HTTP-POST binding renders to deliver the AuthnRequest to the identity provider. It is never parsed by an API client: the browser executes its onload handler and submits it automatically. |  -  |
+**302** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+**400** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **init_saml_login_request**
+> str init_saml_login_request(provider, flow, purpose)
+
+Initiate Native SAML Sign-In (Direct POST)
+
+Identical to `GET /self-service/methods/saml/init/{provider}`, except the
+caller POSTs directly to this endpoint -- validated by the anti-CSRF
+middleware -- instead of being redirected here as a GET.
+
+### Example
+
+
+```python
+import ory_client
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.FrontendApi(api_client)
+    provider = 'provider_example' # str | The SAML connection ID to start a native SP-initiated sign-in for.
+    flow = 'flow_example' # str | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
+    purpose = 'purpose_example' # str | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+
+    try:
+        # Initiate Native SAML Sign-In (Direct POST)
+        api_response = api_instance.init_saml_login_request(provider, flow, purpose)
+        print("The response of FrontendApi->init_saml_login_request:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FrontendApi->init_saml_login_request: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **provider** | **str**| The SAML connection ID to start a native SP-initiated sign-in for. | 
+ **flow** | **str**| The Login, Registration, or Settings Flow ID this SAML sign-in continues. | 
+ **purpose** | **str**| The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | 
+
+### Return type
+
+**str**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The self-submitting HTML form the HTTP-POST binding renders to deliver the AuthnRequest to the identity provider. It is never parsed by an API client: the browser executes its onload handler and submits it automatically. |  -  |
+**302** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+**400** | JSON API Error Response |  -  |
+**404** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1956,8 +2591,8 @@ with ory_client.ApiClient(configuration) as api_client:
     api_instance = ory_client.FrontendApi(api_client)
     per_page = 250 # int | Deprecated Items per Page  DEPRECATED: Please use `page_token` instead. This parameter will be removed in the future.  This is the number of items per page. (optional) (default to 250)
     page = 56 # int | Deprecated Pagination Page  DEPRECATED: Please use `page_token` instead. This parameter will be removed in the future.  This value is currently an integer, but it is not sequential. The value is not the page number, but a reference. The next page can be any number and some numbers might return an empty list.  For example, page 2 might not follow after page 1. And even if page 3 and 5 exist, but page 4 might not exist. The first page can be retrieved by omitting this parameter. Following page pointers will be returned in the `Link` header. (optional)
-    page_size = 250 # int | Page Size  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). (optional) (default to 250)
-    page_token = '1' # str | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). (optional) (default to '1')
+    page_size = 250 # int | Page Size  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional) (default to 250)
+    page_token = 'page_token_example' # str | Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
     x_session_token = 'x_session_token_example' # str | Set the Session Token when calling from non-browser clients. A session token has a format of `MP2YWEMeM8MxjkGKpH4dqOQ4Q4DlSPaj`. (optional)
     cookie = 'cookie_example' # str | Set the Cookie Header. This is especially useful when calling this endpoint from a server-side application. In that scenario you must include the HTTP Cookie Header which originally was included in the request to your server. An example of a session in the HTTP Cookie Header is: `ory_kratos_session=a19iOVAbdzdgl70Rq1QZmrKmcjDtdsviCTZx7m9a9yHIUS8Wa9T7hvqyGTsLHi6Qifn2WUfpAKx9DWp0SJGleIn9vh2YF4A16id93kXFTgIgmwIOvbVAScyrx7yVl6bPZnCx27ec4WQDtaTewC1CpgudeDV2jQQnSaCP6ny3xa8qLH-QUgYqdQuoA_LF1phxgRCUfIrCLQOkolX5nv3ze_f==`.  It is ok if more than one cookie are included here as all other cookies will be ignored. (optional)
 
@@ -1979,8 +2614,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **per_page** | **int**| Deprecated Items per Page  DEPRECATED: Please use &#x60;page_token&#x60; instead. This parameter will be removed in the future.  This is the number of items per page. | [optional] [default to 250]
  **page** | **int**| Deprecated Pagination Page  DEPRECATED: Please use &#x60;page_token&#x60; instead. This parameter will be removed in the future.  This value is currently an integer, but it is not sequential. The value is not the page number, but a reference. The next page can be any number and some numbers might return an empty list.  For example, page 2 might not follow after page 1. And even if page 3 and 5 exist, but page 4 might not exist. The first page can be retrieved by omitting this parameter. Following page pointers will be returned in the &#x60;Link&#x60; header. | [optional] 
- **page_size** | **int**| Page Size  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to 250]
- **page_token** | **str**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination). | [optional] [default to &#39;1&#39;]
+ **page_size** | **int**| Page Size  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] [default to 250]
+ **page_token** | **str**| Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [optional] 
  **x_session_token** | **str**| Set the Session Token when calling from non-browser clients. A session token has a format of &#x60;MP2YWEMeM8MxjkGKpH4dqOQ4Q4DlSPaj&#x60;. | [optional] 
  **cookie** | **str**| Set the Cookie Header. This is especially useful when calling this endpoint from a server-side application. In that scenario you must include the HTTP Cookie Header which originally was included in the request to your server. An example of a session in the HTTP Cookie Header is: &#x60;ory_kratos_session&#x3D;a19iOVAbdzdgl70Rq1QZmrKmcjDtdsviCTZx7m9a9yHIUS8Wa9T7hvqyGTsLHi6Qifn2WUfpAKx9DWp0SJGleIn9vh2YF4A16id93kXFTgIgmwIOvbVAScyrx7yVl6bPZnCx27ec4WQDtaTewC1CpgudeDV2jQQnSaCP6ny3xa8qLH-QUgYqdQuoA_LF1phxgRCUfIrCLQOkolX5nv3ze_f&#x3D;&#x3D;&#x60;.  It is ok if more than one cookie are included here as all other cookies will be ignored. | [optional] 
 
@@ -2002,9 +2637,10 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | List My Session Response |  -  |
-**400** | errorGeneric |  -  |
-**401** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**400** | JSON API Error Response |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2078,8 +2714,96 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**400** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **submit_saml_assertion**
+> ErrorGeneric submit_saml_assertion(provider, relay_state, saml_response)
+
+Native SAML Assertion Consumer Service (ACS)
+
+This is the Assertion Consumer Service (ACS) for the native SAML engine.
+The identity provider delivers its SAML Response here via the HTTP-POST
+binding, carrying the RelayState token that correlates it with the
+AuthnRequest issued by the init endpoint. On success the browser is
+redirected to complete the login, registration, or settings-link flow that
+started the sign-in.
+
+This endpoint is posted to directly by the identity provider's browser and
+is NOT INTENDED to be called by API clients.
+
+Every failure -- a replayed or unknown token, a malformed request, a
+provider mismatch, a response delivered to a browser other than the one
+that started the flow, or a signature/assertion validation failure -- is
+reported with the identical generic error, so the response body cannot be
+used to probe which check failed.
+
+### Example
+
+
+```python
+import ory_client
+from ory_client.models.error_generic import ErrorGeneric
+from ory_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://playground.projects.oryapis.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ory_client.Configuration(
+    host = "https://playground.projects.oryapis.com"
+)
+
+
+# Enter a context with an instance of the API client
+with ory_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ory_client.FrontendApi(api_client)
+    provider = 'provider_example' # str | The SAML connection ID this assertion is delivered for.
+    relay_state = 'relay_state_example' # str | The opaque token that correlates this response with the AuthnRequest issued by `POST /self-service/methods/saml/init/{provider}`.  The PascalCase property name deliberately violates this API's snake_case convention: `RelayState` is the literal form-field name mandated by the SAML 2.0 HTTP-POST binding (OASIS SAML bindings spec), and every identity provider posts exactly this name. Do not rename it.
+    saml_response = 'saml_response_example' # str | The base64-encoded, XML-serialized samlp:Response the identity provider produced for the AuthnRequest issued by `POST /self-service/methods/saml/init/{provider}`.  The PascalCase property name deliberately violates this API's snake_case convention: `SAMLResponse` is the literal form-field name mandated by the SAML 2.0 HTTP-POST binding (OASIS SAML bindings spec), and every identity provider posts exactly this name. Do not rename it.
+
+    try:
+        # Native SAML Assertion Consumer Service (ACS)
+        api_response = api_instance.submit_saml_assertion(provider, relay_state, saml_response)
+        print("The response of FrontendApi->submit_saml_assertion:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FrontendApi->submit_saml_assertion: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **provider** | **str**| The SAML connection ID this assertion is delivered for. | 
+ **relay_state** | **str**| The opaque token that correlates this response with the AuthnRequest issued by &#x60;POST /self-service/methods/saml/init/{provider}&#x60;.  The PascalCase property name deliberately violates this API&#39;s snake_case convention: &#x60;RelayState&#x60; is the literal form-field name mandated by the SAML 2.0 HTTP-POST binding (OASIS SAML bindings spec), and every identity provider posts exactly this name. Do not rename it. | 
+ **saml_response** | **str**| The base64-encoded, XML-serialized samlp:Response the identity provider produced for the AuthnRequest issued by &#x60;POST /self-service/methods/saml/init/{provider}&#x60;.  The PascalCase property name deliberately violates this API&#39;s snake_case convention: &#x60;SAMLResponse&#x60; is the literal form-field name mandated by the SAML 2.0 HTTP-POST binding (OASIS SAML bindings spec), and every identity provider posts exactly this name. Do not rename it. | 
+
+### Return type
+
+[**ErrorGeneric**](ErrorGeneric.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/x-www-form-urlencoded
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+**400** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2092,6 +2816,8 @@ Uses the HTTP Headers in the GET request to determine (e.g. by using checking th
 Returns a session object in the body or 401 if the credentials are invalid or no credentials were sent.
 When the request it successful it adds the user ID to the 'X-Kratos-Authenticated-Identity-Id' header
 in the response.
+For requests from an origin in `security.restricted_origins`, the response contains only the
+session ID and `active`, and `tokenize_as` is rejected with a 400.
 
 If you call this endpoint from a server-side application, you must forward the HTTP Cookie Header to this endpoint:
 
@@ -2131,22 +2857,24 @@ to sign in with the second factor or change the configuration.
 
 This endpoint is useful for:
 
-AJAX calls. Remember to send credentials and set up CORS correctly!
-Reverse proxies and API Gateways
-Server-side calls - use the `X-Session-Token` header!
+- AJAX calls. Remember to send credentials and set up CORS correctly!
+- Reverse proxies and API Gateways
+- Server-side calls - use the `X-Session-Token` header!
 
 This endpoint authenticates users by checking:
 
-if the `Cookie` HTTP header was set containing an Ory Kratos Session Cookie;
-if the `Authorization: bearer <ory-session-token>` HTTP header was set with a valid Ory Kratos Session Token;
-if the `X-Session-Token` HTTP header was set with a valid Ory Kratos Session Token.
+- if the `Cookie` HTTP header was set containing an Ory Kratos Session Cookie;
+- if the `Authorization: bearer <ory-session-token>` HTTP header was set with a valid Ory Kratos Session Token;
+- if the `X-Session-Token` HTTP header was set with a valid Ory Kratos Session Token.
 
 If none of these headers are set or the cookie or token are invalid, the endpoint returns a HTTP 401 status code.
 
 As explained above, this request may fail due to several reasons. The `error.id` can be one of:
 
-`session_inactive`: No active session was found in the request (e.g. no Ory Session Cookie / Ory Session Token).
-`session_aal2_required`: An active session was found but it does not fulfil the Authenticator Assurance Level, implying that the session must (e.g.) authenticate the second factor.
+- `session_inactive`: No active session was found in the request (e.g. no Ory Session Cookie / Ory Session Token).
+- `session_aal2_required`: An active session was found but it does not fulfil the Authenticator Assurance Level, implying that the session must (e.g.) authenticate the second factor.
+- `session_aal2_enrollment_required`: An active session was found but the required Authenticator Assurance Level can not be reached because the identity has no second factor enrolled. Follow `redirect_browser_to` to the settings flow to enroll one.
+- `session_credential_required`: An active session was found but it must be authenticated with a specific credential first. Follow `redirect_browser_to` to the login flow to sign in with it.
 
 ### Example
 
@@ -2209,10 +2937,11 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | session |  -  |
-**401** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**200** | A Session. For requests from an origin in &#x60;security.restricted_origins&#x60;, public endpoints return only &#x60;id&#x60; and &#x60;active&#x60;. |  -  |
+**400** | JSON API Error Response |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2284,12 +3013,12 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | successfulNativeLogin |  -  |
+**200** | The Response for Login Flows via API |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | loginFlow |  -  |
-**410** | errorGeneric |  -  |
-**422** | errorBrowserLocationChangeRequired |  -  |
-**0** | errorGeneric |  -  |
+**400** | Login Flow |  -  |
+**410** | JSON API Error Response |  -  |
+**422** | Is sent when a flow requires a browser to change its location. |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2302,29 +3031,29 @@ Use this endpoint to complete a login flow. This endpoint
 behaves differently for API and browser flows.
 
 API flows expect `application/json` to be sent in the body and responds with
-HTTP 200 and a application/json body with the session token on success;
-HTTP 410 if the original flow expired with the appropriate error messages set and optionally a `use_flow_id` parameter in the body;
-HTTP 400 on form validation errors.
+- HTTP 200 and a application/json body with the session token on success;
+- HTTP 410 if the original flow expired with the appropriate error messages set and optionally a `use_flow_id` parameter in the body;
+- HTTP 400 on form validation errors.
 
 Browser flows expect a Content-Type of `application/x-www-form-urlencoded` or `application/json` to be sent in the body and respond with
-a HTTP 303 redirect to the post/after login URL or the `return_to` value if it was set and if the login succeeded;
-a HTTP 303 redirect to the login UI URL with the flow ID containing the validation errors otherwise.
+- a HTTP 303 redirect to the post/after login URL or the `return_to` value if it was set and if the login succeeded;
+- a HTTP 303 redirect to the login UI URL with the flow ID containing the validation errors otherwise.
 
 Browser flows with an accept header of `application/json` will not redirect but instead respond with
-HTTP 200 and a application/json body with the signed in identity and a `Set-Cookie` header on success;
-HTTP 303 redirect to a fresh login flow if the original flow expired with the appropriate error messages set;
-HTTP 400 on form validation errors.
+- HTTP 200 and a application/json body with the signed in identity and a `Set-Cookie` header on success;
+- HTTP 303 redirect to a fresh login flow if the original flow expired with the appropriate error messages set;
+- HTTP 400 on form validation errors.
 
 If this endpoint is called with `Accept: application/json` in the header, the response contains the flow without a redirect. In the
 case of an error, the `error.id` of the JSON response body can be one of:
 
-`session_already_available`: The user is already signed in.
-`security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
-`security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
-`browser_location_change_required`: Usually sent when an AJAX request indicates that the browser needs to open a specific URL.
+- `session_already_available`: The user is already signed in.
+- `security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
+- `security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
+- `browser_location_change_required`: Usually sent when an AJAX request indicates that the browser needs to open a specific URL.
 Most likely used in Social Sign In flows.
 
-More information can be found at [Ory Kratos User Login](https://www.ory.sh/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.sh/docs/kratos/self-service/flows/user-registration).
+More information can be found at [Ory Kratos User Login](https://www.ory.com/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.com/docs/kratos/self-service/flows/user-registration).
 
 ### Example
 
@@ -2390,12 +3119,12 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | successfulNativeLogin |  -  |
+**200** | The Response for Login Flows via API |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | loginFlow |  -  |
-**410** | errorGeneric |  -  |
-**422** | errorBrowserLocationChangeRequired |  -  |
-**0** | errorGeneric |  -  |
+**400** | Login Flow |  -  |
+**410** | JSON API Error Response |  -  |
+**422** | Is sent when a flow requires a browser to change its location. |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2416,7 +3145,7 @@ This endpoint is NOT INTENDED for API clients and only works
 with browsers (Chrome, Firefox, ...). For API clients you can
 call the `/self-service/logout/api` URL directly with the Ory Session Token.
 
-More information can be found at [Ory Kratos User Logout Documentation](https://www.ory.sh/docs/next/kratos/self-service/flows/user-logout).
+More information can be found at [Ory Kratos User Logout Documentation](https://www.ory.com/docs/next/kratos/self-service/flows/user-logout).
 
 ### Example
 
@@ -2478,7 +3207,7 @@ No authorization required
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | errorGeneric |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2490,14 +3219,14 @@ Update Recovery Flow
 Use this endpoint to update a recovery flow. This endpoint
 behaves differently for API and browser flows and has several states:
 
-`choose_method` expects `flow` (in the URL query) and `email` (in the body) to be sent
+- `choose_method` expects `flow` (in the URL query) and `email` (in the body) to be sent
 and works with API- and Browser-initiated flows.
-For API clients and Browser clients with HTTP Header `Accept: application/json` it either returns a HTTP 200 OK when the form is valid and HTTP 400 OK when the form is invalid.
+- For API clients and Browser clients with HTTP Header `Accept: application/json` it either returns a HTTP 200 OK when the form is valid and HTTP 400 OK when the form is invalid.
 and a HTTP 303 See Other redirect with a fresh recovery flow if the flow was otherwise invalid (e.g. expired).
-For Browser clients without HTTP Header `Accept` or with `Accept: text/*` it returns a HTTP 303 See Other redirect to the Recovery UI URL with the Recovery Flow ID appended.
-`sent_email` is the success state after `choose_method` for the `link` method and allows the user to request another recovery email. It
+- For Browser clients without HTTP Header `Accept` or with `Accept: text/*` it returns a HTTP 303 See Other redirect to the Recovery UI URL with the Recovery Flow ID appended.
+- `sent_email` is the success state after `choose_method` for the `link` method and allows the user to request another recovery email. It
 works for both API and Browser-initiated flows and returns the same responses as the flow in `choose_method` state.
-`passed_challenge` expects a `token` to be sent in the URL query and given the nature of the flow ("sending a recovery link")
+- `passed_challenge` expects a `token` to be sent in the URL query and given the nature of the flow ("sending a recovery link")
 does not have any API capabilities. The server responds with a HTTP 303 See Other redirect either to the Settings UI URL
 (if the link was valid) and instructs the user to update their password, or a redirect to the Recover UI URL with
 a new Recovery Flow ID which contains an error message that the recovery link was invalid.
@@ -2568,12 +3297,12 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | recoveryFlow |  -  |
+**200** | A Recovery Flow |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | recoveryFlow |  -  |
-**410** | errorGeneric |  -  |
-**422** | errorBrowserLocationChangeRequired |  -  |
-**0** | errorGeneric |  -  |
+**400** | A Recovery Flow |  -  |
+**410** | JSON API Error Response |  -  |
+**422** | Is sent when a flow requires a browser to change its location. |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2586,30 +3315,30 @@ Use this endpoint to complete a registration flow by sending an identity's trait
 behaves differently for API and browser flows.
 
 API flows expect `application/json` to be sent in the body and respond with
-HTTP 200 and a application/json body with the created identity success - if the session hook is configured the
+- HTTP 200 and a application/json body with the created identity success - if the session hook is configured the
 `session` and `session_token` will also be included;
-HTTP 410 if the original flow expired with the appropriate error messages set and optionally a `use_flow_id` parameter in the body;
-HTTP 400 on form validation errors.
+- HTTP 410 if the original flow expired with the appropriate error messages set and optionally a `use_flow_id` parameter in the body;
+- HTTP 400 on form validation errors.
 
 Browser flows expect a Content-Type of `application/x-www-form-urlencoded` or `application/json` to be sent in the body and respond with
-a HTTP 303 redirect to the post/after registration URL or the `return_to` value if it was set and if the registration succeeded;
-a HTTP 303 redirect to the registration UI URL with the flow ID containing the validation errors otherwise.
+- a HTTP 303 redirect to the post/after registration URL or the `return_to` value if it was set and if the registration succeeded;
+- a HTTP 303 redirect to the registration UI URL with the flow ID containing the validation errors otherwise.
 
 Browser flows with an accept header of `application/json` will not redirect but instead respond with
-HTTP 200 and a application/json body with the signed in identity and a `Set-Cookie` header on success;
-HTTP 303 redirect to a fresh login flow if the original flow expired with the appropriate error messages set;
-HTTP 400 on form validation errors.
+- HTTP 200 and a application/json body with the signed in identity and a `Set-Cookie` header on success;
+- HTTP 303 redirect to a fresh login flow if the original flow expired with the appropriate error messages set;
+- HTTP 400 on form validation errors.
 
 If this endpoint is called with `Accept: application/json` in the header, the response contains the flow without a redirect. In the
 case of an error, the `error.id` of the JSON response body can be one of:
 
-`session_already_available`: The user is already signed in.
-`security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
-`security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
-`browser_location_change_required`: Usually sent when an AJAX request indicates that the browser needs to open a specific URL.
+- `session_already_available`: The user is already signed in.
+- `security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
+- `security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
+- `browser_location_change_required`: Usually sent when an AJAX request indicates that the browser needs to open a specific URL.
 Most likely used in Social Sign In flows.
 
-More information can be found at [Ory Kratos User Login](https://www.ory.sh/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.sh/docs/kratos/self-service/flows/user-registration).
+More information can be found at [Ory Kratos User Login](https://www.ory.com/docs/kratos/self-service/flows/user-login) and [User Registration Documentation](https://www.ory.com/docs/kratos/self-service/flows/user-registration).
 
 ### Example
 
@@ -2673,12 +3402,12 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | successfulNativeRegistration |  -  |
+**200** | The Response for Registration Flows via API |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | registrationFlow |  -  |
-**410** | errorGeneric |  -  |
-**422** | errorBrowserLocationChangeRequired |  -  |
-**0** | errorGeneric |  -  |
+**400** | Bad Request |  -  |
+**410** | JSON API Error Response |  -  |
+**422** | Is sent when a flow requires a browser to change its location. |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2691,24 +3420,24 @@ Use this endpoint to complete a settings flow by sending an identity's updated p
 behaves differently for API and browser flows.
 
 API-initiated flows expect `application/json` to be sent in the body and respond with
-HTTP 200 and an application/json body with the session token on success;
-HTTP 303 redirect to a fresh settings flow if the original flow expired with the appropriate error messages set;
-HTTP 400 on form validation errors.
-HTTP 401 when the endpoint is called without a valid session token.
-HTTP 403 when `selfservice.flows.settings.privileged_session_max_age` was reached or the session's AAL is too low.
+- HTTP 200 and an application/json body with the session token on success;
+- HTTP 303 redirect to a fresh settings flow if the original flow expired with the appropriate error messages set;
+- HTTP 400 on form validation errors.
+- HTTP 401 when the endpoint is called without a valid session token.
+- HTTP 403 when `selfservice.flows.settings.privileged_session_max_age` was reached or the session's AAL is too low.
 Implies that the user needs to re-authenticate.
 
 Browser flows without HTTP Header `Accept` or with `Accept: text/*` respond with
-a HTTP 303 redirect to the post/after settings URL or the `return_to` value if it was set and if the flow succeeded;
-a HTTP 303 redirect to the Settings UI URL with the flow ID containing the validation errors otherwise.
-a HTTP 303 redirect to the login endpoint when `selfservice.flows.settings.privileged_session_max_age` was reached or the session's AAL is too low.
+- a HTTP 303 redirect to the post/after settings URL or the `return_to` value if it was set and if the flow succeeded;
+- a HTTP 303 redirect to the Settings UI URL with the flow ID containing the validation errors otherwise.
+- a HTTP 303 redirect to the login endpoint when `selfservice.flows.settings.privileged_session_max_age` was reached or the session's AAL is too low.
 
 Browser flows with HTTP Header `Accept: application/json` respond with
-HTTP 200 and a application/json body with the signed in identity and a `Set-Cookie` header on success;
-HTTP 303 redirect to a fresh login flow if the original flow expired with the appropriate error messages set;
-HTTP 401 when the endpoint is called without a valid session cookie.
-HTTP 403 when the page is accessed without a session cookie or the session's AAL is too low.
-HTTP 400 on form validation errors.
+- HTTP 200 and a application/json body with the signed in identity and a `Set-Cookie` header on success;
+- HTTP 303 redirect to a fresh login flow if the original flow expired with the appropriate error messages set;
+- HTTP 401 when the endpoint is called without a valid session cookie.
+- HTTP 403 when the page is accessed without a session cookie or the session's AAL is too low.
+- HTTP 400 on form validation errors.
 
 Depending on your configuration this endpoint might return a 403 error if the session has a lower Authenticator
 Assurance Level (AAL) than is possible for the identity. This can happen if the identity has password + webauthn
@@ -2718,15 +3447,16 @@ to sign in with the second factor (happens automatically for server-side browser
 If this endpoint is called with a `Accept: application/json` HTTP header, the response contains the flow without a redirect. In the
 case of an error, the `error.id` of the JSON response body can be one of:
 
-`session_refresh_required`: The identity requested to change something that needs a privileged session. Redirect
+- `session_refresh_required`: The identity requested to change something that needs a privileged session. Redirect
 the identity to the login init endpoint with query parameters `?refresh=true&return_to=<the-current-browser-url>`,
 or initiate a refresh login flow otherwise.
-`security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
-`session_inactive`: No Ory Session was found - sign in a user first.
-`security_identity_mismatch`: The flow was interrupted with `session_refresh_required` but apparently some other
+- `security_csrf_violation`: Unable to fetch the flow because a CSRF violation occurred.
+- `session_inactive`: No Ory Session was found - sign in a user first.
+- `session_credential_required`: The session must be authenticated with a specific credential first. Follow `redirect_browser_to` to the login flow to sign in with it.
+- `security_identity_mismatch`: The flow was interrupted with `session_refresh_required` but apparently some other
 identity logged in instead.
-`security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
-`browser_location_change_required`: Usually sent when an AJAX request indicates that the browser needs to open a specific URL.
+- `security_identity_mismatch`: The requested `?return_to` address is not allowed to be used. Adjust this in the configuration!
+- `browser_location_change_required`: Usually sent when an AJAX request indicates that the browser needs to open a specific URL.
 Most likely used in Social Sign In flows.
 
 More information can be found at [Ory Kratos User Settings & Profile Management Documentation](../self-service/flows/user-settings).
@@ -2795,14 +3525,14 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | settingsFlow |  -  |
+**200** | Flow represents a Settings Flow |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | settingsFlow |  -  |
-**401** | errorGeneric |  -  |
-**403** | errorGeneric |  -  |
-**410** | errorGeneric |  -  |
-**422** | errorBrowserLocationChangeRequired |  -  |
-**0** | errorGeneric |  -  |
+**400** | Flow represents a Settings Flow |  -  |
+**401** | JSON API Error Response |  -  |
+**403** | JSON API Error Response |  -  |
+**410** | JSON API Error Response |  -  |
+**422** | Is sent when a flow requires a browser to change its location. |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2814,19 +3544,19 @@ Complete Verification Flow
 Use this endpoint to complete a verification flow. This endpoint
 behaves differently for API and browser flows and has several states:
 
-`choose_method` expects `flow` (in the URL query) and `email` (in the body) to be sent
+- `choose_method` expects `flow` (in the URL query) and `email` (in the body) to be sent
 and works with API- and Browser-initiated flows.
-For API clients and Browser clients with HTTP Header `Accept: application/json` it either returns a HTTP 200 OK when the form is valid and HTTP 400 OK when the form is invalid
+- For API clients and Browser clients with HTTP Header `Accept: application/json` it either returns a HTTP 200 OK when the form is valid and HTTP 400 OK when the form is invalid
 and a HTTP 303 See Other redirect with a fresh verification flow if the flow was otherwise invalid (e.g. expired).
-For Browser clients without HTTP Header `Accept` or with `Accept: text/*` it returns a HTTP 303 See Other redirect to the Verification UI URL with the Verification Flow ID appended.
-`sent_email` is the success state after `choose_method` when using the `link` method and allows the user to request another verification email. It
+- For Browser clients without HTTP Header `Accept` or with `Accept: text/*` it returns a HTTP 303 See Other redirect to the Verification UI URL with the Verification Flow ID appended.
+- `sent_email` is the success state after `choose_method` when using the `link` method and allows the user to request another verification email. It
 works for both API and Browser-initiated flows and returns the same responses as the flow in `choose_method` state.
-`passed_challenge` expects a `token` to be sent in the URL query and given the nature of the flow ("sending a verification link")
+- `passed_challenge` expects a `token` to be sent in the URL query and given the nature of the flow ("sending a verification link")
 does not have any API capabilities. The server responds with a HTTP 303 See Other redirect either to the Settings UI URL
 (if the link was valid) and instructs the user to update their password, or a redirect to the Verification UI URL with
 a new Verification Flow ID which contains an error message that the verification link was invalid.
 
-More information can be found at [Ory Kratos Email and Phone Verification Documentation](https://www.ory.sh/docs/kratos/self-service/flows/verify-email-account-activation).
+More information can be found at [Ory Kratos Email and Phone Verification Documentation](https://www.ory.com/docs/kratos/self-service/flows/verify-email-account-activation).
 
 ### Example
 
@@ -2892,11 +3622,11 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | verificationFlow |  -  |
+**200** | A Verification Flow |  -  |
 **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**400** | verificationFlow |  -  |
-**410** | errorGeneric |  -  |
-**0** | errorGeneric |  -  |
+**400** | A Verification Flow |  -  |
+**410** | JSON API Error Response |  -  |
+**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

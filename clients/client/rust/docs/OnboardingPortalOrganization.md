@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **apple_mapper_url** | Option<**String**> | AppleMapper specifies the JSONNet code snippet which uses Apple's profile information to hydrate the identity's data. | [optional]
 **auth0_mapper_url** | Option<**String**> | Auth0Mapper specifies the JSONNet code snippet which uses Auth0's profile information to hydrate the identity's data. | [optional]
 **base_url** | **String** |  | 
+**domains** | **Vec<String>** | The organization's domains that sign-ins are routed by. When domain verification is enforced, only trusted domains are listed. | 
 **facebook_mapper_url** | Option<**String**> | FacebookMapper specifies the JSONNet code snippet which uses Facebook's profile information to hydrate the identity's data. | [optional]
 **generic_oidc_mapper_url** | Option<**String**> | GenericOIDCMapper specifies the JSONNet code snippet which uses the OIDC Provider's profile information to hydrate the identity's data. | [optional]
 **github_mapper_url** | Option<**String**> | GithubMapper specifies the JSONNet code snippet which uses GitHub's profile information to hydrate the identity's data. | [optional]
@@ -25,6 +26,7 @@ Name | Type | Description | Notes
 **proxy_scim_server_url** | Option<**String**> | Proxy SCIM Server URL if overriding with a customer-controlled URL | [optional]
 **revision_id** | **String** |  | 
 **saml_mapper_url** | Option<**String**> | SAMLMapper specifies the JSONNet code snippet which uses the SAML Provider's profile information to hydrate the identity's data. | [optional]
+**saml_per_provider_acs_url_enabled** | Option<**bool**> | Whether a new SAML provider gets its own ACS URL, the shared ACS URL followed by its provider ID. | [optional]
 **saml_sso_enabled** | Option<**bool**> |  | [optional]
 **scim_clients** | [**Vec<models::NormalizedProjectRevisionScimClient>**](normalizedProjectRevisionScimClient.md) |  | 
 **scim_enabled** | **bool** |  | 

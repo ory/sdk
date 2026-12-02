@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -Eeuxo pipefail
+set -Eexo pipefail
 
 cd "$( dirname "${BASH_SOURCE[0]}" )/.."
 
@@ -8,7 +8,7 @@ source scripts/prep.sh
 
 rm -rf config/client/*.proc.yml
 
-for f in config/client/*
+for f in config/client/*.yml
 do
   echo "Processing $f..."
   envsubst < "${f}" > "${f}.proc.yml"
@@ -41,8 +41,8 @@ typescript () {
   rm -rf "$dir" || true
   mkdir -p "$dir"
 
-  npx @openapitools/openapi-generator-cli@2.17.0 version-manager set 7.12.0
-  npx @openapitools/openapi-generator-cli@2.17.0 generate -i "${SPEC_FILE}" \
+  npx @openapitools/openapi-generator-cli@2.25.2 version-manager set 7.17.0
+  npx @openapitools/openapi-generator-cli@2.25.2 generate -i "${SPEC_FILE}" \
     -g typescript-axios \
     -o "$dir" \
     --git-user-id ory \
@@ -65,14 +65,14 @@ typescript_fetch () {
   rm -rf "$dir" || true
   mkdir -p "$dir"
 
-  npx @openapitools/openapi-generator-cli@2.17.0 version-manager set 7.12.0
+  npx @openapitools/openapi-generator-cli@2.25.2 version-manager set 7.17.0
 
   config_file=./config/client/typescript-fetch.yml.proc.yml
   if [ $project == "client" ]; then
     config_file=./config/client/typescript-client-fetch.yml.proc.yml
   fi
 
-  npx @openapitools/openapi-generator-cli@2.17.0 generate -i "${SPEC_FILE}" \
+  npx @openapitools/openapi-generator-cli@2.25.2 generate -i "${SPEC_FILE}" \
     -g typescript-fetch \
     -o "$dir" \
     --git-user-id ory \
@@ -104,8 +104,8 @@ java () {
   # new versions of the generator introduce changes to the pom dependencies.
   #
   # Read contrib/poms/README.md for upgrade instructions.
-  npx @openapitools/openapi-generator-cli@2.17.0 version-manager set 7.7.0
-  npx @openapitools/openapi-generator-cli@2.17.0 generate -i "${SPEC_FILE}" \
+  npx @openapitools/openapi-generator-cli@2.25.2 version-manager set 7.7.0
+  npx @openapitools/openapi-generator-cli@2.25.2 generate -i "${SPEC_FILE}" \
     -g java \
     -o "$dir" \
     --git-user-id ory \
@@ -126,8 +126,8 @@ php() {
   rm -rf "$dir" || true
   mkdir -p "$dir"
 
-  npx @openapitools/openapi-generator-cli@2.17.0 version-manager set 7.12.0
-  npx @openapitools/openapi-generator-cli@2.17.0 generate -i "${SPEC_FILE}" \
+  npx @openapitools/openapi-generator-cli@2.25.2 version-manager set 7.17.0
+  npx @openapitools/openapi-generator-cli@2.25.2 generate -i "${SPEC_FILE}" \
     -g php \
     -o "$dir" \
     --git-user-id ory \
@@ -151,8 +151,8 @@ python () {
   rm -rf "$dir" || true
   mkdir -p "$dir"
 
-  npx @openapitools/openapi-generator-cli@2.17.0 version-manager set 7.12.0
-  npx @openapitools/openapi-generator-cli@2.17.0 generate -i "${SPEC_FILE}" \
+  npx @openapitools/openapi-generator-cli@2.25.2 version-manager set 7.17.0
+  npx @openapitools/openapi-generator-cli@2.25.2 generate -i "${SPEC_FILE}" \
     -g python \
     -o "$dir" \
     --git-user-id ory \
@@ -171,8 +171,8 @@ ruby () {
 
   rm "${dir}/lib/${RUBY_PROJECT_NAME}/version.rb" || true
 
-  npx @openapitools/openapi-generator-cli@2.17.0 version-manager set 7.12.0
-  npx @openapitools/openapi-generator-cli@2.17.0 generate -i "${SPEC_FILE}" \
+  npx @openapitools/openapi-generator-cli@2.25.2 version-manager set 7.17.0
+  npx @openapitools/openapi-generator-cli@2.25.2 generate -i "${SPEC_FILE}" \
     -g ruby \
     -o "$dir" \
     --git-user-id ory \
@@ -203,9 +203,10 @@ golang () {
     name="${GIT_REPO}-go"
   fi
 
-  npx @openapitools/openapi-generator-cli@2.17.0 version-manager set 7.12.0
-  npx @openapitools/openapi-generator-cli@2.17.0 generate -i "${SPEC_FILE}" \
+  npx @openapitools/openapi-generator-cli@2.25.2 version-manager set 7.17.0
+  npx @openapitools/openapi-generator-cli@2.25.2 generate -i "${SPEC_FILE}" \
     -g go \
+    -t ./config/client/go-templates \
     -o "$dir" \
     --git-user-id ory \
     --git-repo-id "${name}" \
@@ -214,9 +215,9 @@ golang () {
   cp "LICENSE" "clients/${PROJECT}/go"
 
   if [ "${PROJECT}" == "client" ]; then
-    (cd "${dir}"; rm go.mod go.sum || true; go mod init "github.com/ory/client-go"; go mod tidy -compat=1.17)
+    (cd "${dir}"; rm go.mod go.sum || true; go mod init "github.com/ory/client-go"; go mod tidy)
   else
-    (cd "${dir}"; rm go.mod go.sum || true; go mod init "github.com/ory/${PROJECT}-client-go/v${RAW_VERSION%%.*}"; go mod tidy -compat=1.17)
+    (cd "${dir}"; rm go.mod go.sum || true; go mod init "github.com/ory/${PROJECT}-client-go/v${RAW_VERSION%%.*}"; go mod tidy)
   fi
 }
 
@@ -227,15 +228,24 @@ dotnet () {
   rm -rf "$dir" || true
   mkdir -p "$dir"
 
-  npx @openapitools/openapi-generator-cli@2.17.0 version-manager set 7.12.0
-  npx @openapitools/openapi-generator-cli@2.17.0 generate -i "${SPEC_FILE}" \
+  npx @openapitools/openapi-generator-cli@2.25.2 version-manager set 7.22.0
+  npx @openapitools/openapi-generator-cli@2.25.2 generate -i "${SPEC_FILE}" \
     -g csharp \
+    -t ./config/client/dotnet-templates \
     -o "$dir" \
     --model-name-prefix "${PROJECT_UCF}" \
     --git-user-id ory \
     --git-repo-id sdk \
     --git-host github.com \
     -c ./config/client/dotnet.yml.proc.yml
+
+  # The csharp generichost library sets no User-Agent and ignores `httpUserAgent`.
+  # Compose the SDK User-Agent into the HttpClient configuration action so every
+  # request identifies the SDK for usage tracking.
+  host_config="${dir}/src/${DOTNET_PACKAGE_NAME}/Client/HostConfiguration.cs"
+  sed -i "s#\(List<IHttpClientBuilder> builders = new List<IHttpClientBuilder>();\)#var oryInnerClient = client;\n            client = c => { oryInnerClient(c); c.DefaultRequestHeaders.UserAgent.TryParseAdd(\"${SDK_USER_AGENT_BASE}-dotnet/${VERSION}\"); };\n\n            \1#" "${host_config}"
+  grep -q "${SDK_USER_AGENT_BASE}-dotnet/${VERSION}" "${host_config}" # fail loudly if the injection point moved
+
   cp "LICENSE" "clients/${PROJECT}/dotnet"
 }
 
@@ -246,8 +256,8 @@ dart () {
   rm -rf "$dir" || true
   mkdir -p "$dir"
 
-  npx @openapitools/openapi-generator-cli@2.17.0 version-manager set 7.12.0
-  npx @openapitools/openapi-generator-cli@2.17.0 generate -i "${SPEC_FILE}" \
+  npx @openapitools/openapi-generator-cli@2.25.2 version-manager set 7.17.0
+  npx @openapitools/openapi-generator-cli@2.25.2 generate -i "${SPEC_FILE}" \
     -g dart-dio \
     -o "$dir" \
     --git-user-id ory \
@@ -271,9 +281,10 @@ rust () {
   rm -rf "$dir" || true
   mkdir -p "$dir"
 
-  npx @openapitools/openapi-generator-cli@2.17.0 version-manager set 7.13.0
-  npx @openapitools/openapi-generator-cli@2.17.0 generate -i "${SPEC_FILE}" \
+  npx @openapitools/openapi-generator-cli@2.25.2 version-manager set 7.17.0
+  npx @openapitools/openapi-generator-cli@2.25.2 generate -i "${SPEC_FILE}" \
     -g rust \
+    -t ./config/client/rust-templates \
     -o "$dir" \
     --git-user-id ory \
     --git-repo-id sdk \
@@ -301,9 +312,8 @@ elixir () {
 
   file="${dir}/mix.exs"
 
-  # 7.7.0
-  npx @openapitools/openapi-generator-cli@2.17.0 version-manager set 7.12.0
-  npx @openapitools/openapi-generator-cli@2.17.0 generate -i "${SPEC_FILE}" \
+  npx @openapitools/openapi-generator-cli@2.25.2 version-manager set 7.12.0
+  npx @openapitools/openapi-generator-cli@2.25.2 generate -i "${SPEC_FILE}" \
     	-g elixir \
 	    -o "$dir" \
 	    --git-user-id ory \
@@ -320,6 +330,12 @@ elixir () {
   ' "${file}"
   sed -i "s/${VERSION}/${RAW_VERSION}/g" "${file}"
 
+  # The elixir generator ignores `httpUserAgent` and hardcodes its own default
+  # User-Agent in connection.ex. Patch it to identify the SDK for usage tracking.
+  connection_ex="${dir}/lib/ory/connection.ex"
+  sed -i "s#\"openapi-generator - [^\"]* - elixir\"#\"${SDK_USER_AGENT_BASE}-elixir/${VERSION}\"#" "${connection_ex}"
+  grep -q "${SDK_USER_AGENT_BASE}-elixir/${VERSION}" "${connection_ex}" # fail loudly if the injection point moved
+
   cp "LICENSE" "clients/${PROJECT}/elixir"
 }
 
@@ -333,9 +349,8 @@ if [ -z "$1" ]; then
   php
   python
   ruby
-  # TODO: https://github.com/ory/sdk/issues/434
-  # dotnet
-  dart
+  dotnet
+  # dart
 else
   $1
 fi

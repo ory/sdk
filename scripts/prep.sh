@@ -1,9 +1,9 @@
 #!/bin/bash
 
-set -Eeuxo pipefail
+set -Eexo pipefail
 cd "$( dirname "${BASH_SOURCE[0]}" )/.."
 
-source "$HOME/.bashrc" || true
+set +u; source "$HOME/.bashrc"
 source "$HOME/.cargo/env" || true
 
 if [ -z "${FORCE_VERSION+x}" ]; then
@@ -132,3 +132,9 @@ and refer to the [self-hosted documentation](https://www.ory.sh/docs/ecosystem/p
 
 "
 fi
+
+# Base for the SDK User-Agent header used to track SDK usage in our
+# monitoring stack. Defined after the client-specific overrides so it picks up
+# the correct GIT_REPO (e.g. "client", "keto-client"). Each generator appends
+# its language and the version, e.g. "ory-client-go/v1.22.53".
+export SDK_USER_AGENT_BASE="ory-${GIT_REPO}"

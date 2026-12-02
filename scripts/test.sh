@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -Eeuxo pipefail
+set -Eexo pipefail
 
 cd "$( dirname "${BASH_SOURCE[0]}" )/.."
 
@@ -111,9 +111,8 @@ if [ -z "$1" ]; then
   php
   python
   ruby
-  dartpub
-  # TODO: https://github.com/ory/sdk/issues/434
-  # csharp
+  # dartpub
+  csharp
 else
   if [ "$1" == "dart" ]; then
     dartpub

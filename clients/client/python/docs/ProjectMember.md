@@ -5,11 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**break_glass** | **bool** | BreakGlass is true when the identity&#39;s recovery address has break-glass recovery enabled for the identity&#39;s current organization. | [optional] 
 **email** | **str** |  | 
 **email_verified** | **bool** |  | 
 **id** | **str** |  | 
 **name** | **str** |  | 
-**role** | **str** |  | 
+**organization_id** | **str** |  | [optional] 
+**role** | **str** | The member&#39;s role on the project. owner has full control, developer can read and write, viewer is read-only. | 
+**source** | **str** | Whether the member has access through the project directly or through workspace membership. | [optional] 
 
 ## Example
 

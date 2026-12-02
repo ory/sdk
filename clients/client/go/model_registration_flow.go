@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.21
+API version: v1.22.101
 Contact: support@ory.sh
 */
 
@@ -22,12 +22,14 @@ var _ MappedNullable = &RegistrationFlow{}
 
 // RegistrationFlow struct for RegistrationFlow
 type RegistrationFlow struct {
-	// Active, if set, contains the registration method that is being used. It is initially not set. password CredentialsTypePassword oidc CredentialsTypeOIDC totp CredentialsTypeTOTP lookup_secret CredentialsTypeLookup webauthn CredentialsTypeWebAuthn code CredentialsTypeCodeAuth passkey CredentialsTypePasskey profile CredentialsTypeProfile saml CredentialsTypeSAML link_recovery CredentialsTypeRecoveryLink  CredentialsTypeRecoveryLink is a special credential type linked to the link strategy (recovery flow).  It is not used within the credentials object itself. code_recovery CredentialsTypeRecoveryCode
+	// Active, if set, contains the registration method that is being used. It is initially not set. password CredentialsTypePassword oidc CredentialsTypeOIDC totp CredentialsTypeTOTP lookup_secret CredentialsTypeLookup webauthn CredentialsTypeWebAuthn code CredentialsTypeCodeAuth passkey CredentialsTypePasskey profile CredentialsTypeProfile saml CredentialsTypeSAML deviceauthn CredentialsTypeDeviceAuthn identifier_first CredentialsTypeIdentifierFirst link_recovery CredentialsTypeRecoveryLink is a special credential type linked to the link strategy (recovery flow).  It is not used within the credentials object itself. code_recovery CredentialsTypeRecoveryCode
 	Active *string `json:"active,omitempty"`
 	// ExpiresAt is the time (UTC) when the flow expires. If the user still wishes to log in, a new flow has to be initiated.
 	ExpiresAt time.Time `json:"expires_at"`
 	// ID represents the flow's unique ID. When performing the registration flow, this represents the id in the registration ui's query parameter: http://<selfservice.flows.registration.ui_url>/?flow=<id>
 	Id string `json:"id"`
+	// IDTokenNonce is the nonce to request an ID token with when the ID token is obtained outside of this flow, for example from the Google or Apple SDK of a native app, and submitted as `id_token`. Pass it to the provider unchanged. It is set when a configured social sign-in provider accepts ID tokens.
+	IdTokenNonce *string `json:"id_token_nonce,omitempty"`
 	// IdentitySchema optionally holds the ID of the identity schema that is used for this flow. This value can be set by the user when creating the flow and should be retained when the flow is saved or converted to another flow.
 	IdentitySchema *string `json:"identity_schema,omitempty"`
 	// IssuedAt is the time (UTC) when the flow occurred.
@@ -42,8 +44,7 @@ type RegistrationFlow struct {
 	ReturnTo *string `json:"return_to,omitempty"`
 	// SessionTokenExchangeCode holds the secret code that the client can use to retrieve a session token after the flow has been completed. This is only set if the client has requested a session token exchange code, and if the flow is of type \"api\", and only on creating the flow.
 	SessionTokenExchangeCode *string `json:"session_token_exchange_code,omitempty"`
-	// State represents the state of this request:  choose_method: ask the user to choose a method (e.g. registration with email) sent_email: the email has been sent to the user passed_challenge: the request was successful and the registration challenge was passed.
-	State interface{} `json:"state"`
+	State RegistrationFlowState `json:"state"`
 	// TransientPayload is used to pass data from the registration to a webhook
 	TransientPayload map[string]interface{} `json:"transient_payload,omitempty"`
 	// The flow type can either be `api` or `browser`.
@@ -58,7 +59,7 @@ type _RegistrationFlow RegistrationFlow
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRegistrationFlow(expiresAt time.Time, id string, issuedAt time.Time, requestUrl string, state interface{}, type_ string, ui UiContainer) *RegistrationFlow {
+func NewRegistrationFlow(expiresAt time.Time, id string, issuedAt time.Time, requestUrl string, state RegistrationFlowState, type_ string, ui UiContainer) *RegistrationFlow {
 	this := RegistrationFlow{}
 	this.ExpiresAt = expiresAt
 	this.Id = id
@@ -156,6 +157,38 @@ func (o *RegistrationFlow) GetIdOk() (*string, bool) {
 // SetId sets field value
 func (o *RegistrationFlow) SetId(v string) {
 	o.Id = v
+}
+
+// GetIdTokenNonce returns the IdTokenNonce field value if set, zero value otherwise.
+func (o *RegistrationFlow) GetIdTokenNonce() string {
+	if o == nil || IsNil(o.IdTokenNonce) {
+		var ret string
+		return ret
+	}
+	return *o.IdTokenNonce
+}
+
+// GetIdTokenNonceOk returns a tuple with the IdTokenNonce field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RegistrationFlow) GetIdTokenNonceOk() (*string, bool) {
+	if o == nil || IsNil(o.IdTokenNonce) {
+		return nil, false
+	}
+	return o.IdTokenNonce, true
+}
+
+// HasIdTokenNonce returns a boolean if a field has been set.
+func (o *RegistrationFlow) HasIdTokenNonce() bool {
+	if o != nil && !IsNil(o.IdTokenNonce) {
+		return true
+	}
+
+	return false
+}
+
+// SetIdTokenNonce gets a reference to the given string and assigns it to the IdTokenNonce field.
+func (o *RegistrationFlow) SetIdTokenNonce(v string) {
+	o.IdTokenNonce = &v
 }
 
 // GetIdentitySchema returns the IdentitySchema field value if set, zero value otherwise.
@@ -409,10 +442,9 @@ func (o *RegistrationFlow) SetSessionTokenExchangeCode(v string) {
 }
 
 // GetState returns the State field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *RegistrationFlow) GetState() interface{} {
+func (o *RegistrationFlow) GetState() RegistrationFlowState {
 	if o == nil {
-		var ret interface{}
+		var ret RegistrationFlowState
 		return ret
 	}
 
@@ -421,16 +453,15 @@ func (o *RegistrationFlow) GetState() interface{} {
 
 // GetStateOk returns a tuple with the State field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *RegistrationFlow) GetStateOk() (*interface{}, bool) {
-	if o == nil || IsNil(o.State) {
+func (o *RegistrationFlow) GetStateOk() (*RegistrationFlowState, bool) {
+	if o == nil {
 		return nil, false
 	}
 	return &o.State, true
 }
 
 // SetState sets field value
-func (o *RegistrationFlow) SetState(v interface{}) {
+func (o *RegistrationFlow) SetState(v RegistrationFlowState) {
 	o.State = v
 }
 
@@ -529,6 +560,9 @@ func (o RegistrationFlow) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["expires_at"] = o.ExpiresAt
 	toSerialize["id"] = o.Id
+	if !IsNil(o.IdTokenNonce) {
+		toSerialize["id_token_nonce"] = o.IdTokenNonce
+	}
 	if !IsNil(o.IdentitySchema) {
 		toSerialize["identity_schema"] = o.IdentitySchema
 	}
@@ -549,9 +583,7 @@ func (o RegistrationFlow) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SessionTokenExchangeCode) {
 		toSerialize["session_token_exchange_code"] = o.SessionTokenExchangeCode
 	}
-	if o.State != nil {
-		toSerialize["state"] = o.State
-	}
+	toSerialize["state"] = o.State
 	if !IsNil(o.TransientPayload) {
 		toSerialize["transient_payload"] = o.TransientPayload
 	}
@@ -609,6 +641,7 @@ func (o *RegistrationFlow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "active")
 		delete(additionalProperties, "expires_at")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "id_token_nonce")
 		delete(additionalProperties, "identity_schema")
 		delete(additionalProperties, "issued_at")
 		delete(additionalProperties, "oauth2_login_challenge")

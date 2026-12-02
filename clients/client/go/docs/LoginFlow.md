@@ -4,10 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Active** | Pointer to **string** | The active login method  If set contains the login method used. If the flow is new, it is unset. password CredentialsTypePassword oidc CredentialsTypeOIDC totp CredentialsTypeTOTP lookup_secret CredentialsTypeLookup webauthn CredentialsTypeWebAuthn code CredentialsTypeCodeAuth passkey CredentialsTypePasskey profile CredentialsTypeProfile saml CredentialsTypeSAML link_recovery CredentialsTypeRecoveryLink  CredentialsTypeRecoveryLink is a special credential type linked to the link strategy (recovery flow).  It is not used within the credentials object itself. code_recovery CredentialsTypeRecoveryCode | [optional] 
+**Active** | Pointer to **string** | The active login method  If set contains the login method used. If the flow is new, it is unset. password CredentialsTypePassword oidc CredentialsTypeOIDC totp CredentialsTypeTOTP lookup_secret CredentialsTypeLookup webauthn CredentialsTypeWebAuthn code CredentialsTypeCodeAuth passkey CredentialsTypePasskey profile CredentialsTypeProfile saml CredentialsTypeSAML deviceauthn CredentialsTypeDeviceAuthn identifier_first CredentialsTypeIdentifierFirst link_recovery CredentialsTypeRecoveryLink is a special credential type linked to the link strategy (recovery flow).  It is not used within the credentials object itself. code_recovery CredentialsTypeRecoveryCode | [optional] 
 **CreatedAt** | Pointer to **time.Time** | CreatedAt is a helper struct field for gobuffalo.pop. | [optional] 
 **ExpiresAt** | **time.Time** | ExpiresAt is the time (UTC) when the flow expires. If the user still wishes to log in, a new flow has to be initiated. | 
 **Id** | **string** | ID represents the flow&#39;s unique ID. When performing the login flow, this represents the id in the login UI&#39;s query parameter: http://&lt;selfservice.flows.login.ui_url&gt;/?flow&#x3D;&lt;flow_id&gt; | 
+**IdTokenNonce** | Pointer to **string** | IDTokenNonce is the nonce to request an ID token with when the ID token is obtained outside of this flow, for example from the Google or Apple SDK of a native app, and submitted as &#x60;id_token&#x60;. Pass it to the provider unchanged. It is set when a configured social sign-in provider accepts ID tokens. | [optional] 
 **IdentitySchema** | Pointer to **string** | IdentitySchema optionally holds the ID of the identity schema that is used for this flow. This value can be set by the user when creating the flow and should be retained when the flow is saved or converted to another flow. | [optional] 
 **IssuedAt** | **time.Time** | IssuedAt is the time (UTC) when the flow started. | 
 **Oauth2LoginChallenge** | Pointer to **string** | Ory OAuth 2.0 Login Challenge.  This value is set using the &#x60;login_challenge&#x60; query parameter of the registration and login endpoints. If set will cooperate with Ory OAuth2 and OpenID to act as an OAuth2 server / OpenID Provider. | [optional] 
@@ -18,7 +19,8 @@ Name | Type | Description | Notes
 **RequestedAal** | Pointer to [**AuthenticatorAssuranceLevel**](AuthenticatorAssuranceLevel.md) |  | [optional] 
 **ReturnTo** | Pointer to **string** | ReturnTo contains the requested return_to URL. | [optional] 
 **SessionTokenExchangeCode** | Pointer to **string** | SessionTokenExchangeCode holds the secret code that the client can use to retrieve a session token after the login flow has been completed. This is only set if the client has requested a session token exchange code, and if the flow is of type \&quot;api\&quot;, and only on creating the login flow. | [optional] 
-**State** | **interface{}** | State represents the state of this request:  choose_method: ask the user to choose a method to sign in with sent_email: the email has been sent to the user passed_challenge: the request was successful and the login challenge was passed. | 
+**State** | [**LoginFlowState**](LoginFlowState.md) |  | 
+**TestContext** | Pointer to [**LoginFlowTestContext**](LoginFlowTestContext.md) |  | [optional] 
 **TransientPayload** | Pointer to **map[string]interface{}** | TransientPayload is used to pass data from the login to hooks and email templates | [optional] 
 **Type** | **string** | The flow type can either be &#x60;api&#x60; or &#x60;browser&#x60;. | 
 **Ui** | [**UiContainer**](UiContainer.md) |  | 
@@ -28,7 +30,7 @@ Name | Type | Description | Notes
 
 ### NewLoginFlow
 
-`func NewLoginFlow(expiresAt time.Time, id string, issuedAt time.Time, requestUrl string, state interface{}, type_ string, ui UiContainer, ) *LoginFlow`
+`func NewLoginFlow(expiresAt time.Time, id string, issuedAt time.Time, requestUrl string, state LoginFlowState, type_ string, ui UiContainer, ) *LoginFlow`
 
 NewLoginFlow instantiates a new LoginFlow object
 This constructor will assign default values to properties that have it defined,
@@ -132,6 +134,31 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+
+### GetIdTokenNonce
+
+`func (o *LoginFlow) GetIdTokenNonce() string`
+
+GetIdTokenNonce returns the IdTokenNonce field if non-nil, zero value otherwise.
+
+### GetIdTokenNonceOk
+
+`func (o *LoginFlow) GetIdTokenNonceOk() (*string, bool)`
+
+GetIdTokenNonceOk returns a tuple with the IdTokenNonce field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIdTokenNonce
+
+`func (o *LoginFlow) SetIdTokenNonce(v string)`
+
+SetIdTokenNonce sets IdTokenNonce field to given value.
+
+### HasIdTokenNonce
+
+`func (o *LoginFlow) HasIdTokenNonce() bool`
+
+HasIdTokenNonce returns a boolean if a field has been set.
 
 ### GetIdentitySchema
 
@@ -385,34 +412,49 @@ HasSessionTokenExchangeCode returns a boolean if a field has been set.
 
 ### GetState
 
-`func (o *LoginFlow) GetState() interface{}`
+`func (o *LoginFlow) GetState() LoginFlowState`
 
 GetState returns the State field if non-nil, zero value otherwise.
 
 ### GetStateOk
 
-`func (o *LoginFlow) GetStateOk() (*interface{}, bool)`
+`func (o *LoginFlow) GetStateOk() (*LoginFlowState, bool)`
 
 GetStateOk returns a tuple with the State field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetState
 
-`func (o *LoginFlow) SetState(v interface{})`
+`func (o *LoginFlow) SetState(v LoginFlowState)`
 
 SetState sets State field to given value.
 
 
-### SetStateNil
+### GetTestContext
 
-`func (o *LoginFlow) SetStateNil(b bool)`
+`func (o *LoginFlow) GetTestContext() LoginFlowTestContext`
 
- SetStateNil sets the value for State to be an explicit nil
+GetTestContext returns the TestContext field if non-nil, zero value otherwise.
 
-### UnsetState
-`func (o *LoginFlow) UnsetState()`
+### GetTestContextOk
 
-UnsetState ensures that no value is present for State, not even an explicit nil
+`func (o *LoginFlow) GetTestContextOk() (*LoginFlowTestContext, bool)`
+
+GetTestContextOk returns a tuple with the TestContext field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTestContext
+
+`func (o *LoginFlow) SetTestContext(v LoginFlowTestContext)`
+
+SetTestContext sets TestContext field to given value.
+
+### HasTestContext
+
+`func (o *LoginFlow) HasTestContext() bool`
+
+HasTestContext returns a boolean if a field has been set.
+
 ### GetTransientPayload
 
 `func (o *LoginFlow) GetTransientPayload() map[string]interface{}`

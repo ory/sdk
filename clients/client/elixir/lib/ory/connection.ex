@@ -164,7 +164,7 @@ defmodule Ory.Connection do
         Keyword.get(
           tesla_options,
           :user_agent,
-          "openapi-generator - Ory 1.22.21 - elixir"
+          "ory-client-elixir/v1.22.101"
         )
       )
 

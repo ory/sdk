@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.21
+API version: v1.22.101
 Contact: support@ory.sh
 */
 
@@ -27,26 +27,35 @@ type IdentityAPI interface {
 	/*
 	BatchPatchIdentities Create multiple identities
 
-	Creates multiple [identities](https://www.ory.sh/docs/kratos/concepts/identity-user-model).
+	Creates multiple [identities](https://www.ory.com/docs/kratos/concepts/identity-user-model).
 
-You can also use this endpoint to [import credentials](https://www.ory.sh/docs/kratos/manage-identities/import-user-accounts-identities),
+You can also use this endpoint to [import credentials](https://www.ory.com/docs/kratos/manage-identities/import-user-accounts-identities),
 including passwords, social sign-in settings, and multi-factor authentication methods.
 
-You can import:
-Up to 1,000 identities per request
-Up to 200 identities per request if including plaintext passwords
+If the patch includes hashed passwords you can import up to 1,000 identities per request.
+
+If the patch includes at least one plaintext password you can import up to 200 identities per request.
 
 Avoid importing large batches with plaintext passwords. They can cause timeouts as the passwords need to be hashed before they are stored.
 
-If at least one identity is imported successfully, the response status is 200 OK.
-If all imports fail, the response is one of the following 4xx errors:
-400 Bad Request: The request payload is invalid or improperly formatted.
-409 Conflict: Duplicate identities or conflicting data were detected.
+By default, the response is 200 OK, also when no identity is imported, unless the whole request fails as listed below. It
+lists the result of each identity: its ID if it was imported, or the error that stopped it, such as 409 Conflict for an
+identity that conflicts with an existing one.
+
+Set `with_partial_inserts` to false to import the batch as a single unit instead, in exchange for a considerably faster
+import: one conflict then fails the whole request with 409 Conflict and no identity is created.
+
+Apart from server errors, only the following errors fail the whole request, and then no identity is imported:
+- 400 Bad Request: The request payload is invalid or improperly formatted.
+- 409 Conflict: The batch has a single identity, and it conflicts with an existing identity.
+- 409 Conflict: `with_partial_inserts` is false, and an identity conflicts with an existing identity or with another
+identity in the batch. Self-hosted Ory Kratos on MySQL does not support partial inserts, so there a conflict also fails
+the whole request when the batch has more than one valid identity.
 
 If you get a 504 Gateway Timeout:
-Reduce the batch size
-Avoid duplicate identities
-Pre-hash passwords with BCrypt
+- Reduce the batch size
+- Avoid duplicate identities
+- Pre-hash passwords with BCrypt
 
 If the issue persists, contact support.
 
@@ -62,9 +71,9 @@ If the issue persists, contact support.
 	/*
 	CreateIdentity Create an Identity
 
-	Create an [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model).  This endpoint can also be used to
-[import credentials](https://www.ory.sh/docs/kratos/manage-identities/import-user-accounts-identities)
-for instance passwords, social sign in configurations or multifactor methods.
+	Create an [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model).  This endpoint can also be used to
+[import credentials](https://www.ory.com/docs/kratos/manage-identities/import-user-accounts-identities)
+for instance passwords, social sign in configurations, or multifactor methods.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return IdentityAPICreateIdentityRequest
@@ -106,9 +115,26 @@ for instance passwords, social sign in configurations or multifactor methods.
 	CreateRecoveryLinkForIdentityExecute(r IdentityAPICreateRecoveryLinkForIdentityRequest) (*RecoveryLinkForIdentity, *http.Response, error)
 
 	/*
+	CreateTestLoginFlow Create a test OIDC login flow
+
+	Creates a dry-run OIDC test login flow pre-scoped to one provider. The
+returned flow carries a single-submit UI and a CSRF bearer token. No
+identity is persisted and no session is issued when the flow completes;
+the captured debug data is returned in the flow's test_context.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return IdentityAPICreateTestLoginFlowRequest
+	*/
+	CreateTestLoginFlow(ctx context.Context) IdentityAPICreateTestLoginFlowRequest
+
+	// CreateTestLoginFlowExecute executes the request
+	//  @return LoginFlow
+	CreateTestLoginFlowExecute(r IdentityAPICreateTestLoginFlowRequest) (*LoginFlow, *http.Response, error)
+
+	/*
 	DeleteIdentity Delete an Identity
 
-	Calling this endpoint irrecoverably and permanently deletes the [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model) given its ID. This action can not be undone.
+	Calling this endpoint irrecoverably and permanently deletes the [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model) given its ID. This action can not be undone.
 This endpoint returns 204 when the identity was deleted or 404 if the identity was not found.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -123,12 +149,12 @@ This endpoint returns 204 when the identity was deleted or 404 if the identity w
 	/*
 	DeleteIdentityCredentials Delete a credential for a specific identity
 
-	Delete an [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model) credential by its type.
+	Delete an [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model) credential by its type.
 You cannot delete passkeys or code auth credentials through this API.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id ID is the identity's ID.
-	@param type_ Type is the type of credentials to delete. password CredentialsTypePassword oidc CredentialsTypeOIDC totp CredentialsTypeTOTP lookup_secret CredentialsTypeLookup webauthn CredentialsTypeWebAuthn code CredentialsTypeCodeAuth passkey CredentialsTypePasskey profile CredentialsTypeProfile saml CredentialsTypeSAML link_recovery CredentialsTypeRecoveryLink  CredentialsTypeRecoveryLink is a special credential type linked to the link strategy (recovery flow).  It is not used within the credentials object itself. code_recovery CredentialsTypeRecoveryCode
+	@param type_ Type is the type of credentials to delete. password CredentialsTypePassword oidc CredentialsTypeOIDC totp CredentialsTypeTOTP lookup_secret CredentialsTypeLookup webauthn CredentialsTypeWebAuthn code CredentialsTypeCodeAuth passkey CredentialsTypePasskey profile CredentialsTypeProfile saml CredentialsTypeSAML deviceauthn CredentialsTypeDeviceAuthn identifier_first CredentialsTypeIdentifierFirst link_recovery CredentialsTypeRecoveryLink is a special credential type linked to the link strategy (recovery flow).  It is not used within the credentials object itself. code_recovery CredentialsTypeRecoveryCode
 	@return IdentityAPIDeleteIdentityCredentialsRequest
 	*/
 	DeleteIdentityCredentials(ctx context.Context, id string, type_ string) IdentityAPIDeleteIdentityCredentialsRequest
@@ -174,8 +200,9 @@ This endpoint returns per default a 204 No Content response on success. Older Or
 return a 200 OK response with the session in the body. Returning the session as part of the response
 will be deprecated in the future and should not be relied upon.
 
-This endpoint ignores consecutive requests to extend the same session and returns a 404 error in those
-scenarios. This endpoint also returns 404 errors if the session does not exist.
+This endpoint returns a success response without extending the session if the session is not yet due for an
+extension, including when a consecutive or concurrent request already extended it. This endpoint returns a 404
+error if the session does not exist.
 
 Retrieve the session ID from the `/sessions/whoami` endpoint / `toSession` SDK method.
 
@@ -192,7 +219,7 @@ Retrieve the session ID from the `/sessions/whoami` endpoint / `toSession` SDK m
 	/*
 	GetIdentity Get an Identity
 
-	Return an [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model) by its ID. You can optionally
+	Return an [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model) by its ID. You can optionally
 include credentials (e.g. social sign in connections) in the response by using the `include_credential` query parameter.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -208,8 +235,11 @@ include credentials (e.g. social sign in connections) in the response by using t
 	/*
 	GetIdentityByExternalID Get an Identity by its External ID
 
-	Return an [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model) by its external ID. You can optionally
+	Return an [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model) by its external ID. You can optionally
 include credentials (e.g. social sign in connections) in the response by using the `include_credential` query parameter.
+
+Proxies commonly reject a slash (`/`) in a URL path even when it is percent-encoded. To look up an external ID
+that contains a slash, use the `external_ids` filter of the list identities endpoint instead.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param externalID ExternalID must be set to the ID of identity you want to get
@@ -241,7 +271,7 @@ include credentials (e.g. social sign in connections) in the response by using t
 
 	This endpoint is useful for:
 
-Getting a session object with all specified expandables that exist in an administrative context.
+- Getting a session object with all specified expandables that exist in an administrative context.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id ID is the session's ID.
@@ -256,7 +286,7 @@ Getting a session object with all specified expandables that exist in an adminis
 	/*
 	ListIdentities List Identities
 
-	Lists all [identities](https://www.ory.sh/docs/kratos/concepts/identity-user-model) in the system. Note: filters cannot be combined.
+	Lists all [identities](https://www.ory.com/docs/kratos/concepts/identity-user-model) in the system. Note: filters cannot be combined.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return IdentityAPIListIdentitiesRequest
@@ -311,9 +341,40 @@ Getting a session object with all specified expandables that exist in an adminis
 	ListSessionsExecute(r IdentityAPIListSessionsRequest) ([]Session, *http.Response, error)
 
 	/*
+	ManageSessions Manage sessions in bulk
+
+	Disable or delete sessions for a list of identities or a list of sessions in
+a single call. The `action` field selects the operation:
+
+- `disable` — deactivate matching sessions (sets `active = false`, preserves
+audit data).
+- `delete` — permanently delete matching sessions.
+
+Exactly one of `identities` or `sessions` must be provided. To scope the
+operation to every session in the network, pass `identities: ["*"]`; the
+wildcard is not accepted in the `sessions` field. Up to 500 explicit IDs
+are accepted per call.
+
+All requests return `200 OK` with `{processed, more}`. `processed` reports
+how many rows the call affected; for `disable` it counts only sessions
+that were active before the call. `more` is `true` only when a wildcard
+request reached the per-call batch limit and additional rows may remain;
+callers drain the network by re-issuing the same request while `more` is
+`true`. Explicit-IDs requests always return `more: false`.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return IdentityAPIManageSessionsRequest
+	*/
+	ManageSessions(ctx context.Context) IdentityAPIManageSessionsRequest
+
+	// ManageSessionsExecute executes the request
+	//  @return ManageSessionsResponse
+	ManageSessionsExecute(r IdentityAPIManageSessionsRequest) (*ManageSessionsResponse, *http.Response, error)
+
+	/*
 	PatchIdentity Patch an Identity
 
-	Partially updates an [identity's](https://www.ory.sh/docs/kratos/concepts/identity-user-model) field using [JSON Patch](https://jsonpatch.com/).
+	Partially updates an [identity's](https://www.ory.com/docs/kratos/concepts/identity-user-model) field using [JSON Patch](https://jsonpatch.com/).
 The fields `id`, `stateChangedAt` and `credentials` can not be updated using this method.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -329,11 +390,20 @@ The fields `id`, `stateChangedAt` and `credentials` can not be updated using thi
 	/*
 	UpdateIdentity Update an Identity
 
-	This endpoint updates an [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model). The full identity
-payload, except credentials, is expected. For partial updates, use the [patchIdentity](https://www.ory.sh/docs/reference/api#tag/identity/operation/patchIdentity) operation.
+	This endpoint updates an [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model). The full identity
+payload (except credentials) is expected.
 
-A credential can be provided via the `credentials` field in the request body.
-If provided, the credentials will be imported and added to the existing credentials of the identity.
+It is possible to update the identity's credentials as well. Using this operation, credentials will not be overwritten
+but instead added to the list. For example, if a user has a social sign in connection set up, updating the credentials
+will keep the social sign in connection and add the new credentials to the list. This prevents accidentally overwriting
+credentials and locking out users. A complete view of all credential types is here:
+
+- `password`: The existing password credential will be completely replaced with the new configuration. You can provide either a hashed password, a plaintext password (which will be hashed), or enable the password migration hook.
+- `oidc`, `saml`: The existing OIDC and SAML credentials will be kept and the new credentials will be added to the list.
+- `totp`: The existing TOTP credentials will be replaced with the new configuration.
+- `lookup_secret`: The existing Lookup Secret codes will be kept and the new codes will be added to the list.
+- `webauthn`, `passkey`: The existing credentials are preserved, new credentials are added, and credentials with matching IDs are updated with new values. If a new `user_handle` is provided, it's added to the identity's identifiers list while preserving previous user handles.
+- `code`: To import code credentials, configure your identity schema to use one of the identity traits as an identifier source (`{"ory.sh/kratos":{"code":{"identifier":true", "via":"email"}}}`).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id ID must be set to the ID of identity you want to update
@@ -367,26 +437,35 @@ func (r IdentityAPIBatchPatchIdentitiesRequest) Execute() (*BatchPatchIdentities
 /*
 BatchPatchIdentities Create multiple identities
 
-Creates multiple [identities](https://www.ory.sh/docs/kratos/concepts/identity-user-model).
+Creates multiple [identities](https://www.ory.com/docs/kratos/concepts/identity-user-model).
 
-You can also use this endpoint to [import credentials](https://www.ory.sh/docs/kratos/manage-identities/import-user-accounts-identities),
+You can also use this endpoint to [import credentials](https://www.ory.com/docs/kratos/manage-identities/import-user-accounts-identities),
 including passwords, social sign-in settings, and multi-factor authentication methods.
 
-You can import:
-Up to 1,000 identities per request
-Up to 200 identities per request if including plaintext passwords
+If the patch includes hashed passwords you can import up to 1,000 identities per request.
+
+If the patch includes at least one plaintext password you can import up to 200 identities per request.
 
 Avoid importing large batches with plaintext passwords. They can cause timeouts as the passwords need to be hashed before they are stored.
 
-If at least one identity is imported successfully, the response status is 200 OK.
-If all imports fail, the response is one of the following 4xx errors:
-400 Bad Request: The request payload is invalid or improperly formatted.
-409 Conflict: Duplicate identities or conflicting data were detected.
+By default, the response is 200 OK, also when no identity is imported, unless the whole request fails as listed below. It
+lists the result of each identity: its ID if it was imported, or the error that stopped it, such as 409 Conflict for an
+identity that conflicts with an existing one.
+
+Set `with_partial_inserts` to false to import the batch as a single unit instead, in exchange for a considerably faster
+import: one conflict then fails the whole request with 409 Conflict and no identity is created.
+
+Apart from server errors, only the following errors fail the whole request, and then no identity is imported:
+- 400 Bad Request: The request payload is invalid or improperly formatted.
+- 409 Conflict: The batch has a single identity, and it conflicts with an existing identity.
+- 409 Conflict: `with_partial_inserts` is false, and an identity conflicts with an existing identity or with another
+identity in the batch. Self-hosted Ory Kratos on MySQL does not support partial inserts, so there a conflict also fails
+the whole request when the batch has more than one valid identity.
 
 If you get a 504 Gateway Timeout:
-Reduce the batch size
-Avoid duplicate identities
-Pre-hash passwords with BCrypt
+- Reduce the batch size
+- Avoid duplicate identities
+- Pre-hash passwords with BCrypt
 
 If the issue persists, contact support.
 
@@ -525,9 +604,9 @@ func (r IdentityAPICreateIdentityRequest) Execute() (*Identity, *http.Response, 
 /*
 CreateIdentity Create an Identity
 
-Create an [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model).  This endpoint can also be used to
-[import credentials](https://www.ory.sh/docs/kratos/manage-identities/import-user-accounts-identities)
-for instance passwords, social sign in configurations or multifactor methods.
+Create an [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model).  This endpoint can also be used to
+[import credentials](https://www.ory.com/docs/kratos/manage-identities/import-user-accounts-identities)
+for instance passwords, social sign in configurations, or multifactor methods.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return IdentityAPICreateIdentityRequest
@@ -931,6 +1010,149 @@ func (a *IdentityAPIService) CreateRecoveryLinkForIdentityExecute(r IdentityAPIC
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type IdentityAPICreateTestLoginFlowRequest struct {
+	ctx context.Context
+	ApiService IdentityAPI
+	createTestLoginFlowBody *CreateTestLoginFlowBody
+}
+
+func (r IdentityAPICreateTestLoginFlowRequest) CreateTestLoginFlowBody(createTestLoginFlowBody CreateTestLoginFlowBody) IdentityAPICreateTestLoginFlowRequest {
+	r.createTestLoginFlowBody = &createTestLoginFlowBody
+	return r
+}
+
+func (r IdentityAPICreateTestLoginFlowRequest) Execute() (*LoginFlow, *http.Response, error) {
+	return r.ApiService.CreateTestLoginFlowExecute(r)
+}
+
+/*
+CreateTestLoginFlow Create a test OIDC login flow
+
+Creates a dry-run OIDC test login flow pre-scoped to one provider. The
+returned flow carries a single-submit UI and a CSRF bearer token. No
+identity is persisted and no session is issued when the flow completes;
+the captured debug data is returned in the flow's test_context.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return IdentityAPICreateTestLoginFlowRequest
+*/
+func (a *IdentityAPIService) CreateTestLoginFlow(ctx context.Context) IdentityAPICreateTestLoginFlowRequest {
+	return IdentityAPICreateTestLoginFlowRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return LoginFlow
+func (a *IdentityAPIService) CreateTestLoginFlowExecute(r IdentityAPICreateTestLoginFlowRequest) (*LoginFlow, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *LoginFlow
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IdentityAPIService.CreateTestLoginFlow")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/admin/test-login-flows"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.createTestLoginFlowBody == nil {
+		return localVarReturnValue, nil, reportError("createTestLoginFlowBody is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createTestLoginFlowBody
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorGeneric
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorGeneric
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v ErrorGeneric
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type IdentityAPIDeleteIdentityRequest struct {
 	ctx context.Context
 	ApiService IdentityAPI
@@ -944,7 +1166,7 @@ func (r IdentityAPIDeleteIdentityRequest) Execute() (*http.Response, error) {
 /*
 DeleteIdentity Delete an Identity
 
-Calling this endpoint irrecoverably and permanently deletes the [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model) given its ID. This action can not be undone.
+Calling this endpoint irrecoverably and permanently deletes the [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model) given its ID. This action can not be undone.
 This endpoint returns 204 when the identity was deleted or 404 if the identity was not found.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -1051,7 +1273,7 @@ type IdentityAPIDeleteIdentityCredentialsRequest struct {
 	identifier *string
 }
 
-// Identifier is the identifier of the OIDC/SAML credential to delete. Find the identifier by calling the &#x60;GET /admin/identities/{id}?include_credential&#x3D;{oidc,saml}&#x60; endpoint.
+// Identifier is the identifier of the credential to delete. It is required for the &#x60;oidc&#x60;, &#x60;saml&#x60;, and &#x60;deviceauthn&#x60; credential types: for &#x60;oidc&#x60; and &#x60;saml&#x60; it selects the provider link to remove, for &#x60;deviceauthn&#x60; it is the &#x60;client_key_id&#x60; of the device key to revoke. Find the identifier by calling the &#x60;GET /admin/identities/{id}?include_credential&#x3D;{type}&#x60; endpoint.
 func (r IdentityAPIDeleteIdentityCredentialsRequest) Identifier(identifier string) IdentityAPIDeleteIdentityCredentialsRequest {
 	r.identifier = &identifier
 	return r
@@ -1064,12 +1286,12 @@ func (r IdentityAPIDeleteIdentityCredentialsRequest) Execute() (*http.Response, 
 /*
 DeleteIdentityCredentials Delete a credential for a specific identity
 
-Delete an [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model) credential by its type.
+Delete an [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model) credential by its type.
 You cannot delete passkeys or code auth credentials through this API.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID is the identity's ID.
- @param type_ Type is the type of credentials to delete. password CredentialsTypePassword oidc CredentialsTypeOIDC totp CredentialsTypeTOTP lookup_secret CredentialsTypeLookup webauthn CredentialsTypeWebAuthn code CredentialsTypeCodeAuth passkey CredentialsTypePasskey profile CredentialsTypeProfile saml CredentialsTypeSAML link_recovery CredentialsTypeRecoveryLink  CredentialsTypeRecoveryLink is a special credential type linked to the link strategy (recovery flow).  It is not used within the credentials object itself. code_recovery CredentialsTypeRecoveryCode
+ @param type_ Type is the type of credentials to delete. password CredentialsTypePassword oidc CredentialsTypeOIDC totp CredentialsTypeTOTP lookup_secret CredentialsTypeLookup webauthn CredentialsTypeWebAuthn code CredentialsTypeCodeAuth passkey CredentialsTypePasskey profile CredentialsTypeProfile saml CredentialsTypeSAML deviceauthn CredentialsTypeDeviceAuthn identifier_first CredentialsTypeIdentifierFirst link_recovery CredentialsTypeRecoveryLink is a special credential type linked to the link strategy (recovery flow).  It is not used within the credentials object itself. code_recovery CredentialsTypeRecoveryCode
  @return IdentityAPIDeleteIdentityCredentialsRequest
 */
 func (a *IdentityAPIService) DeleteIdentityCredentials(ctx context.Context, id string, type_ string) IdentityAPIDeleteIdentityCredentialsRequest {
@@ -1143,6 +1365,17 @@ func (a *IdentityAPIService) DeleteIdentityCredentialsExecute(r IdentityAPIDelet
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorGeneric
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorGeneric
@@ -1444,8 +1677,9 @@ This endpoint returns per default a 204 No Content response on success. Older Or
 return a 200 OK response with the session in the body. Returning the session as part of the response
 will be deprecated in the future and should not be relied upon.
 
-This endpoint ignores consecutive requests to extend the same session and returns a 404 error in those
-scenarios. This endpoint also returns 404 errors if the session does not exist.
+This endpoint returns a success response without extending the session if the session is not yet due for an
+extension, including when a consecutive or concurrent request already extended it. This endpoint returns a 404
+error if the session does not exist.
 
 Retrieve the session ID from the `/sessions/whoami` endpoint / `toSession` SDK method.
 
@@ -1574,7 +1808,7 @@ type IdentityAPIGetIdentityRequest struct {
 	includeCredential *[]string
 }
 
-// Include Credentials in Response  Include any credential, for example &#x60;password&#x60; or &#x60;oidc&#x60;, in the response. When set to &#x60;oidc&#x60;, This will return the initial OAuth 2.0 Access Token, OAuth 2.0 Refresh Token and the OpenID Connect ID Token if available.
+// Include Credentials in Response  Include any credential, for example &#x60;password&#x60; or &#x60;oidc&#x60;, in the response. When set to &#x60;oidc&#x60;, This will return the initial OAuth 2.0 Access Token, OAuth 2.0 Refresh Token, and the OpenID Connect ID Token if available.
 func (r IdentityAPIGetIdentityRequest) IncludeCredential(includeCredential []string) IdentityAPIGetIdentityRequest {
 	r.includeCredential = &includeCredential
 	return r
@@ -1587,7 +1821,7 @@ func (r IdentityAPIGetIdentityRequest) Execute() (*Identity, *http.Response, err
 /*
 GetIdentity Get an Identity
 
-Return an [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model) by its ID. You can optionally
+Return an [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model) by its ID. You can optionally
 include credentials (e.g. social sign in connections) in the response by using the `include_credential` query parameter.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -1715,7 +1949,7 @@ type IdentityAPIGetIdentityByExternalIDRequest struct {
 	includeCredential *[]string
 }
 
-// Include Credentials in Response  Include any credential, for example &#x60;password&#x60; or &#x60;oidc&#x60;, in the response. When set to &#x60;oidc&#x60;, This will return the initial OAuth 2.0 Access Token, OAuth 2.0 Refresh Token and the OpenID Connect ID Token if available.
+// Include Credentials in Response  Include any credential, for example &#x60;password&#x60; or &#x60;oidc&#x60;, in the response. When set to &#x60;oidc&#x60;, This will return the initial OAuth 2.0 Access Token, OAuth 2.0 Refresh Token, and the OpenID Connect ID Token if available.
 func (r IdentityAPIGetIdentityByExternalIDRequest) IncludeCredential(includeCredential []string) IdentityAPIGetIdentityByExternalIDRequest {
 	r.includeCredential = &includeCredential
 	return r
@@ -1728,8 +1962,11 @@ func (r IdentityAPIGetIdentityByExternalIDRequest) Execute() (*Identity, *http.R
 /*
 GetIdentityByExternalID Get an Identity by its External ID
 
-Return an [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model) by its external ID. You can optionally
+Return an [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model) by its external ID. You can optionally
 include credentials (e.g. social sign in connections) in the response by using the `include_credential` query parameter.
+
+Proxies commonly reject a slash (`/`) in a URL path even when it is percent-encoded. To look up an external ID
+that contains a slash, use the `external_ids` filter of the list identities endpoint instead.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param externalID ExternalID must be set to the ID of identity you want to get
@@ -1993,7 +2230,7 @@ GetSession Get Session
 
 This endpoint is useful for:
 
-Getting a session object with all specified expandables that exist in an administrative context.
+- Getting a session object with all specified expandables that exist in an administrative context.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID is the session's ID.
@@ -2122,6 +2359,7 @@ type IdentityAPIListIdentitiesRequest struct {
 	pageToken *string
 	consistency *string
 	ids *[]string
+	externalIds *[]string
 	credentialsIdentifier *string
 	previewCredentialsIdentifierSimilar *string
 	includeCredential *[]string
@@ -2140,27 +2378,33 @@ func (r IdentityAPIListIdentitiesRequest) Page(page int64) IdentityAPIListIdenti
 	return r
 }
 
-// Page Size  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Page Size  This is the number of items per page to return. A larger value is capped at the maximum, so a response can contain fewer items than requested while more items exist. Follow the &#x60;next&#x60; link in the &#x60;Link&#x60; header to fetch the rest. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r IdentityAPIListIdentitiesRequest) PageSize(pageSize int64) IdentityAPIListIdentitiesRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r IdentityAPIListIdentitiesRequest) PageToken(pageToken string) IdentityAPIListIdentitiesRequest {
 	r.pageToken = &pageToken
 	return r
 }
 
-// Read Consistency Level (preview)  The read consistency level determines the consistency guarantee for reads:  strong (slow): The read is guaranteed to return the most recent data committed at the start of the read. eventual (very fast): The result will return data that is about 4.8 seconds old.  The default consistency guarantee can be changed in the Ory Network Console or using the Ory CLI with &#x60;ory patch project --replace &#39;/previews/default_read_consistency_level&#x3D;\&quot;strong\&quot;&#39;&#x60;.  Setting the default consistency level to &#x60;eventual&#x60; may cause regressions in the future as we add consistency controls to more APIs. Currently, the following APIs will be affected by this setting:  &#x60;GET /admin/identities&#x60;  This feature is in preview and only available in Ory Network.  ConsistencyLevelUnset  ConsistencyLevelUnset is the unset / default consistency level. strong ConsistencyLevelStrong  ConsistencyLevelStrong is the strong consistency level. eventual ConsistencyLevelEventual  ConsistencyLevelEventual is the eventual consistency level using follower read timestamps.
+// Read Consistency Level (preview)  The read consistency level determines the consistency guarantee for reads:  - strong (slow): The read is guaranteed to return the most recent data committed at the start of the read. - eventual (very fast): The result will return data that is about 4.8 seconds old.  The default consistency guarantee can be changed in the Ory Network Console or using the Ory CLI with &#x60;ory patch project --replace &#39;/previews/default_read_consistency_level&#x3D;\&quot;strong\&quot;&#39;&#x60;.  Setting the default consistency level to &#x60;eventual&#x60; may cause regressions in the future as we add consistency controls to more APIs. Currently, the following APIs will be affected by this setting:  - &#x60;GET /admin/identities&#x60;  This feature is in preview and only available in Ory Network.  ConsistencyLevelUnset is the unset / default consistency level. strong ConsistencyLevelStrong is the strong consistency level. eventual ConsistencyLevelEventual is the eventual consistency level using follower read timestamps.
 func (r IdentityAPIListIdentitiesRequest) Consistency(consistency string) IdentityAPIListIdentitiesRequest {
 	r.consistency = &consistency
 	return r
 }
 
-// Retrieve multiple identities by their IDs.  This parameter has the following limitations:  Duplicate or non-existent IDs are ignored. The order of returned IDs may be different from the request. This filter does not support pagination. You must implement your own pagination as the maximum number of items returned by this endpoint may not exceed a certain threshold (currently 500).
+// Retrieve multiple identities by their IDs.  This parameter has the following limitations:  - Duplicate or non-existent IDs are ignored. - The order of returned IDs may be different from the request. - This filter does not support pagination. You must implement your own pagination as the maximum number of items returned by this endpoint may not exceed a certain threshold (currently 500).
 func (r IdentityAPIListIdentitiesRequest) Ids(ids []string) IdentityAPIListIdentitiesRequest {
 	r.ids = &ids
+	return r
+}
+
+// Retrieve multiple identities by their external IDs.  Unlike the &#x60;/admin/identities/by/external/{externalID}&#x60; endpoint, this filter also works for external IDs that contain a slash (&#x60;/&#x60;), which proxies commonly reject in URL paths even when percent-encoded.  This parameter has the following limitations:  - Duplicate or non-existent external IDs are ignored. - The order of returned identities may be different from the request. - This filter does not support pagination. You must implement your own pagination as the maximum number of items returned by this endpoint may not exceed a certain threshold (currently 500).
+func (r IdentityAPIListIdentitiesRequest) ExternalIds(externalIds []string) IdentityAPIListIdentitiesRequest {
+	r.externalIds = &externalIds
 	return r
 }
 
@@ -2176,7 +2420,7 @@ func (r IdentityAPIListIdentitiesRequest) PreviewCredentialsIdentifierSimilar(pr
 	return r
 }
 
-// Include Credentials in Response  Include any credential, for example &#x60;password&#x60; or &#x60;oidc&#x60;, in the response. When set to &#x60;oidc&#x60;, This will return the initial OAuth 2.0 Access Token, OAuth 2.0 Refresh Token and the OpenID Connect ID Token if available.
+// Include Credentials in Response  Include any credential, for example &#x60;password&#x60; or &#x60;oidc&#x60;, in the response. When set to &#x60;oidc&#x60;, This will return the initial OAuth 2.0 Access Token, OAuth 2.0 Refresh Token, and the OpenID Connect ID Token if available.
 func (r IdentityAPIListIdentitiesRequest) IncludeCredential(includeCredential []string) IdentityAPIListIdentitiesRequest {
 	r.includeCredential = &includeCredential
 	return r
@@ -2195,7 +2439,7 @@ func (r IdentityAPIListIdentitiesRequest) Execute() ([]Identity, *http.Response,
 /*
 ListIdentities List Identities
 
-Lists all [identities](https://www.ory.sh/docs/kratos/concepts/identity-user-model) in the system. Note: filters cannot be combined.
+Lists all [identities](https://www.ory.com/docs/kratos/concepts/identity-user-model) in the system. Note: filters cannot be combined.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return IdentityAPIListIdentitiesRequest
@@ -2231,8 +2475,9 @@ func (a *IdentityAPIService) ListIdentitiesExecute(r IdentityAPIListIdentitiesRe
 	if r.perPage != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", r.perPage, "form", "")
 	} else {
-		var defaultValue int64 = 250
-		r.perPage = &defaultValue
+        var defaultValue int64 = 250
+        parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", defaultValue, "form", "")
+        r.perPage = &defaultValue
 	}
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
@@ -2240,14 +2485,12 @@ func (a *IdentityAPIService) ListIdentitiesExecute(r IdentityAPIListIdentitiesRe
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int64 = 250
-		r.pageSize = &defaultValue
+        var defaultValue int64 = 250
+        parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
+        r.pageSize = &defaultValue
 	}
 	if r.pageToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_token", r.pageToken, "form", "")
-	} else {
-		var defaultValue string = "1"
-		r.pageToken = &defaultValue
 	}
 	if r.consistency != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "consistency", r.consistency, "form", "")
@@ -2261,6 +2504,17 @@ func (a *IdentityAPIService) ListIdentitiesExecute(r IdentityAPIListIdentitiesRe
 			}
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "ids", t, "form", "multi")
+		}
+	}
+	if r.externalIds != nil {
+		t := *r.externalIds
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "external_ids", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "external_ids", t, "form", "multi")
 		}
 	}
 	if r.credentialsIdentifier != nil {
@@ -2366,13 +2620,13 @@ func (r IdentityAPIListIdentitySchemasRequest) Page(page int64) IdentityAPIListI
 	return r
 }
 
-// Page Size  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Page Size  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r IdentityAPIListIdentitySchemasRequest) PageSize(pageSize int64) IdentityAPIListIdentitySchemasRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r IdentityAPIListIdentitySchemasRequest) PageToken(pageToken string) IdentityAPIListIdentitySchemasRequest {
 	r.pageToken = &pageToken
 	return r
@@ -2421,8 +2675,9 @@ func (a *IdentityAPIService) ListIdentitySchemasExecute(r IdentityAPIListIdentit
 	if r.perPage != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", r.perPage, "form", "")
 	} else {
-		var defaultValue int64 = 250
-		r.perPage = &defaultValue
+        var defaultValue int64 = 250
+        parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", defaultValue, "form", "")
+        r.perPage = &defaultValue
 	}
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
@@ -2430,14 +2685,12 @@ func (a *IdentityAPIService) ListIdentitySchemasExecute(r IdentityAPIListIdentit
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int64 = 250
-		r.pageSize = &defaultValue
+        var defaultValue int64 = 250
+        parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
+        r.pageSize = &defaultValue
 	}
 	if r.pageToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_token", r.pageToken, "form", "")
-	} else {
-		var defaultValue string = "1"
-		r.pageToken = &defaultValue
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2524,13 +2777,13 @@ func (r IdentityAPIListIdentitySessionsRequest) Page(page int64) IdentityAPIList
 	return r
 }
 
-// Page Size  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Page Size  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r IdentityAPIListIdentitySessionsRequest) PageSize(pageSize int64) IdentityAPIListIdentitySessionsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r IdentityAPIListIdentitySessionsRequest) PageToken(pageToken string) IdentityAPIListIdentitySessionsRequest {
 	r.pageToken = &pageToken
 	return r
@@ -2588,8 +2841,9 @@ func (a *IdentityAPIService) ListIdentitySessionsExecute(r IdentityAPIListIdenti
 	if r.perPage != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", r.perPage, "form", "")
 	} else {
-		var defaultValue int64 = 250
-		r.perPage = &defaultValue
+        var defaultValue int64 = 250
+        parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", defaultValue, "form", "")
+        r.perPage = &defaultValue
 	}
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
@@ -2597,14 +2851,12 @@ func (a *IdentityAPIService) ListIdentitySessionsExecute(r IdentityAPIListIdenti
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int64 = 250
-		r.pageSize = &defaultValue
+        var defaultValue int64 = 250
+        parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
+        r.pageSize = &defaultValue
 	}
 	if r.pageToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_token", r.pageToken, "form", "")
-	} else {
-		var defaultValue string = "1"
-		r.pageToken = &defaultValue
 	}
 	if r.active != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "active", r.active, "form", "")
@@ -2702,13 +2954,13 @@ type IdentityAPIListSessionsRequest struct {
 	expand *[]string
 }
 
-// Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r IdentityAPIListSessionsRequest) PageSize(pageSize int64) IdentityAPIListSessionsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.sh/docs/ecosystem/api-design#pagination).
+// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r IdentityAPIListSessionsRequest) PageToken(pageToken string) IdentityAPIListSessionsRequest {
 	r.pageToken = &pageToken
 	return r
@@ -2769,8 +3021,9 @@ func (a *IdentityAPIService) ListSessionsExecute(r IdentityAPIListSessionsReques
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-		var defaultValue int64 = 250
-		r.pageSize = &defaultValue
+        var defaultValue int64 = 250
+        parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
+        r.pageSize = &defaultValue
 	}
 	if r.pageToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_token", r.pageToken, "form", "")
@@ -2862,6 +3115,163 @@ func (a *IdentityAPIService) ListSessionsExecute(r IdentityAPIListSessionsReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type IdentityAPIManageSessionsRequest struct {
+	ctx context.Context
+	ApiService IdentityAPI
+	manageSessionsBody *ManageSessionsBody
+}
+
+func (r IdentityAPIManageSessionsRequest) ManageSessionsBody(manageSessionsBody ManageSessionsBody) IdentityAPIManageSessionsRequest {
+	r.manageSessionsBody = &manageSessionsBody
+	return r
+}
+
+func (r IdentityAPIManageSessionsRequest) Execute() (*ManageSessionsResponse, *http.Response, error) {
+	return r.ApiService.ManageSessionsExecute(r)
+}
+
+/*
+ManageSessions Manage sessions in bulk
+
+Disable or delete sessions for a list of identities or a list of sessions in
+a single call. The `action` field selects the operation:
+
+- `disable` — deactivate matching sessions (sets `active = false`, preserves
+audit data).
+- `delete` — permanently delete matching sessions.
+
+Exactly one of `identities` or `sessions` must be provided. To scope the
+operation to every session in the network, pass `identities: ["*"]`; the
+wildcard is not accepted in the `sessions` field. Up to 500 explicit IDs
+are accepted per call.
+
+All requests return `200 OK` with `{processed, more}`. `processed` reports
+how many rows the call affected; for `disable` it counts only sessions
+that were active before the call. `more` is `true` only when a wildcard
+request reached the per-call batch limit and additional rows may remain;
+callers drain the network by re-issuing the same request while `more` is
+`true`. Explicit-IDs requests always return `more: false`.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return IdentityAPIManageSessionsRequest
+*/
+func (a *IdentityAPIService) ManageSessions(ctx context.Context) IdentityAPIManageSessionsRequest {
+	return IdentityAPIManageSessionsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return ManageSessionsResponse
+func (a *IdentityAPIService) ManageSessionsExecute(r IdentityAPIManageSessionsRequest) (*ManageSessionsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ManageSessionsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IdentityAPIService.ManageSessions")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/admin/sessions"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.manageSessionsBody == nil {
+		return localVarReturnValue, nil, reportError("manageSessionsBody is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.manageSessionsBody
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorGeneric
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorGeneric
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v ErrorGeneric
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type IdentityAPIPatchIdentityRequest struct {
 	ctx context.Context
 	ApiService IdentityAPI
@@ -2881,7 +3291,7 @@ func (r IdentityAPIPatchIdentityRequest) Execute() (*Identity, *http.Response, e
 /*
 PatchIdentity Patch an Identity
 
-Partially updates an [identity's](https://www.ory.sh/docs/kratos/concepts/identity-user-model) field using [JSON Patch](https://jsonpatch.com/).
+Partially updates an [identity's](https://www.ory.com/docs/kratos/concepts/identity-user-model) field using [JSON Patch](https://jsonpatch.com/).
 The fields `id`, `stateChangedAt` and `credentials` can not be updated using this method.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -3034,11 +3444,20 @@ func (r IdentityAPIUpdateIdentityRequest) Execute() (*Identity, *http.Response, 
 /*
 UpdateIdentity Update an Identity
 
-This endpoint updates an [identity](https://www.ory.sh/docs/kratos/concepts/identity-user-model). The full identity
-payload, except credentials, is expected. For partial updates, use the [patchIdentity](https://www.ory.sh/docs/reference/api#tag/identity/operation/patchIdentity) operation.
+This endpoint updates an [identity](https://www.ory.com/docs/kratos/concepts/identity-user-model). The full identity
+payload (except credentials) is expected.
 
-A credential can be provided via the `credentials` field in the request body.
-If provided, the credentials will be imported and added to the existing credentials of the identity.
+It is possible to update the identity's credentials as well. Using this operation, credentials will not be overwritten
+but instead added to the list. For example, if a user has a social sign in connection set up, updating the credentials
+will keep the social sign in connection and add the new credentials to the list. This prevents accidentally overwriting
+credentials and locking out users. A complete view of all credential types is here:
+
+- `password`: The existing password credential will be completely replaced with the new configuration. You can provide either a hashed password, a plaintext password (which will be hashed), or enable the password migration hook.
+- `oidc`, `saml`: The existing OIDC and SAML credentials will be kept and the new credentials will be added to the list.
+- `totp`: The existing TOTP credentials will be replaced with the new configuration.
+- `lookup_secret`: The existing Lookup Secret codes will be kept and the new codes will be added to the list.
+- `webauthn`, `passkey`: The existing credentials are preserved, new credentials are added, and credentials with matching IDs are updated with new values. If a new `user_handle` is provided, it's added to the identity's identifiers list while preserving previous user handles.
+- `code`: To import code credentials, configure your identity schema to use one of the identity traits as an identifier source (`{"ory.sh/kratos":{"code":{"identifier":true", "via":"email"}}}`).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID must be set to the ID of identity you want to update

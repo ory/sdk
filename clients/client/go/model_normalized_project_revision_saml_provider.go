@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.21
+API version: v1.22.101
 Contact: support@ory.sh
 */
 
@@ -21,15 +21,35 @@ var _ MappedNullable = &NormalizedProjectRevisionSAMLProvider{}
 
 // NormalizedProjectRevisionSAMLProvider struct for NormalizedProjectRevisionSAMLProvider
 type NormalizedProjectRevisionSAMLProvider struct {
+	AcsUrl NullableString `json:"acs_url,omitempty"`
+	// Further ACS URLs that the provider's Polis connection accepts as the Recipient, at most 10. Polis checks them only on the provider's own ACS URL route, so they apply only to a provider with a connection-specific ACS URL.  A save that leaves the field out, or sends null, keeps the provider's stored list, and an empty list removes it. A JSON Patch remove of the field removes the list, like an empty list. Switching the provider to the native engine removes its list. The onboarding portal keeps a provider's stored list.
+	AdditionalAcsUrls []string `json:"additional_acs_urls,omitempty"`
+	// The digest algorithms accepted when validating signed SAML messages; empty means engine defaults (native engine only).
+	AllowedDigestAlgorithms []string `json:"allowed_digest_algorithms,omitempty"`
+	// The NameID formats accepted from the IdP; empty means any (native engine only).
+	AllowedNameIdFormats []string `json:"allowed_name_id_formats,omitempty"`
+	// The signature algorithms accepted when validating signed SAML messages; empty means engine defaults (native engine only).
+	AllowedSignatureAlgorithms []string `json:"allowed_signature_algorithms,omitempty"`
 	AudienceOverrideBaseUrl NullableString `json:"audience_override_base_url,omitempty"`
+	// The SAML binding used to send authentication requests to the IdP (native engine only): \"http-post\" or \"http-redirect\". http-post SAMLBindingHTTPPost sends the AuthnRequest to the IdP via an auto-submitting HTML form. http-redirect SAMLBindingHTTPRedirect sends the AuthnRequest to the IdP via an HTTP redirect.
+	Binding NullableString `json:"binding,omitempty"`
 	// The Project's Revision Creation Date
 	CreatedAt *time.Time `json:"created_at,omitempty"`
+	// The SAML engine serving this provider: \"jackson\" (default) or \"native\". jackson SAMLEngineJackson routes the provider through the jackson (Polis) proxy. native SAMLEngineNative routes the provider through the native Kratos SAML engine.
+	Engine NullableString `json:"engine,omitempty"`
+	// Require the IdP to re-authenticate the subject even if it has an existing session (native engine only).
+	ForceAuthn *bool `json:"force_authn,omitempty"`
 	Id *string `json:"id,omitempty"`
+	// IdPInitiatedLoginEnabled enables IdP-initiated login for this provider.  When enabled, users can start a login from their identity provider's app launcher. The Polis connection's default redirect URL then points at the Kratos IdP-initiated login entry point instead of the SAML callback.
+	IdpInitiatedLoginEnabled *bool `json:"idp_initiated_login_enabled,omitempty"`
+	IdpMetadataUrl NullableString `json:"idp_metadata_url,omitempty"`
 	// Label represents an optional label which can be used in the UI generation.
 	Label *string `json:"label,omitempty"`
 	// Mapper specifies the JSONNet code snippet which uses the OpenID Connect Provider's data (e.g. GitHub or Google profile information) to hydrate the identity's data.
 	MapperUrl *string `json:"mapper_url,omitempty"`
 	OrganizationId NullableString `json:"organization_id,omitempty"`
+	// The ACS URL route of the provider's Polis connection: \"own\" for the provider's own route, /saml/api/oauth/saml/<provider_id>, or \"shared\" for the shared route, /saml/api/oauth/saml. Ory stores it with the connection. The field is absent while no route is stored. Values sent by clients are ignored. own PolisRouteOwn is the connection-specific ACS URL route of the provider. shared PolisRouteShared is the shared ACS URL route (/saml/api/oauth/saml).
+	PolisRouteKind *string `json:"polis_route_kind,omitempty"`
 	// The Revision's ID this schema belongs to
 	ProjectRevisionId *string `json:"project_revision_id,omitempty"`
 	// ID is the provider's ID
@@ -38,10 +58,19 @@ type NormalizedProjectRevisionSAMLProvider struct {
 	ProxySamlAudienceOverride NullableString `json:"proxy_saml_audience_override,omitempty"`
 	// RawIDPMetadataXML is the raw XML metadata of the IDP.
 	RawIdpMetadataXml *string `json:"raw_idp_metadata_xml,omitempty"`
+	// Reject SAML responses whose assertion is not encrypted (native engine only).
+	RequireEncryptedAssertion *bool `json:"require_encrypted_assertion,omitempty"`
+	// Sign SAML authentication requests sent to the IdP (native engine only).
+	SignAuthnRequests *bool `json:"sign_authn_requests,omitempty"`
+	SpEntityId NullableString `json:"sp_entity_id,omitempty"`
 	// State indicates the state of the provider  Only providers with state `enabled` will be used for authentication enabled ThirdPartyProviderStateEnabled disabled ThirdPartyProviderStateDisabled
 	State *string `json:"state,omitempty"`
+	// UpdateIdentityOnLogin controls whether the identity is updated from SAML claims on each login.  Possible values are \"never\" (default) and \"automatic\". never UpdateIdentityOnLoginNever disables identity updates on login (default). automatic UpdateIdentityOnLoginAutomatic re-runs the Jsonnet claims mapper on every login and updates the identity's traits and metadata automatically.
+	UpdateIdentityOnLogin *string `json:"update_identity_on_login,omitempty"`
 	// Last Time Project's Revision was Updated
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+	// Valid to dates of all signing certs associated with the SAML connection
+	ValidTo []string `json:"valid_to,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -62,6 +91,176 @@ func NewNormalizedProjectRevisionSAMLProvider() *NormalizedProjectRevisionSAMLPr
 func NewNormalizedProjectRevisionSAMLProviderWithDefaults() *NormalizedProjectRevisionSAMLProvider {
 	this := NormalizedProjectRevisionSAMLProvider{}
 	return &this
+}
+
+// GetAcsUrl returns the AcsUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NormalizedProjectRevisionSAMLProvider) GetAcsUrl() string {
+	if o == nil || IsNil(o.AcsUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AcsUrl.Get()
+}
+
+// GetAcsUrlOk returns a tuple with the AcsUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NormalizedProjectRevisionSAMLProvider) GetAcsUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AcsUrl.Get(), o.AcsUrl.IsSet()
+}
+
+// HasAcsUrl returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasAcsUrl() bool {
+	if o != nil && o.AcsUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAcsUrl gets a reference to the given NullableString and assigns it to the AcsUrl field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetAcsUrl(v string) {
+	o.AcsUrl.Set(&v)
+}
+// SetAcsUrlNil sets the value for AcsUrl to be an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) SetAcsUrlNil() {
+	o.AcsUrl.Set(nil)
+}
+
+// UnsetAcsUrl ensures that no value is present for AcsUrl, not even an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) UnsetAcsUrl() {
+	o.AcsUrl.Unset()
+}
+
+// GetAdditionalAcsUrls returns the AdditionalAcsUrls field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetAdditionalAcsUrls() []string {
+	if o == nil || IsNil(o.AdditionalAcsUrls) {
+		var ret []string
+		return ret
+	}
+	return o.AdditionalAcsUrls
+}
+
+// GetAdditionalAcsUrlsOk returns a tuple with the AdditionalAcsUrls field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetAdditionalAcsUrlsOk() ([]string, bool) {
+	if o == nil || IsNil(o.AdditionalAcsUrls) {
+		return nil, false
+	}
+	return o.AdditionalAcsUrls, true
+}
+
+// HasAdditionalAcsUrls returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasAdditionalAcsUrls() bool {
+	if o != nil && !IsNil(o.AdditionalAcsUrls) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdditionalAcsUrls gets a reference to the given []string and assigns it to the AdditionalAcsUrls field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetAdditionalAcsUrls(v []string) {
+	o.AdditionalAcsUrls = v
+}
+
+// GetAllowedDigestAlgorithms returns the AllowedDigestAlgorithms field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetAllowedDigestAlgorithms() []string {
+	if o == nil || IsNil(o.AllowedDigestAlgorithms) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedDigestAlgorithms
+}
+
+// GetAllowedDigestAlgorithmsOk returns a tuple with the AllowedDigestAlgorithms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetAllowedDigestAlgorithmsOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedDigestAlgorithms) {
+		return nil, false
+	}
+	return o.AllowedDigestAlgorithms, true
+}
+
+// HasAllowedDigestAlgorithms returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasAllowedDigestAlgorithms() bool {
+	if o != nil && !IsNil(o.AllowedDigestAlgorithms) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedDigestAlgorithms gets a reference to the given []string and assigns it to the AllowedDigestAlgorithms field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetAllowedDigestAlgorithms(v []string) {
+	o.AllowedDigestAlgorithms = v
+}
+
+// GetAllowedNameIdFormats returns the AllowedNameIdFormats field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetAllowedNameIdFormats() []string {
+	if o == nil || IsNil(o.AllowedNameIdFormats) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedNameIdFormats
+}
+
+// GetAllowedNameIdFormatsOk returns a tuple with the AllowedNameIdFormats field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetAllowedNameIdFormatsOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedNameIdFormats) {
+		return nil, false
+	}
+	return o.AllowedNameIdFormats, true
+}
+
+// HasAllowedNameIdFormats returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasAllowedNameIdFormats() bool {
+	if o != nil && !IsNil(o.AllowedNameIdFormats) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedNameIdFormats gets a reference to the given []string and assigns it to the AllowedNameIdFormats field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetAllowedNameIdFormats(v []string) {
+	o.AllowedNameIdFormats = v
+}
+
+// GetAllowedSignatureAlgorithms returns the AllowedSignatureAlgorithms field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetAllowedSignatureAlgorithms() []string {
+	if o == nil || IsNil(o.AllowedSignatureAlgorithms) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedSignatureAlgorithms
+}
+
+// GetAllowedSignatureAlgorithmsOk returns a tuple with the AllowedSignatureAlgorithms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetAllowedSignatureAlgorithmsOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedSignatureAlgorithms) {
+		return nil, false
+	}
+	return o.AllowedSignatureAlgorithms, true
+}
+
+// HasAllowedSignatureAlgorithms returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasAllowedSignatureAlgorithms() bool {
+	if o != nil && !IsNil(o.AllowedSignatureAlgorithms) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedSignatureAlgorithms gets a reference to the given []string and assigns it to the AllowedSignatureAlgorithms field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetAllowedSignatureAlgorithms(v []string) {
+	o.AllowedSignatureAlgorithms = v
 }
 
 // GetAudienceOverrideBaseUrl returns the AudienceOverrideBaseUrl field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -106,6 +305,48 @@ func (o *NormalizedProjectRevisionSAMLProvider) UnsetAudienceOverrideBaseUrl() {
 	o.AudienceOverrideBaseUrl.Unset()
 }
 
+// GetBinding returns the Binding field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NormalizedProjectRevisionSAMLProvider) GetBinding() string {
+	if o == nil || IsNil(o.Binding.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Binding.Get()
+}
+
+// GetBindingOk returns a tuple with the Binding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NormalizedProjectRevisionSAMLProvider) GetBindingOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Binding.Get(), o.Binding.IsSet()
+}
+
+// HasBinding returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasBinding() bool {
+	if o != nil && o.Binding.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBinding gets a reference to the given NullableString and assigns it to the Binding field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetBinding(v string) {
+	o.Binding.Set(&v)
+}
+// SetBindingNil sets the value for Binding to be an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) SetBindingNil() {
+	o.Binding.Set(nil)
+}
+
+// UnsetBinding ensures that no value is present for Binding, not even an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) UnsetBinding() {
+	o.Binding.Unset()
+}
+
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
 func (o *NormalizedProjectRevisionSAMLProvider) GetCreatedAt() time.Time {
 	if o == nil || IsNil(o.CreatedAt) {
@@ -138,6 +379,80 @@ func (o *NormalizedProjectRevisionSAMLProvider) SetCreatedAt(v time.Time) {
 	o.CreatedAt = &v
 }
 
+// GetEngine returns the Engine field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NormalizedProjectRevisionSAMLProvider) GetEngine() string {
+	if o == nil || IsNil(o.Engine.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Engine.Get()
+}
+
+// GetEngineOk returns a tuple with the Engine field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NormalizedProjectRevisionSAMLProvider) GetEngineOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Engine.Get(), o.Engine.IsSet()
+}
+
+// HasEngine returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasEngine() bool {
+	if o != nil && o.Engine.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEngine gets a reference to the given NullableString and assigns it to the Engine field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetEngine(v string) {
+	o.Engine.Set(&v)
+}
+// SetEngineNil sets the value for Engine to be an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) SetEngineNil() {
+	o.Engine.Set(nil)
+}
+
+// UnsetEngine ensures that no value is present for Engine, not even an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) UnsetEngine() {
+	o.Engine.Unset()
+}
+
+// GetForceAuthn returns the ForceAuthn field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetForceAuthn() bool {
+	if o == nil || IsNil(o.ForceAuthn) {
+		var ret bool
+		return ret
+	}
+	return *o.ForceAuthn
+}
+
+// GetForceAuthnOk returns a tuple with the ForceAuthn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetForceAuthnOk() (*bool, bool) {
+	if o == nil || IsNil(o.ForceAuthn) {
+		return nil, false
+	}
+	return o.ForceAuthn, true
+}
+
+// HasForceAuthn returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasForceAuthn() bool {
+	if o != nil && !IsNil(o.ForceAuthn) {
+		return true
+	}
+
+	return false
+}
+
+// SetForceAuthn gets a reference to the given bool and assigns it to the ForceAuthn field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetForceAuthn(v bool) {
+	o.ForceAuthn = &v
+}
+
 // GetId returns the Id field value if set, zero value otherwise.
 func (o *NormalizedProjectRevisionSAMLProvider) GetId() string {
 	if o == nil || IsNil(o.Id) {
@@ -168,6 +483,80 @@ func (o *NormalizedProjectRevisionSAMLProvider) HasId() bool {
 // SetId gets a reference to the given string and assigns it to the Id field.
 func (o *NormalizedProjectRevisionSAMLProvider) SetId(v string) {
 	o.Id = &v
+}
+
+// GetIdpInitiatedLoginEnabled returns the IdpInitiatedLoginEnabled field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetIdpInitiatedLoginEnabled() bool {
+	if o == nil || IsNil(o.IdpInitiatedLoginEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.IdpInitiatedLoginEnabled
+}
+
+// GetIdpInitiatedLoginEnabledOk returns a tuple with the IdpInitiatedLoginEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetIdpInitiatedLoginEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.IdpInitiatedLoginEnabled) {
+		return nil, false
+	}
+	return o.IdpInitiatedLoginEnabled, true
+}
+
+// HasIdpInitiatedLoginEnabled returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasIdpInitiatedLoginEnabled() bool {
+	if o != nil && !IsNil(o.IdpInitiatedLoginEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetIdpInitiatedLoginEnabled gets a reference to the given bool and assigns it to the IdpInitiatedLoginEnabled field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetIdpInitiatedLoginEnabled(v bool) {
+	o.IdpInitiatedLoginEnabled = &v
+}
+
+// GetIdpMetadataUrl returns the IdpMetadataUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NormalizedProjectRevisionSAMLProvider) GetIdpMetadataUrl() string {
+	if o == nil || IsNil(o.IdpMetadataUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IdpMetadataUrl.Get()
+}
+
+// GetIdpMetadataUrlOk returns a tuple with the IdpMetadataUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NormalizedProjectRevisionSAMLProvider) GetIdpMetadataUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdpMetadataUrl.Get(), o.IdpMetadataUrl.IsSet()
+}
+
+// HasIdpMetadataUrl returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasIdpMetadataUrl() bool {
+	if o != nil && o.IdpMetadataUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdpMetadataUrl gets a reference to the given NullableString and assigns it to the IdpMetadataUrl field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetIdpMetadataUrl(v string) {
+	o.IdpMetadataUrl.Set(&v)
+}
+// SetIdpMetadataUrlNil sets the value for IdpMetadataUrl to be an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) SetIdpMetadataUrlNil() {
+	o.IdpMetadataUrl.Set(nil)
+}
+
+// UnsetIdpMetadataUrl ensures that no value is present for IdpMetadataUrl, not even an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) UnsetIdpMetadataUrl() {
+	o.IdpMetadataUrl.Unset()
 }
 
 // GetLabel returns the Label field value if set, zero value otherwise.
@@ -274,6 +663,38 @@ func (o *NormalizedProjectRevisionSAMLProvider) SetOrganizationIdNil() {
 // UnsetOrganizationId ensures that no value is present for OrganizationId, not even an explicit nil
 func (o *NormalizedProjectRevisionSAMLProvider) UnsetOrganizationId() {
 	o.OrganizationId.Unset()
+}
+
+// GetPolisRouteKind returns the PolisRouteKind field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetPolisRouteKind() string {
+	if o == nil || IsNil(o.PolisRouteKind) {
+		var ret string
+		return ret
+	}
+	return *o.PolisRouteKind
+}
+
+// GetPolisRouteKindOk returns a tuple with the PolisRouteKind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetPolisRouteKindOk() (*string, bool) {
+	if o == nil || IsNil(o.PolisRouteKind) {
+		return nil, false
+	}
+	return o.PolisRouteKind, true
+}
+
+// HasPolisRouteKind returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasPolisRouteKind() bool {
+	if o != nil && !IsNil(o.PolisRouteKind) {
+		return true
+	}
+
+	return false
+}
+
+// SetPolisRouteKind gets a reference to the given string and assigns it to the PolisRouteKind field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetPolisRouteKind(v string) {
+	o.PolisRouteKind = &v
 }
 
 // GetProjectRevisionId returns the ProjectRevisionId field value if set, zero value otherwise.
@@ -456,6 +877,112 @@ func (o *NormalizedProjectRevisionSAMLProvider) SetRawIdpMetadataXml(v string) {
 	o.RawIdpMetadataXml = &v
 }
 
+// GetRequireEncryptedAssertion returns the RequireEncryptedAssertion field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetRequireEncryptedAssertion() bool {
+	if o == nil || IsNil(o.RequireEncryptedAssertion) {
+		var ret bool
+		return ret
+	}
+	return *o.RequireEncryptedAssertion
+}
+
+// GetRequireEncryptedAssertionOk returns a tuple with the RequireEncryptedAssertion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetRequireEncryptedAssertionOk() (*bool, bool) {
+	if o == nil || IsNil(o.RequireEncryptedAssertion) {
+		return nil, false
+	}
+	return o.RequireEncryptedAssertion, true
+}
+
+// HasRequireEncryptedAssertion returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasRequireEncryptedAssertion() bool {
+	if o != nil && !IsNil(o.RequireEncryptedAssertion) {
+		return true
+	}
+
+	return false
+}
+
+// SetRequireEncryptedAssertion gets a reference to the given bool and assigns it to the RequireEncryptedAssertion field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetRequireEncryptedAssertion(v bool) {
+	o.RequireEncryptedAssertion = &v
+}
+
+// GetSignAuthnRequests returns the SignAuthnRequests field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetSignAuthnRequests() bool {
+	if o == nil || IsNil(o.SignAuthnRequests) {
+		var ret bool
+		return ret
+	}
+	return *o.SignAuthnRequests
+}
+
+// GetSignAuthnRequestsOk returns a tuple with the SignAuthnRequests field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetSignAuthnRequestsOk() (*bool, bool) {
+	if o == nil || IsNil(o.SignAuthnRequests) {
+		return nil, false
+	}
+	return o.SignAuthnRequests, true
+}
+
+// HasSignAuthnRequests returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasSignAuthnRequests() bool {
+	if o != nil && !IsNil(o.SignAuthnRequests) {
+		return true
+	}
+
+	return false
+}
+
+// SetSignAuthnRequests gets a reference to the given bool and assigns it to the SignAuthnRequests field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetSignAuthnRequests(v bool) {
+	o.SignAuthnRequests = &v
+}
+
+// GetSpEntityId returns the SpEntityId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NormalizedProjectRevisionSAMLProvider) GetSpEntityId() string {
+	if o == nil || IsNil(o.SpEntityId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SpEntityId.Get()
+}
+
+// GetSpEntityIdOk returns a tuple with the SpEntityId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NormalizedProjectRevisionSAMLProvider) GetSpEntityIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SpEntityId.Get(), o.SpEntityId.IsSet()
+}
+
+// HasSpEntityId returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasSpEntityId() bool {
+	if o != nil && o.SpEntityId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSpEntityId gets a reference to the given NullableString and assigns it to the SpEntityId field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetSpEntityId(v string) {
+	o.SpEntityId.Set(&v)
+}
+// SetSpEntityIdNil sets the value for SpEntityId to be an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) SetSpEntityIdNil() {
+	o.SpEntityId.Set(nil)
+}
+
+// UnsetSpEntityId ensures that no value is present for SpEntityId, not even an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) UnsetSpEntityId() {
+	o.SpEntityId.Unset()
+}
+
 // GetState returns the State field value if set, zero value otherwise.
 func (o *NormalizedProjectRevisionSAMLProvider) GetState() string {
 	if o == nil || IsNil(o.State) {
@@ -486,6 +1013,38 @@ func (o *NormalizedProjectRevisionSAMLProvider) HasState() bool {
 // SetState gets a reference to the given string and assigns it to the State field.
 func (o *NormalizedProjectRevisionSAMLProvider) SetState(v string) {
 	o.State = &v
+}
+
+// GetUpdateIdentityOnLogin returns the UpdateIdentityOnLogin field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetUpdateIdentityOnLogin() string {
+	if o == nil || IsNil(o.UpdateIdentityOnLogin) {
+		var ret string
+		return ret
+	}
+	return *o.UpdateIdentityOnLogin
+}
+
+// GetUpdateIdentityOnLoginOk returns a tuple with the UpdateIdentityOnLogin field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetUpdateIdentityOnLoginOk() (*string, bool) {
+	if o == nil || IsNil(o.UpdateIdentityOnLogin) {
+		return nil, false
+	}
+	return o.UpdateIdentityOnLogin, true
+}
+
+// HasUpdateIdentityOnLogin returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasUpdateIdentityOnLogin() bool {
+	if o != nil && !IsNil(o.UpdateIdentityOnLogin) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdateIdentityOnLogin gets a reference to the given string and assigns it to the UpdateIdentityOnLogin field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetUpdateIdentityOnLogin(v string) {
+	o.UpdateIdentityOnLogin = &v
 }
 
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise.
@@ -520,6 +1079,38 @@ func (o *NormalizedProjectRevisionSAMLProvider) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = &v
 }
 
+// GetValidTo returns the ValidTo field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetValidTo() []string {
+	if o == nil || IsNil(o.ValidTo) {
+		var ret []string
+		return ret
+	}
+	return o.ValidTo
+}
+
+// GetValidToOk returns a tuple with the ValidTo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetValidToOk() ([]string, bool) {
+	if o == nil || IsNil(o.ValidTo) {
+		return nil, false
+	}
+	return o.ValidTo, true
+}
+
+// HasValidTo returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasValidTo() bool {
+	if o != nil && !IsNil(o.ValidTo) {
+		return true
+	}
+
+	return false
+}
+
+// SetValidTo gets a reference to the given []string and assigns it to the ValidTo field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetValidTo(v []string) {
+	o.ValidTo = v
+}
+
 func (o NormalizedProjectRevisionSAMLProvider) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -530,14 +1121,44 @@ func (o NormalizedProjectRevisionSAMLProvider) MarshalJSON() ([]byte, error) {
 
 func (o NormalizedProjectRevisionSAMLProvider) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.AcsUrl.IsSet() {
+		toSerialize["acs_url"] = o.AcsUrl.Get()
+	}
+	if !IsNil(o.AdditionalAcsUrls) {
+		toSerialize["additional_acs_urls"] = o.AdditionalAcsUrls
+	}
+	if !IsNil(o.AllowedDigestAlgorithms) {
+		toSerialize["allowed_digest_algorithms"] = o.AllowedDigestAlgorithms
+	}
+	if !IsNil(o.AllowedNameIdFormats) {
+		toSerialize["allowed_name_id_formats"] = o.AllowedNameIdFormats
+	}
+	if !IsNil(o.AllowedSignatureAlgorithms) {
+		toSerialize["allowed_signature_algorithms"] = o.AllowedSignatureAlgorithms
+	}
 	if o.AudienceOverrideBaseUrl.IsSet() {
 		toSerialize["audience_override_base_url"] = o.AudienceOverrideBaseUrl.Get()
+	}
+	if o.Binding.IsSet() {
+		toSerialize["binding"] = o.Binding.Get()
 	}
 	if !IsNil(o.CreatedAt) {
 		toSerialize["created_at"] = o.CreatedAt
 	}
+	if o.Engine.IsSet() {
+		toSerialize["engine"] = o.Engine.Get()
+	}
+	if !IsNil(o.ForceAuthn) {
+		toSerialize["force_authn"] = o.ForceAuthn
+	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.IdpInitiatedLoginEnabled) {
+		toSerialize["idp_initiated_login_enabled"] = o.IdpInitiatedLoginEnabled
+	}
+	if o.IdpMetadataUrl.IsSet() {
+		toSerialize["idp_metadata_url"] = o.IdpMetadataUrl.Get()
 	}
 	if !IsNil(o.Label) {
 		toSerialize["label"] = o.Label
@@ -547,6 +1168,9 @@ func (o NormalizedProjectRevisionSAMLProvider) ToMap() (map[string]interface{}, 
 	}
 	if o.OrganizationId.IsSet() {
 		toSerialize["organization_id"] = o.OrganizationId.Get()
+	}
+	if !IsNil(o.PolisRouteKind) {
+		toSerialize["polis_route_kind"] = o.PolisRouteKind
 	}
 	if !IsNil(o.ProjectRevisionId) {
 		toSerialize["project_revision_id"] = o.ProjectRevisionId
@@ -563,11 +1187,26 @@ func (o NormalizedProjectRevisionSAMLProvider) ToMap() (map[string]interface{}, 
 	if !IsNil(o.RawIdpMetadataXml) {
 		toSerialize["raw_idp_metadata_xml"] = o.RawIdpMetadataXml
 	}
+	if !IsNil(o.RequireEncryptedAssertion) {
+		toSerialize["require_encrypted_assertion"] = o.RequireEncryptedAssertion
+	}
+	if !IsNil(o.SignAuthnRequests) {
+		toSerialize["sign_authn_requests"] = o.SignAuthnRequests
+	}
+	if o.SpEntityId.IsSet() {
+		toSerialize["sp_entity_id"] = o.SpEntityId.Get()
+	}
 	if !IsNil(o.State) {
 		toSerialize["state"] = o.State
 	}
+	if !IsNil(o.UpdateIdentityOnLogin) {
+		toSerialize["update_identity_on_login"] = o.UpdateIdentityOnLogin
+	}
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updated_at"] = o.UpdatedAt
+	}
+	if !IsNil(o.ValidTo) {
+		toSerialize["valid_to"] = o.ValidTo
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -591,19 +1230,35 @@ func (o *NormalizedProjectRevisionSAMLProvider) UnmarshalJSON(data []byte) (err 
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "acs_url")
+		delete(additionalProperties, "additional_acs_urls")
+		delete(additionalProperties, "allowed_digest_algorithms")
+		delete(additionalProperties, "allowed_name_id_formats")
+		delete(additionalProperties, "allowed_signature_algorithms")
 		delete(additionalProperties, "audience_override_base_url")
+		delete(additionalProperties, "binding")
 		delete(additionalProperties, "created_at")
+		delete(additionalProperties, "engine")
+		delete(additionalProperties, "force_authn")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "idp_initiated_login_enabled")
+		delete(additionalProperties, "idp_metadata_url")
 		delete(additionalProperties, "label")
 		delete(additionalProperties, "mapper_url")
 		delete(additionalProperties, "organization_id")
+		delete(additionalProperties, "polis_route_kind")
 		delete(additionalProperties, "project_revision_id")
 		delete(additionalProperties, "provider_id")
 		delete(additionalProperties, "proxy_acs_url")
 		delete(additionalProperties, "proxy_saml_audience_override")
 		delete(additionalProperties, "raw_idp_metadata_xml")
+		delete(additionalProperties, "require_encrypted_assertion")
+		delete(additionalProperties, "sign_authn_requests")
+		delete(additionalProperties, "sp_entity_id")
 		delete(additionalProperties, "state")
+		delete(additionalProperties, "update_identity_on_login")
 		delete(additionalProperties, "updated_at")
+		delete(additionalProperties, "valid_to")
 		o.AdditionalProperties = additionalProperties
 	}
 
