@@ -1,5 +1,5 @@
 # Formats the code
-.PHONY: format docker
+.PHONY: format docker check-env generate test release
 
 format: node_modules
 	npm exec -- prettier --write 'contrib/**/*{.ts,.js}'
@@ -28,4 +28,5 @@ test: check-env
 	FORCE_PROJECT=$(PROJECT) FORCE_VERSION=$(VERSION) ./scripts/test.sh $(LANGUAGE)
 
 release: check-env
+	@if [ -z "$(LANGUAGE)" ]; then echo "LANGUAGE is not set"; exit 1; fi
 	FORCE_PROJECT=$(PROJECT) FORCE_VERSION=$(VERSION) ./scripts/release.sh $(LANGUAGE)
