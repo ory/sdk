@@ -339,16 +339,20 @@ elixir () {
   cp "LICENSE" "clients/${PROJECT}/elixir"
 }
 
-elixir
-typescript
-typescript_fetch
-rust
-golang
-java
-php
-python
-ruby
-dotnet
-# dart
+if [ -z "$1" ]; then
+  elixir
+  typescript
+  typescript_fetch
+  rust
+  golang
+  java
+  php
+  python
+  ruby
+  dotnet
+  # dart
+else
+  $1
+fi
 
 cleanup
