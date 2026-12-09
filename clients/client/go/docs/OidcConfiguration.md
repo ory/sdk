@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **CredentialsEndpointDraft00** | Pointer to **string** | OpenID Connect Verifiable Credentials Endpoint  Contains the URL of the Verifiable Credentials Endpoint. | [optional] 
 **CredentialsSupportedDraft00** | Pointer to [**[]CredentialSupportedDraft00**](CredentialSupportedDraft00.md) | OpenID Connect Verifiable Credentials Supported  JSON array containing a list of the Verifiable Credentials supported by this authorization server. | [optional] 
 **DeviceAuthorizationEndpoint** | **string** | OAuth 2.0 Device Authorization Endpoint URL | 
+**DpopSigningAlgValuesSupported** | Pointer to **[]string** | DPoP Signing Algorithms Supported  JSON array containing a list of the JWS algorithms supported for DPoP proof JWTs (RFC 9449 Section 5.1). Present only when DPoP is enabled. | [optional] 
 **EndSessionEndpoint** | Pointer to **string** | OpenID Connect End-Session Endpoint  URL at the OP to which an RP can perform a redirect to request that the End-User be logged out at the OP. | [optional] 
 **FrontchannelLogoutSessionSupported** | Pointer to **bool** | OpenID Connect Front-Channel Logout Session Required  Boolean value specifying whether the OP can pass iss (issuer) and sid (session ID) query parameters to identify the RP session with the OP when the frontchannel_logout_uri is used. If supported, the sid Claim is also included in ID Tokens issued by the OP. | [optional] 
 **FrontchannelLogoutSupported** | Pointer to **bool** | OpenID Connect Front-Channel Logout Supported  Boolean value specifying whether the OP supports HTTP-based logout, with true indicating support. | [optional] 
@@ -296,6 +297,31 @@ and a boolean to check if the value has been set.
 
 SetDeviceAuthorizationEndpoint sets DeviceAuthorizationEndpoint field to given value.
 
+
+### GetDpopSigningAlgValuesSupported
+
+`func (o *OidcConfiguration) GetDpopSigningAlgValuesSupported() []string`
+
+GetDpopSigningAlgValuesSupported returns the DpopSigningAlgValuesSupported field if non-nil, zero value otherwise.
+
+### GetDpopSigningAlgValuesSupportedOk
+
+`func (o *OidcConfiguration) GetDpopSigningAlgValuesSupportedOk() (*[]string, bool)`
+
+GetDpopSigningAlgValuesSupportedOk returns a tuple with the DpopSigningAlgValuesSupported field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDpopSigningAlgValuesSupported
+
+`func (o *OidcConfiguration) SetDpopSigningAlgValuesSupported(v []string)`
+
+SetDpopSigningAlgValuesSupported sets DpopSigningAlgValuesSupported field to given value.
+
+### HasDpopSigningAlgValuesSupported
+
+`func (o *OidcConfiguration) HasDpopSigningAlgValuesSupported() bool`
+
+HasDpopSigningAlgValuesSupported returns a boolean if a field has been set.
 
 ### GetEndSessionEndpoint
 

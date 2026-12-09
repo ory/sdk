@@ -8,7 +8,6 @@ DomainVerificationStatus reports the verification state of a single organization
 Name | Type
 ------------ | -------------
 `domain` | string
-`exempt` | boolean
 `method` | string
 `status` | string
 `txt_record_name` | string
@@ -22,7 +21,6 @@ import type { DomainVerificationStatus } from '@ory/client-fetch'
 // TODO: Update the object below with actual values
 const example = {
   "domain": null,
-  "exempt": null,
   "method": null,
   "status": null,
   "txt_record_name": null,

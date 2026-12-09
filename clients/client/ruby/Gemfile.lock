@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    ory-client (1.22.101)
+    ory-client (1.22.102)
       typhoeus (~> 1.0, >= 1.0.1)
 
 GEM

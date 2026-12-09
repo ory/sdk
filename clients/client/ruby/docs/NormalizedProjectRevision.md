@@ -262,6 +262,7 @@
 | **kratos_selfservice_methods_oidc_config_providers** | [**Array&lt;NormalizedProjectRevisionThirdPartyProvider&gt;**](NormalizedProjectRevisionThirdPartyProvider.md) |  | [optional] |
 | **kratos_selfservice_methods_oidc_enable_auto_link_policy** | **Boolean** | Configures whether Ory Kratos allows auto-linking of OIDC credentials without a subject  This governs the \&quot;selfservice.methods.oidc.enable_auto_link_policy\&quot; setting. | [optional] |
 | **kratos_selfservice_methods_oidc_enabled** | **Boolean** | Configures whether Ory Kratos Third Party / OpenID Connect Login is enabled  This governs the \&quot;selfservice.methods.oidc.enabled\&quot; setting. | [optional] |
+| **kratos_selfservice_methods_passkey_config_aal2** | **String** | Configures when a passkey satisfies AAL2: never or if_user_verified.  This governs the \&quot;selfservice.methods.passkey.config.aal2\&quot; setting. | [optional] |
 | **kratos_selfservice_methods_passkey_config_attestation_preference** | **String** | Configures the attestation conveyance preference for passkey registration.  This governs the \&quot;selfservice.methods.passkey.config.attestation.preference\&quot; setting. | [optional] |
 | **kratos_selfservice_methods_passkey_config_authenticator_selection_attachment** | **String** | Configures which authenticator attachment modality is eligible for passkey registration.  This governs the \&quot;selfservice.methods.passkey.config.authenticator_selection.attachment\&quot; setting. | [optional] |
 | **kratos_selfservice_methods_passkey_config_authenticator_selection_resident_key** | **String** | Configures whether the authenticator must create a client-side discoverable passkey.  This governs the \&quot;selfservice.methods.passkey.config.authenticator_selection.resident_key\&quot; setting. | [optional] |
@@ -320,7 +321,7 @@
 | **talos_credentials_derived_tokens_macaroon_prefix_current** | **String** | Talos derived tokens macaroon prefix (current). | [optional] |
 | **talos_credentials_derived_tokens_macaroon_prefix_retired** | **Array&lt;String&gt;** | Talos derived tokens macaroon prefix (retired).  Previously active macaroon prefixes kept for verification of outstanding tokens. The first element of this list was the most recently retired active prefix. | [optional] |
 | **talos_credentials_issuer** | **String** | Talos credentials issuer URL. | [optional] |
-| **talos_credentials_issuer_retired** | **Array&lt;String&gt;** | Talos credentials retired issuer URLs (deprecated).  Deprecated: values-only view of talos_credentials_issuer_retired_entries, kept so already-released SDKs that decode this field as an array of strings keep working. It is output only: reads are derived from the entries field and writes to it are ignored. Use talos_credentials_issuer_retired_entries instead. | [optional][readonly] |
+| **talos_credentials_issuer_retired** | **Array&lt;String&gt;** | Talos credentials retired issuer URLs (deprecated).  Deprecated: values-only view of talos_credentials_issuer_retired_entries, kept so already-released SDKs that decode this field as an array of strings keep working. Reads are derived from the entries field. A full-body create or update that omits talos_credentials_issuer_retired_entries or sends null copies this list into it; otherwise writes to this field are ignored. Use talos_credentials_issuer_retired_entries instead. | [optional][readonly] |
 | **talos_credentials_issuer_retired_entries** | [**Array&lt;TalosRetiredValue&gt;**](TalosRetiredValue.md) | TalosRetiredValues is the list of retired values — retired HMAC secrets or retired issuer URLs — for a Talos project. A retired value stays valid for verification until its optional expiry passes, so operators can bound how long an old credential keeps working after a rotation instead of keeping it forever. Legacy bare-string entries are accepted on write and normalized to the object form. | [optional] |
 | **talos_rate_limit_enabled** | **Boolean** | Talos rate limit enabled.  When true, server-side rate limiting is enforced for API key verifications. | [optional] |
 | **talos_secrets_hmac_current** | **String** | TalosSecretsHMACCurrent stores the current HMAC symmetric key as a plain secret string. | [optional] |
@@ -592,6 +593,7 @@ instance = OryClient::NormalizedProjectRevision.new(
   kratos_selfservice_methods_oidc_config_providers: null,
   kratos_selfservice_methods_oidc_enable_auto_link_policy: null,
   kratos_selfservice_methods_oidc_enabled: null,
+  kratos_selfservice_methods_passkey_config_aal2: null,
   kratos_selfservice_methods_passkey_config_attestation_preference: null,
   kratos_selfservice_methods_passkey_config_authenticator_selection_attachment: null,
   kratos_selfservice_methods_passkey_config_authenticator_selection_resident_key: null,

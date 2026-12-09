@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **Label** | Pointer to **string** | Label represents an optional label which can be used in the UI generation. | [optional] 
 **MapperUrl** | Pointer to **string** | Mapper specifies the JSONNet code snippet which uses the OpenID Connect Provider&#39;s data (e.g. GitHub or Google profile information) to hydrate the identity&#39;s data. | [optional] 
 **OrganizationId** | Pointer to **NullableString** |  | [optional] 
+**PolisCompatIgnoreEncryptedNameId** | Pointer to **bool** | Leave an encrypted NameID unread instead of decrypting it, as Ory Polis does (native engine only). | [optional] 
 **PolisRouteKind** | Pointer to **string** | The ACS URL route of the provider&#39;s Polis connection: \&quot;own\&quot; for the provider&#39;s own route, /saml/api/oauth/saml/&lt;provider_id&gt;, or \&quot;shared\&quot; for the shared route, /saml/api/oauth/saml. Ory stores it with the connection. The field is absent while no route is stored. Values sent by clients are ignored. own PolisRouteOwn is the connection-specific ACS URL route of the provider. shared PolisRouteShared is the shared ACS URL route (/saml/api/oauth/saml). | [optional] [readonly] 
 **ProjectRevisionId** | Pointer to **string** | The Revision&#39;s ID this schema belongs to | [optional] 
 **ProviderId** | Pointer to **string** | ID is the provider&#39;s ID | [optional] 
@@ -29,6 +30,7 @@ Name | Type | Description | Notes
 **RequireEncryptedAssertion** | Pointer to **bool** | Reject SAML responses whose assertion is not encrypted (native engine only). | [optional] 
 **SignAuthnRequests** | Pointer to **bool** | Sign SAML authentication requests sent to the IdP (native engine only). | [optional] 
 **SpEntityId** | Pointer to **NullableString** |  | [optional] 
+**SpKey** | Pointer to **NullableString** |  | [optional] 
 **State** | Pointer to **string** | State indicates the state of the provider  Only providers with state &#x60;enabled&#x60; will be used for authentication enabled ThirdPartyProviderStateEnabled disabled ThirdPartyProviderStateDisabled | [optional] 
 **UpdateIdentityOnLogin** | Pointer to **string** | UpdateIdentityOnLogin controls whether the identity is updated from SAML claims on each login.  Possible values are \&quot;never\&quot; (default) and \&quot;automatic\&quot;. never UpdateIdentityOnLoginNever disables identity updates on login (default). automatic UpdateIdentityOnLoginAutomatic re-runs the Jsonnet claims mapper on every login and updates the identity&#39;s traits and metadata automatically. | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | Last Time Project&#39;s Revision was Updated | [optional] [readonly] 
@@ -513,6 +515,31 @@ HasOrganizationId returns a boolean if a field has been set.
 `func (o *NormalizedProjectRevisionSAMLProvider) UnsetOrganizationId()`
 
 UnsetOrganizationId ensures that no value is present for OrganizationId, not even an explicit nil
+### GetPolisCompatIgnoreEncryptedNameId
+
+`func (o *NormalizedProjectRevisionSAMLProvider) GetPolisCompatIgnoreEncryptedNameId() bool`
+
+GetPolisCompatIgnoreEncryptedNameId returns the PolisCompatIgnoreEncryptedNameId field if non-nil, zero value otherwise.
+
+### GetPolisCompatIgnoreEncryptedNameIdOk
+
+`func (o *NormalizedProjectRevisionSAMLProvider) GetPolisCompatIgnoreEncryptedNameIdOk() (*bool, bool)`
+
+GetPolisCompatIgnoreEncryptedNameIdOk returns a tuple with the PolisCompatIgnoreEncryptedNameId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPolisCompatIgnoreEncryptedNameId
+
+`func (o *NormalizedProjectRevisionSAMLProvider) SetPolisCompatIgnoreEncryptedNameId(v bool)`
+
+SetPolisCompatIgnoreEncryptedNameId sets PolisCompatIgnoreEncryptedNameId field to given value.
+
+### HasPolisCompatIgnoreEncryptedNameId
+
+`func (o *NormalizedProjectRevisionSAMLProvider) HasPolisCompatIgnoreEncryptedNameId() bool`
+
+HasPolisCompatIgnoreEncryptedNameId returns a boolean if a field has been set.
+
 ### GetPolisRouteKind
 
 `func (o *NormalizedProjectRevisionSAMLProvider) GetPolisRouteKind() string`
@@ -768,6 +795,41 @@ HasSpEntityId returns a boolean if a field has been set.
 `func (o *NormalizedProjectRevisionSAMLProvider) UnsetSpEntityId()`
 
 UnsetSpEntityId ensures that no value is present for SpEntityId, not even an explicit nil
+### GetSpKey
+
+`func (o *NormalizedProjectRevisionSAMLProvider) GetSpKey() string`
+
+GetSpKey returns the SpKey field if non-nil, zero value otherwise.
+
+### GetSpKeyOk
+
+`func (o *NormalizedProjectRevisionSAMLProvider) GetSpKeyOk() (*string, bool)`
+
+GetSpKeyOk returns a tuple with the SpKey field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSpKey
+
+`func (o *NormalizedProjectRevisionSAMLProvider) SetSpKey(v string)`
+
+SetSpKey sets SpKey field to given value.
+
+### HasSpKey
+
+`func (o *NormalizedProjectRevisionSAMLProvider) HasSpKey() bool`
+
+HasSpKey returns a boolean if a field has been set.
+
+### SetSpKeyNil
+
+`func (o *NormalizedProjectRevisionSAMLProvider) SetSpKeyNil(b bool)`
+
+ SetSpKeyNil sets the value for SpKey to be an explicit nil
+
+### UnsetSpKey
+`func (o *NormalizedProjectRevisionSAMLProvider) UnsetSpKey()`
+
+UnsetSpKey ensures that no value is present for SpKey, not even an explicit nil
 ### GetState
 
 `func (o *NormalizedProjectRevisionSAMLProvider) GetState() string`

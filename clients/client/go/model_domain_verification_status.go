@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.101
+API version: v1.22.102
 Contact: support@ory.sh
 */
 
@@ -23,8 +23,6 @@ var _ MappedNullable = &DomainVerificationStatus{}
 type DomainVerificationStatus struct {
 	// The domain being verified.
 	Domain string `json:"domain"`
-	// Whether the domain predates domain verification and is trusted for SSO without a published DNS TXT record. Such a domain keeps routing sign-ins while its owner publishes the record; the exemption is temporary, so the Console asks the owner to verify.
-	Exempt bool `json:"exempt"`
 	// The verification method. Currently always \"dns-txt\". Empty when no verification has been started for the domain yet.  DomainVerificationMethodNone dns-txt DomainVerificationMethodDNSTXT
 	Method *string `json:"method,omitempty"`
 	// The verification status: one of \"pending\", \"verified\", or \"failed\". Empty when no verification has been started for the domain yet.  DomainVerificationStateNone pending DomainVerificationStatePending verified DomainVerificationStateVerified failed DomainVerificationStateFailed
@@ -42,10 +40,9 @@ type _DomainVerificationStatus DomainVerificationStatus
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDomainVerificationStatus(domain string, exempt bool, txtRecordName string) *DomainVerificationStatus {
+func NewDomainVerificationStatus(domain string, txtRecordName string) *DomainVerificationStatus {
 	this := DomainVerificationStatus{}
 	this.Domain = domain
-	this.Exempt = exempt
 	this.TxtRecordName = txtRecordName
 	return &this
 }
@@ -80,30 +77,6 @@ func (o *DomainVerificationStatus) GetDomainOk() (*string, bool) {
 // SetDomain sets field value
 func (o *DomainVerificationStatus) SetDomain(v string) {
 	o.Domain = v
-}
-
-// GetExempt returns the Exempt field value
-func (o *DomainVerificationStatus) GetExempt() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Exempt
-}
-
-// GetExemptOk returns a tuple with the Exempt field value
-// and a boolean to check if the value has been set.
-func (o *DomainVerificationStatus) GetExemptOk() (*bool, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Exempt, true
-}
-
-// SetExempt sets field value
-func (o *DomainVerificationStatus) SetExempt(v bool) {
-	o.Exempt = v
 }
 
 // GetMethod returns the Method field value if set, zero value otherwise.
@@ -237,7 +210,6 @@ func (o DomainVerificationStatus) MarshalJSON() ([]byte, error) {
 func (o DomainVerificationStatus) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["domain"] = o.Domain
-	toSerialize["exempt"] = o.Exempt
 	if !IsNil(o.Method) {
 		toSerialize["method"] = o.Method
 	}
@@ -262,7 +234,6 @@ func (o *DomainVerificationStatus) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"domain",
-		"exempt",
 		"txt_record_name",
 	}
 
@@ -294,7 +265,6 @@ func (o *DomainVerificationStatus) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "domain")
-		delete(additionalProperties, "exempt")
 		delete(additionalProperties, "method")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "txt_record_name")

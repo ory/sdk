@@ -14,6 +14,7 @@
 | **credentials_endpoint_draft_00** | **String** | OpenID Connect Verifiable Credentials Endpoint  Contains the URL of the Verifiable Credentials Endpoint. | [optional] |
 | **credentials_supported_draft_00** | [**Array&lt;CredentialSupportedDraft00&gt;**](CredentialSupportedDraft00.md) | OpenID Connect Verifiable Credentials Supported  JSON array containing a list of the Verifiable Credentials supported by this authorization server. | [optional] |
 | **device_authorization_endpoint** | **String** | OAuth 2.0 Device Authorization Endpoint URL |  |
+| **dpop_signing_alg_values_supported** | **Array&lt;String&gt;** | DPoP Signing Algorithms Supported  JSON array containing a list of the JWS algorithms supported for DPoP proof JWTs (RFC 9449 Section 5.1). Present only when DPoP is enabled. | [optional] |
 | **end_session_endpoint** | **String** | OpenID Connect End-Session Endpoint  URL at the OP to which an RP can perform a redirect to request that the End-User be logged out at the OP. | [optional] |
 | **frontchannel_logout_session_supported** | **Boolean** | OpenID Connect Front-Channel Logout Session Required  Boolean value specifying whether the OP can pass iss (issuer) and sid (session ID) query parameters to identify the RP session with the OP when the frontchannel_logout_uri is used. If supported, the sid Claim is also included in ID Tokens issued by the OP. | [optional] |
 | **frontchannel_logout_supported** | **Boolean** | OpenID Connect Front-Channel Logout Supported  Boolean value specifying whether the OP supports HTTP-based logout, with true indicating support. | [optional] |
@@ -54,6 +55,7 @@ instance = OryClient::OidcConfiguration.new(
   credentials_endpoint_draft_00: null,
   credentials_supported_draft_00: null,
   device_authorization_endpoint: https://playground.ory.sh/ory-hydra/public/oauth2/device/oauth,
+  dpop_signing_alg_values_supported: [&quot;ES256&quot;,&quot;EdDSA&quot;,&quot;PS256&quot;],
   end_session_endpoint: null,
   frontchannel_logout_session_supported: null,
   frontchannel_logout_supported: null,

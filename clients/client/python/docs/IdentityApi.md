@@ -1761,7 +1761,7 @@ credentials and locking out users. A complete view of all credential types is he
 - `password`: The existing password credential will be completely replaced with the new configuration. You can provide either a hashed password, a plaintext password (which will be hashed), or enable the password migration hook.
 - `oidc`, `saml`: The existing OIDC and SAML credentials will be kept and the new credentials will be added to the list.
 - `totp`: The existing TOTP credentials will be replaced with the new configuration.
-- `lookup_secret`: The existing Lookup Secret codes will be kept and the new codes will be added to the list.
+- `lookup_secret`: The existing Lookup Secret codes will be kept and the new codes will be added to the list. A code that is already stored is not added again, but if the imported code has `used_at` set, the stored code is marked as used. An identity can have at most 1000 Lookup Secret codes, including used ones. If a request would store more, it fails with a 400 Bad Request error.
 - `webauthn`, `passkey`: The existing credentials are preserved, new credentials are added, and credentials with matching IDs are updated with new values. If a new `user_handle` is provided, it's added to the identity's identifiers list while preserving previous user handles.
 - `code`: To import code credentials, configure your identity schema to use one of the identity traits as an identifier source (`{"ory.sh/kratos":{"code":{"identifier":true", "via":"email"}}}`).
 

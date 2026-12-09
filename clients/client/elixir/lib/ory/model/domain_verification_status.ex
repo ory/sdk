@@ -9,7 +9,6 @@ defmodule Ory.Model.DomainVerificationStatus do
   @derive Jason.Encoder
   defstruct [
     :domain,
-    :exempt,
     :method,
     :status,
     :txt_record_name,
@@ -18,7 +17,6 @@ defmodule Ory.Model.DomainVerificationStatus do
 
   @type t :: %__MODULE__{
     :domain => String.t,
-    :exempt => boolean(),
     :method => String.t | nil,
     :status => String.t | nil,
     :txt_record_name => String.t,

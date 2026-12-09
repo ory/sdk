@@ -17,6 +17,7 @@ Name | Type
 `credentials_endpoint_draft_00` | string
 `credentials_supported_draft_00` | [Array&lt;CredentialSupportedDraft00&gt;](CredentialSupportedDraft00.md)
 `device_authorization_endpoint` | string
+`dpop_signing_alg_values_supported` | Array&lt;string&gt;
 `end_session_endpoint` | string
 `frontchannel_logout_session_supported` | boolean
 `frontchannel_logout_supported` | boolean
@@ -58,6 +59,7 @@ const example = {
   "credentials_endpoint_draft_00": null,
   "credentials_supported_draft_00": null,
   "device_authorization_endpoint": https://playground.ory.sh/ory-hydra/public/oauth2/device/oauth,
+  "dpop_signing_alg_values_supported": ["ES256","EdDSA","PS256"],
   "end_session_endpoint": null,
   "frontchannel_logout_session_supported": null,
   "frontchannel_logout_supported": null,

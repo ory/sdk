@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.101
+API version: v1.22.102
 Contact: support@ory.sh
 */
 
@@ -41,6 +41,8 @@ type OidcConfiguration struct {
 	CredentialsSupportedDraft00 []CredentialSupportedDraft00 `json:"credentials_supported_draft_00,omitempty"`
 	// OAuth 2.0 Device Authorization Endpoint URL
 	DeviceAuthorizationEndpoint string `json:"device_authorization_endpoint"`
+	// DPoP Signing Algorithms Supported  JSON array containing a list of the JWS algorithms supported for DPoP proof JWTs (RFC 9449 Section 5.1). Present only when DPoP is enabled.
+	DpopSigningAlgValuesSupported []string `json:"dpop_signing_alg_values_supported,omitempty"`
 	// OpenID Connect End-Session Endpoint  URL at the OP to which an RP can perform a redirect to request that the End-User be logged out at the OP.
 	EndSessionEndpoint *string `json:"end_session_endpoint,omitempty"`
 	// OpenID Connect Front-Channel Logout Session Required  Boolean value specifying whether the OP can pass iss (issuer) and sid (session ID) query parameters to identify the RP session with the OP when the frontchannel_logout_uri is used. If supported, the sid Claim is also included in ID Tokens issued by the OP.
@@ -421,6 +423,38 @@ func (o *OidcConfiguration) GetDeviceAuthorizationEndpointOk() (*string, bool) {
 // SetDeviceAuthorizationEndpoint sets field value
 func (o *OidcConfiguration) SetDeviceAuthorizationEndpoint(v string) {
 	o.DeviceAuthorizationEndpoint = v
+}
+
+// GetDpopSigningAlgValuesSupported returns the DpopSigningAlgValuesSupported field value if set, zero value otherwise.
+func (o *OidcConfiguration) GetDpopSigningAlgValuesSupported() []string {
+	if o == nil || IsNil(o.DpopSigningAlgValuesSupported) {
+		var ret []string
+		return ret
+	}
+	return o.DpopSigningAlgValuesSupported
+}
+
+// GetDpopSigningAlgValuesSupportedOk returns a tuple with the DpopSigningAlgValuesSupported field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OidcConfiguration) GetDpopSigningAlgValuesSupportedOk() ([]string, bool) {
+	if o == nil || IsNil(o.DpopSigningAlgValuesSupported) {
+		return nil, false
+	}
+	return o.DpopSigningAlgValuesSupported, true
+}
+
+// HasDpopSigningAlgValuesSupported returns a boolean if a field has been set.
+func (o *OidcConfiguration) HasDpopSigningAlgValuesSupported() bool {
+	if o != nil && !IsNil(o.DpopSigningAlgValuesSupported) {
+		return true
+	}
+
+	return false
+}
+
+// SetDpopSigningAlgValuesSupported gets a reference to the given []string and assigns it to the DpopSigningAlgValuesSupported field.
+func (o *OidcConfiguration) SetDpopSigningAlgValuesSupported(v []string) {
+	o.DpopSigningAlgValuesSupported = v
 }
 
 // GetEndSessionEndpoint returns the EndSessionEndpoint field value if set, zero value otherwise.
@@ -1131,6 +1165,9 @@ func (o OidcConfiguration) ToMap() (map[string]interface{}, error) {
 		toSerialize["credentials_supported_draft_00"] = o.CredentialsSupportedDraft00
 	}
 	toSerialize["device_authorization_endpoint"] = o.DeviceAuthorizationEndpoint
+	if !IsNil(o.DpopSigningAlgValuesSupported) {
+		toSerialize["dpop_signing_alg_values_supported"] = o.DpopSigningAlgValuesSupported
+	}
 	if !IsNil(o.EndSessionEndpoint) {
 		toSerialize["end_session_endpoint"] = o.EndSessionEndpoint
 	}
@@ -1246,6 +1283,7 @@ func (o *OidcConfiguration) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "credentials_endpoint_draft_00")
 		delete(additionalProperties, "credentials_supported_draft_00")
 		delete(additionalProperties, "device_authorization_endpoint")
+		delete(additionalProperties, "dpop_signing_alg_values_supported")
 		delete(additionalProperties, "end_session_endpoint")
 		delete(additionalProperties, "frontchannel_logout_session_supported")
 		delete(additionalProperties, "frontchannel_logout_supported")

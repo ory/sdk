@@ -23,6 +23,7 @@
 |**label** | **String** | Label represents an optional label which can be used in the UI generation. |  [optional] |
 |**mapperUrl** | **String** | Mapper specifies the JSONNet code snippet which uses the OpenID Connect Provider&#39;s data (e.g. GitHub or Google profile information) to hydrate the identity&#39;s data. |  [optional] |
 |**organizationId** | **String** |  |  [optional] |
+|**polisCompatIgnoreEncryptedNameId** | **Boolean** | Leave an encrypted NameID unread instead of decrypting it, as Ory Polis does (native engine only). |  [optional] |
 |**polisRouteKind** | [**PolisRouteKindEnum**](#PolisRouteKindEnum) | The ACS URL route of the provider&#39;s Polis connection: \&quot;own\&quot; for the provider&#39;s own route, /saml/api/oauth/saml/&lt;provider_id&gt;, or \&quot;shared\&quot; for the shared route, /saml/api/oauth/saml. Ory stores it with the connection. The field is absent while no route is stored. Values sent by clients are ignored. own PolisRouteOwn is the connection-specific ACS URL route of the provider. shared PolisRouteShared is the shared ACS URL route (/saml/api/oauth/saml). |  [optional] [readonly] |
 |**projectRevisionId** | **String** | The Revision&#39;s ID this schema belongs to |  [optional] |
 |**providerId** | **String** | ID is the provider&#39;s ID |  [optional] |
@@ -32,6 +33,7 @@
 |**requireEncryptedAssertion** | **Boolean** | Reject SAML responses whose assertion is not encrypted (native engine only). |  [optional] |
 |**signAuthnRequests** | **Boolean** | Sign SAML authentication requests sent to the IdP (native engine only). |  [optional] |
 |**spEntityId** | **String** |  |  [optional] |
+|**spKey** | **String** |  |  [optional] |
 |**state** | [**StateEnum**](#StateEnum) | State indicates the state of the provider  Only providers with state &#x60;enabled&#x60; will be used for authentication enabled ThirdPartyProviderStateEnabled disabled ThirdPartyProviderStateDisabled |  [optional] |
 |**updateIdentityOnLogin** | [**UpdateIdentityOnLoginEnum**](#UpdateIdentityOnLoginEnum) | UpdateIdentityOnLogin controls whether the identity is updated from SAML claims on each login.  Possible values are \&quot;never\&quot; (default) and \&quot;automatic\&quot;. never UpdateIdentityOnLoginNever disables identity updates on login (default). automatic UpdateIdentityOnLoginAutomatic re-runs the Jsonnet claims mapper on every login and updates the identity&#39;s traits and metadata automatically. |  [optional] |
 |**updatedAt** | **OffsetDateTime** | Last Time Project&#39;s Revision was Updated |  [optional] [readonly] |

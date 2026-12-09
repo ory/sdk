@@ -267,6 +267,7 @@ Name | Type
 `kratos_selfservice_methods_oidc_config_providers` | [Array&lt;NormalizedProjectRevisionThirdPartyProvider&gt;](NormalizedProjectRevisionThirdPartyProvider.md)
 `kratos_selfservice_methods_oidc_enable_auto_link_policy` | boolean
 `kratos_selfservice_methods_oidc_enabled` | boolean
+`kratos_selfservice_methods_passkey_config_aal2` | string
 `kratos_selfservice_methods_passkey_config_attestation_preference` | string
 `kratos_selfservice_methods_passkey_config_authenticator_selection_attachment` | string
 `kratos_selfservice_methods_passkey_config_authenticator_selection_resident_key` | string
@@ -601,6 +602,7 @@ const example = {
   "kratos_selfservice_methods_oidc_config_providers": null,
   "kratos_selfservice_methods_oidc_enable_auto_link_policy": null,
   "kratos_selfservice_methods_oidc_enabled": null,
+  "kratos_selfservice_methods_passkey_config_aal2": null,
   "kratos_selfservice_methods_passkey_config_attestation_preference": null,
   "kratos_selfservice_methods_passkey_config_authenticator_selection_attachment": null,
   "kratos_selfservice_methods_passkey_config_authenticator_selection_resident_key": null,

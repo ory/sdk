@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **credentials_endpoint_draft_00** | **string** | OpenID Connect Verifiable Credentials Endpoint  Contains the URL of the Verifiable Credentials Endpoint. | [optional] [default to undefined]
 **credentials_supported_draft_00** | [**Array&lt;CredentialSupportedDraft00&gt;**](CredentialSupportedDraft00.md) | OpenID Connect Verifiable Credentials Supported  JSON array containing a list of the Verifiable Credentials supported by this authorization server. | [optional] [default to undefined]
 **device_authorization_endpoint** | **string** | OAuth 2.0 Device Authorization Endpoint URL | [default to undefined]
+**dpop_signing_alg_values_supported** | **Array&lt;string&gt;** | DPoP Signing Algorithms Supported  JSON array containing a list of the JWS algorithms supported for DPoP proof JWTs (RFC 9449 Section 5.1). Present only when DPoP is enabled. | [optional] [default to undefined]
 **end_session_endpoint** | **string** | OpenID Connect End-Session Endpoint  URL at the OP to which an RP can perform a redirect to request that the End-User be logged out at the OP. | [optional] [default to undefined]
 **frontchannel_logout_session_supported** | **boolean** | OpenID Connect Front-Channel Logout Session Required  Boolean value specifying whether the OP can pass iss (issuer) and sid (session ID) query parameters to identify the RP session with the OP when the frontchannel_logout_uri is used. If supported, the sid Claim is also included in ID Tokens issued by the OP. | [optional] [default to undefined]
 **frontchannel_logout_supported** | **boolean** | OpenID Connect Front-Channel Logout Supported  Boolean value specifying whether the OP supports HTTP-based logout, with true indicating support. | [optional] [default to undefined]
@@ -56,6 +57,7 @@ const instance: OidcConfiguration = {
     credentials_endpoint_draft_00,
     credentials_supported_draft_00,
     device_authorization_endpoint,
+    dpop_signing_alg_values_supported,
     end_session_endpoint,
     frontchannel_logout_session_supported,
     frontchannel_logout_supported,

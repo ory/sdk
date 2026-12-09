@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.101
+API version: v1.22.102
 Contact: support@ory.sh
 */
 
@@ -48,6 +48,8 @@ type NormalizedProjectRevisionSAMLProvider struct {
 	// Mapper specifies the JSONNet code snippet which uses the OpenID Connect Provider's data (e.g. GitHub or Google profile information) to hydrate the identity's data.
 	MapperUrl *string `json:"mapper_url,omitempty"`
 	OrganizationId NullableString `json:"organization_id,omitempty"`
+	// Leave an encrypted NameID unread instead of decrypting it, as Ory Polis does (native engine only).
+	PolisCompatIgnoreEncryptedNameId *bool `json:"polis_compat_ignore_encrypted_name_id,omitempty"`
 	// The ACS URL route of the provider's Polis connection: \"own\" for the provider's own route, /saml/api/oauth/saml/<provider_id>, or \"shared\" for the shared route, /saml/api/oauth/saml. Ory stores it with the connection. The field is absent while no route is stored. Values sent by clients are ignored. own PolisRouteOwn is the connection-specific ACS URL route of the provider. shared PolisRouteShared is the shared ACS URL route (/saml/api/oauth/saml).
 	PolisRouteKind *string `json:"polis_route_kind,omitempty"`
 	// The Revision's ID this schema belongs to
@@ -63,6 +65,7 @@ type NormalizedProjectRevisionSAMLProvider struct {
 	// Sign SAML authentication requests sent to the IdP (native engine only).
 	SignAuthnRequests *bool `json:"sign_authn_requests,omitempty"`
 	SpEntityId NullableString `json:"sp_entity_id,omitempty"`
+	SpKey NullableString `json:"sp_key,omitempty"`
 	// State indicates the state of the provider  Only providers with state `enabled` will be used for authentication enabled ThirdPartyProviderStateEnabled disabled ThirdPartyProviderStateDisabled
 	State *string `json:"state,omitempty"`
 	// UpdateIdentityOnLogin controls whether the identity is updated from SAML claims on each login.  Possible values are \"never\" (default) and \"automatic\". never UpdateIdentityOnLoginNever disables identity updates on login (default). automatic UpdateIdentityOnLoginAutomatic re-runs the Jsonnet claims mapper on every login and updates the identity's traits and metadata automatically.
@@ -665,6 +668,38 @@ func (o *NormalizedProjectRevisionSAMLProvider) UnsetOrganizationId() {
 	o.OrganizationId.Unset()
 }
 
+// GetPolisCompatIgnoreEncryptedNameId returns the PolisCompatIgnoreEncryptedNameId field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetPolisCompatIgnoreEncryptedNameId() bool {
+	if o == nil || IsNil(o.PolisCompatIgnoreEncryptedNameId) {
+		var ret bool
+		return ret
+	}
+	return *o.PolisCompatIgnoreEncryptedNameId
+}
+
+// GetPolisCompatIgnoreEncryptedNameIdOk returns a tuple with the PolisCompatIgnoreEncryptedNameId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetPolisCompatIgnoreEncryptedNameIdOk() (*bool, bool) {
+	if o == nil || IsNil(o.PolisCompatIgnoreEncryptedNameId) {
+		return nil, false
+	}
+	return o.PolisCompatIgnoreEncryptedNameId, true
+}
+
+// HasPolisCompatIgnoreEncryptedNameId returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasPolisCompatIgnoreEncryptedNameId() bool {
+	if o != nil && !IsNil(o.PolisCompatIgnoreEncryptedNameId) {
+		return true
+	}
+
+	return false
+}
+
+// SetPolisCompatIgnoreEncryptedNameId gets a reference to the given bool and assigns it to the PolisCompatIgnoreEncryptedNameId field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetPolisCompatIgnoreEncryptedNameId(v bool) {
+	o.PolisCompatIgnoreEncryptedNameId = &v
+}
+
 // GetPolisRouteKind returns the PolisRouteKind field value if set, zero value otherwise.
 func (o *NormalizedProjectRevisionSAMLProvider) GetPolisRouteKind() string {
 	if o == nil || IsNil(o.PolisRouteKind) {
@@ -983,6 +1018,48 @@ func (o *NormalizedProjectRevisionSAMLProvider) UnsetSpEntityId() {
 	o.SpEntityId.Unset()
 }
 
+// GetSpKey returns the SpKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NormalizedProjectRevisionSAMLProvider) GetSpKey() string {
+	if o == nil || IsNil(o.SpKey.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SpKey.Get()
+}
+
+// GetSpKeyOk returns a tuple with the SpKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NormalizedProjectRevisionSAMLProvider) GetSpKeyOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SpKey.Get(), o.SpKey.IsSet()
+}
+
+// HasSpKey returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasSpKey() bool {
+	if o != nil && o.SpKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSpKey gets a reference to the given NullableString and assigns it to the SpKey field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetSpKey(v string) {
+	o.SpKey.Set(&v)
+}
+// SetSpKeyNil sets the value for SpKey to be an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) SetSpKeyNil() {
+	o.SpKey.Set(nil)
+}
+
+// UnsetSpKey ensures that no value is present for SpKey, not even an explicit nil
+func (o *NormalizedProjectRevisionSAMLProvider) UnsetSpKey() {
+	o.SpKey.Unset()
+}
+
 // GetState returns the State field value if set, zero value otherwise.
 func (o *NormalizedProjectRevisionSAMLProvider) GetState() string {
 	if o == nil || IsNil(o.State) {
@@ -1169,6 +1246,9 @@ func (o NormalizedProjectRevisionSAMLProvider) ToMap() (map[string]interface{}, 
 	if o.OrganizationId.IsSet() {
 		toSerialize["organization_id"] = o.OrganizationId.Get()
 	}
+	if !IsNil(o.PolisCompatIgnoreEncryptedNameId) {
+		toSerialize["polis_compat_ignore_encrypted_name_id"] = o.PolisCompatIgnoreEncryptedNameId
+	}
 	if !IsNil(o.PolisRouteKind) {
 		toSerialize["polis_route_kind"] = o.PolisRouteKind
 	}
@@ -1195,6 +1275,9 @@ func (o NormalizedProjectRevisionSAMLProvider) ToMap() (map[string]interface{}, 
 	}
 	if o.SpEntityId.IsSet() {
 		toSerialize["sp_entity_id"] = o.SpEntityId.Get()
+	}
+	if o.SpKey.IsSet() {
+		toSerialize["sp_key"] = o.SpKey.Get()
 	}
 	if !IsNil(o.State) {
 		toSerialize["state"] = o.State
@@ -1246,6 +1329,7 @@ func (o *NormalizedProjectRevisionSAMLProvider) UnmarshalJSON(data []byte) (err 
 		delete(additionalProperties, "label")
 		delete(additionalProperties, "mapper_url")
 		delete(additionalProperties, "organization_id")
+		delete(additionalProperties, "polis_compat_ignore_encrypted_name_id")
 		delete(additionalProperties, "polis_route_kind")
 		delete(additionalProperties, "project_revision_id")
 		delete(additionalProperties, "provider_id")
@@ -1255,6 +1339,7 @@ func (o *NormalizedProjectRevisionSAMLProvider) UnmarshalJSON(data []byte) (err 
 		delete(additionalProperties, "require_encrypted_assertion")
 		delete(additionalProperties, "sign_authn_requests")
 		delete(additionalProperties, "sp_entity_id")
+		delete(additionalProperties, "sp_key")
 		delete(additionalProperties, "state")
 		delete(additionalProperties, "update_identity_on_login")
 		delete(additionalProperties, "updated_at")

@@ -22,6 +22,7 @@ Name | Type
 `label` | string
 `mapper_url` | string
 `organization_id` | string
+`polis_compat_ignore_encrypted_name_id` | boolean
 `polis_route_kind` | string
 `project_revision_id` | string
 `provider_id` | string
@@ -31,6 +32,7 @@ Name | Type
 `require_encrypted_assertion` | boolean
 `sign_authn_requests` | boolean
 `sp_entity_id` | string
+`sp_key` | string
 `state` | string
 `update_identity_on_login` | string
 `updated_at` | Date
@@ -59,6 +61,7 @@ const example = {
   "label": null,
   "mapper_url": null,
   "organization_id": null,
+  "polis_compat_ignore_encrypted_name_id": null,
   "polis_route_kind": null,
   "project_revision_id": null,
   "provider_id": null,
@@ -68,6 +71,7 @@ const example = {
   "require_encrypted_assertion": null,
   "sign_authn_requests": null,
   "sp_entity_id": null,
+  "sp_key": null,
   "state": null,
   "update_identity_on_login": null,
   "updated_at": null,

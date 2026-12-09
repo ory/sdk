@@ -39,7 +39,7 @@ info:
     url: https://www.apache.org/licenses/LICENSE-2.0.html
   termsOfService: /tos
   title: Ory APIs
-  version: v1.22.101
+  version: v1.22.102
 servers:
 - url: "https://{project_slug}.projects.oryapis.com/"
   variables:
@@ -1386,7 +1386,7 @@ paths:
         - `password`: The existing password credential will be completely replaced with the new configuration. You can provide either a hashed password, a plaintext password (which will be hashed), or enable the password migration hook.
         - `oidc`, `saml`: The existing OIDC and SAML credentials will be kept and the new credentials will be added to the list.
         - `totp`: The existing TOTP credentials will be replaced with the new configuration.
-        - `lookup_secret`: The existing Lookup Secret codes will be kept and the new codes will be added to the list.
+        - `lookup_secret`: The existing Lookup Secret codes will be kept and the new codes will be added to the list. A code that is already stored is not added again, but if the imported code has `used_at` set, the stored code is marked as used. An identity can have at most 1000 Lookup Secret codes, including used ones. If a request would store more, it fails with a 400 Bad Request error.
         - `webauthn`, `passkey`: The existing credentials are preserved, new credentials are added, and credentials with matching IDs are updated with new values. If a new `user_handle` is provided, it's added to the identity's identifiers list while preserving previous user handles.
         - `code`: To import code credentials, configure your identity schema to use one of the identity traits as an identifier source (`{"ory.sh/kratos":{"code":{"identifier":true", "via":"email"}}}`).
       operationId: updateIdentity
@@ -3956,6 +3956,7 @@ paths:
       x-ory-ratelimit-bucket: hydra-public-medium
   /opl/syntax/check:
     post:
+      deprecated: true
       description: The OPL file is expected in the body of the request.
       operationId: checkOplSyntax
       requestBody:
@@ -13386,6 +13387,12 @@ components:
 
             This governs the "selfservice.methods.oidc.enabled" setting.
           type: boolean
+        kratos_selfservice_methods_passkey_config_aal2:
+          description: |-
+            Configures when a passkey satisfies AAL2: never or if_user_verified.
+
+            This governs the "selfservice.methods.passkey.config.aal2" setting.
+          type: string
         kratos_selfservice_methods_passkey_config_attestation_preference:
           description: |-
             Configures the attestation conveyance preference for passkey registration.
@@ -13730,9 +13737,10 @@ components:
 
             Deprecated: values-only view of talos_credentials_issuer_retired_entries,
             kept so already-released SDKs that decode this field as an array of strings
-            keep working. It is output only: reads are derived from the entries field
-            and writes to it are ignored. Use talos_credentials_issuer_retired_entries
-            instead.
+            keep working. Reads are derived from the entries field. A full-body create
+            or update that omits talos_credentials_issuer_retired_entries or sends null
+            copies this list into it; otherwise writes to this field are ignored. Use
+            talos_credentials_issuer_retired_entries instead.
           items:
             type: string
           readOnly: true
@@ -17401,13 +17409,6 @@ components:
         domain:
           description: The domain being verified.
           type: string
-        exempt:
-          description: |-
-            Whether the domain predates domain verification and is trusted for SSO
-            without a published DNS TXT record. Such a domain keeps routing sign-ins
-            while its owner publishes the record; the exemption is temporary, so the
-            Console asks the owner to verify.
-          type: boolean
         method:
           description: |-
             The verification method. Currently always "dns-txt". Empty when no
@@ -17452,7 +17453,6 @@ components:
           type: string
       required:
       - domain
-      - exempt
       - txt_record_name
       type: object
     elementsConfiguration:
@@ -22646,6 +22646,12 @@ components:
 
             This governs the "selfservice.methods.oidc.enabled" setting.
           type: boolean
+        kratos_selfservice_methods_passkey_config_aal2:
+          description: |-
+            Configures when a passkey satisfies AAL2: never or if_user_verified.
+
+            This governs the "selfservice.methods.passkey.config.aal2" setting.
+          type: string
         kratos_selfservice_methods_passkey_config_attestation_preference:
           description: |-
             Configures the attestation conveyance preference for passkey registration.
@@ -22990,9 +22996,10 @@ components:
 
             Deprecated: values-only view of talos_credentials_issuer_retired_entries,
             kept so already-released SDKs that decode this field as an array of strings
-            keep working. It is output only: reads are derived from the entries field
-            and writes to it are ignored. Use talos_credentials_issuer_retired_entries
-            instead.
+            keep working. Reads are derived from the entries field. A full-body create
+            or update that omits talos_credentials_issuer_retired_entries or sends null
+            copies this list into it; otherwise writes to this field are ignored. Use
+            talos_credentials_issuer_retired_entries instead.
           items:
             type: string
           readOnly: true
@@ -23310,6 +23317,10 @@ components:
           format: uuid4
           nullable: true
           type: string
+        polis_compat_ignore_encrypted_name_id:
+          description: "Leave an encrypted NameID unread instead of decrypting it,\
+            \ as Ory Polis does (native engine only)."
+          type: boolean
         polis_route_kind:
           description: |-
             The ACS URL route of the provider's Polis connection: "own" for the
@@ -23352,6 +23363,9 @@ components:
             only).
           type: boolean
         sp_entity_id:
+          nullable: true
+          type: string
+        sp_key:
           nullable: true
           type: string
         state:
@@ -25227,6 +25241,10 @@ components:
         response_types_supported:
         - response_types_supported
         - response_types_supported
+        dpop_signing_alg_values_supported:
+        - ES256
+        - EdDSA
+        - PS256
         request_uri_parameter_supported: true
         grant_types_supported:
         - grant_types_supported
@@ -25339,6 +25357,19 @@ components:
           description: OAuth 2.0 Device Authorization Endpoint URL
           example: https://playground.ory.sh/ory-hydra/public/oauth2/device/oauth
           type: string
+        dpop_signing_alg_values_supported:
+          description: |-
+            DPoP Signing Algorithms Supported
+
+            JSON array containing a list of the JWS algorithms supported for DPoP proof JWTs (RFC 9449 Section 5.1).
+            Present only when DPoP is enabled.
+          example:
+          - ES256
+          - EdDSA
+          - PS256
+          items:
+            type: string
+          type: array
         end_session_endpoint:
           description: |-
             OpenID Connect End-Session Endpoint

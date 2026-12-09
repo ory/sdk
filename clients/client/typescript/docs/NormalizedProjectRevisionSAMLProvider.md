@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **label** | **string** | Label represents an optional label which can be used in the UI generation. | [optional] [default to undefined]
 **mapper_url** | **string** | Mapper specifies the JSONNet code snippet which uses the OpenID Connect Provider\&#39;s data (e.g. GitHub or Google profile information) to hydrate the identity\&#39;s data. | [optional] [default to undefined]
 **organization_id** | **string** |  | [optional] [default to undefined]
+**polis_compat_ignore_encrypted_name_id** | **boolean** | Leave an encrypted NameID unread instead of decrypting it, as Ory Polis does (native engine only). | [optional] [default to undefined]
 **polis_route_kind** | **string** | The ACS URL route of the provider\&#39;s Polis connection: \&quot;own\&quot; for the provider\&#39;s own route, /saml/api/oauth/saml/&lt;provider_id&gt;, or \&quot;shared\&quot; for the shared route, /saml/api/oauth/saml. Ory stores it with the connection. The field is absent while no route is stored. Values sent by clients are ignored. own PolisRouteOwn is the connection-specific ACS URL route of the provider. shared PolisRouteShared is the shared ACS URL route (/saml/api/oauth/saml). | [optional] [readonly] [default to undefined]
 **project_revision_id** | **string** | The Revision\&#39;s ID this schema belongs to | [optional] [default to undefined]
 **provider_id** | **string** | ID is the provider\&#39;s ID | [optional] [default to undefined]
@@ -30,6 +31,7 @@ Name | Type | Description | Notes
 **require_encrypted_assertion** | **boolean** | Reject SAML responses whose assertion is not encrypted (native engine only). | [optional] [default to undefined]
 **sign_authn_requests** | **boolean** | Sign SAML authentication requests sent to the IdP (native engine only). | [optional] [default to undefined]
 **sp_entity_id** | **string** |  | [optional] [default to undefined]
+**sp_key** | **string** |  | [optional] [default to undefined]
 **state** | **string** | State indicates the state of the provider  Only providers with state &#x60;enabled&#x60; will be used for authentication enabled ThirdPartyProviderStateEnabled disabled ThirdPartyProviderStateDisabled | [optional] [default to undefined]
 **update_identity_on_login** | **string** | UpdateIdentityOnLogin controls whether the identity is updated from SAML claims on each login.  Possible values are \&quot;never\&quot; (default) and \&quot;automatic\&quot;. never UpdateIdentityOnLoginNever disables identity updates on login (default). automatic UpdateIdentityOnLoginAutomatic re-runs the Jsonnet claims mapper on every login and updates the identity\&#39;s traits and metadata automatically. | [optional] [default to undefined]
 **updated_at** | **string** | Last Time Project\&#39;s Revision was Updated | [optional] [readonly] [default to undefined]
@@ -57,6 +59,7 @@ const instance: NormalizedProjectRevisionSAMLProvider = {
     label,
     mapper_url,
     organization_id,
+    polis_compat_ignore_encrypted_name_id,
     polis_route_kind,
     project_revision_id,
     provider_id,
@@ -66,6 +69,7 @@ const instance: NormalizedProjectRevisionSAMLProvider = {
     require_encrypted_assertion,
     sign_authn_requests,
     sp_entity_id,
+    sp_key,
     state,
     update_identity_on_login,
     updated_at,

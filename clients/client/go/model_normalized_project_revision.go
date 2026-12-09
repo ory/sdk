@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.101
+API version: v1.22.102
 Contact: support@ory.sh
 */
 
@@ -534,6 +534,8 @@ type NormalizedProjectRevision struct {
 	KratosSelfserviceMethodsOidcEnableAutoLinkPolicy *bool `json:"kratos_selfservice_methods_oidc_enable_auto_link_policy,omitempty"`
 	// Configures whether Ory Kratos Third Party / OpenID Connect Login is enabled  This governs the \"selfservice.methods.oidc.enabled\" setting.
 	KratosSelfserviceMethodsOidcEnabled *bool `json:"kratos_selfservice_methods_oidc_enabled,omitempty"`
+	// Configures when a passkey satisfies AAL2: never or if_user_verified.  This governs the \"selfservice.methods.passkey.config.aal2\" setting.
+	KratosSelfserviceMethodsPasskeyConfigAal2 *string `json:"kratos_selfservice_methods_passkey_config_aal2,omitempty"`
 	// Configures the attestation conveyance preference for passkey registration.  This governs the \"selfservice.methods.passkey.config.attestation.preference\" setting.
 	KratosSelfserviceMethodsPasskeyConfigAttestationPreference *string `json:"kratos_selfservice_methods_passkey_config_attestation_preference,omitempty"`
 	// Configures which authenticator attachment modality is eligible for passkey registration.  This governs the \"selfservice.methods.passkey.config.authenticator_selection.attachment\" setting.
@@ -645,7 +647,7 @@ type NormalizedProjectRevision struct {
 	TalosCredentialsDerivedTokensMacaroonPrefixRetired []string `json:"talos_credentials_derived_tokens_macaroon_prefix_retired,omitempty"`
 	// Talos credentials issuer URL.
 	TalosCredentialsIssuer *string `json:"talos_credentials_issuer,omitempty"`
-	// Talos credentials retired issuer URLs (deprecated).  Deprecated: values-only view of talos_credentials_issuer_retired_entries, kept so already-released SDKs that decode this field as an array of strings keep working. It is output only: reads are derived from the entries field and writes to it are ignored. Use talos_credentials_issuer_retired_entries instead.
+	// Talos credentials retired issuer URLs (deprecated).  Deprecated: values-only view of talos_credentials_issuer_retired_entries, kept so already-released SDKs that decode this field as an array of strings keep working. Reads are derived from the entries field. A full-body create or update that omits talos_credentials_issuer_retired_entries or sends null copies this list into it; otherwise writes to this field are ignored. Use talos_credentials_issuer_retired_entries instead.
 	TalosCredentialsIssuerRetired []string `json:"talos_credentials_issuer_retired,omitempty"`
 	// TalosRetiredValues is the list of retired values — retired HMAC secrets or retired issuer URLs — for a Talos project. A retired value stays valid for verification until its optional expiry passes, so operators can bound how long an old credential keeps working after a rotation instead of keeping it forever. Legacy bare-string entries are accepted on write and normalized to the object form.
 	TalosCredentialsIssuerRetiredEntries []TalosRetiredValue `json:"talos_credentials_issuer_retired_entries,omitempty"`
@@ -8986,6 +8988,38 @@ func (o *NormalizedProjectRevision) SetKratosSelfserviceMethodsOidcEnabled(v boo
 	o.KratosSelfserviceMethodsOidcEnabled = &v
 }
 
+// GetKratosSelfserviceMethodsPasskeyConfigAal2 returns the KratosSelfserviceMethodsPasskeyConfigAal2 field value if set, zero value otherwise.
+func (o *NormalizedProjectRevision) GetKratosSelfserviceMethodsPasskeyConfigAal2() string {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigAal2) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceMethodsPasskeyConfigAal2
+}
+
+// GetKratosSelfserviceMethodsPasskeyConfigAal2Ok returns a tuple with the KratosSelfserviceMethodsPasskeyConfigAal2 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevision) GetKratosSelfserviceMethodsPasskeyConfigAal2Ok() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigAal2) {
+		return nil, false
+	}
+	return o.KratosSelfserviceMethodsPasskeyConfigAal2, true
+}
+
+// HasKratosSelfserviceMethodsPasskeyConfigAal2 returns a boolean if a field has been set.
+func (o *NormalizedProjectRevision) HasKratosSelfserviceMethodsPasskeyConfigAal2() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceMethodsPasskeyConfigAal2) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceMethodsPasskeyConfigAal2 gets a reference to the given string and assigns it to the KratosSelfserviceMethodsPasskeyConfigAal2 field.
+func (o *NormalizedProjectRevision) SetKratosSelfserviceMethodsPasskeyConfigAal2(v string) {
+	o.KratosSelfserviceMethodsPasskeyConfigAal2 = &v
+}
+
 // GetKratosSelfserviceMethodsPasskeyConfigAttestationPreference returns the KratosSelfserviceMethodsPasskeyConfigAttestationPreference field value if set, zero value otherwise.
 func (o *NormalizedProjectRevision) GetKratosSelfserviceMethodsPasskeyConfigAttestationPreference() string {
 	if o == nil || IsNil(o.KratosSelfserviceMethodsPasskeyConfigAttestationPreference) {
@@ -11842,6 +11876,9 @@ func (o NormalizedProjectRevision) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.KratosSelfserviceMethodsOidcEnabled) {
 		toSerialize["kratos_selfservice_methods_oidc_enabled"] = o.KratosSelfserviceMethodsOidcEnabled
 	}
+	if !IsNil(o.KratosSelfserviceMethodsPasskeyConfigAal2) {
+		toSerialize["kratos_selfservice_methods_passkey_config_aal2"] = o.KratosSelfserviceMethodsPasskeyConfigAal2
+	}
 	if !IsNil(o.KratosSelfserviceMethodsPasskeyConfigAttestationPreference) {
 		toSerialize["kratos_selfservice_methods_passkey_config_attestation_preference"] = o.KratosSelfserviceMethodsPasskeyConfigAttestationPreference
 	}
@@ -12336,6 +12373,7 @@ func (o *NormalizedProjectRevision) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "kratos_selfservice_methods_oidc_config_providers")
 		delete(additionalProperties, "kratos_selfservice_methods_oidc_enable_auto_link_policy")
 		delete(additionalProperties, "kratos_selfservice_methods_oidc_enabled")
+		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_aal2")
 		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_attestation_preference")
 		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_authenticator_selection_attachment")
 		delete(additionalProperties, "kratos_selfservice_methods_passkey_config_authenticator_selection_resident_key")
