@@ -276,6 +276,18 @@ func Test_client_FrontendAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test FrontendAPIService GetSamlAuthnRequestForm", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.FrontendAPI.GetSamlAuthnRequestForm(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test FrontendAPIService GetSamlMetadata", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

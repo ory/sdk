@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RedirectTo** | **string** | RedirectURL is the URL which you should redirect the user&#39;s browser to once the authentication process is completed. | 
+**RedirectTo** | **string** | The URL to redirect the end-user&#39;s browser to next. | 
 
 ## Methods
 

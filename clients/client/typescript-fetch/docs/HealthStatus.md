@@ -15,7 +15,7 @@ import type { HealthStatus } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "status": null,
+  "status": ok,
 } satisfies HealthStatus
 
 console.log(example)

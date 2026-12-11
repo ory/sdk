@@ -4,14 +4,14 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **challenge** | **String** | Challenge is used to retrieve/accept/deny the logout request. | [optional] |
+| **challenge** | **String** | The logout challenge. Use it to get, accept, or reject the logout request. | [optional] |
 | **client** | [**OAuth2Client**](OAuth2Client.md) |  | [optional] |
-| **expires_at** | **Time** |  | [optional] |
-| **request_url** | **String** | RequestURL is the original Logout URL requested. | [optional] |
-| **requested_at** | **Time** |  | [optional] |
-| **rp_initiated** | **Boolean** | RPInitiated is set to true if the request was initiated by a Relying Party (RP), also known as an OAuth 2.0 Client. | [optional] |
-| **sid** | **String** | SessionID is the login session ID that was requested to log out. | [optional] |
-| **subject** | **String** | Subject is the user for whom the logout was requested. | [optional] |
+| **expires_at** | **Time** | The time after which the logout request can no longer be accepted or rejected. | [optional] |
+| **request_url** | **String** | The path and query of the original logout request. | [optional] |
+| **requested_at** | **Time** | The time at which the logout was requested. | [optional] |
+| **rp_initiated** | **Boolean** | True if a relying party (RP), also known as an OAuth 2.0 client, initiated the logout. | [optional] |
+| **sid** | **String** | The ID of the login session to log out. | [optional] |
+| **subject** | **String** | The user ID of the end-user whose logout was requested. | [optional] |
 
 ## Example
 
@@ -19,14 +19,14 @@
 require 'ory-client'
 
 instance = OryClient::OAuth2LogoutRequest.new(
-  challenge: null,
+  challenge: KHlGmYy1En25m1UTuYwwdtIRFq8gHXcdxGDDH79POY220qMiZekUi_IvwVzl8pzK,
   client: null,
-  expires_at: null,
-  request_url: null,
-  requested_at: null,
-  rp_initiated: null,
-  sid: null,
-  subject: null
+  expires_at: 2026-12-08T10:45:30Z,
+  request_url: /oauth2/sessions/logout?id_token_hint&#x3D;eyJhbGciOiJSUzI1NiIsImtpZCI6ImIyYjZj…&amp;post_logout_redirect_uri&#x3D;https%3A%2F%2Fapp.example.com%2Flogout%2Fcallback&amp;state&#x3D;af0ifjsldkj,
+  requested_at: 2026-12-08T10:15:30Z,
+  rp_initiated: true,
+  sid: 3f1b5d7e-9a2c-4b6d-8e0f-1a3c5e7b9d2f,
+  subject: d7ef54b1-ec15-46e6-bccb-524b82c035e6
 )
 ```
 

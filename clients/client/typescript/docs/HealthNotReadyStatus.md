@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**errors** | **{ [key: string]: string; }** | Errors contains a list of errors that caused the not ready status. | [optional] [default to undefined]
+**errors** | **{ [key: string]: string; }** | The errors that caused the not ready status. | [optional] [default to undefined]
 
 ## Example
 

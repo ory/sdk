@@ -5,13 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**c_nonce** | **string** |  | [optional] [default to undefined]
-**c_nonce_expires_in** | **number** |  | [optional] [default to undefined]
+**c_nonce** | **string** | The nonce to include in the &#x60;nonce&#x60; claim of the proof JWT. | [optional] [default to undefined]
+**c_nonce_expires_in** | **number** | The lifetime of the nonce in seconds. | [optional] [default to undefined]
 **error** | **string** |  | [optional] [default to undefined]
 **error_debug** | **string** |  | [optional] [default to undefined]
 **error_description** | **string** |  | [optional] [default to undefined]
 **error_hint** | **string** |  | [optional] [default to undefined]
-**format** | **string** |  | [optional] [default to undefined]
+**format** | **string** | The format of the credential. The priming response uses &#x60;jwt_vc&#x60;; send &#x60;jwt_vc_json&#x60; in the credential request. | [optional] [default to undefined]
 **status_code** | **number** |  | [optional] [default to undefined]
 
 ## Example

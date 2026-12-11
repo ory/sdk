@@ -22,13 +22,13 @@ import type { VerifiableCredentialPrimingResponse } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "c_nonce": null,
-  "c_nonce_expires_in": null,
-  "error": null,
+  "c_nonce": ERoqgljmX4YpZm7RCHeXCwgdiunEx8fyyiJbLvq5_vIcnR2L0ojEiudYHgvdrQn-,
+  "c_nonce_expires_in": 3600,
+  "error": missing_proof,
   "error_debug": null,
-  "error_description": null,
+  "error_description": Could not issue a verifiable credential because the proof is missing in the request.,
   "error_hint": null,
-  "format": null,
+  "format": jwt_vc,
   "status_code": null,
 } satisfies VerifiableCredentialPrimingResponse
 

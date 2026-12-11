@@ -850,6 +850,39 @@ defmodule Ory.Api.Frontend do
   end
 
   @doc """
+  Get the Native SAML AuthnRequest Form
+  This endpoint returns the self-submitting HTML form that delivers the AuthnRequest of a native SAML sign-in to an identity provider that uses the HTTP-POST binding. A settings flow that links such a connection sends clients that submit JSON here with `redirect_browser_to`.  Only the browser that submitted the settings flow gets the form. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+
+  ### Parameters
+
+  - `connection` (Ory.Connection): Connection to server
+  - `token` (String.t): The token of the SAML sign-in, as the settings flow returned it.
+  - `opts` (keyword): Optional parameters
+
+  ### Returns
+
+  - `{:ok, String.t}` on success
+  - `{:error, Tesla.Env.t}` on failure
+  """
+  @spec get_saml_authn_request_form(Tesla.Env.client, String.t, keyword()) :: {:ok, Ory.Model.ErrorGeneric.t} | {:ok, String.t} | {:error, Tesla.Env.t}
+  def get_saml_authn_request_form(connection, token, _opts \\ []) do
+    request =
+      %{}
+      |> method(:get)
+      |> url("/self-service/methods/saml/authn-request")
+      |> add_param(:query, :token, token)
+      |> Enum.into([])
+
+    connection
+    |> Connection.request(request)
+    |> evaluate_response([
+      {200, false},
+      {404, Ory.Model.ErrorGeneric},
+      {:default, Ory.Model.ErrorGeneric}
+    ])
+  end
+
+  @doc """
   Get SAML SP Metadata
   This endpoint serves the per-project SAML Service Provider metadata document: the SP entity ID and certificates this Ory Network project presents to every SAML identity provider by default, and the Assertion Consumer Service (ACS) URL of every native connection that uses that SP entity ID. It is a public, unauthenticated, cacheable endpoint and never contains a private key.  By SAML SP convention, the returned entity ID is this endpoint's own URL. The native engine derives and uses it automatically as the default SP entity ID for every connection, so there is nothing to copy; share it with an identity provider administrator setting up SSO. A connection can present a different SP entity ID via `sp_entity_id`.  This endpoint 404s if no native SAML connection uses the project's default SP entity ID: either none is configured yet, or every one sets a different `sp_entity_id`.
 
@@ -1086,14 +1119,14 @@ defmodule Ory.Api.Frontend do
 
   @doc """
   Initiate Native SAML Sign-In
-  This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the `flow` query parameter exists as the kind named by `purpose`, builds a SAML AuthnRequest, and forwards the browser to the identity provider's Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login, registration, or settings flow redirects here as a browser navigation once a SAML connection has been selected. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+  This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the `flow` query parameter exists as the kind named by `purpose`, builds a SAML AuthnRequest, and forwards the browser to the identity provider's Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login or registration flow redirects here as a browser navigation once a SAML connection has been selected. A settings flow that links a SAML connection does not use this endpoint: its submit starts the sign-in. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
 
   ### Parameters
 
   - `connection` (Ory.Connection): Connection to server
   - `provider` (String.t): The SAML connection ID to start a native SP-initiated sign-in for.
-  - `flow` (String.t): The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-  - `purpose` (String.t): The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+  - `flow` (String.t): The Login or Registration Flow ID this SAML sign-in continues.
+  - `purpose` (String.t): The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
   - `opts` (keyword): Optional parameters
 
   ### Returns
@@ -1130,8 +1163,8 @@ defmodule Ory.Api.Frontend do
 
   - `connection` (Ory.Connection): Connection to server
   - `provider` (String.t): The SAML connection ID to start a native SP-initiated sign-in for.
-  - `flow` (String.t): The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-  - `purpose` (String.t): The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+  - `flow` (String.t): The Login or Registration Flow ID this SAML sign-in continues.
+  - `purpose` (String.t): The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
   - `opts` (keyword): Optional parameters
 
   ### Returns

@@ -19,11 +19,11 @@ import type { RejectOAuth2Request } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "error": null,
-  "error_debug": null,
-  "error_description": null,
-  "error_hint": null,
-  "status_code": null,
+  "error": access_denied,
+  "error_debug": The user clicked the "Deny" button on the consent screen,
+  "error_description": The resource owner denied the request,
+  "error_hint": The user declined to grant the requested permissions,
+  "status_code": 403,
 } satisfies RejectOAuth2Request
 
 console.log(example)

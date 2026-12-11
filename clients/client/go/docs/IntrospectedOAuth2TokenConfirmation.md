@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Jkt** | Pointer to **string** | JKT is the JWK SHA-256 thumbprint of the DPoP key the token is bound to (RFC 9449, Section 6.1). | [optional] 
+**Jkt** | Pointer to **string** | The JWK SHA-256 thumbprint of the DPoP key the token is bound to (RFC 9449, Section 6.1). | [optional] 
 
 ## Methods
 

@@ -4,8 +4,8 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **access_token** | **Object** | AccessToken sets session data for the access and refresh token, as well as any future tokens issued by the refresh grant. Keep in mind that this data will be available to anyone performing OAuth 2.0 Challenge Introspection. If only your services can perform OAuth 2.0 Challenge Introspection, this is usually fine. But if third parties can access that endpoint as well, sensitive data from the session might be exposed to them. Use with care! | [optional] |
-| **id_token** | **Object** | IDToken sets session data for the OpenID Connect ID token. Keep in mind that the session&#39;id payloads are readable by anyone that has access to the ID Challenge. Use with care! | [optional] |
+| **access_token** | **Object** | Custom claims for the access token and for the tokens that later refresh grants issue. Token introspection returns them in &#x60;ext&#x60;. If the client uses JWT access tokens, the claims are part of the token, so anyone who has the token can read them. Don&#39;t put secrets here. | [optional] |
+| **id_token** | **Object** | Custom claims for the OpenID Connect ID token and the userinfo response. Anyone who has the ID token can read them, so don&#39;t put secrets here. They can&#39;t override standard claims such as &#x60;sub&#x60;, &#x60;iss&#x60;, &#x60;aud&#x60;, &#x60;exp&#x60;, &#x60;acr&#x60;, and &#x60;amr&#x60;. | [optional] |
 
 ## Example
 
@@ -13,8 +13,8 @@
 require 'ory-client'
 
 instance = OryClient::AcceptOAuth2ConsentRequestSession.new(
-  access_token: null,
-  id_token: null
+  access_token: {&quot;roles&quot;:[&quot;admin&quot;]},
+  id_token: {&quot;email&quot;:&quot;jane.doe@example.com&quot;,&quot;email_verified&quot;:true,&quot;name&quot;:&quot;Jane Doe&quot;}
 )
 ```
 

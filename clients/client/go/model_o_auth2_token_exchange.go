@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -18,19 +18,23 @@ import (
 // checks if the OAuth2TokenExchange type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OAuth2TokenExchange{}
 
-// OAuth2TokenExchange OAuth2 Token Exchange Result
+// OAuth2TokenExchange struct for OAuth2TokenExchange
 type OAuth2TokenExchange struct {
 	// The access token issued by the authorization server.
 	AccessToken *string `json:"access_token,omitempty"`
+	// A nonce for the proof JWT of a verifiable credential request. Present when the `openid` and `userinfo_credential_draft_00` scopes were granted for an authenticated end-user, which grants such as `client_credentials` don't have.
+	CNonceDraft00 *string `json:"c_nonce_draft_00,omitempty"`
+	// The lifetime of `c_nonce_draft_00` in seconds. Present together with `c_nonce_draft_00`.
+	CNonceExpiresInDraft00 *int64 `json:"c_nonce_expires_in_draft_00,omitempty"`
 	// The lifetime in seconds of the access token. For example, the value \"3600\" denotes that the access token will expire in one hour from the time the response was generated.
 	ExpiresIn *int64 `json:"expires_in,omitempty"`
-	// To retrieve a refresh token request the id_token scope.
+	// The ID token. Present for the `authorization_code`, `refresh_token`, and `urn:ietf:params:oauth:grant-type:device_code` grants when the `openid` scope was granted.
 	IdToken *string `json:"id_token,omitempty"`
-	// The refresh token, which can be used to obtain new access tokens. To retrieve it add the scope \"offline\" to your access token request.
+	// The refresh token, which can be used to obtain new access tokens. Present when the `offline_access` or `offline` scope was granted and the client may use the `refresh_token` grant type.
 	RefreshToken *string `json:"refresh_token,omitempty"`
-	// The scope of the access token
+	// The space-delimited scopes granted to the access token.
 	Scope *string `json:"scope,omitempty"`
-	// The type of the token issued
+	// The type of the access token: `bearer`, or `DPoP` for an access token that is bound to a DPoP key. Compare the value case-insensitively.
 	TokenType *string `json:"token_type,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -84,6 +88,70 @@ func (o *OAuth2TokenExchange) HasAccessToken() bool {
 // SetAccessToken gets a reference to the given string and assigns it to the AccessToken field.
 func (o *OAuth2TokenExchange) SetAccessToken(v string) {
 	o.AccessToken = &v
+}
+
+// GetCNonceDraft00 returns the CNonceDraft00 field value if set, zero value otherwise.
+func (o *OAuth2TokenExchange) GetCNonceDraft00() string {
+	if o == nil || IsNil(o.CNonceDraft00) {
+		var ret string
+		return ret
+	}
+	return *o.CNonceDraft00
+}
+
+// GetCNonceDraft00Ok returns a tuple with the CNonceDraft00 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OAuth2TokenExchange) GetCNonceDraft00Ok() (*string, bool) {
+	if o == nil || IsNil(o.CNonceDraft00) {
+		return nil, false
+	}
+	return o.CNonceDraft00, true
+}
+
+// HasCNonceDraft00 returns a boolean if a field has been set.
+func (o *OAuth2TokenExchange) HasCNonceDraft00() bool {
+	if o != nil && !IsNil(o.CNonceDraft00) {
+		return true
+	}
+
+	return false
+}
+
+// SetCNonceDraft00 gets a reference to the given string and assigns it to the CNonceDraft00 field.
+func (o *OAuth2TokenExchange) SetCNonceDraft00(v string) {
+	o.CNonceDraft00 = &v
+}
+
+// GetCNonceExpiresInDraft00 returns the CNonceExpiresInDraft00 field value if set, zero value otherwise.
+func (o *OAuth2TokenExchange) GetCNonceExpiresInDraft00() int64 {
+	if o == nil || IsNil(o.CNonceExpiresInDraft00) {
+		var ret int64
+		return ret
+	}
+	return *o.CNonceExpiresInDraft00
+}
+
+// GetCNonceExpiresInDraft00Ok returns a tuple with the CNonceExpiresInDraft00 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OAuth2TokenExchange) GetCNonceExpiresInDraft00Ok() (*int64, bool) {
+	if o == nil || IsNil(o.CNonceExpiresInDraft00) {
+		return nil, false
+	}
+	return o.CNonceExpiresInDraft00, true
+}
+
+// HasCNonceExpiresInDraft00 returns a boolean if a field has been set.
+func (o *OAuth2TokenExchange) HasCNonceExpiresInDraft00() bool {
+	if o != nil && !IsNil(o.CNonceExpiresInDraft00) {
+		return true
+	}
+
+	return false
+}
+
+// SetCNonceExpiresInDraft00 gets a reference to the given int64 and assigns it to the CNonceExpiresInDraft00 field.
+func (o *OAuth2TokenExchange) SetCNonceExpiresInDraft00(v int64) {
+	o.CNonceExpiresInDraft00 = &v
 }
 
 // GetExpiresIn returns the ExpiresIn field value if set, zero value otherwise.
@@ -259,6 +327,12 @@ func (o OAuth2TokenExchange) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AccessToken) {
 		toSerialize["access_token"] = o.AccessToken
 	}
+	if !IsNil(o.CNonceDraft00) {
+		toSerialize["c_nonce_draft_00"] = o.CNonceDraft00
+	}
+	if !IsNil(o.CNonceExpiresInDraft00) {
+		toSerialize["c_nonce_expires_in_draft_00"] = o.CNonceExpiresInDraft00
+	}
 	if !IsNil(o.ExpiresIn) {
 		toSerialize["expires_in"] = o.ExpiresIn
 	}
@@ -297,6 +371,8 @@ func (o *OAuth2TokenExchange) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "access_token")
+		delete(additionalProperties, "c_nonce_draft_00")
+		delete(additionalProperties, "c_nonce_expires_in_draft_00")
 		delete(additionalProperties, "expires_in")
 		delete(additionalProperties, "id_token")
 		delete(additionalProperties, "refresh_token")

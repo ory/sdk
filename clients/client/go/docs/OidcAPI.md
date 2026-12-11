@@ -4,14 +4,14 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateOidcDynamicClient**](OidcAPI.md#CreateOidcDynamicClient) | **Post** /oauth2/register | Register OAuth2 Client using OpenID Dynamic Client Registration
+[**CreateOidcDynamicClient**](OidcAPI.md#CreateOidcDynamicClient) | **Post** /oauth2/register | Register OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 [**CreateVerifiableCredential**](OidcAPI.md#CreateVerifiableCredential) | **Post** /credentials | Issues a Verifiable Credential
-[**DeleteOidcDynamicClient**](OidcAPI.md#DeleteOidcDynamicClient) | **Delete** /oauth2/register/{id} | Delete OAuth 2.0 Client using the OpenID Dynamic Client Registration Management Protocol
+[**DeleteOidcDynamicClient**](OidcAPI.md#DeleteOidcDynamicClient) | **Delete** /oauth2/register/{id} | Delete OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 [**DiscoverOidcConfiguration**](OidcAPI.md#DiscoverOidcConfiguration) | **Get** /.well-known/openid-configuration | OpenID Connect Discovery
-[**GetOidcDynamicClient**](OidcAPI.md#GetOidcDynamicClient) | **Get** /oauth2/register/{id} | Get OAuth2 Client using OpenID Dynamic Client Registration
+[**GetOidcDynamicClient**](OidcAPI.md#GetOidcDynamicClient) | **Get** /oauth2/register/{id} | Get OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 [**GetOidcUserInfo**](OidcAPI.md#GetOidcUserInfo) | **Get** /userinfo | OpenID Connect Userinfo
 [**RevokeOidcSession**](OidcAPI.md#RevokeOidcSession) | **Get** /oauth2/sessions/logout | OpenID Connect Front- and Back-channel Enabled Logout
-[**SetOidcDynamicClient**](OidcAPI.md#SetOidcDynamicClient) | **Put** /oauth2/register/{id} | Set OAuth2 Client using OpenID Dynamic Client Registration
+[**SetOidcDynamicClient**](OidcAPI.md#SetOidcDynamicClient) | **Put** /oauth2/register/{id} | Set OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 
 
@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 > OAuth2Client CreateOidcDynamicClient(ctx).OAuth2Client(oAuth2Client).Execute()
 
-Register OAuth2 Client using OpenID Dynamic Client Registration
+Register OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 
 
@@ -135,7 +135,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-No authorization required
+[oauth2](../README.md#oauth2)
 
 ### HTTP request headers
 
@@ -151,7 +151,7 @@ No authorization required
 
 > DeleteOidcDynamicClient(ctx, id).Execute()
 
-Delete OAuth 2.0 Client using the OpenID Dynamic Client Registration Management Protocol
+Delete OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 
 
@@ -168,7 +168,7 @@ import (
 )
 
 func main() {
-	id := "id_example" // string | The id of the OAuth 2.0 Client.
+	id := "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c" // string | The ID of the OAuth 2.0 client.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -186,7 +186,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | The id of the OAuth 2.0 Client. | 
+**id** | **string** | The ID of the OAuth 2.0 client. | 
 
 ### Other Parameters
 
@@ -280,7 +280,7 @@ No authorization required
 
 > OAuth2Client GetOidcDynamicClient(ctx, id).Execute()
 
-Get OAuth2 Client using OpenID Dynamic Client Registration
+Get OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 
 
@@ -297,7 +297,7 @@ import (
 )
 
 func main() {
-	id := "id_example" // string | The id of the OAuth 2.0 Client.
+	id := "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c" // string | The ID of the OAuth 2.0 client.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -317,7 +317,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | The id of the OAuth 2.0 Client. | 
+**id** | **string** | The ID of the OAuth 2.0 client. | 
 
 ### Other Parameters
 
@@ -348,7 +348,7 @@ Name | Type | Description  | Notes
 
 ## GetOidcUserInfo
 
-> OidcUserInfo GetOidcUserInfo(ctx).Execute()
+> OidcUserInfo GetOidcUserInfo(ctx).DPoP(dPoP).Execute()
 
 OpenID Connect Userinfo
 
@@ -367,10 +367,11 @@ import (
 )
 
 func main() {
+	dPoP := "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVT…" // string | A DPoP proof JWT (RFC 9449). Required when the access token is bound to a DPoP key, which the client then sends with the `DPoP` authorization scheme instead of `Bearer`. The proof's `htm` and `htu` claims are the request's method and URL, and its `ath` claim is the hash of the access token. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OidcAPI.GetOidcUserInfo(context.Background()).Execute()
+	resp, r, err := apiClient.OidcAPI.GetOidcUserInfo(context.Background()).DPoP(dPoP).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OidcAPI.GetOidcUserInfo``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -382,12 +383,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetOidcUserInfoRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **dPoP** | **string** | A DPoP proof JWT (RFC 9449). Required when the access token is bound to a DPoP key, which the client then sends with the &#x60;DPoP&#x60; authorization scheme instead of &#x60;Bearer&#x60;. The proof&#39;s &#x60;htm&#x60; and &#x60;htu&#x60; claims are the request&#39;s method and URL, and its &#x60;ath&#x60; claim is the hash of the access token. | 
 
 ### Return type
 
@@ -400,7 +405,7 @@ Other parameters are passed through a pointer to a apiGetOidcUserInfoRequest str
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/jwt
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -409,7 +414,7 @@ Other parameters are passed through a pointer to a apiGetOidcUserInfoRequest str
 
 ## RevokeOidcSession
 
-> RevokeOidcSession(ctx).Execute()
+> string RevokeOidcSession(ctx).IdTokenHint(idTokenHint).PostLogoutRedirectUri(postLogoutRedirectUri).State(state).LogoutVerifier(logoutVerifier).Execute()
 
 OpenID Connect Front- and Back-channel Enabled Logout
 
@@ -428,29 +433,42 @@ import (
 )
 
 func main() {
+	idTokenHint := "eyJhbGciOiJSUzI1NiIsImtpZCI6ImIyYjZj…" // string | A previously issued ID token of the logged-in end-user. It identifies the end-user and the OAuth 2.0 client that requests the logout. Without it, the logout is treated as initiated by the OpenID provider, which does not allow `post_logout_redirect_uri` and `state`. An expired ID token is accepted, but it must contain the `sid` claim. (optional)
+	postLogoutRedirectUri := "https://app.example.com/logout/callback" // string | The URL to redirect the end-user to after the logout. It must exactly match one of the `post_logout_redirect_uris` of the OAuth 2.0 client named in `id_token_hint`. Requires `id_token_hint`. Without it, the end-user is redirected to the configured default post-logout URL. (optional)
+	state := "af0ifjsldkj" // string | An opaque value that is appended to `post_logout_redirect_uri`, so the client can restore its state after the logout. Requires `id_token_hint`. (optional)
+	logoutVerifier := "NO7RKQ8j9o_KglDAWeZRveeVDooCoqlNf53Si7BToGDovYT6W-G-uSzky8bsN_mX" // string | The logout verifier. Ory adds it to the URL when the logout UI accepts the logout request. Do not set it yourself. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.OidcAPI.RevokeOidcSession(context.Background()).Execute()
+	resp, r, err := apiClient.OidcAPI.RevokeOidcSession(context.Background()).IdTokenHint(idTokenHint).PostLogoutRedirectUri(postLogoutRedirectUri).State(state).LogoutVerifier(logoutVerifier).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OidcAPI.RevokeOidcSession``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
+	// response from `RevokeOidcSession`: string
+	fmt.Fprintf(os.Stdout, "Response from `OidcAPI.RevokeOidcSession`: %v\n", resp)
 }
 ```
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiRevokeOidcSessionRequest struct via the builder pattern
 
 
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idTokenHint** | **string** | A previously issued ID token of the logged-in end-user. It identifies the end-user and the OAuth 2.0 client that requests the logout. Without it, the logout is treated as initiated by the OpenID provider, which does not allow &#x60;post_logout_redirect_uri&#x60; and &#x60;state&#x60;. An expired ID token is accepted, but it must contain the &#x60;sid&#x60; claim. | 
+ **postLogoutRedirectUri** | **string** | The URL to redirect the end-user to after the logout. It must exactly match one of the &#x60;post_logout_redirect_uris&#x60; of the OAuth 2.0 client named in &#x60;id_token_hint&#x60;. Requires &#x60;id_token_hint&#x60;. Without it, the end-user is redirected to the configured default post-logout URL. | 
+ **state** | **string** | An opaque value that is appended to &#x60;post_logout_redirect_uri&#x60;, so the client can restore its state after the logout. Requires &#x60;id_token_hint&#x60;. | 
+ **logoutVerifier** | **string** | The logout verifier. Ory adds it to the URL when the logout UI accepts the logout request. Do not set it yourself. | 
+
 ### Return type
 
- (empty response body)
+**string**
 
 ### Authorization
 
@@ -459,7 +477,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: text/html
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -470,7 +488,7 @@ No authorization required
 
 > OAuth2Client SetOidcDynamicClient(ctx, id).OAuth2Client(oAuth2Client).Execute()
 
-Set OAuth2 Client using OpenID Dynamic Client Registration
+Set OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 
 
@@ -487,7 +505,7 @@ import (
 )
 
 func main() {
-	id := "id_example" // string | OAuth 2.0 Client ID
+	id := "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c" // string | The ID of the OAuth 2.0 client.
 	oAuth2Client := *openapiclient.NewOAuth2Client() // OAuth2Client | OAuth 2.0 Client Request Body
 
 	configuration := openapiclient.NewConfiguration()
@@ -508,7 +526,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | OAuth 2.0 Client ID | 
+**id** | **string** | The ID of the OAuth 2.0 client. | 
 
 ### Other Parameters
 

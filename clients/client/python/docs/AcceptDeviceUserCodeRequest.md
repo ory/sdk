@@ -1,12 +1,11 @@
 # AcceptDeviceUserCodeRequest
 
-Contains information on an device verification
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**user_code** | **str** |  | [optional] 
+**user_code** | **str** | The user code that the end user entered on the device verification page. | [optional] 
 
 ## Example
 

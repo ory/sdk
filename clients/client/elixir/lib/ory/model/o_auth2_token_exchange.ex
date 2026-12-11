@@ -3,12 +3,14 @@
 
 defmodule Ory.Model.OAuth2TokenExchange do
   @moduledoc """
-  OAuth2 Token Exchange Result
+  
   """
 
   @derive Jason.Encoder
   defstruct [
     :access_token,
+    :c_nonce_draft_00,
+    :c_nonce_expires_in_draft_00,
     :expires_in,
     :id_token,
     :refresh_token,
@@ -18,6 +20,8 @@ defmodule Ory.Model.OAuth2TokenExchange do
 
   @type t :: %__MODULE__{
     :access_token => String.t | nil,
+    :c_nonce_draft_00 => String.t | nil,
+    :c_nonce_expires_in_draft_00 => integer() | nil,
     :expires_in => integer() | nil,
     :id_token => String.t | nil,
     :refresh_token => String.t | nil,

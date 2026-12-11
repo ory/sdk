@@ -4,25 +4,32 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Birthdate** | Pointer to **string** | End-User&#39;s birthday, represented as an ISO 8601:2004 [ISO8601‑2004] YYYY-MM-DD format. The year MAY be 0000, indicating that it is omitted. To represent only the year, YYYY format is allowed. Note that depending on the underlying platform&#39;s date related function, providing just year can result in varying month and day, so the implementers need to take this factor into account to correctly process the dates. | [optional] 
-**Email** | Pointer to **string** | End-User&#39;s preferred e-mail address. Its value MUST conform to the RFC 5322 [RFC5322] addr-spec syntax. The RP MUST NOT rely upon this value being unique, as discussed in Section 5.7. | [optional] 
-**EmailVerified** | Pointer to **bool** | True if the End-User&#39;s e-mail address has been verified; otherwise false. When this Claim Value is true, this means that the OP took affirmative steps to ensure that this e-mail address was controlled by the End-User at the time the verification was performed. The means by which an e-mail address is verified is context-specific, and dependent upon the trust framework or contractual agreements within which the parties are operating. | [optional] 
+**Acr** | Pointer to **string** | Authentication Context Class Reference that the login app set when it accepted the login request. | [optional] 
+**Amr** | Pointer to **[]string** | Authentication Methods References that the login app set when it accepted the login request. | [optional] 
+**Aud** | Pointer to **[]string** | Audience of the claims: the OAuth 2.0 client ID the access token was issued to. | [optional] 
+**AuthTime** | Pointer to **int64** | Time at which the End-User authenticated, in seconds since the Unix epoch. | [optional] 
+**Birthdate** | Pointer to **string** | The End-User&#39;s birthday in the format &#x60;YYYY-MM-DD&#x60;, or &#x60;YYYY&#x60; if only the year is known. The year &#x60;0000&#x60; means that it is omitted. | [optional] 
+**Email** | Pointer to **string** | The End-User&#39;s preferred email address. Don&#39;t rely on it being unique. | [optional] 
+**EmailVerified** | Pointer to **bool** | True if the End-User&#39;s email address was verified, otherwise false. | [optional] 
 **FamilyName** | Pointer to **string** | Surname(s) or last name(s) of the End-User. Note that in some cultures, people can have multiple family names or no family name; all can be present, with the names being separated by space characters. | [optional] 
-**Gender** | Pointer to **string** | End-User&#39;s gender. Values defined by this specification are female and male. Other values MAY be used when neither of the defined values are applicable. | [optional] 
+**Gender** | Pointer to **string** | The End-User&#39;s gender, for example &#x60;female&#x60; or &#x60;male&#x60;. | [optional] 
 **GivenName** | Pointer to **string** | Given name(s) or first name(s) of the End-User. Note that in some cultures, people can have multiple given names; all can be present, with the names being separated by space characters. | [optional] 
-**Locale** | Pointer to **string** | End-User&#39;s locale, represented as a BCP47 [RFC5646] language tag. This is typically an ISO 639-1 Alpha-2 [ISO639‑1] language code in lowercase and an ISO 3166-1 Alpha-2 [ISO3166‑1] country code in uppercase, separated by a dash. For example, en-US or fr-CA. As a compatibility note, some implementations have used an underscore as the separator rather than a dash, for example, en_US; Relying Parties MAY choose to accept this locale syntax as well. | [optional] 
+**Iat** | Pointer to **int64** | Time at which the ID token was issued, in seconds since the Unix epoch. | [optional] 
+**Iss** | Pointer to **string** | Issuer of the claims. | [optional] 
+**Locale** | Pointer to **string** | The End-User&#39;s locale as a BCP 47 language tag, for example &#x60;en-US&#x60; or &#x60;fr-CA&#x60;. | [optional] 
 **MiddleName** | Pointer to **string** | Middle name(s) of the End-User. Note that in some cultures, people can have multiple middle names; all can be present, with the names being separated by space characters. Also note that in some cultures, middle names are not used. | [optional] 
 **Name** | Pointer to **string** | End-User&#39;s full name in displayable form including all name parts, possibly including titles and suffixes, ordered according to the End-User&#39;s locale and preferences. | [optional] 
 **Nickname** | Pointer to **string** | Casual name of the End-User that may or may not be the same as the given_name. For instance, a nickname value of Mike might be returned alongside a given_name value of Michael. | [optional] 
-**PhoneNumber** | Pointer to **string** | End-User&#39;s preferred telephone number. E.164 [E.164] is RECOMMENDED as the format of this Claim, for example, +1 (425) 555-1212 or +56 (2) 687 2400. If the phone number contains an extension, it is RECOMMENDED that the extension be represented using the RFC 3966 [RFC3966] extension syntax, for example, +1 (604) 555-1234;ext&#x3D;5678. | [optional] 
-**PhoneNumberVerified** | Pointer to **bool** | True if the End-User&#39;s phone number has been verified; otherwise false. When this Claim Value is true, this means that the OP took affirmative steps to ensure that this phone number was controlled by the End-User at the time the verification was performed. The means by which a phone number is verified is context-specific, and dependent upon the trust framework or contractual agreements within which the parties are operating. When true, the phone_number Claim MUST be in E.164 format and any extensions MUST be represented in RFC 3966 format. | [optional] 
-**Picture** | Pointer to **string** | URL of the End-User&#39;s profile picture. This URL MUST refer to an image file (for example, a PNG, JPEG, or GIF image file), rather than to a Web page containing an image. Note that this URL SHOULD specifically reference a profile photo of the End-User suitable for displaying when describing the End-User, rather than an arbitrary photo taken by the End-User. | [optional] 
-**PreferredUsername** | Pointer to **string** | Non-unique shorthand name by which the End-User wishes to be referred to at the RP, such as janedoe or j.doe. This value MAY be any valid JSON string including special characters such as @, /, or whitespace. | [optional] 
+**PhoneNumber** | Pointer to **string** | The End-User&#39;s preferred telephone number, recommended in E.164 format, for example &#x60;+14255551212&#x60;. | [optional] 
+**PhoneNumberVerified** | Pointer to **bool** | True if the End-User&#39;s phone number was verified, otherwise false. | [optional] 
+**Picture** | Pointer to **string** | The URL of an image file with the End-User&#39;s profile picture. | [optional] 
+**PreferredUsername** | Pointer to **string** | A shorthand name by which the End-User wishes to be referred to, such as &#x60;janedoe&#x60; or &#x60;j.doe&#x60;. It is not necessarily unique. | [optional] 
 **Profile** | Pointer to **string** | URL of the End-User&#39;s profile page. The contents of this Web page SHOULD be about the End-User. | [optional] 
-**Sub** | Pointer to **string** | Subject - Identifier for the End-User at the IssuerURL. | [optional] 
-**UpdatedAt** | Pointer to **int64** | Time the End-User&#39;s information was last updated. Its value is a JSON number representing the number of seconds from 1970-01-01T0:0:0Z as measured in UTC until the date/time. | [optional] 
+**Rat** | Pointer to **int64** | Time at which the authorization was requested, in seconds since the Unix epoch. | [optional] 
+**Sub** | Pointer to **string** | Identifier for the End-User at the issuer. | [optional] 
+**UpdatedAt** | Pointer to **int64** | The time the End-User&#39;s information was last updated, in seconds since the Unix epoch. | [optional] 
 **Website** | Pointer to **string** | URL of the End-User&#39;s Web page or blog. This Web page SHOULD contain information published by the End-User or an organization that the End-User is affiliated with. | [optional] 
-**Zoneinfo** | Pointer to **string** | String from zoneinfo [zoneinfo] time zone database representing the End-User&#39;s time zone. For example, Europe/Paris or America/Los_Angeles. | [optional] 
+**Zoneinfo** | Pointer to **string** | The End-User&#39;s time zone from the IANA time zone database, for example &#x60;Europe/Paris&#x60; or &#x60;America/Los_Angeles&#x60;. | [optional] 
 
 ## Methods
 
@@ -42,6 +49,106 @@ will change when the set of required properties is changed
 NewOidcUserInfoWithDefaults instantiates a new OidcUserInfo object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAcr
+
+`func (o *OidcUserInfo) GetAcr() string`
+
+GetAcr returns the Acr field if non-nil, zero value otherwise.
+
+### GetAcrOk
+
+`func (o *OidcUserInfo) GetAcrOk() (*string, bool)`
+
+GetAcrOk returns a tuple with the Acr field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAcr
+
+`func (o *OidcUserInfo) SetAcr(v string)`
+
+SetAcr sets Acr field to given value.
+
+### HasAcr
+
+`func (o *OidcUserInfo) HasAcr() bool`
+
+HasAcr returns a boolean if a field has been set.
+
+### GetAmr
+
+`func (o *OidcUserInfo) GetAmr() []string`
+
+GetAmr returns the Amr field if non-nil, zero value otherwise.
+
+### GetAmrOk
+
+`func (o *OidcUserInfo) GetAmrOk() (*[]string, bool)`
+
+GetAmrOk returns a tuple with the Amr field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAmr
+
+`func (o *OidcUserInfo) SetAmr(v []string)`
+
+SetAmr sets Amr field to given value.
+
+### HasAmr
+
+`func (o *OidcUserInfo) HasAmr() bool`
+
+HasAmr returns a boolean if a field has been set.
+
+### GetAud
+
+`func (o *OidcUserInfo) GetAud() []string`
+
+GetAud returns the Aud field if non-nil, zero value otherwise.
+
+### GetAudOk
+
+`func (o *OidcUserInfo) GetAudOk() (*[]string, bool)`
+
+GetAudOk returns a tuple with the Aud field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAud
+
+`func (o *OidcUserInfo) SetAud(v []string)`
+
+SetAud sets Aud field to given value.
+
+### HasAud
+
+`func (o *OidcUserInfo) HasAud() bool`
+
+HasAud returns a boolean if a field has been set.
+
+### GetAuthTime
+
+`func (o *OidcUserInfo) GetAuthTime() int64`
+
+GetAuthTime returns the AuthTime field if non-nil, zero value otherwise.
+
+### GetAuthTimeOk
+
+`func (o *OidcUserInfo) GetAuthTimeOk() (*int64, bool)`
+
+GetAuthTimeOk returns a tuple with the AuthTime field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthTime
+
+`func (o *OidcUserInfo) SetAuthTime(v int64)`
+
+SetAuthTime sets AuthTime field to given value.
+
+### HasAuthTime
+
+`func (o *OidcUserInfo) HasAuthTime() bool`
+
+HasAuthTime returns a boolean if a field has been set.
 
 ### GetBirthdate
 
@@ -192,6 +299,56 @@ SetGivenName sets GivenName field to given value.
 `func (o *OidcUserInfo) HasGivenName() bool`
 
 HasGivenName returns a boolean if a field has been set.
+
+### GetIat
+
+`func (o *OidcUserInfo) GetIat() int64`
+
+GetIat returns the Iat field if non-nil, zero value otherwise.
+
+### GetIatOk
+
+`func (o *OidcUserInfo) GetIatOk() (*int64, bool)`
+
+GetIatOk returns a tuple with the Iat field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIat
+
+`func (o *OidcUserInfo) SetIat(v int64)`
+
+SetIat sets Iat field to given value.
+
+### HasIat
+
+`func (o *OidcUserInfo) HasIat() bool`
+
+HasIat returns a boolean if a field has been set.
+
+### GetIss
+
+`func (o *OidcUserInfo) GetIss() string`
+
+GetIss returns the Iss field if non-nil, zero value otherwise.
+
+### GetIssOk
+
+`func (o *OidcUserInfo) GetIssOk() (*string, bool)`
+
+GetIssOk returns a tuple with the Iss field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIss
+
+`func (o *OidcUserInfo) SetIss(v string)`
+
+SetIss sets Iss field to given value.
+
+### HasIss
+
+`func (o *OidcUserInfo) HasIss() bool`
+
+HasIss returns a boolean if a field has been set.
 
 ### GetLocale
 
@@ -417,6 +574,31 @@ SetProfile sets Profile field to given value.
 `func (o *OidcUserInfo) HasProfile() bool`
 
 HasProfile returns a boolean if a field has been set.
+
+### GetRat
+
+`func (o *OidcUserInfo) GetRat() int64`
+
+GetRat returns the Rat field if non-nil, zero value otherwise.
+
+### GetRatOk
+
+`func (o *OidcUserInfo) GetRatOk() (*int64, bool)`
+
+GetRatOk returns a tuple with the Rat field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRat
+
+`func (o *OidcUserInfo) SetRat(v int64)`
+
+SetRat sets Rat field to given value.
+
+### HasRat
+
+`func (o *OidcUserInfo) HasRat() bool`
+
+HasRat returns a boolean if a field has been set.
 
 ### GetSub
 

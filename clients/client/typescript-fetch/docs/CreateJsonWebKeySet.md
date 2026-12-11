@@ -18,9 +18,9 @@ import type { CreateJsonWebKeySet } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "alg": null,
-  "kid": null,
-  "use": null,
+  "alg": RS256,
+  "kid": b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15,
+  "use": sig,
 } satisfies CreateJsonWebKeySet
 
 console.log(example)

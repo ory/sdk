@@ -27,6 +27,7 @@ All URIs are relative to https://playground.projects.oryapis.com, except if the 
 | [**getLoginFlow()**](FrontendApi.md#getLoginFlow) | **GET** /self-service/login/flows | Get Login Flow |
 | [**getRecoveryFlow()**](FrontendApi.md#getRecoveryFlow) | **GET** /self-service/recovery/flows | Get Recovery Flow |
 | [**getRegistrationFlow()**](FrontendApi.md#getRegistrationFlow) | **GET** /self-service/registration/flows | Get Registration Flow |
+| [**getSamlAuthnRequestForm()**](FrontendApi.md#getSamlAuthnRequestForm) | **GET** /self-service/methods/saml/authn-request | Get the Native SAML AuthnRequest Form |
 | [**getSamlMetadata()**](FrontendApi.md#getSamlMetadata) | **GET** /self-service/methods/saml/metadata | Get SAML SP Metadata |
 | [**getSamlProviderMetadata()**](FrontendApi.md#getSamlProviderMetadata) | **GET** /self-service/methods/saml/metadata/{provider} | Get Per-Connection SAML SP Metadata |
 | [**getSettingsFlow()**](FrontendApi.md#getSettingsFlow) | **GET** /self-service/settings/flows | Get Settings Flow |
@@ -1285,6 +1286,62 @@ No authorization required
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getSamlAuthnRequestForm()`
+
+```php
+getSamlAuthnRequestForm($token): string
+```
+
+Get the Native SAML AuthnRequest Form
+
+This endpoint returns the self-submitting HTML form that delivers the AuthnRequest of a native SAML sign-in to an identity provider that uses the HTTP-POST binding. A settings flow that links such a connection sends clients that submit JSON here with `redirect_browser_to`.  Only the browser that submitted the settings flow gets the form. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new Ory\Client\Api\FrontendApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$token = 'token_example'; // string | The token of the SAML sign-in, as the settings flow returned it.
+
+try {
+    $result = $apiInstance->getSamlAuthnRequestForm($token);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FrontendApi->getSamlAuthnRequestForm: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **token** | **string**| The token of the SAML sign-in, as the settings flow returned it. | |
+
+### Return type
+
+**string**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getSamlMetadata()`
 
 ```php
@@ -1679,7 +1736,7 @@ initSamlLogin($provider, $flow, $purpose): string
 
 Initiate Native SAML Sign-In
 
-This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the `flow` query parameter exists as the kind named by `purpose`, builds a SAML AuthnRequest, and forwards the browser to the identity provider's Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login, registration, or settings flow redirects here as a browser navigation once a SAML connection has been selected. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the `flow` query parameter exists as the kind named by `purpose`, builds a SAML AuthnRequest, and forwards the browser to the identity provider's Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login or registration flow redirects here as a browser navigation once a SAML connection has been selected. A settings flow that links a SAML connection does not use this endpoint: its submit starts the sign-in. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
 
 ### Example
 
@@ -1695,8 +1752,8 @@ $apiInstance = new Ory\Client\Api\FrontendApi(
     new GuzzleHttp\Client()
 );
 $provider = 'provider_example'; // string | The SAML connection ID to start a native SP-initiated sign-in for.
-$flow = 'flow_example'; // string | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-$purpose = 'purpose_example'; // string | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+$flow = 'flow_example'; // string | The Login or Registration Flow ID this SAML sign-in continues.
+$purpose = 'purpose_example'; // string | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
 
 try {
     $result = $apiInstance->initSamlLogin($provider, $flow, $purpose);
@@ -1711,8 +1768,8 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **provider** | **string**| The SAML connection ID to start a native SP-initiated sign-in for. | |
-| **flow** | **string**| The Login, Registration, or Settings Flow ID this SAML sign-in continues. | |
-| **purpose** | **string**| The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | |
+| **flow** | **string**| The Login or Registration Flow ID this SAML sign-in continues. | |
+| **purpose** | **string**| The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. | |
 
 ### Return type
 
@@ -1755,8 +1812,8 @@ $apiInstance = new Ory\Client\Api\FrontendApi(
     new GuzzleHttp\Client()
 );
 $provider = 'provider_example'; // string | The SAML connection ID to start a native SP-initiated sign-in for.
-$flow = 'flow_example'; // string | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-$purpose = 'purpose_example'; // string | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+$flow = 'flow_example'; // string | The Login or Registration Flow ID this SAML sign-in continues.
+$purpose = 'purpose_example'; // string | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
 
 try {
     $result = $apiInstance->initSamlLoginRequest($provider, $flow, $purpose);
@@ -1771,8 +1828,8 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **provider** | **string**| The SAML connection ID to start a native SP-initiated sign-in for. | |
-| **flow** | **string**| The Login, Registration, or Settings Flow ID this SAML sign-in continues. | |
-| **purpose** | **string**| The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | |
+| **flow** | **string**| The Login or Registration Flow ID this SAML sign-in continues. | |
+| **purpose** | **string**| The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. | |
 
 ### Return type
 

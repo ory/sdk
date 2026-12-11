@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthorizationCodeGrantAccessTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**AuthorizationCodeGrantIdTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**AuthorizationCodeGrantRefreshTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**ClientCredentialsGrantAccessTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**DeviceAuthorizationGrantAccessTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**DeviceAuthorizationGrantIdTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**DeviceAuthorizationGrantRefreshTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**ImplicitGrantAccessTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**ImplicitGrantIdTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**JwtBearerGrantAccessTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**RefreshTokenGrantAccessTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**RefreshTokenGrantIdTokenLifespan** | Pointer to **NullableString** |  | [optional] 
-**RefreshTokenGrantRefreshTokenLifespan** | Pointer to **NullableString** |  | [optional] 
+**AuthorizationCodeGrantAccessTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**AuthorizationCodeGrantIdTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**AuthorizationCodeGrantRefreshTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**ClientCredentialsGrantAccessTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**DeviceAuthorizationGrantAccessTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**DeviceAuthorizationGrantIdTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**DeviceAuthorizationGrantRefreshTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**ImplicitGrantAccessTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**ImplicitGrantIdTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**JwtBearerGrantAccessTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**RefreshTokenGrantAccessTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**RefreshTokenGrantIdTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
+**RefreshTokenGrantRefreshTokenLifespan** | Pointer to **NullableString** | A duration such as &#x60;1h30m&#x60;, &#x60;45m&#x60;, or &#x60;500ms&#x60;, using the units &#x60;ns&#x60;, &#x60;us&#x60;, &#x60;ms&#x60;, &#x60;s&#x60;, &#x60;m&#x60;, and &#x60;h&#x60;. Ory returns &#x60;null&#x60; for a lifespan that uses the server-wide value. | [optional] 
 
 ## Methods
 

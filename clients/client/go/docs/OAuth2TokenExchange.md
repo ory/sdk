@@ -5,11 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccessToken** | Pointer to **string** | The access token issued by the authorization server. | [optional] 
+**CNonceDraft00** | Pointer to **string** | A nonce for the proof JWT of a verifiable credential request. Present when the &#x60;openid&#x60; and &#x60;userinfo_credential_draft_00&#x60; scopes were granted for an authenticated end-user, which grants such as &#x60;client_credentials&#x60; don&#39;t have. | [optional] 
+**CNonceExpiresInDraft00** | Pointer to **int64** | The lifetime of &#x60;c_nonce_draft_00&#x60; in seconds. Present together with &#x60;c_nonce_draft_00&#x60;. | [optional] 
 **ExpiresIn** | Pointer to **int64** | The lifetime in seconds of the access token. For example, the value \&quot;3600\&quot; denotes that the access token will expire in one hour from the time the response was generated. | [optional] 
-**IdToken** | Pointer to **string** | To retrieve a refresh token request the id_token scope. | [optional] 
-**RefreshToken** | Pointer to **string** | The refresh token, which can be used to obtain new access tokens. To retrieve it add the scope \&quot;offline\&quot; to your access token request. | [optional] 
-**Scope** | Pointer to **string** | The scope of the access token | [optional] 
-**TokenType** | Pointer to **string** | The type of the token issued | [optional] 
+**IdToken** | Pointer to **string** | The ID token. Present for the &#x60;authorization_code&#x60;, &#x60;refresh_token&#x60;, and &#x60;urn:ietf:params:oauth:grant-type:device_code&#x60; grants when the &#x60;openid&#x60; scope was granted. | [optional] 
+**RefreshToken** | Pointer to **string** | The refresh token, which can be used to obtain new access tokens. Present when the &#x60;offline_access&#x60; or &#x60;offline&#x60; scope was granted and the client may use the &#x60;refresh_token&#x60; grant type. | [optional] 
+**Scope** | Pointer to **string** | The space-delimited scopes granted to the access token. | [optional] 
+**TokenType** | Pointer to **string** | The type of the access token: &#x60;bearer&#x60;, or &#x60;DPoP&#x60; for an access token that is bound to a DPoP key. Compare the value case-insensitively. | [optional] 
 
 ## Methods
 
@@ -54,6 +56,56 @@ SetAccessToken sets AccessToken field to given value.
 `func (o *OAuth2TokenExchange) HasAccessToken() bool`
 
 HasAccessToken returns a boolean if a field has been set.
+
+### GetCNonceDraft00
+
+`func (o *OAuth2TokenExchange) GetCNonceDraft00() string`
+
+GetCNonceDraft00 returns the CNonceDraft00 field if non-nil, zero value otherwise.
+
+### GetCNonceDraft00Ok
+
+`func (o *OAuth2TokenExchange) GetCNonceDraft00Ok() (*string, bool)`
+
+GetCNonceDraft00Ok returns a tuple with the CNonceDraft00 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCNonceDraft00
+
+`func (o *OAuth2TokenExchange) SetCNonceDraft00(v string)`
+
+SetCNonceDraft00 sets CNonceDraft00 field to given value.
+
+### HasCNonceDraft00
+
+`func (o *OAuth2TokenExchange) HasCNonceDraft00() bool`
+
+HasCNonceDraft00 returns a boolean if a field has been set.
+
+### GetCNonceExpiresInDraft00
+
+`func (o *OAuth2TokenExchange) GetCNonceExpiresInDraft00() int64`
+
+GetCNonceExpiresInDraft00 returns the CNonceExpiresInDraft00 field if non-nil, zero value otherwise.
+
+### GetCNonceExpiresInDraft00Ok
+
+`func (o *OAuth2TokenExchange) GetCNonceExpiresInDraft00Ok() (*int64, bool)`
+
+GetCNonceExpiresInDraft00Ok returns a tuple with the CNonceExpiresInDraft00 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCNonceExpiresInDraft00
+
+`func (o *OAuth2TokenExchange) SetCNonceExpiresInDraft00(v int64)`
+
+SetCNonceExpiresInDraft00 sets CNonceExpiresInDraft00 field to given value.
+
+### HasCNonceExpiresInDraft00
+
+`func (o *OAuth2TokenExchange) HasCNonceExpiresInDraft00() bool`
+
+HasCNonceExpiresInDraft00 returns a boolean if a field has been set.
 
 ### GetExpiresIn
 

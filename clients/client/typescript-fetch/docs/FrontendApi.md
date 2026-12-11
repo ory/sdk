@@ -25,6 +25,7 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 | [**getLoginFlow**](FrontendApi.md#getloginflow) | **GET** /self-service/login/flows | Get Login Flow |
 | [**getRecoveryFlow**](FrontendApi.md#getrecoveryflow) | **GET** /self-service/recovery/flows | Get Recovery Flow |
 | [**getRegistrationFlow**](FrontendApi.md#getregistrationflow) | **GET** /self-service/registration/flows | Get Registration Flow |
+| [**getSamlAuthnRequestForm**](FrontendApi.md#getsamlauthnrequestform) | **GET** /self-service/methods/saml/authn-request | Get the Native SAML AuthnRequest Form |
 | [**getSamlMetadata**](FrontendApi.md#getsamlmetadata) | **GET** /self-service/methods/saml/metadata | Get SAML SP Metadata |
 | [**getSamlProviderMetadata**](FrontendApi.md#getsamlprovidermetadata) | **GET** /self-service/methods/saml/metadata/{provider} | Get Per-Connection SAML SP Metadata |
 | [**getSettingsFlow**](FrontendApi.md#getsettingsflow) | **GET** /self-service/settings/flows | Get Settings Flow |
@@ -1604,6 +1605,75 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## getSamlAuthnRequestForm
+
+> string getSamlAuthnRequestForm(token)
+
+Get the Native SAML AuthnRequest Form
+
+This endpoint returns the self-submitting HTML form that delivers the AuthnRequest of a native SAML sign-in to an identity provider that uses the HTTP-POST binding. A settings flow that links such a connection sends clients that submit JSON here with &#x60;redirect_browser_to&#x60;.  Only the browser that submitted the settings flow gets the form. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  FrontendApi,
+} from '@ory/client-fetch';
+import type { GetSamlAuthnRequestFormRequest } from '@ory/client-fetch';
+
+async function example() {
+  console.log("🚀 Testing @ory/client-fetch SDK...");
+  const api = new FrontendApi();
+
+  const body = {
+    // string | The token of the SAML sign-in, as the settings flow returned it.
+    token: token_example,
+  } satisfies GetSamlAuthnRequestFormRequest;
+
+  try {
+    const data = await api.getSamlAuthnRequestForm(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **token** | `string` | The token of the SAML sign-in, as the settings flow returned it. | [Defaults to `undefined`] |
+
+### Return type
+
+**string**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The self-submitting HTML form the HTTP-POST binding renders to deliver the AuthnRequest to the identity provider. It is never parsed by an API client: the browser executes its onload handler and submits it automatically. |  -  |
+| **404** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## getSamlMetadata
 
 > string getSamlMetadata()
@@ -2069,7 +2139,7 @@ No authorization required
 
 Initiate Native SAML Sign-In
 
-This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the &#x60;flow&#x60; query parameter exists as the kind named by &#x60;purpose&#x60;, builds a SAML AuthnRequest, and forwards the browser to the identity provider\&#39;s Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login, registration, or settings flow redirects here as a browser navigation once a SAML connection has been selected. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the &#x60;flow&#x60; query parameter exists as the kind named by &#x60;purpose&#x60;, builds a SAML AuthnRequest, and forwards the browser to the identity provider\&#39;s Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login or registration flow redirects here as a browser navigation once a SAML connection has been selected. A settings flow that links a SAML connection does not use this endpoint: its submit starts the sign-in. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
 
 ### Example
 
@@ -2087,9 +2157,9 @@ async function example() {
   const body = {
     // string | The SAML connection ID to start a native SP-initiated sign-in for.
     provider: provider_example,
-    // string | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
+    // string | The Login or Registration Flow ID this SAML sign-in continues.
     flow: flow_example,
-    // 'login' | 'registration' | 'settings-link' | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+    // 'login' | 'registration' | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
     purpose: purpose_example,
   } satisfies InitSamlLoginRequest;
 
@@ -2111,8 +2181,8 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **provider** | `string` | The SAML connection ID to start a native SP-initiated sign-in for. | [Defaults to `undefined`] |
-| **flow** | `string` | The Login, Registration, or Settings Flow ID this SAML sign-in continues. | [Defaults to `undefined`] |
-| **purpose** | `login`, `registration`, `settings-link` | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | [Defaults to `undefined`] [Enum: login, registration, settings-link] |
+| **flow** | `string` | The Login or Registration Flow ID this SAML sign-in continues. | [Defaults to `undefined`] |
+| **purpose** | `login`, `registration` | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. | [Defaults to `undefined`] [Enum: login, registration] |
 
 ### Return type
 
@@ -2164,9 +2234,9 @@ async function example() {
   const body = {
     // string | The SAML connection ID to start a native SP-initiated sign-in for.
     provider: provider_example,
-    // string | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
+    // string | The Login or Registration Flow ID this SAML sign-in continues.
     flow: flow_example,
-    // 'login' | 'registration' | 'settings-link' | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+    // 'login' | 'registration' | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
     purpose: purpose_example,
   } satisfies InitSamlLoginRequestRequest;
 
@@ -2188,8 +2258,8 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **provider** | `string` | The SAML connection ID to start a native SP-initiated sign-in for. | [Defaults to `undefined`] |
-| **flow** | `string` | The Login, Registration, or Settings Flow ID this SAML sign-in continues. | [Defaults to `undefined`] |
-| **purpose** | `login`, `registration`, `settings-link` | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | [Defaults to `undefined`] [Enum: login, registration, settings-link] |
+| **flow** | `string` | The Login or Registration Flow ID this SAML sign-in continues. | [Defaults to `undefined`] |
+| **purpose** | `login`, `registration` | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. | [Defaults to `undefined`] [Enum: login, registration] |
 
 ### Return type
 

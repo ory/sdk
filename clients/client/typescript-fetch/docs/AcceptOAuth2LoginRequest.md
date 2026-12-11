@@ -23,15 +23,15 @@ import type { AcceptOAuth2LoginRequest } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "acr": null,
-  "amr": null,
+  "acr": aal2,
+  "amr": ["password","totp"],
   "context": null,
-  "extend_session_lifespan": null,
-  "force_subject_identifier": null,
-  "identity_provider_session_id": null,
-  "remember": null,
-  "remember_for": null,
-  "subject": null,
+  "extend_session_lifespan": false,
+  "force_subject_identifier": 949e38e73218a12f9c6755fd37ccc5532c14a3f3e2874725ad3376efdccb1149,
+  "identity_provider_session_id": a1d5b2c7-3e8f-4a90-b6c1-d2e3f4a5b6c7,
+  "remember": true,
+  "remember_for": 86400,
+  "subject": d7ef54b1-ec15-46e6-bccb-524b82c035e6,
 } satisfies AcceptOAuth2LoginRequest
 
 console.log(example)

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **str** | Status always contains \&quot;ok\&quot;. | [optional] 
+**status** | **str** | Always \&quot;ok\&quot;. | [optional] 
 
 ## Example
 

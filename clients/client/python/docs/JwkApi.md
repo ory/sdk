@@ -10,7 +10,7 @@ Method | HTTP request | Description
 [**get_json_web_key**](JwkApi.md#get_json_web_key) | **GET** /admin/keys/{set}/{kid} | Get JSON Web Key
 [**get_json_web_key_set**](JwkApi.md#get_json_web_key_set) | **GET** /admin/keys/{set} | Retrieve a JSON Web Key Set
 [**set_json_web_key**](JwkApi.md#set_json_web_key) | **PUT** /admin/keys/{set}/{kid} | Set JSON Web Key
-[**set_json_web_key_set**](JwkApi.md#set_json_web_key_set) | **PUT** /admin/keys/{set} | Update a JSON Web Key Set
+[**set_json_web_key_set**](JwkApi.md#set_json_web_key_set) | **PUT** /admin/keys/{set} | Create or Replace a JSON Web Key Set
 
 
 # **create_json_web_key_set**
@@ -18,13 +18,20 @@ Method | HTTP request | Description
 
 Create JSON Web Key
 
-This endpoint is capable of generating JSON Web Key Sets for you. There are different strategies available, such as symmetric cryptographic keys (HS256, HS512) and asymmetric cryptographic keys (RS256, ECDSA). If the specified JSON Web Key Set does not exist, it will be created.
+This endpoint generates an RSA, ECDSA, or EdDSA key and adds it to a JSON Web Key Set. The `alg` field selects the algorithm. If the specified JSON Web Key Set does not exist, it will be created.
 
 If the set already exists, the newly generated key is added to it and all existing keys are kept. This allows you to rotate keys: tokens signed with an older key in the set remain verifiable. Exception: when Ory Hydra is configured to use a Hardware Security Module (HSM), generating a key replaces the set, which then contains only the new key. To replace a set and all of its keys instead, use the `setJsonWebKeySet` operation (`PUT /admin/keys/{set}`).
 
-A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that represents a cryptographic key. A JWK Set is a JSON data structure that represents a set of JWKs. A JSON Web Key is identified by its set and key id. ORY Hydra uses this functionality to store cryptographic keys used for TLS and JSON Web Tokens (such as OpenID Connect ID tokens), and allows storing user-defined keys as well.
+The response contains only the generated key, not the whole set. Ory Hydra signs with the newest private key of a set, so a key generated in `hydra.openid.id-token` or `hydra.jwt.access-token` signs new tokens from then on. If the set already holds a key with the requested `kid`, the request fails with `409`.
 
-While `jwks.admin_api.expose_private_keys` is disabled, responses contain public key material only, and a key with no public representation is omitted. The generated key is stored in full either way.
+A JSON Web Key (JWK) is a JSON data structure that represents a cryptographic key, and a JSON Web Key Set is a JSON
+data structure that holds several of them. Ory Hydra identifies a key by its set and key ID. It signs OpenID Connect
+ID tokens with the key set `hydra.openid.id-token` and JWT access tokens with the key set `hydra.jwt.access-token`,
+and you can store your own key sets.
+
+By default, the response includes the private key material of the generated key. In a self-hosted deployment, set
+`jwks.admin_api.expose_private_keys` to `false` to return the public key only. Keys stored in a Hardware Security
+Module (HSM) are always returned as public keys. The generated key is stored in full either way.
 
 ### Example
 
@@ -57,7 +64,7 @@ configuration = ory_client.Configuration(
 with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.JwkApi(api_client)
-    set = 'set_example' # str | The JSON Web Key Set ID
+    set = 'my-key-set' # str | The ID of the JSON Web Key Set.
     create_json_web_key_set = ory_client.CreateJsonWebKeySet() # CreateJsonWebKeySet | 
 
     try:
@@ -76,7 +83,7 @@ with ory_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **set** | **str**| The JSON Web Key Set ID | 
+ **set** | **str**| The ID of the JSON Web Key Set. | 
  **create_json_web_key_set** | [**CreateJsonWebKeySet**](CreateJsonWebKeySet.md)|  | 
 
 ### Return type
@@ -97,7 +104,9 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | JSON Web Key Set |  -  |
-**0** | Error |  -  |
+**400** | The request is invalid. |  -  |
+**409** | The request conflicts with an existing resource. |  -  |
+**0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -108,10 +117,15 @@ Delete JSON Web Key
 
 Use this endpoint to delete a single JSON Web Key.
 
-A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that represents a cryptographic key. A
-JWK Set is a JSON data structure that represents a set of JWKs. A JSON Web Key is identified by its set and key id. ORY Hydra uses
-this functionality to store cryptographic keys used for TLS and JSON Web Tokens (such as OpenID Connect ID tokens),
-and allows storing user-defined keys as well.
+Deleting a key also deletes the trust relationships of the JWT bearer grant that use it. If you delete the last
+private key of `hydra.openid.id-token` or `hydra.jwt.access-token`, Ory Hydra generates a new key pair the next time
+it needs one, and tokens signed with the deleted key can no longer be verified. Deleting a key that does not exist
+succeeds with `204`.
+
+A JSON Web Key (JWK) is a JSON data structure that represents a cryptographic key, and a JSON Web Key Set is a JSON
+data structure that holds several of them. Ory Hydra identifies a key by its set and key ID. It signs OpenID Connect
+ID tokens with the key set `hydra.openid.id-token` and JWT access tokens with the key set `hydra.jwt.access-token`,
+and you can store your own key sets.
 
 ### Example
 
@@ -142,8 +156,8 @@ configuration = ory_client.Configuration(
 with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.JwkApi(api_client)
-    set = 'set_example' # str | The JSON Web Key Set
-    kid = 'kid_example' # str | The JSON Web Key ID (kid)
+    set = 'my-key-set' # str | The ID of the JSON Web Key Set.
+    kid = 'b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15' # str | The key ID (`kid`) of the JSON Web Key.
 
     try:
         # Delete JSON Web Key
@@ -159,8 +173,8 @@ with ory_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **set** | **str**| The JSON Web Key Set | 
- **kid** | **str**| The JSON Web Key ID (kid) | 
+ **set** | **str**| The ID of the JSON Web Key Set. | 
+ **kid** | **str**| The key ID (&#x60;kid&#x60;) of the JSON Web Key. | 
 
 ### Return type
 
@@ -180,7 +194,7 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | Error |  -  |
+**0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -191,7 +205,15 @@ Delete JSON Web Key Set
 
 Use this endpoint to delete a complete JSON Web Key Set and all the keys in that set.
 
-A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that represents a cryptographic key. A JWK Set is a JSON data structure that represents a set of JWKs. A JSON Web Key is identified by its set and key id. ORY Hydra uses this functionality to store cryptographic keys used for TLS and JSON Web Tokens (such as OpenID Connect ID tokens), and allows storing user-defined keys as well.
+Deleting a key set also deletes the trust relationships of the JWT bearer grant whose keys it holds. If you delete
+`hydra.openid.id-token` or `hydra.jwt.access-token`, Ory Hydra generates a new key pair the next time it needs one,
+and tokens signed with the deleted keys can no longer be verified. Deleting a key set that does not exist succeeds
+with `204`.
+
+A JSON Web Key (JWK) is a JSON data structure that represents a cryptographic key, and a JSON Web Key Set is a JSON
+data structure that holds several of them. Ory Hydra identifies a key by its set and key ID. It signs OpenID Connect
+ID tokens with the key set `hydra.openid.id-token` and JWT access tokens with the key set `hydra.jwt.access-token`,
+and you can store your own key sets.
 
 ### Example
 
@@ -222,7 +244,7 @@ configuration = ory_client.Configuration(
 with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.JwkApi(api_client)
-    set = 'set_example' # str | The JSON Web Key Set
+    set = 'my-key-set' # str | The ID of the JSON Web Key Set.
 
     try:
         # Delete JSON Web Key Set
@@ -238,7 +260,7 @@ with ory_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **set** | **str**| The JSON Web Key Set | 
+ **set** | **str**| The ID of the JSON Web Key Set. | 
 
 ### Return type
 
@@ -258,7 +280,7 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-**0** | Error |  -  |
+**0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -267,10 +289,13 @@ void (empty response body)
 
 Get JSON Web Key
 
-This endpoint returns a singular JSON Web Key contained in a set. It is identified by the set and the specific key ID (kid).
+This endpoint returns a JSON Web Key Set that contains only the key with the given key ID (`kid`). If the key has no
+public part and private keys are withheld, the set is empty.
 
-While `jwks.admin_api.expose_private_keys` is disabled, responses contain public key material only, and a key with no public
-representation is omitted.
+By default, the response includes the private key material of the keys that Ory Hydra stores in its database. In a
+self-hosted deployment, set `jwks.admin_api.expose_private_keys` to `false` to return public keys only; a key that
+has no public part, such as a symmetric key, is then left out of the response. Keys stored in a Hardware Security
+Module (HSM) are always returned as public keys.
 
 ### Example
 
@@ -302,8 +327,8 @@ configuration = ory_client.Configuration(
 with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.JwkApi(api_client)
-    set = 'set_example' # str | JSON Web Key Set ID
-    kid = 'kid_example' # str | JSON Web Key ID
+    set = 'hydra.openid.id-token' # str | The ID of the JSON Web Key Set.
+    kid = 'b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15' # str | The key ID (`kid`) of the JSON Web Key.
 
     try:
         # Get JSON Web Key
@@ -321,8 +346,8 @@ with ory_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **set** | **str**| JSON Web Key Set ID | 
- **kid** | **str**| JSON Web Key ID | 
+ **set** | **str**| The ID of the JSON Web Key Set. | 
+ **kid** | **str**| The key ID (&#x60;kid&#x60;) of the JSON Web Key. | 
 
 ### Return type
 
@@ -342,7 +367,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | JSON Web Key Set |  -  |
-**0** | Error |  -  |
+**404** | The requested resource does not exist. |  -  |
+**0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -351,11 +377,18 @@ Name | Type | Description  | Notes
 
 Retrieve a JSON Web Key Set
 
-This endpoint can be used to retrieve JWK Sets stored in ORY Hydra.
+This endpoint returns a JSON Web Key Set. The keys are listed newest first, and Ory Hydra signs with the newest key
+of a set that has a private key.
 
-A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that represents a cryptographic key. A JWK Set is a JSON data structure that represents a set of JWKs. A JSON Web Key is identified by its set and key id. ORY Hydra uses this functionality to store cryptographic keys used for TLS and JSON Web Tokens (such as OpenID Connect ID tokens), and allows storing user-defined keys as well.
+A JSON Web Key (JWK) is a JSON data structure that represents a cryptographic key, and a JSON Web Key Set is a JSON
+data structure that holds several of them. Ory Hydra identifies a key by its set and key ID. It signs OpenID Connect
+ID tokens with the key set `hydra.openid.id-token` and JWT access tokens with the key set `hydra.jwt.access-token`,
+and you can store your own key sets.
 
-While `jwks.admin_api.expose_private_keys` is disabled, responses contain public key material only, and a key with no public representation is omitted.
+By default, the response includes the private key material of the keys that Ory Hydra stores in its database. In a
+self-hosted deployment, set `jwks.admin_api.expose_private_keys` to `false` to return public keys only; a key that
+has no public part, such as a symmetric key, is then left out of the response. Keys stored in a Hardware Security
+Module (HSM) are always returned as public keys.
 
 ### Example
 
@@ -387,7 +420,7 @@ configuration = ory_client.Configuration(
 with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.JwkApi(api_client)
-    set = 'set_example' # str | JSON Web Key Set ID
+    set = 'hydra.openid.id-token' # str | The ID of the JSON Web Key Set.
 
     try:
         # Retrieve a JSON Web Key Set
@@ -405,7 +438,7 @@ with ory_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **set** | **str**| JSON Web Key Set ID | 
+ **set** | **str**| The ID of the JSON Web Key Set. | 
 
 ### Return type
 
@@ -425,7 +458,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | JSON Web Key Set |  -  |
-**0** | Error |  -  |
+**404** | The requested resource does not exist. |  -  |
+**0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -434,11 +468,14 @@ Name | Type | Description  | Notes
 
 Set JSON Web Key
 
-Use this method if you do not want to let Hydra generate the JWKs for you, but instead save your own.
+Use this operation to store your own key instead of letting Ory Hydra generate it.
 
 The key is created or updated under the `{kid}` path parameter. If the request body carries a `kid`, it must equal the path parameter, or the request is rejected with `400`. A body without a `kid` takes the path parameter as its `kid`.
 
-A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that represents a cryptographic key. A JWK Set is a JSON data structure that represents a set of JWKs. A JSON Web Key is identified by its set and key id. ORY Hydra uses this functionality to store cryptographic keys used for TLS and JSON Web Tokens (such as OpenID Connect ID tokens), and allows storing user-defined keys as well.
+A JSON Web Key (JWK) is a JSON data structure that represents a cryptographic key, and a JSON Web Key Set is a JSON
+data structure that holds several of them. Ory Hydra identifies a key by its set and key ID. It signs OpenID Connect
+ID tokens with the key set `hydra.openid.id-token` and JWT access tokens with the key set `hydra.jwt.access-token`,
+and you can store your own key sets.
 
 The response echoes the key as it was stored, including any private key material the request carried. `jwks.admin_api.expose_private_keys` governs what a read discloses and does not apply here, because this response returns only what the request already contained.
 
@@ -474,8 +511,8 @@ configuration = ory_client.Configuration(
 with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.JwkApi(api_client)
-    set = 'set_example' # str | The JSON Web Key Set ID
-    kid = 'kid_example' # str | JSON Web Key ID
+    set = 'hydra.openid.id-token' # str | The ID of the JSON Web Key Set.
+    kid = 'b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15' # str | The key ID (`kid`) of the JSON Web Key.
     json_web_key = ory_client.JsonWebKey() # JsonWebKey |  (optional)
 
     try:
@@ -494,8 +531,8 @@ with ory_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **set** | **str**| The JSON Web Key Set ID | 
- **kid** | **str**| JSON Web Key ID | 
+ **set** | **str**| The ID of the JSON Web Key Set. | 
+ **kid** | **str**| The key ID (&#x60;kid&#x60;) of the JSON Web Key. | 
  **json_web_key** | [**JsonWebKey**](JsonWebKey.md)|  | [optional] 
 
 ### Return type
@@ -516,21 +553,26 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**400** | Error |  -  |
-**0** | Error |  -  |
+**400** | The request is invalid. |  -  |
+**0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **set_json_web_key_set**
 > JsonWebKeySet set_json_web_key_set(set, json_web_key_set=json_web_key_set)
 
-Update a JSON Web Key Set
+Create or Replace a JSON Web Key Set
 
-Use this method if you do not want to let Hydra generate the JWKs for you, but instead save your own.
+Use this operation to store your own keys instead of letting Ory Hydra generate them.
 
-This operation replaces the entire JSON Web Key Set: keys that exist in the set but are not part of the request body are deleted. To add a newly generated key to the set while keeping the existing keys, use the `createJsonWebKeySet` operation (`POST /admin/keys/{set}`).
+This operation replaces the entire JSON Web Key Set: keys that exist in the set but are not part of the request body are deleted. To add a newly generated key to the set while keeping the existing keys, use the `createJsonWebKeySet` operation (`POST /admin/keys/{set}`). The keys in the request must have distinct key IDs; otherwise, the request fails with `409`.
 
-A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that represents a cryptographic key. A JWK Set is a JSON data structure that represents a set of JWKs. A JSON Web Key is identified by its set and key id. ORY Hydra uses this functionality to store cryptographic keys used for TLS and JSON Web Tokens (such as OpenID Connect ID tokens), and allows storing user-defined keys as well.
+Removing a key from a set also deletes the trust relationships of the JWT bearer grant that use the key.
+
+A JSON Web Key (JWK) is a JSON data structure that represents a cryptographic key, and a JSON Web Key Set is a JSON
+data structure that holds several of them. Ory Hydra identifies a key by its set and key ID. It signs OpenID Connect
+ID tokens with the key set `hydra.openid.id-token` and JWT access tokens with the key set `hydra.jwt.access-token`,
+and you can store your own key sets.
 
 The response echoes the key set as it was stored, including any private key material the request carried. `jwks.admin_api.expose_private_keys` governs what a read discloses and does not apply here, because this response returns only what the request already contained.
 
@@ -566,11 +608,11 @@ configuration = ory_client.Configuration(
 with ory_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ory_client.JwkApi(api_client)
-    set = 'set_example' # str | The JSON Web Key Set ID
+    set = 'my-key-set' # str | The ID of the JSON Web Key Set.
     json_web_key_set = ory_client.JsonWebKeySet() # JsonWebKeySet |  (optional)
 
     try:
-        # Update a JSON Web Key Set
+        # Create or Replace a JSON Web Key Set
         api_response = api_instance.set_json_web_key_set(set, json_web_key_set=json_web_key_set)
         print("The response of JwkApi->set_json_web_key_set:\n")
         pprint(api_response)
@@ -585,7 +627,7 @@ with ory_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **set** | **str**| The JSON Web Key Set ID | 
+ **set** | **str**| The ID of the JSON Web Key Set. | 
  **json_web_key_set** | [**JsonWebKeySet**](JsonWebKeySet.md)|  | [optional] 
 
 ### Return type
@@ -606,8 +648,9 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | JSON Web Key Set |  -  |
-**400** | Error |  -  |
-**0** | Error |  -  |
+**400** | The request is invalid. |  -  |
+**409** | The request conflicts with an existing resource. |  -  |
+**0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -27,22 +27,19 @@ type OAuth2API interface {
 	/*
 	AcceptOAuth2ConsentRequest Accept OAuth 2.0 Consent Request
 
-	When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell Ory now about it. If the subject authenticated, he/she must now be asked if
-the OAuth 2.0 Client which initiated the flow should be allowed to access the resources on the subject's behalf.
+	After the end-user logged in, Ory redirects the browser to your consent UI with a `consent_challenge` query
+parameter. The consent UI uses the challenge to fetch the consent request, asks the end-user whether the OAuth 2.0
+client that started the flow may access resources on their behalf, and then accepts or rejects the request.
 
-The consent challenge is appended to the consent provider's URL to which the subject's user-agent (browser) is redirected to. The consent
-provider uses that challenge to fetch information on the OAuth2 request and then tells Ory if the subject accepted
-or rejected the request.
+A consent challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization
+request started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge
+returns `404`.
 
-This endpoint tells Ory that the subject has authorized the OAuth 2.0 client to access resources on his/her behalf.
-The consent provider includes additional information, such as session data for access and ID tokens, and if the
-consent request should be used as basis for future requests.
+This endpoint tells Ory that the end-user authorized the OAuth 2.0 client. The request body contains the granted
+scopes and audiences, session data for the tokens, and whether Ory should remember the consent for later requests.
+The response contains the URL to redirect the browser to.
 
-The response contains a redirect URL which the consent provider should redirect the user-agent to.
-
-The default consent provider is available via the Ory Managed Account Experience. To customize the consent provider, please
-head over to the OAuth 2.0 documentation.
+In Ory Network, the Ory Account Experience is the default consent UI.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIAcceptOAuth2ConsentRequestRequest
@@ -56,17 +53,20 @@ head over to the OAuth 2.0 documentation.
 	/*
 	AcceptOAuth2LoginRequest Accept OAuth 2.0 Login Request
 
-	When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell the Ory OAuth2 Service about it.
+	When an authorization code, hybrid, implicit, or device flow starts, Ory redirects the end-user's browser to your
+login UI with a `login_challenge` query parameter. The login UI uses the challenge to fetch the login request,
+authenticates the end-user, and then accepts or rejects the request.
 
-The authentication challenge is appended to the login provider URL to which the subject's user-agent (browser) is redirected to. The login
-provider uses that challenge to fetch information on the OAuth2 request and then accept or reject the requested authentication process.
+A login challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization request
+started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge returns
+`404`.
 
-This endpoint tells Ory that the subject has successfully authenticated and includes additional information such as
-the subject's ID and if Ory should remember the subject's subject agent for future authentication attempts by setting
-a cookie.
+This endpoint tells Ory that the end-user authenticated. The request body contains the end-user's ID (`subject`)
+and whether Ory should remember the login session in a browser cookie for later authorization requests. The
+response contains the URL to redirect the browser to.
 
-The response contains a redirect URL which the login provider should redirect the user-agent to.
+Ory remembers only the subject and the authentication time with a login session. When `skip` is `true`, send
+`acr`, `amr`, `context`, and `force_subject_identifier` again; Ory doesn't reuse the values of earlier logins.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIAcceptOAuth2LoginRequestRequest
@@ -80,9 +80,10 @@ The response contains a redirect URL which the login provider should redirect th
 	/*
 	AcceptOAuth2LogoutRequest Accept OAuth 2.0 Session Logout Request
 
-	When a user or an application requests Ory OAuth 2.0 to remove the session state of a subject, this endpoint is used to confirm that logout request.
-
-The response contains a redirect URL which the consent provider should redirect the user-agent to.
+	Confirms a logout request. The response contains a `redirect_to` URL; redirect the browser there. When the browser
+follows it, Ory ends the login session, notifies clients through OpenID Connect front-channel and back-channel
+logout, and redirects the browser to the client's `post_logout_redirect_uri` or to the default post-logout URL.
+The logout challenge stays valid until `expires_at`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIAcceptOAuth2LogoutRequestRequest
@@ -94,9 +95,12 @@ The response contains a redirect URL which the consent provider should redirect 
 	AcceptOAuth2LogoutRequestExecute(r OAuth2APIAcceptOAuth2LogoutRequestRequest) (*OAuth2RedirectTo, *http.Response, error)
 
 	/*
-	AcceptUserCodeRequest Accepts a device grant user_code request
+	AcceptUserCodeRequest Accept OAuth 2.0 Device User Code Request
 
-	Accepts a device grant user_code request
+	Checks the user code that the end-user entered in your device verification UI. If it belongs to an active device
+authorization request, the response contains a `redirect_to` URL; redirect the browser there to continue with the
+login and consent flow for the client that started the device authorization. Ory marks the user code as used when
+that flow completes. An unknown or expired user code returns `400`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIAcceptUserCodeRequestRequest
@@ -113,6 +117,9 @@ The response contains a redirect URL which the consent provider should redirect 
 	Create a new OAuth 2.0 client. If you pass `client_secret` the secret is used, otherwise a random secret
 is generated. The secret is echoed in the response. It is not possible to retrieve it later on.
 
+The response also contains a registration access token for the OpenID Connect Dynamic Client Registration
+endpoints. If a client with the same ID exists, or was deleted a short time ago, the request fails with `409`.
+
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APICreateOAuth2ClientRequest
 	*/
@@ -125,15 +132,12 @@ is generated. The secret is echoed in the response. It is not possible to retrie
 	/*
 	DeleteOAuth2Client Delete OAuth 2.0 Client
 
-	Delete an existing OAuth 2.0 Client by its ID.
-
-OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
-
-Make sure that this endpoint is well protected and only callable by first-party components.
+	Deletes an OAuth 2.0 client and the data that belongs to it, such as its tokens and consent sessions. Deleting
+a client that does not exist fails with `404`. The client ID stays reserved for a short time after the deletion;
+creating a client with that ID during this time fails with `409`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The id of the OAuth 2.0 Client.
+	@param id The ID of the OAuth 2.0 client.
 	@return OAuth2APIDeleteOAuth2ClientRequest
 	*/
 	DeleteOAuth2Client(ctx context.Context, id string) OAuth2APIDeleteOAuth2ClientRequest
@@ -142,9 +146,12 @@ Make sure that this endpoint is well protected and only callable by first-party 
 	DeleteOAuth2ClientExecute(r OAuth2APIDeleteOAuth2ClientRequest) (*http.Response, error)
 
 	/*
-	DeleteOAuth2Token Delete OAuth 2.0 Access Tokens from specific OAuth 2.0 Client
+	DeleteOAuth2Token Delete All Access Tokens of an OAuth 2.0 Client
 
-	This endpoint deletes OAuth2 access tokens issued to an OAuth 2.0 Client from the database.
+	Deletes all access tokens issued to the OAuth 2.0 client. Refresh tokens are not deleted, so the client can still
+use them to get new access tokens. To revoke a client's tokens completely, revoke its refresh tokens or its consent
+sessions. JWT access tokens remain valid for resource servers that verify them without introspection until they
+expire. The endpoint returns status 204 even if the client has no access tokens.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIDeleteOAuth2TokenRequest
@@ -160,8 +167,11 @@ Make sure that this endpoint is well protected and only callable by first-party 
 	Removes all rotated secrets from an OAuth 2.0 client. This should be called after all services
 have been updated to use the new secret and the old secrets are no longer needed.
 
+Only clients that use the `client_secret_basic` or `client_secret_post` authentication method have rotated
+secrets; for other clients, the request fails with `400`.
+
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id OAuth 2.0 Client ID
+	@param id The ID of the OAuth 2.0 client.
 	@return OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest
 	*/
 	DeleteRotatedOAuth2ClientSecrets(ctx context.Context, id string) OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest
@@ -173,14 +183,11 @@ have been updated to use the new secret and the old secrets are no longer needed
 	/*
 	DeleteTrustedOAuth2JwtGrantIssuer Delete Trusted OAuth2 JWT Bearer Grant Type Issuer
 
-	Use this endpoint to delete trusted JWT Bearer Grant Type Issuer. The ID is the one returned when you
+	Use this endpoint to delete a trust relationship of the JWT bearer grant. The ID is the one returned when you
 created the trust relationship.
 
-Once deleted, the associated issuer will no longer be able to perform the JSON Web Token (JWT) Profile
-for OAuth 2.0 Client Authentication and Authorization Grant.
-
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The id of the desired grant
+	@param id The ID of the trust relationship.
 	@return OAuth2APIDeleteTrustedOAuth2JwtGrantIssuerRequest
 	*/
 	DeleteTrustedOAuth2JwtGrantIssuer(ctx context.Context, id string) OAuth2APIDeleteTrustedOAuth2JwtGrantIssuerRequest
@@ -193,11 +200,8 @@ for OAuth 2.0 Client Authentication and Authorization Grant.
 
 	Get an OAuth 2.0 client by its ID. This endpoint never returns the client secret.
 
-OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
-
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The id of the OAuth 2.0 Client.
+	@param id The ID of the OAuth 2.0 client.
 	@return OAuth2APIGetOAuth2ClientRequest
 	*/
 	GetOAuth2Client(ctx context.Context, id string) OAuth2APIGetOAuth2ClientRequest
@@ -209,16 +213,15 @@ generated for applications which want to consume your OAuth 2.0 or OpenID Connec
 	/*
 	GetOAuth2ConsentRequest Get OAuth 2.0 Consent Request
 
-	When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell Ory now about it. If the subject authenticated, he/she must now be asked if
-the OAuth 2.0 Client which initiated the flow should be allowed to access the resources on the subject's behalf.
+	After the end-user logged in, Ory redirects the browser to your consent UI with a `consent_challenge` query
+parameter. The consent UI uses the challenge to fetch the consent request, asks the end-user whether the OAuth 2.0
+client that started the flow may access resources on their behalf, and then accepts or rejects the request.
 
-The consent challenge is appended to the consent provider's URL to which the subject's user-agent (browser) is redirected to. The consent
-provider uses that challenge to fetch information on the OAuth2 request and then tells Ory if the subject accepted
-or rejected the request.
+A consent challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization
+request started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge
+returns `404`.
 
-The default consent provider is available via the Ory Managed Account Experience. To customize the consent provider, please
-head over to the OAuth 2.0 documentation.
+In Ory Network, the Ory Account Experience is the default consent UI.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIGetOAuth2ConsentRequestRequest
@@ -232,15 +235,15 @@ head over to the OAuth 2.0 documentation.
 	/*
 	GetOAuth2LoginRequest Get OAuth 2.0 Login Request
 
-	When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell the Ory OAuth2 Service about it.
+	When an authorization code, hybrid, implicit, or device flow starts, Ory redirects the end-user's browser to your
+login UI with a `login_challenge` query parameter. The login UI uses the challenge to fetch the login request,
+authenticates the end-user, and then accepts or rejects the request.
 
-Per default, the login provider is Ory itself. You may use a different login provider which needs to be a web-app
-you write and host, and it must be able to authenticate ("show the subject a login screen")
-a subject (in OAuth2 the proper name for subject is "resource owner").
+A login challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization request
+started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge returns
+`404`.
 
-The authentication challenge is appended to the login provider URL to which the subject's user-agent (browser) is redirected to. The login
-provider uses that challenge to fetch information on the OAuth2 request and then accept or reject the requested authentication process.
+In Ory Network, the Ory Account Experience is the default login UI.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIGetOAuth2LoginRequestRequest
@@ -254,7 +257,8 @@ provider uses that challenge to fetch information on the OAuth2 request and then
 	/*
 	GetOAuth2LogoutRequest Get OAuth 2.0 Session Logout Request
 
-	Use this endpoint to fetch an Ory OAuth 2.0 logout request.
+	Returns the logout request identified by the `logout_challenge` query parameter that Ory appended to the URL of
+your logout UI. Use it to show the end-user which session ends and which client asked for it.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIGetOAuth2LogoutRequestRequest
@@ -268,11 +272,11 @@ provider uses that challenge to fetch information on the OAuth2 request and then
 	/*
 	GetTrustedOAuth2JwtGrantIssuer Get Trusted OAuth2 JWT Bearer Grant Type Issuer
 
-	Use this endpoint to get a trusted JWT Bearer Grant Type Issuer. The ID is the one returned when you
-created the trust relationship.
+	Use this endpoint to get a trust relationship of the JWT bearer grant. The ID is the one returned when you created
+the trust relationship.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The id of the desired grant
+	@param id The ID of the trust relationship.
 	@return OAuth2APIGetTrustedOAuth2JwtGrantIssuerRequest
 	*/
 	GetTrustedOAuth2JwtGrantIssuer(ctx context.Context, id string) OAuth2APIGetTrustedOAuth2JwtGrantIssuerRequest
@@ -284,9 +288,9 @@ created the trust relationship.
 	/*
 	IntrospectOAuth2Token Introspect OAuth2 Access and Refresh Tokens
 
-	The introspection endpoint allows to check if a token (both refresh and access) is active or not. An active token
-is neither expired nor revoked. If a token is active, additional information on the token will be included. You can
-set additional data for a token by setting `session.access_token` during the consent flow.
+	Checks whether an access or refresh token is active, that is, neither expired nor revoked, and returns its
+metadata. An inactive or unknown token returns status 200 with `{"active": false}`. You can add data to the `ext`
+field by setting `session.access_token` when you accept the consent request.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIIntrospectOAuth2TokenRequest
@@ -300,8 +304,10 @@ set additional data for a token by setting `session.access_token` during the con
 	/*
 	ListOAuth2Clients List OAuth 2.0 Clients
 
-	This endpoint lists all clients in the database, and never returns client secrets.
-As a default it lists the first 100 clients.
+	Lists the OAuth 2.0 clients, ordered by client ID. The response never includes client secrets.
+
+The list is paginated: it returns up to `page_size` clients, 100 by default and at most 500. Follow the `next`
+link in the `Link` response header to get the next page.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIListOAuth2ClientsRequest
@@ -315,9 +321,13 @@ As a default it lists the first 100 clients.
 	/*
 	ListOAuth2ConsentSessions List OAuth 2.0 Consent Sessions of a Subject
 
-	This endpoint lists all subject's granted consent sessions, including client and granted scope.
-If the subject is unknown or has not granted any consent sessions yet, the endpoint returns an
-empty JSON array with status code 200 OK.
+	This endpoint lists the consent sessions that a subject granted, with the client and the granted scopes and
+audiences. The list includes consent sessions granted without `remember`. It excludes authorizations in which
+consent was skipped, consent sessions whose `remember_for` has elapsed, and consent sessions of deleted clients.
+If the subject is unknown or has not granted any consent yet, the endpoint returns an empty JSON array.
+
+The results are paginated: follow the `next` link in the `Link` header until it is absent. A page can contain
+fewer items than `page_size`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIListOAuth2ConsentSessionsRequest
@@ -331,7 +341,8 @@ empty JSON array with status code 200 OK.
 	/*
 	ListTrustedOAuth2JwtGrantIssuers List Trusted OAuth2 JWT Bearer Grant Type Issuers
 
-	Use this endpoint to list all trusted JWT Bearer Grant Type Issuers.
+	Use this endpoint to list the trust relationships of the JWT bearer grant, including expired ones, which stay until
+you delete them. The list is paginated: follow the `next` link in the `Link` response header to get the next page.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest
@@ -345,11 +356,13 @@ empty JSON array with status code 200 OK.
 	/*
 	OAuth2Authorize OAuth 2.0 Authorize Endpoint
 
-	Use open source libraries to perform OAuth 2.0 and OpenID Connect
-available for any programming language. You can find a list of libraries at https://oauth.net/code/
+	Use an OAuth 2.0 and OpenID Connect library for your programming language instead of the Ory SDK to call this
+endpoint. You can find libraries at https://oauth.net/code/. The SDK includes this endpoint only for technical
+reasons.
 
-This endpoint should not be used via the Ory SDK and is only included for technical reasons.
-Instead, use one of the libraries linked above.
+Errors are returned to the client's `redirect_uri` as `error` and `error_description` parameters. If the request
+has no valid redirect URI, the end-user is redirected to the error UI instead. The endpoint also accepts the
+parameters as a form-encoded POST request.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIOAuth2AuthorizeRequest
@@ -357,16 +370,17 @@ Instead, use one of the libraries linked above.
 	OAuth2Authorize(ctx context.Context) OAuth2APIOAuth2AuthorizeRequest
 
 	// OAuth2AuthorizeExecute executes the request
-	//  @return ErrorOAuth2
-	OAuth2AuthorizeExecute(r OAuth2APIOAuth2AuthorizeRequest) (*ErrorOAuth2, *http.Response, error)
+	//  @return string
+	OAuth2AuthorizeExecute(r OAuth2APIOAuth2AuthorizeRequest) (string, *http.Response, error)
 
 	/*
-	OAuth2DeviceFlow The OAuth 2.0 Device Authorize Endpoint
+	OAuth2DeviceFlow OAuth 2.0 Device Authorization Endpoint
 
-	This endpoint is not documented here because you should never use your own implementation to perform OAuth2 flows.
-OAuth2 is a very popular protocol and a library for your programming language will exist.
-
-To learn more about this flow please refer to the specification: https://tools.ietf.org/html/rfc8628
+	Starts the OAuth 2.0 device authorization grant (RFC 8628). The response contains a device code for the device and
+a user code for the end-user to enter at `verification_uri`. The device then polls the token endpoint with the
+`urn:ietf:params:oauth:grant-type:device_code` grant. Until the end-user has finished, the token endpoint returns
+`authorization_pending`, or `slow_down` if the device polls faster than `interval`. Use an OAuth 2.0 library
+instead of the Ory SDK to call this endpoint.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIOAuth2DeviceFlowRequest
@@ -380,11 +394,9 @@ To learn more about this flow please refer to the specification: https://tools.i
 	/*
 	Oauth2TokenExchange The OAuth 2.0 Token Endpoint
 
-	Use open source libraries to perform OAuth 2.0 and OpenID Connect
-available for any programming language. You can find a list of libraries here https://oauth.net/code/
-
-This endpoint should not be used via the Ory SDK and is only included for technical reasons.
-Instead, use one of the libraries linked above.
+	Use an OAuth 2.0 and OpenID Connect library for your programming language instead of the Ory SDK to call this
+endpoint. You can find libraries at https://oauth.net/code/. The SDK includes this endpoint only for technical
+reasons.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIOauth2TokenExchangeRequest
@@ -398,18 +410,18 @@ Instead, use one of the libraries linked above.
 	/*
 	PatchOAuth2Client Patch OAuth 2.0 Client
 
-	Patch an existing OAuth 2.0 Client using JSON Patch. If you update
-`client_secret`, the secret will be updated and returned via the API. This is
-the only time you will be able to retrieve the client secret. Passing a new
+	Patch an existing OAuth 2.0 Client using JSON Patch. Ory supports the operations `add`, `remove`, and
+`replace`; other operations fail with `400`. If you update `client_secret`, the secret will be updated and
+returned via the API. This is the only time you will be able to retrieve the client secret. Passing a new
 `client_secret` will clear all rotated secrets.
 
 To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.
 
-OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Updating a client with this endpoint invalidates its registration access token for OpenID Connect Dynamic Client
+Registration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The id of the OAuth 2.0 Client.
+	@param id The ID of the OAuth 2.0 client.
 	@return OAuth2APIPatchOAuth2ClientRequest
 	*/
 	PatchOAuth2Client(ctx context.Context, id string) OAuth2APIPatchOAuth2ClientRequest
@@ -423,33 +435,36 @@ generated for applications which want to consume your OAuth 2.0 or OpenID Connec
 
 	This is the device user verification endpoint. The user is redirected here when trying to log in using the device flow.
 
+Without verifiers, the endpoint redirects to the device verification UI with a `device_challenge`. After each step
+of the flow (user code, login, consent), the UI's accept call returns a URL back to this endpoint with the
+matching verifier, until the device code is authorized. When the flow completes, the endpoint redirects to the
+device success page. Errors redirect the end-user to the error UI with `error` and `error_description` query
+parameters. The end-user's browser opens this endpoint, so don't call it through the Ory SDK.
+
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIPerformOAuth2DeviceVerificationFlowRequest
 	*/
 	PerformOAuth2DeviceVerificationFlow(ctx context.Context) OAuth2APIPerformOAuth2DeviceVerificationFlowRequest
 
 	// PerformOAuth2DeviceVerificationFlowExecute executes the request
-	//  @return ErrorOAuth2
-	PerformOAuth2DeviceVerificationFlowExecute(r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) (*ErrorOAuth2, *http.Response, error)
+	PerformOAuth2DeviceVerificationFlowExecute(r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) (*http.Response, error)
 
 	/*
 	RejectOAuth2ConsentRequest Reject OAuth 2.0 Consent Request
 
-	When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell Ory now about it. If the subject authenticated, he/she must now be asked if
-the OAuth 2.0 Client which initiated the flow should be allowed to access the resources on the subject's behalf.
+	After the end-user logged in, Ory redirects the browser to your consent UI with a `consent_challenge` query
+parameter. The consent UI uses the challenge to fetch the consent request, asks the end-user whether the OAuth 2.0
+client that started the flow may access resources on their behalf, and then accepts or rejects the request.
 
-The consent challenge is appended to the consent provider's URL to which the subject's user-agent (browser) is redirected to. The consent
-provider uses that challenge to fetch information on the OAuth2 request and then tells Ory if the subject accepted
-or rejected the request.
+A consent challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization
+request started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge
+returns `404`.
 
-This endpoint tells Ory that the subject has not authorized the OAuth 2.0 client to access resources on his/her behalf.
-The consent provider must include a reason why the consent was not granted.
+This endpoint tells Ory that the end-user did not authorize the OAuth 2.0 client, with the reason in the request
+body. Send at least an empty JSON object. The response contains the URL to redirect the browser to; Ory then
+returns the error to the OAuth 2.0 client.
 
-The response contains a redirect URL which the consent provider should redirect the user-agent to.
-
-The default consent provider is available via the Ory Managed Account Experience. To customize the consent provider, please
-head over to the OAuth 2.0 documentation.
+In Ory Network, the Ory Account Experience is the default consent UI.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIRejectOAuth2ConsentRequestRequest
@@ -463,16 +478,17 @@ head over to the OAuth 2.0 documentation.
 	/*
 	RejectOAuth2LoginRequest Reject OAuth 2.0 Login Request
 
-	When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell the Ory OAuth2 Service about it.
+	When an authorization code, hybrid, implicit, or device flow starts, Ory redirects the end-user's browser to your
+login UI with a `login_challenge` query parameter. The login UI uses the challenge to fetch the login request,
+authenticates the end-user, and then accepts or rejects the request.
 
-The authentication challenge is appended to the login provider URL to which the subject's user-agent (browser) is redirected to. The login
-provider uses that challenge to fetch information on the OAuth2 request and then accept or reject the requested authentication process.
+A login challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization request
+started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge returns
+`404`.
 
-This endpoint tells Ory that the subject has not authenticated and includes a reason why the authentication
-was denied.
-
-The response contains a redirect URL which the login provider should redirect the user-agent to.
+This endpoint tells Ory that the end-user did not authenticate, with the reason in the request body. Send at least
+an empty JSON object. The response contains the URL to redirect the browser to; Ory then returns the error to the
+OAuth 2.0 client.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIRejectOAuth2LoginRequestRequest
@@ -486,10 +502,8 @@ The response contains a redirect URL which the login provider should redirect th
 	/*
 	RejectOAuth2LogoutRequest Reject OAuth 2.0 Session Logout Request
 
-	When a user or an application requests Ory OAuth 2.0 to remove the session state of a subject, this endpoint is used to deny that logout request.
-No HTTP request body is required.
-
-The response is empty as the logout provider has to chose what action to perform next.
+	Tells Ory that the end-user did not confirm the logout. Ory doesn't change any session. No request body is
+required, and the response is empty: your logout UI decides where to send the end-user next.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIRejectOAuth2LogoutRequestRequest
@@ -502,8 +516,19 @@ The response is empty as the logout provider has to chose what action to perform
 	/*
 	RevokeOAuth2ConsentSessions Revoke OAuth 2.0 Consent Sessions of a Subject
 
-	This endpoint revokes a subject's granted consent sessions and invalidates all
-associated OAuth 2.0 Access Tokens. You may also only revoke sessions for a specific OAuth 2.0 Client ID.
+	This endpoint revokes consent sessions and everything issued under them: access tokens, refresh tokens, unused
+authorization codes, and pending device codes. The end-user must grant consent again on the next authorization
+request. Login sessions stay valid, and no logout notifications are sent.
+
+Send one of these combinations of query parameters:
+
+- `consent_request_id`, without `subject` and `client`, to revoke one consent session.
+- `subject` and `client` to revoke the consent sessions of a subject with one OAuth 2.0 Client.
+- `subject` and `all=true` to revoke all consent sessions of a subject.
+
+Other combinations return `400`. The endpoint returns `204` even if nothing matched. When you revoke by `subject`,
+Ory also revokes tokens from grants that don't use consent: with `client`, the subject's tokens for that client,
+and with `all=true`, all of the subject's tokens.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIRevokeOAuth2ConsentSessionsRequest
@@ -514,18 +539,18 @@ associated OAuth 2.0 Access Tokens. You may also only revoke sessions for a spec
 	RevokeOAuth2ConsentSessionsExecute(r OAuth2APIRevokeOAuth2ConsentSessionsRequest) (*http.Response, error)
 
 	/*
-	RevokeOAuth2LoginSessions Revokes OAuth 2.0 Login Sessions by either a Subject or a SessionID
+	RevokeOAuth2LoginSessions Revoke OAuth 2.0 Login Sessions by Subject or Session ID
 
-	This endpoint invalidates authentication sessions. After revoking the authentication session(s), the subject
-has to re-authenticate at the Ory OAuth2 Provider. This endpoint does not invalidate any tokens.
+	This endpoint revokes login sessions, so the end-user must log in again on the next authorization request. It
+does not revoke any tokens.
 
-If you send the subject in a query param, all authentication sessions that belong to that subject are revoked.
-No OpenID Connect Front- or Back-channel logout is performed in this case.
+Send `subject` to revoke all login sessions of that subject. No OpenID Connect front-channel or back-channel logout
+is performed in this case.
 
-Alternatively, you can send a SessionID via `sid` query param, in which case, only the session that is connected
-to that SessionID is revoked. OpenID Connect Back-channel logout is performed in this case.
-
-When using Ory for the identity provider, the login provider will also invalidate the session cookie.
+Alternatively, send `sid` to revoke one login session. If the session is remembered and not expired, Ory deletes it,
+sends OpenID Connect back-channel logout requests to the clients that took part in the session and have a
+`backchannel_logout_uri`, and ends the identity provider session that was set as `identity_provider_session_id` when
+the login request was accepted. Otherwise, the call does nothing. If you send both parameters, Ory uses `sid`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIRevokeOAuth2LoginSessionsRequest
@@ -538,10 +563,16 @@ When using Ory for the identity provider, the login provider will also invalidat
 	/*
 	RevokeOAuth2Token Revoke OAuth 2.0 Access or Refresh Token
 
-	Revoking a token (both access and refresh) means that the tokens will be invalid. A revoked access token can no
-longer be used to make access requests, and a revoked refresh token can no longer be used to refresh an access token.
-Revoking a refresh token also invalidates the access token that was created with it. A token may only be revoked by
-the client the token was generated for.
+	Revokes an access or refresh token. Revoking either token also revokes all other access and refresh tokens issued
+for the same authorization, including tokens issued by refreshing it. Only the client that the token was issued to
+can revoke it. The endpoint returns status 200 if the token is unknown, already revoked, or was issued to another
+client, as RFC 7009 requires. A JWT access token remains valid for resource servers that verify it without
+introspection until it expires.
+
+If the endpoint returns status 503, the token may still be active. Retry the request later.
+
+Use an OAuth 2.0 library for your programming language instead of the Ory SDK to call this endpoint. You can find
+libraries at https://oauth.net/code/.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIRevokeOAuth2TokenRequest
@@ -565,8 +596,11 @@ when they are no longer needed.
 Supply `client_secret` in the request body to rotate to a specific value
 instead of a generated one. The request body is optional.
 
+Only clients that use the `client_secret_basic` or `client_secret_post` authentication method can rotate their
+secret; for other clients, the request fails with `400`.
+
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id OAuth 2.0 Client ID
+	@param id The ID of the OAuth 2.0 client.
 	@return OAuth2APIRotateOAuth2ClientSecretRequest
 	*/
 	RotateOAuth2ClientSecret(ctx context.Context, id string) OAuth2APIRotateOAuth2ClientSecretRequest
@@ -585,11 +619,11 @@ If set, the secret is echoed in the response. It is not possible to retrieve it 
 
 To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.
 
-OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Updating a client with this endpoint invalidates its registration access token for OpenID Connect Dynamic Client
+Registration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id OAuth 2.0 Client ID
+	@param id The ID of the OAuth 2.0 client.
 	@return OAuth2APISetOAuth2ClientRequest
 	*/
 	SetOAuth2Client(ctx context.Context, id string) OAuth2APISetOAuth2ClientRequest
@@ -599,12 +633,13 @@ generated for applications which want to consume your OAuth 2.0 or OpenID Connec
 	SetOAuth2ClientExecute(r OAuth2APISetOAuth2ClientRequest) (*OAuth2Client, *http.Response, error)
 
 	/*
-	SetOAuth2ClientLifespans Set OAuth2 Client Token Lifespans
+	SetOAuth2ClientLifespans Set OAuth 2.0 Client Token Lifespans
 
-	Set lifespans of different token types issued for this OAuth 2.0 client. Does not modify other fields.
+	Replaces the token lifespans of an OAuth 2.0 client. Lifespans you omit or set to `null` use the server-wide
+lifespan. Other client fields don't change. Send at least an empty JSON object.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id OAuth 2.0 Client ID
+	@param id The ID of the OAuth 2.0 client.
 	@return OAuth2APISetOAuth2ClientLifespansRequest
 	*/
 	SetOAuth2ClientLifespans(ctx context.Context, id string) OAuth2APISetOAuth2ClientLifespansRequest
@@ -616,9 +651,13 @@ generated for applications which want to consume your OAuth 2.0 or OpenID Connec
 	/*
 	TrustOAuth2JwtGrantIssuer Trust OAuth2 JWT Bearer Grant Type Issuer
 
-	Use this endpoint to establish a trust relationship for a JWT issuer
-to perform JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication
-and Authorization Grants [RFC7523](https://datatracker.ietf.org/doc/html/rfc7523).
+	Use this endpoint to trust a JWT issuer for the JSON Web Token (JWT) Profile for OAuth 2.0 Authorization Grants
+([RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523)). A client can then exchange a JWT assertion that this
+issuer signed for an access token, using the grant type `urn:ietf:params:oauth:grant-type:jwt-bearer`.
+
+Set either `subject` or `allow_any_subject`, but not both. The public key in `jwk` must have a `kid`. Ory stores it
+in the JSON Web Key Set named after `issuer`. A trust relationship for the same `issuer`, `subject`, and key ID can
+exist only once; a second one fails with `409`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APITrustOAuth2JwtGrantIssuerRequest
@@ -658,22 +697,19 @@ func (r OAuth2APIAcceptOAuth2ConsentRequestRequest) Execute() (*OAuth2RedirectTo
 /*
 AcceptOAuth2ConsentRequest Accept OAuth 2.0 Consent Request
 
-When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell Ory now about it. If the subject authenticated, he/she must now be asked if
-the OAuth 2.0 Client which initiated the flow should be allowed to access the resources on the subject's behalf.
+After the end-user logged in, Ory redirects the browser to your consent UI with a `consent_challenge` query
+parameter. The consent UI uses the challenge to fetch the consent request, asks the end-user whether the OAuth 2.0
+client that started the flow may access resources on their behalf, and then accepts or rejects the request.
 
-The consent challenge is appended to the consent provider's URL to which the subject's user-agent (browser) is redirected to. The consent
-provider uses that challenge to fetch information on the OAuth2 request and then tells Ory if the subject accepted
-or rejected the request.
+A consent challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization
+request started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge
+returns `404`.
 
-This endpoint tells Ory that the subject has authorized the OAuth 2.0 client to access resources on his/her behalf.
-The consent provider includes additional information, such as session data for access and ID tokens, and if the
-consent request should be used as basis for future requests.
+This endpoint tells Ory that the end-user authorized the OAuth 2.0 client. The request body contains the granted
+scopes and audiences, session data for the tokens, and whether Ory should remember the consent for later requests.
+The response contains the URL to redirect the browser to.
 
-The response contains a redirect URL which the consent provider should redirect the user-agent to.
-
-The default consent provider is available via the Ory Managed Account Experience. To customize the consent provider, please
-head over to the OAuth 2.0 documentation.
+In Ory Network, the Ory Account Experience is the default consent UI.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIAcceptOAuth2ConsentRequestRequest
@@ -751,6 +787,39 @@ func (a *OAuth2APIService) AcceptOAuth2ConsentRequestExecute(r OAuth2APIAcceptOA
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -799,17 +868,20 @@ func (r OAuth2APIAcceptOAuth2LoginRequestRequest) Execute() (*OAuth2RedirectTo, 
 /*
 AcceptOAuth2LoginRequest Accept OAuth 2.0 Login Request
 
-When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell the Ory OAuth2 Service about it.
+When an authorization code, hybrid, implicit, or device flow starts, Ory redirects the end-user's browser to your
+login UI with a `login_challenge` query parameter. The login UI uses the challenge to fetch the login request,
+authenticates the end-user, and then accepts or rejects the request.
 
-The authentication challenge is appended to the login provider URL to which the subject's user-agent (browser) is redirected to. The login
-provider uses that challenge to fetch information on the OAuth2 request and then accept or reject the requested authentication process.
+A login challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization request
+started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge returns
+`404`.
 
-This endpoint tells Ory that the subject has successfully authenticated and includes additional information such as
-the subject's ID and if Ory should remember the subject's subject agent for future authentication attempts by setting
-a cookie.
+This endpoint tells Ory that the end-user authenticated. The request body contains the end-user's ID (`subject`)
+and whether Ory should remember the login session in a browser cookie for later authorization requests. The
+response contains the URL to redirect the browser to.
 
-The response contains a redirect URL which the login provider should redirect the user-agent to.
+Ory remembers only the subject and the authentication time with a login session. When `skip` is `true`, send
+`acr`, `amr`, `context`, and `force_subject_identifier` again; Ory doesn't reuse the values of earlier logins.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIAcceptOAuth2LoginRequestRequest
@@ -887,6 +959,39 @@ func (a *OAuth2APIService) AcceptOAuth2LoginRequestExecute(r OAuth2APIAcceptOAut
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -929,9 +1034,10 @@ func (r OAuth2APIAcceptOAuth2LogoutRequestRequest) Execute() (*OAuth2RedirectTo,
 /*
 AcceptOAuth2LogoutRequest Accept OAuth 2.0 Session Logout Request
 
-When a user or an application requests Ory OAuth 2.0 to remove the session state of a subject, this endpoint is used to confirm that logout request.
-
-The response contains a redirect URL which the consent provider should redirect the user-agent to.
+Confirms a logout request. The response contains a `redirect_to` URL; redirect the browser there. When the browser
+follows it, Ory ends the login session, notifies clients through OpenID Connect front-channel and back-channel
+logout, and redirects the browser to the client's `post_logout_redirect_uri` or to the default post-logout URL.
+The logout challenge stays valid until `expires_at`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIAcceptOAuth2LogoutRequestRequest
@@ -1007,6 +1113,28 @@ func (a *OAuth2APIService) AcceptOAuth2LogoutRequestExecute(r OAuth2APIAcceptOAu
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1037,6 +1165,7 @@ type OAuth2APIAcceptUserCodeRequestRequest struct {
 	acceptDeviceUserCodeRequest *AcceptDeviceUserCodeRequest
 }
 
+// OAuth 2.0 Device Request Challenge  The &#x60;device_challenge&#x60; query parameter that Ory appended to the device verification URL.
 func (r OAuth2APIAcceptUserCodeRequestRequest) DeviceChallenge(deviceChallenge string) OAuth2APIAcceptUserCodeRequestRequest {
 	r.deviceChallenge = &deviceChallenge
 	return r
@@ -1052,9 +1181,12 @@ func (r OAuth2APIAcceptUserCodeRequestRequest) Execute() (*OAuth2RedirectTo, *ht
 }
 
 /*
-AcceptUserCodeRequest Accepts a device grant user_code request
+AcceptUserCodeRequest Accept OAuth 2.0 Device User Code Request
 
-Accepts a device grant user_code request
+Checks the user code that the end-user entered in your device verification UI. If it belongs to an active device
+authorization request, the response contains a `redirect_to` URL; redirect the browser there to continue with the
+login and consent flow for the client that started the device authorization. Ory marks the user code as used when
+that flow completes. An unknown or expired user code returns `400`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIAcceptUserCodeRequestRequest
@@ -1132,6 +1264,39 @@ func (a *OAuth2APIService) AcceptUserCodeRequestExecute(r OAuth2APIAcceptUserCod
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1176,6 +1341,9 @@ CreateOAuth2Client Create OAuth 2.0 Client
 
 Create a new OAuth 2.0 client. If you pass `client_secret` the secret is used, otherwise a random secret
 is generated. The secret is echoed in the response. It is not possible to retrieve it later on.
+
+The response also contains a registration access token for the OpenID Connect Dynamic Client Registration
+endpoints. If a client with the same ID exists, or was deleted a short time ago, the request fails with `409`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APICreateOAuth2ClientRequest
@@ -1263,6 +1431,17 @@ func (a *OAuth2APIService) CreateOAuth2ClientExecute(r OAuth2APICreateOAuth2Clie
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1293,7 +1472,7 @@ type OAuth2APIDeleteOAuth2ClientRequest struct {
 	clientId *string
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
 func (r OAuth2APIDeleteOAuth2ClientRequest) ClientId(clientId string) OAuth2APIDeleteOAuth2ClientRequest {
 	r.clientId = &clientId
 	return r
@@ -1306,15 +1485,12 @@ func (r OAuth2APIDeleteOAuth2ClientRequest) Execute() (*http.Response, error) {
 /*
 DeleteOAuth2Client Delete OAuth 2.0 Client
 
-Delete an existing OAuth 2.0 Client by its ID.
-
-OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
-
-Make sure that this endpoint is well protected and only callable by first-party components.
+Deletes an OAuth 2.0 client and the data that belongs to it, such as its tokens and consent sessions. Deleting
+a client that does not exist fails with `404`. The client ID stays reserved for a short time after the deletion;
+creating a client with that ID during this time fails with `409`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The id of the OAuth 2.0 Client.
+ @param id The ID of the OAuth 2.0 client.
  @return OAuth2APIDeleteOAuth2ClientRequest
 */
 func (a *OAuth2APIService) DeleteOAuth2Client(ctx context.Context, id string) OAuth2APIDeleteOAuth2ClientRequest {
@@ -1387,7 +1563,29 @@ func (a *OAuth2APIService) DeleteOAuth2ClientExecute(r OAuth2APIDeleteOAuth2Clie
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-			var v GenericError
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1418,9 +1616,12 @@ func (r OAuth2APIDeleteOAuth2TokenRequest) Execute() (*http.Response, error) {
 }
 
 /*
-DeleteOAuth2Token Delete OAuth 2.0 Access Tokens from specific OAuth 2.0 Client
+DeleteOAuth2Token Delete All Access Tokens of an OAuth 2.0 Client
 
-This endpoint deletes OAuth2 access tokens issued to an OAuth 2.0 Client from the database.
+Deletes all access tokens issued to the OAuth 2.0 client. Refresh tokens are not deleted, so the client can still
+use them to get new access tokens. To revoke a client's tokens completely, revoke its refresh tokens or its consent
+sessions. JWT access tokens remain valid for resource servers that verify them without introspection until they
+expire. The endpoint returns status 204 even if the client has no access tokens.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIDeleteOAuth2TokenRequest
@@ -1494,6 +1695,17 @@ func (a *OAuth2APIService) DeleteOAuth2TokenExecute(r OAuth2APIDeleteOAuth2Token
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1515,7 +1727,7 @@ type OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest struct {
 	clientId *string
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
 func (r OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest) ClientId(clientId string) OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest {
 	r.clientId = &clientId
 	return r
@@ -1531,8 +1743,11 @@ DeleteRotatedOAuth2ClientSecrets Delete Rotated OAuth 2.0 Client Secrets
 Removes all rotated secrets from an OAuth 2.0 client. This should be called after all services
 have been updated to use the new secret and the old secrets are no longer needed.
 
+Only clients that use the `client_secret_basic` or `client_secret_post` authentication method have rotated
+secrets; for other clients, the request fails with `400`.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id OAuth 2.0 Client ID
+ @param id The ID of the OAuth 2.0 client.
  @return OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest
 */
 func (a *OAuth2APIService) DeleteRotatedOAuth2ClientSecrets(ctx context.Context, id string) OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest {
@@ -1607,6 +1822,17 @@ func (a *OAuth2APIService) DeleteRotatedOAuth2ClientSecretsExecute(r OAuth2APIDe
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1654,14 +1880,11 @@ func (r OAuth2APIDeleteTrustedOAuth2JwtGrantIssuerRequest) Execute() (*http.Resp
 /*
 DeleteTrustedOAuth2JwtGrantIssuer Delete Trusted OAuth2 JWT Bearer Grant Type Issuer
 
-Use this endpoint to delete trusted JWT Bearer Grant Type Issuer. The ID is the one returned when you
+Use this endpoint to delete a trust relationship of the JWT bearer grant. The ID is the one returned when you
 created the trust relationship.
 
-Once deleted, the associated issuer will no longer be able to perform the JSON Web Token (JWT) Profile
-for OAuth 2.0 Client Authentication and Authorization Grant.
-
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The id of the desired grant
+ @param id The ID of the trust relationship.
  @return OAuth2APIDeleteTrustedOAuth2JwtGrantIssuerRequest
 */
 func (a *OAuth2APIService) DeleteTrustedOAuth2JwtGrantIssuer(ctx context.Context, id string) OAuth2APIDeleteTrustedOAuth2JwtGrantIssuerRequest {
@@ -1731,7 +1954,29 @@ func (a *OAuth2APIService) DeleteTrustedOAuth2JwtGrantIssuerExecute(r OAuth2APID
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-			var v GenericError
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1752,7 +1997,7 @@ type OAuth2APIGetOAuth2ClientRequest struct {
 	clientId *string
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
 func (r OAuth2APIGetOAuth2ClientRequest) ClientId(clientId string) OAuth2APIGetOAuth2ClientRequest {
 	r.clientId = &clientId
 	return r
@@ -1767,11 +2012,8 @@ GetOAuth2Client Get an OAuth 2.0 Client
 
 Get an OAuth 2.0 client by its ID. This endpoint never returns the client secret.
 
-OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
-
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The id of the OAuth 2.0 Client.
+ @param id The ID of the OAuth 2.0 client.
  @return OAuth2APIGetOAuth2ClientRequest
 */
 func (a *OAuth2APIService) GetOAuth2Client(ctx context.Context, id string) OAuth2APIGetOAuth2ClientRequest {
@@ -1846,6 +2088,28 @@ func (a *OAuth2APIService) GetOAuth2ClientExecute(r OAuth2APIGetOAuth2ClientRequ
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1888,16 +2152,15 @@ func (r OAuth2APIGetOAuth2ConsentRequestRequest) Execute() (*OAuth2ConsentReques
 /*
 GetOAuth2ConsentRequest Get OAuth 2.0 Consent Request
 
-When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell Ory now about it. If the subject authenticated, he/she must now be asked if
-the OAuth 2.0 Client which initiated the flow should be allowed to access the resources on the subject's behalf.
+After the end-user logged in, Ory redirects the browser to your consent UI with a `consent_challenge` query
+parameter. The consent UI uses the challenge to fetch the consent request, asks the end-user whether the OAuth 2.0
+client that started the flow may access resources on their behalf, and then accepts or rejects the request.
 
-The consent challenge is appended to the consent provider's URL to which the subject's user-agent (browser) is redirected to. The consent
-provider uses that challenge to fetch information on the OAuth2 request and then tells Ory if the subject accepted
-or rejected the request.
+A consent challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization
+request started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge
+returns `404`.
 
-The default consent provider is available via the Ory Managed Account Experience. To customize the consent provider, please
-head over to the OAuth 2.0 documentation.
+In Ory Network, the Ory Account Experience is the default consent UI.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIGetOAuth2ConsentRequestRequest
@@ -1973,8 +2236,30 @@ func (a *OAuth2APIService) GetOAuth2ConsentRequestExecute(r OAuth2APIGetOAuth2Co
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 410 {
-			var v OAuth2RedirectTo
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2026,15 +2311,15 @@ func (r OAuth2APIGetOAuth2LoginRequestRequest) Execute() (*OAuth2LoginRequest, *
 /*
 GetOAuth2LoginRequest Get OAuth 2.0 Login Request
 
-When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell the Ory OAuth2 Service about it.
+When an authorization code, hybrid, implicit, or device flow starts, Ory redirects the end-user's browser to your
+login UI with a `login_challenge` query parameter. The login UI uses the challenge to fetch the login request,
+authenticates the end-user, and then accepts or rejects the request.
 
-Per default, the login provider is Ory itself. You may use a different login provider which needs to be a web-app
-you write and host, and it must be able to authenticate ("show the subject a login screen")
-a subject (in OAuth2 the proper name for subject is "resource owner").
+A login challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization request
+started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge returns
+`404`.
 
-The authentication challenge is appended to the login provider URL to which the subject's user-agent (browser) is redirected to. The login
-provider uses that challenge to fetch information on the OAuth2 request and then accept or reject the requested authentication process.
+In Ory Network, the Ory Account Experience is the default login UI.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIGetOAuth2LoginRequestRequest
@@ -2110,8 +2395,30 @@ func (a *OAuth2APIService) GetOAuth2LoginRequestExecute(r OAuth2APIGetOAuth2Logi
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 410 {
-			var v OAuth2RedirectTo
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2150,6 +2457,7 @@ type OAuth2APIGetOAuth2LogoutRequestRequest struct {
 	logoutChallenge *string
 }
 
+// OAuth 2.0 Logout Request Challenge
 func (r OAuth2APIGetOAuth2LogoutRequestRequest) LogoutChallenge(logoutChallenge string) OAuth2APIGetOAuth2LogoutRequestRequest {
 	r.logoutChallenge = &logoutChallenge
 	return r
@@ -2162,7 +2470,8 @@ func (r OAuth2APIGetOAuth2LogoutRequestRequest) Execute() (*OAuth2LogoutRequest,
 /*
 GetOAuth2LogoutRequest Get OAuth 2.0 Session Logout Request
 
-Use this endpoint to fetch an Ory OAuth 2.0 logout request.
+Returns the logout request identified by the `logout_challenge` query parameter that Ory appended to the URL of
+your logout UI. Use it to show the end-user which session ends and which client asked for it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIGetOAuth2LogoutRequestRequest
@@ -2238,6 +2547,28 @@ func (a *OAuth2APIService) GetOAuth2LogoutRequestExecute(r OAuth2APIGetOAuth2Log
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2274,11 +2605,11 @@ func (r OAuth2APIGetTrustedOAuth2JwtGrantIssuerRequest) Execute() (*TrustedOAuth
 /*
 GetTrustedOAuth2JwtGrantIssuer Get Trusted OAuth2 JWT Bearer Grant Type Issuer
 
-Use this endpoint to get a trusted JWT Bearer Grant Type Issuer. The ID is the one returned when you
-created the trust relationship.
+Use this endpoint to get a trust relationship of the JWT bearer grant. The ID is the one returned when you created
+the trust relationship.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The id of the desired grant
+ @param id The ID of the trust relationship.
  @return OAuth2APIGetTrustedOAuth2JwtGrantIssuerRequest
 */
 func (a *OAuth2APIService) GetTrustedOAuth2JwtGrantIssuer(ctx context.Context, id string) OAuth2APIGetTrustedOAuth2JwtGrantIssuerRequest {
@@ -2350,7 +2681,29 @@ func (a *OAuth2APIService) GetTrustedOAuth2JwtGrantIssuerExecute(r OAuth2APIGetT
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-			var v GenericError
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2378,6 +2731,7 @@ type OAuth2APIIntrospectOAuth2TokenRequest struct {
 	ApiService OAuth2API
 	token *string
 	scope *string
+	tokenTypeHint *string
 }
 
 // The string value of the token. For access tokens, this is the \\\&quot;access_token\\\&quot; value returned from the token endpoint defined in OAuth 2.0. For refresh tokens, this is the \\\&quot;refresh_token\\\&quot; value returned.
@@ -2386,9 +2740,15 @@ func (r OAuth2APIIntrospectOAuth2TokenRequest) Token(token string) OAuth2APIIntr
 	return r
 }
 
-// An optional, space separated list of required scopes. If the access token was not granted one of the scopes, the result of active will be false.
+// Space-delimited scopes that the token must have. If the token lacks any of them, &#x60;active&#x60; is &#x60;false&#x60;.
 func (r OAuth2APIIntrospectOAuth2TokenRequest) Scope(scope string) OAuth2APIIntrospectOAuth2TokenRequest {
 	r.scope = &scope
+	return r
+}
+
+// The type of the token, &#x60;access_token&#x60; or &#x60;refresh_token&#x60;. The server uses it to look up the token faster and still introspects a token of the other type.
+func (r OAuth2APIIntrospectOAuth2TokenRequest) TokenTypeHint(tokenTypeHint string) OAuth2APIIntrospectOAuth2TokenRequest {
+	r.tokenTypeHint = &tokenTypeHint
 	return r
 }
 
@@ -2399,9 +2759,9 @@ func (r OAuth2APIIntrospectOAuth2TokenRequest) Execute() (*IntrospectedOAuth2Tok
 /*
 IntrospectOAuth2Token Introspect OAuth2 Access and Refresh Tokens
 
-The introspection endpoint allows to check if a token (both refresh and access) is active or not. An active token
-is neither expired nor revoked. If a token is active, additional information on the token will be included. You can
-set additional data for a token by setting `session.access_token` during the consent flow.
+Checks whether an access or refresh token is active, that is, neither expired nor revoked, and returns its
+metadata. An inactive or unknown token returns status 200 with `{"active": false}`. You can add data to the `ext`
+field by setting `session.access_token` when you accept the consent request.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIIntrospectOAuth2TokenRequest
@@ -2458,6 +2818,9 @@ func (a *OAuth2APIService) IntrospectOAuth2TokenExecute(r OAuth2APIIntrospectOAu
 		parameterAddToHeaderOrQuery(localVarFormParams, "scope", r.scope, "", "")
 	}
 	parameterAddToHeaderOrQuery(localVarFormParams, "token", r.token, "", "")
+	if r.tokenTypeHint != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "token_type_hint", r.tokenTypeHint, "", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2479,6 +2842,17 @@ func (a *OAuth2APIService) IntrospectOAuth2TokenExecute(r OAuth2APIIntrospectOAu
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -2512,25 +2886,25 @@ type OAuth2APIListOAuth2ClientsRequest struct {
 	owner *string
 }
 
-// Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+// Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListOAuth2ClientsRequest) PageSize(pageSize int64) OAuth2APIListOAuth2ClientsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+// Next Page Token  The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page.
 func (r OAuth2APIListOAuth2ClientsRequest) PageToken(pageToken string) OAuth2APIListOAuth2ClientsRequest {
 	r.pageToken = &pageToken
 	return r
 }
 
-// The name of the clients to filter by.
+// Only return clients whose &#x60;client_name&#x60; is exactly this value.
 func (r OAuth2APIListOAuth2ClientsRequest) ClientName(clientName string) OAuth2APIListOAuth2ClientsRequest {
 	r.clientName = &clientName
 	return r
 }
 
-// The owner of the clients to filter by.
+// Only return clients whose &#x60;owner&#x60; is exactly this value.
 func (r OAuth2APIListOAuth2ClientsRequest) Owner(owner string) OAuth2APIListOAuth2ClientsRequest {
 	r.owner = &owner
 	return r
@@ -2543,8 +2917,10 @@ func (r OAuth2APIListOAuth2ClientsRequest) Execute() ([]OAuth2Client, *http.Resp
 /*
 ListOAuth2Clients List OAuth 2.0 Clients
 
-This endpoint lists all clients in the database, and never returns client secrets.
-As a default it lists the first 100 clients.
+Lists the OAuth 2.0 clients, ordered by client ID. The response never includes client secrets.
+
+The list is paginated: it returns up to `page_size` clients, 100 by default and at most 500. Follow the `next`
+link in the `Link` response header to get the next page.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIListOAuth2ClientsRequest
@@ -2580,7 +2956,7 @@ func (a *OAuth2APIService) ListOAuth2ClientsExecute(r OAuth2APIListOAuth2Clients
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-        var defaultValue int64 = 250
+        var defaultValue int64 = 100
         parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
         r.pageSize = &defaultValue
 	}
@@ -2632,6 +3008,17 @@ func (a *OAuth2APIService) ListOAuth2ClientsExecute(r OAuth2APIListOAuth2Clients
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2670,13 +3057,13 @@ func (r OAuth2APIListOAuth2ConsentSessionsRequest) Subject(subject string) OAuth
 	return r
 }
 
-// Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+// Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListOAuth2ConsentSessionsRequest) PageSize(pageSize int64) OAuth2APIListOAuth2ConsentSessionsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+// Next Page Token  The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page.
 func (r OAuth2APIListOAuth2ConsentSessionsRequest) PageToken(pageToken string) OAuth2APIListOAuth2ConsentSessionsRequest {
 	r.pageToken = &pageToken
 	return r
@@ -2695,9 +3082,13 @@ func (r OAuth2APIListOAuth2ConsentSessionsRequest) Execute() ([]OAuth2ConsentSes
 /*
 ListOAuth2ConsentSessions List OAuth 2.0 Consent Sessions of a Subject
 
-This endpoint lists all subject's granted consent sessions, including client and granted scope.
-If the subject is unknown or has not granted any consent sessions yet, the endpoint returns an
-empty JSON array with status code 200 OK.
+This endpoint lists the consent sessions that a subject granted, with the client and the granted scopes and
+audiences. The list includes consent sessions granted without `remember`. It excludes authorizations in which
+consent was skipped, consent sessions whose `remember_for` has elapsed, and consent sessions of deleted clients.
+If the subject is unknown or has not granted any consent yet, the endpoint returns an empty JSON array.
+
+The results are paginated: follow the `next` link in the `Link` header until it is absent. A page can contain
+fewer items than `page_size`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIListOAuth2ConsentSessionsRequest
@@ -2736,7 +3127,7 @@ func (a *OAuth2APIService) ListOAuth2ConsentSessionsExecute(r OAuth2APIListOAuth
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-        var defaultValue int64 = 250
+        var defaultValue int64 = 100
         parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
         r.pageSize = &defaultValue
 	}
@@ -2786,6 +3177,17 @@ func (a *OAuth2APIService) ListOAuth2ConsentSessionsExecute(r OAuth2APIListOAuth
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2817,19 +3219,19 @@ type OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest struct {
 	issuer *string
 }
 
-// Items per Page  This is the number of items per page to return. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+// Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest) PageSize(pageSize int64) OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The next page token. For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+// Next Page Token  The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page.
 func (r OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest) PageToken(pageToken string) OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest {
 	r.pageToken = &pageToken
 	return r
 }
 
-// If optional \&quot;issuer\&quot; is supplied, only jwt-bearer grants with this issuer will be returned.
+// If set, only trust relationships with this issuer are returned.
 func (r OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest) Issuer(issuer string) OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest {
 	r.issuer = &issuer
 	return r
@@ -2842,7 +3244,8 @@ func (r OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest) Execute() ([]TrustedOA
 /*
 ListTrustedOAuth2JwtGrantIssuers List Trusted OAuth2 JWT Bearer Grant Type Issuers
 
-Use this endpoint to list all trusted JWT Bearer Grant Type Issuers.
+Use this endpoint to list the trust relationships of the JWT bearer grant, including expired ones, which stay until
+you delete them. The list is paginated: follow the `next` link in the `Link` response header to get the next page.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest
@@ -2878,7 +3281,7 @@ func (a *OAuth2APIService) ListTrustedOAuth2JwtGrantIssuersExecute(r OAuth2APILi
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
 	} else {
-        var defaultValue int64 = 250
+        var defaultValue int64 = 100
         parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
         r.pageSize = &defaultValue
 	}
@@ -2927,7 +3330,18 @@ func (a *OAuth2APIService) ListTrustedOAuth2JwtGrantIssuersExecute(r OAuth2APILi
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-			var v GenericError
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2954,26 +3368,168 @@ type OAuth2APIOAuth2AuthorizeRequest struct {
 	ctx context.Context
 	ApiService OAuth2API
 	resource *[]string
+	responseType *string
+	clientId *string
+	redirectUri *string
+	scope *string
+	state *string
+	nonce *string
+	codeChallenge *string
+	codeChallengeMethod *string
+	responseMode *string
+	audience *string
+	prompt *string
+	maxAge *int64
+	idTokenHint *string
+	loginHint *string
+	acrValues *string
+	uiLocales *string
+	display *string
+	request *string
+	requestUri *string
+	identitySchema *string
 }
 
-// Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment that is listed in the client&#39;s audience, and is exposed separately to consent. Other values return invalid_target. Resource indicators are enabled when feature_flags.resource_indicators_enabled is true. Otherwise, resource is an extension parameter.
+// An RFC 8707 resource indicator, repeated for several resources. When resource indicators are enabled (&#x60;feature_flags.resource_indicators_enabled&#x60;), each value must be an absolute URI without a fragment that exactly matches an entry in the client&#39;s &#x60;audience&#x60; list; otherwise, the request fails with &#x60;invalid_target&#x60;. The consent request lists the requested resources. When resource indicators are disabled, the parameter is ignored.
 func (r OAuth2APIOAuth2AuthorizeRequest) Resource(resource []string) OAuth2APIOAuth2AuthorizeRequest {
 	r.resource = &resource
 	return r
 }
 
-func (r OAuth2APIOAuth2AuthorizeRequest) Execute() (*ErrorOAuth2, *http.Response, error) {
+// The response type determines the flow. Required. &#x60;code&#x60; starts the authorization code flow. The values &#x60;id_token&#x60;, &#x60;token&#x60;, and their space-delimited combinations with &#x60;code&#x60; start the implicit and hybrid flows, which require the client to have the &#x60;implicit&#x60; grant type.
+func (r OAuth2APIOAuth2AuthorizeRequest) ResponseType(responseType string) OAuth2APIOAuth2AuthorizeRequest {
+	r.responseType = &responseType
+	return r
+}
+
+// The ID of the OAuth 2.0 client. Required.
+func (r OAuth2APIOAuth2AuthorizeRequest) ClientId(clientId string) OAuth2APIOAuth2AuthorizeRequest {
+	r.clientId = &clientId
+	return r
+}
+
+// The URL to send the authorization response to. It must exactly match one of the client&#39;s &#x60;redirect_uris&#x60;. Required for OpenID Connect requests and for clients with more than one redirect URI. A loopback redirect URI (&#x60;http://127.0.0.1&#x60; or &#x60;http://[::1]&#x60;) matches any port.
+func (r OAuth2APIOAuth2AuthorizeRequest) RedirectUri(redirectUri string) OAuth2APIOAuth2AuthorizeRequest {
+	r.redirectUri = &redirectUri
+	return r
+}
+
+// The space-delimited scopes the client requests. Each scope must be allowed for the client. &#x60;openid&#x60; makes the request an OpenID Connect request, and &#x60;offline_access&#x60; or &#x60;offline&#x60; requests a refresh token.
+func (r OAuth2APIOAuth2AuthorizeRequest) Scope(scope string) OAuth2APIOAuth2AuthorizeRequest {
+	r.scope = &scope
+	return r
+}
+
+// An opaque value that the authorization response returns unchanged, to protect against cross-site request forgery. Required. It must be at least 8 characters long.
+func (r OAuth2APIOAuth2AuthorizeRequest) State(state string) OAuth2APIOAuth2AuthorizeRequest {
+	r.state = &state
+	return r
+}
+
+// A value that the ID token returns unchanged, to protect against replay attacks. Required for the implicit and hybrid flows that return an ID token. It must be at least 8 characters long.
+func (r OAuth2APIOAuth2AuthorizeRequest) Nonce(nonce string) OAuth2APIOAuth2AuthorizeRequest {
+	r.nonce = &nonce
+	return r
+}
+
+// The PKCE code challenge (RFC 7636): the base64url-encoded SHA-256 hash of the &#x60;code_verifier&#x60; that the client sends to the token endpoint. Required when the server or the client enforces PKCE.
+func (r OAuth2APIOAuth2AuthorizeRequest) CodeChallenge(codeChallenge string) OAuth2APIOAuth2AuthorizeRequest {
+	r.codeChallenge = &codeChallenge
+	return r
+}
+
+// The PKCE code challenge method. It must be &#x60;S256&#x60; when &#x60;code_challenge&#x60; is set.
+func (r OAuth2APIOAuth2AuthorizeRequest) CodeChallengeMethod(codeChallengeMethod string) OAuth2APIOAuth2AuthorizeRequest {
+	r.codeChallengeMethod = &codeChallengeMethod
+	return r
+}
+
+// How the authorization response is returned to the redirect URI: &#x60;query&#x60;, &#x60;fragment&#x60;, or &#x60;form_post&#x60;. The default is &#x60;query&#x60; for &#x60;response_type&#x3D;code&#x60; and &#x60;fragment&#x60; for all other response types.
+func (r OAuth2APIOAuth2AuthorizeRequest) ResponseMode(responseMode string) OAuth2APIOAuth2AuthorizeRequest {
+	r.responseMode = &responseMode
+	return r
+}
+
+// The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client&#39;s &#x60;audience&#x60; list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path.
+func (r OAuth2APIOAuth2AuthorizeRequest) Audience(audience string) OAuth2APIOAuth2AuthorizeRequest {
+	r.audience = &audience
+	return r
+}
+
+// Space-delimited values that control the login and consent screens: &#x60;none&#x60; fails instead of showing a screen, &#x60;login&#x60; and &#x60;select_account&#x60; show the login screen even if the end-user is logged in, &#x60;consent&#x60; shows the consent screen even if the end-user consented before, and &#x60;registration&#x60; shows the registration screen instead of the login screen if a registration URL is configured.
+func (r OAuth2APIOAuth2AuthorizeRequest) Prompt(prompt string) OAuth2APIOAuth2AuthorizeRequest {
+	r.prompt = &prompt
+	return r
+}
+
+// The maximum time in seconds since the end-user last authenticated. If it is older, the end-user must log in again.
+func (r OAuth2APIOAuth2AuthorizeRequest) MaxAge(maxAge int64) OAuth2APIOAuth2AuthorizeRequest {
+	r.maxAge = &maxAge
+	return r
+}
+
+// A previously issued ID token of the end-user. If the end-user is logged in as another subject, the request fails with &#x60;login_required&#x60;.
+func (r OAuth2APIOAuth2AuthorizeRequest) IdTokenHint(idTokenHint string) OAuth2APIOAuth2AuthorizeRequest {
+	r.idTokenHint = &idTokenHint
+	return r
+}
+
+// A hint about the end-user&#39;s login identifier, such as an email address. The login UI receives it in the login request&#39;s &#x60;oidc_context&#x60;.
+func (r OAuth2APIOAuth2AuthorizeRequest) LoginHint(loginHint string) OAuth2APIOAuth2AuthorizeRequest {
+	r.loginHint = &loginHint
+	return r
+}
+
+// Space-delimited Authentication Context Class Reference values that the client requests, in order of preference. The login UI receives them in the login request&#39;s &#x60;oidc_context&#x60;.
+func (r OAuth2APIOAuth2AuthorizeRequest) AcrValues(acrValues string) OAuth2APIOAuth2AuthorizeRequest {
+	r.acrValues = &acrValues
+	return r
+}
+
+// The end-user&#39;s preferred languages for the login and consent screens, as space-delimited BCP 47 language tags in order of preference. The login UI receives them in the login request&#39;s &#x60;oidc_context&#x60;.
+func (r OAuth2APIOAuth2AuthorizeRequest) UiLocales(uiLocales string) OAuth2APIOAuth2AuthorizeRequest {
+	r.uiLocales = &uiLocales
+	return r
+}
+
+// How the login and consent screens are displayed: &#x60;page&#x60;, &#x60;popup&#x60;, &#x60;touch&#x60;, or &#x60;wap&#x60;. The login UI receives it in the login request&#39;s &#x60;oidc_context&#x60;.
+func (r OAuth2APIOAuth2AuthorizeRequest) Display(display string) OAuth2APIOAuth2AuthorizeRequest {
+	r.display = &display
+	return r
+}
+
+// A request object (OpenID Connect Core 1.0, Section 6): a JWT whose claims are authorization request parameters. Its claims override the query parameters of the same name. It is used only if &#x60;scope&#x60; in the query contains &#x60;openid&#x60;, and the client must have &#x60;jwks&#x60; or &#x60;jwks_uri&#x60; set. It must be signed with the client&#39;s key using RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, or ES512, or the algorithm in the client&#39;s &#x60;request_object_signing_alg&#x60;. &#x60;none&#x60; is accepted for unsigned request objects.
+func (r OAuth2APIOAuth2AuthorizeRequest) Request(request string) OAuth2APIOAuth2AuthorizeRequest {
+	r.request = &request
+	return r
+}
+
+// The URL of a request object, which Ory fetches. It must be one of the client&#39;s &#x60;request_uris&#x60;, and it is used only if &#x60;scope&#x60; contains &#x60;openid&#x60;.
+func (r OAuth2APIOAuth2AuthorizeRequest) RequestUri(requestUri string) OAuth2APIOAuth2AuthorizeRequest {
+	r.requestUri = &requestUri
+	return r
+}
+
+// The ID of the identity schema to use on the login or registration screen. It is passed to the login UI.
+func (r OAuth2APIOAuth2AuthorizeRequest) IdentitySchema(identitySchema string) OAuth2APIOAuth2AuthorizeRequest {
+	r.identitySchema = &identitySchema
+	return r
+}
+
+func (r OAuth2APIOAuth2AuthorizeRequest) Execute() (string, *http.Response, error) {
 	return r.ApiService.OAuth2AuthorizeExecute(r)
 }
 
 /*
 OAuth2Authorize OAuth 2.0 Authorize Endpoint
 
-Use open source libraries to perform OAuth 2.0 and OpenID Connect
-available for any programming language. You can find a list of libraries at https://oauth.net/code/
+Use an OAuth 2.0 and OpenID Connect library for your programming language instead of the Ory SDK to call this
+endpoint. You can find libraries at https://oauth.net/code/. The SDK includes this endpoint only for technical
+reasons.
 
-This endpoint should not be used via the Ory SDK and is only included for technical reasons.
-Instead, use one of the libraries linked above.
+Errors are returned to the client's `redirect_uri` as `error` and `error_description` parameters. If the request
+has no valid redirect URI, the end-user is redirected to the error UI instead. The endpoint also accepts the
+parameters as a form-encoded POST request.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIOAuth2AuthorizeRequest
@@ -2986,13 +3542,13 @@ func (a *OAuth2APIService) OAuth2Authorize(ctx context.Context) OAuth2APIOAuth2A
 }
 
 // Execute executes the request
-//  @return ErrorOAuth2
-func (a *OAuth2APIService) OAuth2AuthorizeExecute(r OAuth2APIOAuth2AuthorizeRequest) (*ErrorOAuth2, *http.Response, error) {
+//  @return string
+func (a *OAuth2APIService) OAuth2AuthorizeExecute(r OAuth2APIOAuth2AuthorizeRequest) (string, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ErrorOAuth2
+		localVarReturnValue  string
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OAuth2APIService.OAuth2Authorize")
@@ -3017,6 +3573,66 @@ func (a *OAuth2APIService) OAuth2AuthorizeExecute(r OAuth2APIOAuth2AuthorizeRequ
 			parameterAddToHeaderOrQuery(localVarQueryParams, "resource", t, "form", "multi")
 		}
 	}
+	if r.responseType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "response_type", r.responseType, "form", "")
+	}
+	if r.clientId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "client_id", r.clientId, "form", "")
+	}
+	if r.redirectUri != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "redirect_uri", r.redirectUri, "form", "")
+	}
+	if r.scope != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "scope", r.scope, "form", "")
+	}
+	if r.state != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "state", r.state, "form", "")
+	}
+	if r.nonce != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "nonce", r.nonce, "form", "")
+	}
+	if r.codeChallenge != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "code_challenge", r.codeChallenge, "form", "")
+	}
+	if r.codeChallengeMethod != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "code_challenge_method", r.codeChallengeMethod, "form", "")
+	}
+	if r.responseMode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "response_mode", r.responseMode, "form", "")
+	}
+	if r.audience != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "audience", r.audience, "form", "")
+	}
+	if r.prompt != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "prompt", r.prompt, "form", "")
+	}
+	if r.maxAge != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "max_age", r.maxAge, "form", "")
+	}
+	if r.idTokenHint != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "id_token_hint", r.idTokenHint, "form", "")
+	}
+	if r.loginHint != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "login_hint", r.loginHint, "form", "")
+	}
+	if r.acrValues != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "acr_values", r.acrValues, "form", "")
+	}
+	if r.uiLocales != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "ui_locales", r.uiLocales, "form", "")
+	}
+	if r.display != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "display", r.display, "form", "")
+	}
+	if r.request != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "request", r.request, "form", "")
+	}
+	if r.requestUri != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "request_uri", r.requestUri, "form", "")
+	}
+	if r.identitySchema != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "identity_schema", r.identitySchema, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3027,7 +3643,7 @@ func (a *OAuth2APIService) OAuth2AuthorizeExecute(r OAuth2APIOAuth2AuthorizeRequ
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{"text/html"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -3056,14 +3672,6 @@ func (a *OAuth2APIService) OAuth2AuthorizeExecute(r OAuth2APIOAuth2AuthorizeRequ
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-			var v ErrorOAuth2
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -3082,6 +3690,55 @@ func (a *OAuth2APIService) OAuth2AuthorizeExecute(r OAuth2APIOAuth2AuthorizeRequ
 type OAuth2APIOAuth2DeviceFlowRequest struct {
 	ctx context.Context
 	ApiService OAuth2API
+	clientId *string
+	audience *string
+	clientAssertion *string
+	clientAssertionType *string
+	clientSecret *string
+	resource *[]string
+	scope *string
+}
+
+// The ID of the OAuth 2.0 client. Required for every client authentication method, including HTTP Basic, and it must match the authenticated client. The client must be allowed to use the &#x60;urn:ietf:params:oauth:grant-type:device_code&#x60; grant type.
+func (r OAuth2APIOAuth2DeviceFlowRequest) ClientId(clientId string) OAuth2APIOAuth2DeviceFlowRequest {
+	r.clientId = &clientId
+	return r
+}
+
+// The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client&#39;s &#x60;audience&#x60; list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path.
+func (r OAuth2APIOAuth2DeviceFlowRequest) Audience(audience string) OAuth2APIOAuth2DeviceFlowRequest {
+	r.audience = &audience
+	return r
+}
+
+// A JWT signed with the client&#39;s private key, for clients that authenticate with &#x60;private_key_jwt&#x60; (RFC 7523). Its &#x60;iss&#x60; and &#x60;sub&#x60; claims are the client ID, its &#x60;jti&#x60; claim is a unique value that can be used only once, and its &#x60;exp&#x60; claim is in the future. Its &#x60;aud&#x60; claim is the issuer URL as the only value. If strict client assertion validation is turned off, &#x60;aud&#x60; can also contain the token endpoint URL.
+func (r OAuth2APIOAuth2DeviceFlowRequest) ClientAssertion(clientAssertion string) OAuth2APIOAuth2DeviceFlowRequest {
+	r.clientAssertion = &clientAssertion
+	return r
+}
+
+// The type of &#x60;client_assertion&#x60;, for clients that authenticate with &#x60;private_key_jwt&#x60;.
+func (r OAuth2APIOAuth2DeviceFlowRequest) ClientAssertionType(clientAssertionType string) OAuth2APIOAuth2DeviceFlowRequest {
+	r.clientAssertionType = &clientAssertionType
+	return r
+}
+
+// The client secret, for clients that authenticate with &#x60;client_secret_post&#x60;.
+func (r OAuth2APIOAuth2DeviceFlowRequest) ClientSecret(clientSecret string) OAuth2APIOAuth2DeviceFlowRequest {
+	r.clientSecret = &clientSecret
+	return r
+}
+
+// A repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment that is listed in the client&#39;s audience.
+func (r OAuth2APIOAuth2DeviceFlowRequest) Resource(resource []string) OAuth2APIOAuth2DeviceFlowRequest {
+	r.resource = &resource
+	return r
+}
+
+// The space-delimited scopes the client requests. Each scope must be allowed for the client.
+func (r OAuth2APIOAuth2DeviceFlowRequest) Scope(scope string) OAuth2APIOAuth2DeviceFlowRequest {
+	r.scope = &scope
+	return r
 }
 
 func (r OAuth2APIOAuth2DeviceFlowRequest) Execute() (*DeviceAuthorization, *http.Response, error) {
@@ -3089,12 +3746,13 @@ func (r OAuth2APIOAuth2DeviceFlowRequest) Execute() (*DeviceAuthorization, *http
 }
 
 /*
-OAuth2DeviceFlow The OAuth 2.0 Device Authorize Endpoint
+OAuth2DeviceFlow OAuth 2.0 Device Authorization Endpoint
 
-This endpoint is not documented here because you should never use your own implementation to perform OAuth2 flows.
-OAuth2 is a very popular protocol and a library for your programming language will exist.
-
-To learn more about this flow please refer to the specification: https://tools.ietf.org/html/rfc8628
+Starts the OAuth 2.0 device authorization grant (RFC 8628). The response contains a device code for the device and
+a user code for the end-user to enter at `verification_uri`. The device then polls the token endpoint with the
+`urn:ietf:params:oauth:grant-type:device_code` grant. Until the end-user has finished, the token endpoint returns
+`authorization_pending`, or `slow_down` if the device polls faster than `interval`. Use an OAuth 2.0 library
+instead of the Ory SDK to call this endpoint.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIOAuth2DeviceFlowRequest
@@ -3126,9 +3784,12 @@ func (a *OAuth2APIService) OAuth2DeviceFlowExecute(r OAuth2APIOAuth2DeviceFlowRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.clientId == nil {
+		return localVarReturnValue, nil, reportError("clientId is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/x-www-form-urlencoded"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3143,6 +3804,25 @@ func (a *OAuth2APIService) OAuth2DeviceFlowExecute(r OAuth2APIOAuth2DeviceFlowRe
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.audience != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "audience", r.audience, "", "")
+	}
+	if r.clientAssertion != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "client_assertion", r.clientAssertion, "", "")
+	}
+	if r.clientAssertionType != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "client_assertion_type", r.clientAssertionType, "", "")
+	}
+	parameterAddToHeaderOrQuery(localVarFormParams, "client_id", r.clientId, "", "")
+	if r.clientSecret != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "client_secret", r.clientSecret, "", "")
+	}
+	if r.resource != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "resource", r.resource, "form", "multi")
+	}
+	if r.scope != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "scope", r.scope, "", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -3165,6 +3845,28 @@ func (a *OAuth2APIService) OAuth2DeviceFlowExecute(r OAuth2APIOAuth2DeviceFlowRe
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -3193,41 +3895,123 @@ type OAuth2APIOauth2TokenExchangeRequest struct {
 	ctx context.Context
 	ApiService OAuth2API
 	grantType *string
+	dPoP *string
+	assertion *string
+	audience *string
+	clientAssertion *string
+	clientAssertionType *string
 	clientId *string
+	clientSecret *string
 	code *string
+	codeVerifier *string
+	deviceCode *string
+	password *string
 	redirectUri *string
 	refreshToken *string
 	resource *[]string
+	scope *string
+	username *string
 }
 
+// The grant type: &#x60;authorization_code&#x60;, &#x60;refresh_token&#x60;, &#x60;client_credentials&#x60;, &#x60;urn:ietf:params:oauth:grant-type:jwt-bearer&#x60;, &#x60;urn:ietf:params:oauth:grant-type:device_code&#x60;, or &#x60;password&#x60; where the resource owner password credentials grant is available. The client must be allowed to use the grant type.
 func (r OAuth2APIOauth2TokenExchangeRequest) GrantType(grantType string) OAuth2APIOauth2TokenExchangeRequest {
 	r.grantType = &grantType
 	return r
 }
 
+// A DPoP proof JWT (RFC 9449) that binds the issued tokens to the client&#39;s key. When DPoP is enabled and the proof is valid, the response&#39;s &#x60;token_type&#x60; is &#x60;DPoP&#x60;.
+func (r OAuth2APIOauth2TokenExchangeRequest) DPoP(dPoP string) OAuth2APIOauth2TokenExchangeRequest {
+	r.dPoP = &dPoP
+	return r
+}
+
+// A JWT that a trusted issuer signed (RFC 7523). Required for the &#x60;urn:ietf:params:oauth:grant-type:jwt-bearer&#x60; grant.
+func (r OAuth2APIOauth2TokenExchangeRequest) Assertion(assertion string) OAuth2APIOauth2TokenExchangeRequest {
+	r.assertion = &assertion
+	return r
+}
+
+// The audiences the client requests for the access token, space-delimited or as a repeated parameter, for the &#x60;client_credentials&#x60;, &#x60;urn:ietf:params:oauth:grant-type:jwt-bearer&#x60; and &#x60;password&#x60; grants. Each audience must match an entry in the client&#39;s &#x60;audience&#x60; list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path. Tokens from the &#x60;password&#x60; grant get all of the client&#39;s audiences unless &#x60;resource&#x60; is set.
+func (r OAuth2APIOauth2TokenExchangeRequest) Audience(audience string) OAuth2APIOauth2TokenExchangeRequest {
+	r.audience = &audience
+	return r
+}
+
+// A JWT signed with the client&#39;s private key, for clients that authenticate with &#x60;private_key_jwt&#x60; (RFC 7523). Its &#x60;iss&#x60; and &#x60;sub&#x60; claims are the client ID, its &#x60;jti&#x60; claim is a unique value that can be used only once, and its &#x60;exp&#x60; claim is in the future. Its &#x60;aud&#x60; claim is the issuer URL as the only value. If strict client assertion validation is turned off, &#x60;aud&#x60; can also contain the token endpoint URL.
+func (r OAuth2APIOauth2TokenExchangeRequest) ClientAssertion(clientAssertion string) OAuth2APIOauth2TokenExchangeRequest {
+	r.clientAssertion = &clientAssertion
+	return r
+}
+
+// The type of &#x60;client_assertion&#x60;, for clients that authenticate with &#x60;private_key_jwt&#x60;.
+func (r OAuth2APIOauth2TokenExchangeRequest) ClientAssertionType(clientAssertionType string) OAuth2APIOauth2TokenExchangeRequest {
+	r.clientAssertionType = &clientAssertionType
+	return r
+}
+
+// The ID of the OAuth 2.0 client. Required for public clients (&#x60;token_endpoint_auth_method&#x60; is &#x60;none&#x60;) and for clients that authenticate with &#x60;client_secret_post&#x60;. Clients that use &#x60;client_secret_basic&#x60; send it in the &#x60;Authorization&#x60; header instead.
 func (r OAuth2APIOauth2TokenExchangeRequest) ClientId(clientId string) OAuth2APIOauth2TokenExchangeRequest {
 	r.clientId = &clientId
 	return r
 }
 
+// The client secret, for clients that authenticate with &#x60;client_secret_post&#x60;.
+func (r OAuth2APIOauth2TokenExchangeRequest) ClientSecret(clientSecret string) OAuth2APIOauth2TokenExchangeRequest {
+	r.clientSecret = &clientSecret
+	return r
+}
+
+// The authorization code from the authorization response. Required for the &#x60;authorization_code&#x60; grant.
 func (r OAuth2APIOauth2TokenExchangeRequest) Code(code string) OAuth2APIOauth2TokenExchangeRequest {
 	r.code = &code
 	return r
 }
 
+// The PKCE code verifier (RFC 7636): the secret whose hash the client sent as &#x60;code_challenge&#x60; in the authorization request. Required for the &#x60;authorization_code&#x60; grant when the authorization request contained a code challenge.
+func (r OAuth2APIOauth2TokenExchangeRequest) CodeVerifier(codeVerifier string) OAuth2APIOauth2TokenExchangeRequest {
+	r.codeVerifier = &codeVerifier
+	return r
+}
+
+// The device code from the device authorization response. Required for the &#x60;urn:ietf:params:oauth:grant-type:device_code&#x60; grant.
+func (r OAuth2APIOauth2TokenExchangeRequest) DeviceCode(deviceCode string) OAuth2APIOauth2TokenExchangeRequest {
+	r.deviceCode = &deviceCode
+	return r
+}
+
+// The resource owner&#39;s password. Required for the &#x60;password&#x60; grant.
+func (r OAuth2APIOauth2TokenExchangeRequest) Password(password string) OAuth2APIOauth2TokenExchangeRequest {
+	r.password = &password
+	return r
+}
+
+// The redirect URI of the authorization request. Required for the &#x60;authorization_code&#x60; grant when the authorization request contained it, and must then be identical.
 func (r OAuth2APIOauth2TokenExchangeRequest) RedirectUri(redirectUri string) OAuth2APIOauth2TokenExchangeRequest {
 	r.redirectUri = &redirectUri
 	return r
 }
 
+// The refresh token. Required for the &#x60;refresh_token&#x60; grant.
 func (r OAuth2APIOauth2TokenExchangeRequest) RefreshToken(refreshToken string) OAuth2APIOauth2TokenExchangeRequest {
 	r.refreshToken = &refreshToken
 	return r
 }
 
-// Resource is a repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment. The access token audience is narrowed to the exact authorized resource values. Invalid or unauthorized values return invalid_target. The &#x60;@ory/client&#x60; TypeScript SDK sends only the last value of this array, so use another HTTP client to request several resources at the token endpoint.
+// A repeated RFC 8707 resource indicator. When resource indicators are enabled, each value must be an absolute URI without a fragment. The access token audience is narrowed to the exact authorized resource values. Invalid or unauthorized values return invalid_target.
 func (r OAuth2APIOauth2TokenExchangeRequest) Resource(resource []string) OAuth2APIOauth2TokenExchangeRequest {
 	r.resource = &resource
+	return r
+}
+
+// The space-delimited scopes the client requests, for the &#x60;client_credentials&#x60;, &#x60;urn:ietf:params:oauth:grant-type:jwt-bearer&#x60; and &#x60;password&#x60; grants. The other grants use the scopes that were granted before. With &#x60;client_credentials&#x60; and no &#x60;scope&#x60;, the client gets no scopes unless the server is configured to grant all allowed scopes by default.
+func (r OAuth2APIOauth2TokenExchangeRequest) Scope(scope string) OAuth2APIOauth2TokenExchangeRequest {
+	r.scope = &scope
+	return r
+}
+
+// The resource owner&#39;s username. Required for the &#x60;password&#x60; grant.
+func (r OAuth2APIOauth2TokenExchangeRequest) Username(username string) OAuth2APIOauth2TokenExchangeRequest {
+	r.username = &username
 	return r
 }
 
@@ -3238,11 +4022,9 @@ func (r OAuth2APIOauth2TokenExchangeRequest) Execute() (*OAuth2TokenExchange, *h
 /*
 Oauth2TokenExchange The OAuth 2.0 Token Endpoint
 
-Use open source libraries to perform OAuth 2.0 and OpenID Connect
-available for any programming language. You can find a list of libraries here https://oauth.net/code/
-
-This endpoint should not be used via the Ory SDK and is only included for technical reasons.
-Instead, use one of the libraries linked above.
+Use an OAuth 2.0 and OpenID Connect library for your programming language instead of the Ory SDK to call this
+endpoint. You can find libraries at https://oauth.net/code/. The SDK includes this endpoint only for technical
+reasons.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIOauth2TokenExchangeRequest
@@ -3295,13 +4077,40 @@ func (a *OAuth2APIService) Oauth2TokenExchangeExecute(r OAuth2APIOauth2TokenExch
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.dPoP != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "DPoP", r.dPoP, "simple", "")
+	}
+	if r.assertion != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "assertion", r.assertion, "", "")
+	}
+	if r.audience != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "audience", r.audience, "", "")
+	}
+	if r.clientAssertion != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "client_assertion", r.clientAssertion, "", "")
+	}
+	if r.clientAssertionType != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "client_assertion_type", r.clientAssertionType, "", "")
+	}
 	if r.clientId != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "client_id", r.clientId, "", "")
+	}
+	if r.clientSecret != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "client_secret", r.clientSecret, "", "")
 	}
 	if r.code != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "code", r.code, "", "")
 	}
+	if r.codeVerifier != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "code_verifier", r.codeVerifier, "", "")
+	}
+	if r.deviceCode != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "device_code", r.deviceCode, "", "")
+	}
 	parameterAddToHeaderOrQuery(localVarFormParams, "grant_type", r.grantType, "", "")
+	if r.password != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "password", r.password, "", "")
+	}
 	if r.redirectUri != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "redirect_uri", r.redirectUri, "", "")
 	}
@@ -3310,6 +4119,12 @@ func (a *OAuth2APIService) Oauth2TokenExchangeExecute(r OAuth2APIOauth2TokenExch
 	}
 	if r.resource != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "resource", r.resource, "form", "multi")
+	}
+	if r.scope != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "scope", r.scope, "", "")
+	}
+	if r.username != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "username", r.username, "", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -3332,6 +4147,28 @@ func (a *OAuth2APIService) Oauth2TokenExchangeExecute(r OAuth2APIOauth2TokenExch
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -3370,7 +4207,7 @@ func (r OAuth2APIPatchOAuth2ClientRequest) JsonPatch(jsonPatch []JsonPatch) OAut
 	return r
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
 func (r OAuth2APIPatchOAuth2ClientRequest) ClientId(clientId string) OAuth2APIPatchOAuth2ClientRequest {
 	r.clientId = &clientId
 	return r
@@ -3383,18 +4220,18 @@ func (r OAuth2APIPatchOAuth2ClientRequest) Execute() (*OAuth2Client, *http.Respo
 /*
 PatchOAuth2Client Patch OAuth 2.0 Client
 
-Patch an existing OAuth 2.0 Client using JSON Patch. If you update
-`client_secret`, the secret will be updated and returned via the API. This is
-the only time you will be able to retrieve the client secret. Passing a new
+Patch an existing OAuth 2.0 Client using JSON Patch. Ory supports the operations `add`, `remove`, and
+`replace`; other operations fail with `400`. If you update `client_secret`, the secret will be updated and
+returned via the API. This is the only time you will be able to retrieve the client secret. Passing a new
 `client_secret` will clear all rotated secrets.
 
 To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.
 
-OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Updating a client with this endpoint invalidates its registration access token for OpenID Connect Dynamic Client
+Registration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The id of the OAuth 2.0 Client.
+ @param id The ID of the OAuth 2.0 client.
  @return OAuth2APIPatchOAuth2ClientRequest
 */
 func (a *OAuth2APIService) PatchOAuth2Client(ctx context.Context, id string) OAuth2APIPatchOAuth2ClientRequest {
@@ -3474,6 +4311,17 @@ func (a *OAuth2APIService) PatchOAuth2ClientExecute(r OAuth2APIPatchOAuth2Client
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -3511,9 +4359,44 @@ func (a *OAuth2APIService) PatchOAuth2ClientExecute(r OAuth2APIPatchOAuth2Client
 type OAuth2APIPerformOAuth2DeviceVerificationFlowRequest struct {
 	ctx context.Context
 	ApiService OAuth2API
+	userCode *string
+	clientId *string
+	deviceVerifier *string
+	loginVerifier *string
+	consentVerifier *string
 }
 
-func (r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) Execute() (*ErrorOAuth2, *http.Response, error) {
+// The user code that the device shows. The device verification UI receives it with the device challenge and can prefill its form with it.
+func (r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) UserCode(userCode string) OAuth2APIPerformOAuth2DeviceVerificationFlowRequest {
+	r.userCode = &userCode
+	return r
+}
+
+// The ID of the OAuth 2.0 client. Ory adds it to the URL together with the verifiers.
+func (r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) ClientId(clientId string) OAuth2APIPerformOAuth2DeviceVerificationFlowRequest {
+	r.clientId = &clientId
+	return r
+}
+
+// The device verifier. Ory adds it to the URL when the device verification UI accepts the user code. Do not set it yourself.
+func (r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) DeviceVerifier(deviceVerifier string) OAuth2APIPerformOAuth2DeviceVerificationFlowRequest {
+	r.deviceVerifier = &deviceVerifier
+	return r
+}
+
+// The login verifier. Ory adds it to the URL when the login UI accepts the login request. Do not set it yourself.
+func (r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) LoginVerifier(loginVerifier string) OAuth2APIPerformOAuth2DeviceVerificationFlowRequest {
+	r.loginVerifier = &loginVerifier
+	return r
+}
+
+// The consent verifier. Ory adds it to the URL when the consent UI accepts the consent request. Do not set it yourself.
+func (r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) ConsentVerifier(consentVerifier string) OAuth2APIPerformOAuth2DeviceVerificationFlowRequest {
+	r.consentVerifier = &consentVerifier
+	return r
+}
+
+func (r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) Execute() (*http.Response, error) {
 	return r.ApiService.PerformOAuth2DeviceVerificationFlowExecute(r)
 }
 
@@ -3521,6 +4404,12 @@ func (r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) Execute() (*ErrorOA
 PerformOAuth2DeviceVerificationFlow OAuth 2.0 Device Verification Endpoint
 
 This is the device user verification endpoint. The user is redirected here when trying to log in using the device flow.
+
+Without verifiers, the endpoint redirects to the device verification UI with a `device_challenge`. After each step
+of the flow (user code, login, consent), the UI's accept call returns a URL back to this endpoint with the
+matching verifier, until the device code is authorized. When the flow completes, the endpoint redirects to the
+device success page. Errors redirect the end-user to the error UI with `error` and `error_description` query
+parameters. The end-user's browser opens this endpoint, so don't call it through the Ory SDK.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIPerformOAuth2DeviceVerificationFlowRequest
@@ -3533,18 +4422,16 @@ func (a *OAuth2APIService) PerformOAuth2DeviceVerificationFlow(ctx context.Conte
 }
 
 // Execute executes the request
-//  @return ErrorOAuth2
-func (a *OAuth2APIService) PerformOAuth2DeviceVerificationFlowExecute(r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) (*ErrorOAuth2, *http.Response, error) {
+func (a *OAuth2APIService) PerformOAuth2DeviceVerificationFlowExecute(r OAuth2APIPerformOAuth2DeviceVerificationFlowRequest) (*http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ErrorOAuth2
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OAuth2APIService.PerformOAuth2DeviceVerificationFlow")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/oauth2/device/verify"
@@ -3553,6 +4440,21 @@ func (a *OAuth2APIService) PerformOAuth2DeviceVerificationFlowExecute(r OAuth2AP
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.userCode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "user_code", r.userCode, "form", "")
+	}
+	if r.clientId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "client_id", r.clientId, "form", "")
+	}
+	if r.deviceVerifier != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "device_verifier", r.deviceVerifier, "form", "")
+	}
+	if r.loginVerifier != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "login_verifier", r.loginVerifier, "form", "")
+	}
+	if r.consentVerifier != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "consent_verifier", r.consentVerifier, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3563,7 +4465,7 @@ func (a *OAuth2APIService) PerformOAuth2DeviceVerificationFlowExecute(r OAuth2AP
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -3572,19 +4474,19 @@ func (a *OAuth2APIService) PerformOAuth2DeviceVerificationFlowExecute(r OAuth2AP
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return localVarReturnValue, nil, err
+		return nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -3592,27 +4494,10 @@ func (a *OAuth2APIService) PerformOAuth2DeviceVerificationFlowExecute(r OAuth2AP
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-			var v ErrorOAuth2
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarHTTPResponse, newErr
 	}
 
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
+	return localVarHTTPResponse, nil
 }
 
 type OAuth2APIRejectOAuth2ConsentRequestRequest struct {
@@ -3640,21 +4525,19 @@ func (r OAuth2APIRejectOAuth2ConsentRequestRequest) Execute() (*OAuth2RedirectTo
 /*
 RejectOAuth2ConsentRequest Reject OAuth 2.0 Consent Request
 
-When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell Ory now about it. If the subject authenticated, he/she must now be asked if
-the OAuth 2.0 Client which initiated the flow should be allowed to access the resources on the subject's behalf.
+After the end-user logged in, Ory redirects the browser to your consent UI with a `consent_challenge` query
+parameter. The consent UI uses the challenge to fetch the consent request, asks the end-user whether the OAuth 2.0
+client that started the flow may access resources on their behalf, and then accepts or rejects the request.
 
-The consent challenge is appended to the consent provider's URL to which the subject's user-agent (browser) is redirected to. The consent
-provider uses that challenge to fetch information on the OAuth2 request and then tells Ory if the subject accepted
-or rejected the request.
+A consent challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization
+request started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge
+returns `404`.
 
-This endpoint tells Ory that the subject has not authorized the OAuth 2.0 client to access resources on his/her behalf.
-The consent provider must include a reason why the consent was not granted.
+This endpoint tells Ory that the end-user did not authorize the OAuth 2.0 client, with the reason in the request
+body. Send at least an empty JSON object. The response contains the URL to redirect the browser to; Ory then
+returns the error to the OAuth 2.0 client.
 
-The response contains a redirect URL which the consent provider should redirect the user-agent to.
-
-The default consent provider is available via the Ory Managed Account Experience. To customize the consent provider, please
-head over to the OAuth 2.0 documentation.
+In Ory Network, the Ory Account Experience is the default consent UI.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIRejectOAuth2ConsentRequestRequest
@@ -3732,6 +4615,39 @@ func (a *OAuth2APIService) RejectOAuth2ConsentRequestExecute(r OAuth2APIRejectOA
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -3780,16 +4696,17 @@ func (r OAuth2APIRejectOAuth2LoginRequestRequest) Execute() (*OAuth2RedirectTo, 
 /*
 RejectOAuth2LoginRequest Reject OAuth 2.0 Login Request
 
-When an authorization code, hybrid, or implicit OAuth 2.0 Flow is initiated, Ory asks the login provider
-to authenticate the subject and then tell the Ory OAuth2 Service about it.
+When an authorization code, hybrid, implicit, or device flow starts, Ory redirects the end-user's browser to your
+login UI with a `login_challenge` query parameter. The login UI uses the challenge to fetch the login request,
+authenticates the end-user, and then accepts or rejects the request.
 
-The authentication challenge is appended to the login provider URL to which the subject's user-agent (browser) is redirected to. The login
-provider uses that challenge to fetch information on the OAuth2 request and then accept or reject the requested authentication process.
+A login challenge is valid until `ttl.login_consent_request` (30 minutes by default) after the authorization request
+started. An expired challenge returns `401` with the error `request_unauthorized`, and an unknown challenge returns
+`404`.
 
-This endpoint tells Ory that the subject has not authenticated and includes a reason why the authentication
-was denied.
-
-The response contains a redirect URL which the login provider should redirect the user-agent to.
+This endpoint tells Ory that the end-user did not authenticate, with the reason in the request body. Send at least
+an empty JSON object. The response contains the URL to redirect the browser to; Ory then returns the error to the
+OAuth 2.0 client.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIRejectOAuth2LoginRequestRequest
@@ -3867,6 +4784,39 @@ func (a *OAuth2APIService) RejectOAuth2LoginRequestExecute(r OAuth2APIRejectOAut
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -3896,6 +4846,7 @@ type OAuth2APIRejectOAuth2LogoutRequestRequest struct {
 	logoutChallenge *string
 }
 
+// OAuth 2.0 Logout Request Challenge
 func (r OAuth2APIRejectOAuth2LogoutRequestRequest) LogoutChallenge(logoutChallenge string) OAuth2APIRejectOAuth2LogoutRequestRequest {
 	r.logoutChallenge = &logoutChallenge
 	return r
@@ -3908,10 +4859,8 @@ func (r OAuth2APIRejectOAuth2LogoutRequestRequest) Execute() (*http.Response, er
 /*
 RejectOAuth2LogoutRequest Reject OAuth 2.0 Session Logout Request
 
-When a user or an application requests Ory OAuth 2.0 to remove the session state of a subject, this endpoint is used to deny that logout request.
-No HTTP request body is required.
-
-The response is empty as the logout provider has to chose what action to perform next.
+Tells Ory that the end-user did not confirm the logout. Ory doesn't change any session. No request body is
+required, and the response is empty: your logout UI decides where to send the end-user next.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIRejectOAuth2LogoutRequestRequest
@@ -3985,6 +4934,28 @@ func (a *OAuth2APIService) RejectOAuth2LogoutRequestExecute(r OAuth2APIRejectOAu
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -4039,8 +5010,19 @@ func (r OAuth2APIRevokeOAuth2ConsentSessionsRequest) Execute() (*http.Response, 
 /*
 RevokeOAuth2ConsentSessions Revoke OAuth 2.0 Consent Sessions of a Subject
 
-This endpoint revokes a subject's granted consent sessions and invalidates all
-associated OAuth 2.0 Access Tokens. You may also only revoke sessions for a specific OAuth 2.0 Client ID.
+This endpoint revokes consent sessions and everything issued under them: access tokens, refresh tokens, unused
+authorization codes, and pending device codes. The end-user must grant consent again on the next authorization
+request. Login sessions stay valid, and no logout notifications are sent.
+
+Send one of these combinations of query parameters:
+
+- `consent_request_id`, without `subject` and `client`, to revoke one consent session.
+- `subject` and `client` to revoke the consent sessions of a subject with one OAuth 2.0 Client.
+- `subject` and `all=true` to revoke all consent sessions of a subject.
+
+Other combinations return `400`. The endpoint returns `204` even if nothing matched. When you revoke by `subject`,
+Ory also revokes tokens from grants that don't use consent: with `client`, the subject's tokens for that client,
+and with `all=true`, all of the subject's tokens.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIRevokeOAuth2ConsentSessionsRequest
@@ -4122,6 +5104,17 @@ func (a *OAuth2APIService) RevokeOAuth2ConsentSessionsExecute(r OAuth2APIRevokeO
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -4160,18 +5153,18 @@ func (r OAuth2APIRevokeOAuth2LoginSessionsRequest) Execute() (*http.Response, er
 }
 
 /*
-RevokeOAuth2LoginSessions Revokes OAuth 2.0 Login Sessions by either a Subject or a SessionID
+RevokeOAuth2LoginSessions Revoke OAuth 2.0 Login Sessions by Subject or Session ID
 
-This endpoint invalidates authentication sessions. After revoking the authentication session(s), the subject
-has to re-authenticate at the Ory OAuth2 Provider. This endpoint does not invalidate any tokens.
+This endpoint revokes login sessions, so the end-user must log in again on the next authorization request. It
+does not revoke any tokens.
 
-If you send the subject in a query param, all authentication sessions that belong to that subject are revoked.
-No OpenID Connect Front- or Back-channel logout is performed in this case.
+Send `subject` to revoke all login sessions of that subject. No OpenID Connect front-channel or back-channel logout
+is performed in this case.
 
-Alternatively, you can send a SessionID via `sid` query param, in which case, only the session that is connected
-to that SessionID is revoked. OpenID Connect Back-channel logout is performed in this case.
-
-When using Ory for the identity provider, the login provider will also invalidate the session cookie.
+Alternatively, send `sid` to revoke one login session. If the session is remembered and not expired, Ory deletes it,
+sends OpenID Connect back-channel logout requests to the clients that took part in the session and have a
+`backchannel_logout_uri`, and ends the identity provider session that was set as `identity_provider_session_id` when
+the login request was accepted. Otherwise, the call does nothing. If you send both parameters, Ory uses `sid`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIRevokeOAuth2LoginSessionsRequest
@@ -4247,6 +5240,17 @@ func (a *OAuth2APIService) RevokeOAuth2LoginSessionsExecute(r OAuth2APIRevokeOAu
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -4265,22 +5269,46 @@ type OAuth2APIRevokeOAuth2TokenRequest struct {
 	ctx context.Context
 	ApiService OAuth2API
 	token *string
+	clientAssertion *string
+	clientAssertionType *string
 	clientId *string
 	clientSecret *string
+	tokenTypeHint *string
 }
 
+// The access or refresh token to revoke.
 func (r OAuth2APIRevokeOAuth2TokenRequest) Token(token string) OAuth2APIRevokeOAuth2TokenRequest {
 	r.token = &token
 	return r
 }
 
+// A JWT signed with the client&#39;s private key, for clients that authenticate with &#x60;private_key_jwt&#x60; (RFC 7523). Its &#x60;iss&#x60; and &#x60;sub&#x60; claims are the client ID, its &#x60;jti&#x60; claim is a unique value that can be used only once, and its &#x60;exp&#x60; claim is in the future. Its &#x60;aud&#x60; claim is the issuer URL as the only value. If strict client assertion validation is turned off, &#x60;aud&#x60; can also contain the token endpoint URL.
+func (r OAuth2APIRevokeOAuth2TokenRequest) ClientAssertion(clientAssertion string) OAuth2APIRevokeOAuth2TokenRequest {
+	r.clientAssertion = &clientAssertion
+	return r
+}
+
+// The type of &#x60;client_assertion&#x60;, for clients that authenticate with &#x60;private_key_jwt&#x60;.
+func (r OAuth2APIRevokeOAuth2TokenRequest) ClientAssertionType(clientAssertionType string) OAuth2APIRevokeOAuth2TokenRequest {
+	r.clientAssertionType = &clientAssertionType
+	return r
+}
+
+// The ID of the OAuth 2.0 client. Required for public clients (&#x60;token_endpoint_auth_method&#x60; is &#x60;none&#x60;) and for clients that authenticate with &#x60;client_secret_post&#x60;. Clients that use &#x60;client_secret_basic&#x60; send it in the &#x60;Authorization&#x60; header instead.
 func (r OAuth2APIRevokeOAuth2TokenRequest) ClientId(clientId string) OAuth2APIRevokeOAuth2TokenRequest {
 	r.clientId = &clientId
 	return r
 }
 
+// The client secret, for clients that authenticate with &#x60;client_secret_post&#x60;.
 func (r OAuth2APIRevokeOAuth2TokenRequest) ClientSecret(clientSecret string) OAuth2APIRevokeOAuth2TokenRequest {
 	r.clientSecret = &clientSecret
+	return r
+}
+
+// The type of the token, &#x60;access_token&#x60; or &#x60;refresh_token&#x60;. The server uses it to look up the token faster and still revokes a token of the other type.
+func (r OAuth2APIRevokeOAuth2TokenRequest) TokenTypeHint(tokenTypeHint string) OAuth2APIRevokeOAuth2TokenRequest {
+	r.tokenTypeHint = &tokenTypeHint
 	return r
 }
 
@@ -4291,10 +5319,16 @@ func (r OAuth2APIRevokeOAuth2TokenRequest) Execute() (*http.Response, error) {
 /*
 RevokeOAuth2Token Revoke OAuth 2.0 Access or Refresh Token
 
-Revoking a token (both access and refresh) means that the tokens will be invalid. A revoked access token can no
-longer be used to make access requests, and a revoked refresh token can no longer be used to refresh an access token.
-Revoking a refresh token also invalidates the access token that was created with it. A token may only be revoked by
-the client the token was generated for.
+Revokes an access or refresh token. Revoking either token also revokes all other access and refresh tokens issued
+for the same authorization, including tokens issued by refreshing it. Only the client that the token was issued to
+can revoke it. The endpoint returns status 200 if the token is unknown, already revoked, or was issued to another
+client, as RFC 7009 requires. A JWT access token remains valid for resource servers that verify it without
+introspection until it expires.
+
+If the endpoint returns status 503, the token may still be active. Retry the request later.
+
+Use an OAuth 2.0 library for your programming language instead of the Ory SDK to call this endpoint. You can find
+libraries at https://oauth.net/code/.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIRevokeOAuth2TokenRequest
@@ -4345,6 +5379,12 @@ func (a *OAuth2APIService) RevokeOAuth2TokenExecute(r OAuth2APIRevokeOAuth2Token
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.clientAssertion != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "client_assertion", r.clientAssertion, "", "")
+	}
+	if r.clientAssertionType != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "client_assertion_type", r.clientAssertionType, "", "")
+	}
 	if r.clientId != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "client_id", r.clientId, "", "")
 	}
@@ -4352,6 +5392,9 @@ func (a *OAuth2APIService) RevokeOAuth2TokenExecute(r OAuth2APIRevokeOAuth2Token
 		parameterAddToHeaderOrQuery(localVarFormParams, "client_secret", r.clientSecret, "", "")
 	}
 	parameterAddToHeaderOrQuery(localVarFormParams, "token", r.token, "", "")
+	if r.tokenTypeHint != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "token_type_hint", r.tokenTypeHint, "", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -4373,6 +5416,39 @@ func (a *OAuth2APIService) RevokeOAuth2TokenExecute(r OAuth2APIRevokeOAuth2Token
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
 		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -4396,7 +5472,7 @@ type OAuth2APIRotateOAuth2ClientSecretRequest struct {
 	rotateOAuth2ClientSecretBody *RotateOAuth2ClientSecretBody
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
 func (r OAuth2APIRotateOAuth2ClientSecretRequest) ClientId(clientId string) OAuth2APIRotateOAuth2ClientSecretRequest {
 	r.clientId = &clientId
 	return r
@@ -4425,8 +5501,11 @@ when they are no longer needed.
 Supply `client_secret` in the request body to rotate to a specific value
 instead of a generated one. The request body is optional.
 
+Only clients that use the `client_secret_basic` or `client_secret_post` authentication method can rotate their
+secret; for other clients, the request fails with `400`.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id OAuth 2.0 Client ID
+ @param id The ID of the OAuth 2.0 client.
  @return OAuth2APIRotateOAuth2ClientSecretRequest
 */
 func (a *OAuth2APIService) RotateOAuth2ClientSecret(ctx context.Context, id string) OAuth2APIRotateOAuth2ClientSecretRequest {
@@ -4525,6 +5604,17 @@ func (a *OAuth2APIService) RotateOAuth2ClientSecretExecute(r OAuth2APIRotateOAut
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -4562,7 +5652,7 @@ func (r OAuth2APISetOAuth2ClientRequest) OAuth2Client(oAuth2Client OAuth2Client)
 	return r
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
 func (r OAuth2APISetOAuth2ClientRequest) ClientId(clientId string) OAuth2APISetOAuth2ClientRequest {
 	r.clientId = &clientId
 	return r
@@ -4582,11 +5672,11 @@ If set, the secret is echoed in the response. It is not possible to retrieve it 
 
 To perform a seamless client secret rotation, use the `rotateOAuth2ClientSecret` endpoint instead.
 
-OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Updating a client with this endpoint invalidates its registration access token for OpenID Connect Dynamic Client
+Registration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id OAuth 2.0 Client ID
+ @param id The ID of the OAuth 2.0 client.
  @return OAuth2APISetOAuth2ClientRequest
 */
 func (a *OAuth2APIService) SetOAuth2Client(ctx context.Context, id string) OAuth2APISetOAuth2ClientRequest {
@@ -4719,7 +5809,7 @@ type OAuth2APISetOAuth2ClientLifespansRequest struct {
 	oAuth2ClientTokenLifespans *OAuth2ClientTokenLifespans
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter.
+// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
 func (r OAuth2APISetOAuth2ClientLifespansRequest) ClientId(clientId string) OAuth2APISetOAuth2ClientLifespansRequest {
 	r.clientId = &clientId
 	return r
@@ -4735,12 +5825,13 @@ func (r OAuth2APISetOAuth2ClientLifespansRequest) Execute() (*OAuth2Client, *htt
 }
 
 /*
-SetOAuth2ClientLifespans Set OAuth2 Client Token Lifespans
+SetOAuth2ClientLifespans Set OAuth 2.0 Client Token Lifespans
 
-Set lifespans of different token types issued for this OAuth 2.0 client. Does not modify other fields.
+Replaces the token lifespans of an OAuth 2.0 client. Lifespans you omit or set to `null` use the server-wide
+lifespan. Other client fields don't change. Send at least an empty JSON object.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id OAuth 2.0 Client ID
+ @param id The ID of the OAuth 2.0 client.
  @return OAuth2APISetOAuth2ClientLifespansRequest
 */
 func (a *OAuth2APIService) SetOAuth2ClientLifespans(ctx context.Context, id string) OAuth2APISetOAuth2ClientLifespansRequest {
@@ -4817,7 +5908,29 @@ func (a *OAuth2APIService) SetOAuth2ClientLifespansExecute(r OAuth2APISetOAuth2C
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-			var v GenericError
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4858,9 +5971,13 @@ func (r OAuth2APITrustOAuth2JwtGrantIssuerRequest) Execute() (*TrustedOAuth2JwtG
 /*
 TrustOAuth2JwtGrantIssuer Trust OAuth2 JWT Bearer Grant Type Issuer
 
-Use this endpoint to establish a trust relationship for a JWT issuer
-to perform JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication
-and Authorization Grants [RFC7523](https://datatracker.ietf.org/doc/html/rfc7523).
+Use this endpoint to trust a JWT issuer for the JSON Web Token (JWT) Profile for OAuth 2.0 Authorization Grants
+([RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523)). A client can then exchange a JWT assertion that this
+issuer signed for an access token, using the grant type `urn:ietf:params:oauth:grant-type:jwt-bearer`.
+
+Set either `subject` or `allow_any_subject`, but not both. The public key in `jwk` must have a `kid`. Ory stores it
+in the JSON Web Key Set named after `issuer`. A trust relationship for the same `issuer`, `subject`, and key ID can
+exist only once; a second one fails with `409`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APITrustOAuth2JwtGrantIssuerRequest
@@ -4934,7 +6051,29 @@ func (a *OAuth2APIService) TrustOAuth2JwtGrantIssuerExecute(r OAuth2APITrustOAut
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-			var v GenericError
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

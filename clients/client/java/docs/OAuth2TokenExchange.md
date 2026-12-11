@@ -2,18 +2,19 @@
 
 # OAuth2TokenExchange
 
-OAuth2 Token Exchange Result
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**accessToken** | **String** | The access token issued by the authorization server. |  [optional] |
+|**cNonceDraft00** | **String** | A nonce for the proof JWT of a verifiable credential request. Present when the &#x60;openid&#x60; and &#x60;userinfo_credential_draft_00&#x60; scopes were granted for an authenticated end-user, which grants such as &#x60;client_credentials&#x60; don&#39;t have. |  [optional] |
+|**cNonceExpiresInDraft00** | **Long** | The lifetime of &#x60;c_nonce_draft_00&#x60; in seconds. Present together with &#x60;c_nonce_draft_00&#x60;. |  [optional] |
 |**expiresIn** | **Long** | The lifetime in seconds of the access token. For example, the value \&quot;3600\&quot; denotes that the access token will expire in one hour from the time the response was generated. |  [optional] |
-|**idToken** | **String** | To retrieve a refresh token request the id_token scope. |  [optional] |
-|**refreshToken** | **String** | The refresh token, which can be used to obtain new access tokens. To retrieve it add the scope \&quot;offline\&quot; to your access token request. |  [optional] |
-|**scope** | **String** | The scope of the access token |  [optional] |
-|**tokenType** | **String** | The type of the token issued |  [optional] |
+|**idToken** | **String** | The ID token. Present for the &#x60;authorization_code&#x60;, &#x60;refresh_token&#x60;, and &#x60;urn:ietf:params:oauth:grant-type:device_code&#x60; grants when the &#x60;openid&#x60; scope was granted. |  [optional] |
+|**refreshToken** | **String** | The refresh token, which can be used to obtain new access tokens. Present when the &#x60;offline_access&#x60; or &#x60;offline&#x60; scope was granted and the client may use the &#x60;refresh_token&#x60; grant type. |  [optional] |
+|**scope** | **String** | The space-delimited scopes granted to the access token. |  [optional] |
+|**tokenType** | **String** | The type of the access token: &#x60;bearer&#x60;, or &#x60;DPoP&#x60; for an access token that is bound to a DPoP key. Compare the value case-insensitively. |  [optional] |
 
 
 

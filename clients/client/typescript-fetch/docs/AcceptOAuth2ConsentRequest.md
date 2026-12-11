@@ -21,10 +21,10 @@ import type { AcceptOAuth2ConsentRequest } from '@ory/client-fetch'
 // TODO: Update the object below with actual values
 const example = {
   "context": null,
-  "grant_access_token_audience": null,
-  "grant_scope": null,
-  "remember": null,
-  "remember_for": null,
+  "grant_access_token_audience": ["https://api.example.com"],
+  "grant_scope": ["openid","offline_access"],
+  "remember": true,
+  "remember_for": 3600,
   "session": null,
 } satisfies AcceptOAuth2ConsentRequest
 

@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**allow_any_subject** | Option<**bool**> | The \"allow_any_subject\" indicates that the issuer is allowed to have any principal as the subject of the JWT. | [optional]
-**created_at** | Option<**String**> | The \"created_at\" indicates, when grant was created. | [optional]
-**expires_at** | Option<**String**> | The \"expires_at\" indicates, when grant will expire, so we will reject assertion from \"issuer\" targeting \"subject\". | [optional]
-**id** | Option<**String**> |  | [optional]
-**issuer** | Option<**String**> | The \"issuer\" identifies the principal that issued the JWT assertion (same as \"iss\" claim in JWT). | [optional]
+**allow_any_subject** | Option<**bool**> | Whether JWT assertions from this issuer may have any subject. | [optional]
+**created_at** | Option<**String**> | The time when the trust relationship was created. | [optional]
+**expires_at** | Option<**String**> | The time when the trust relationship expires. Ory rejects JWT assertions that rely on it after this time. | [optional]
+**id** | Option<**String**> | The ID of the trust relationship. | [optional]
+**issuer** | Option<**String**> | The issuer of the JWT assertions, matched against their `iss` claim. | [optional]
 **public_key** | Option<[**models::TrustedOAuth2JwtGrantJsonWebKey**](trustedOAuth2JwtGrantJsonWebKey.md)> |  | [optional]
-**scope** | Option<**Vec<String>**> | The \"scope\" contains list of scope values (as described in Section 3.3 of OAuth 2.0 [RFC6749]) | [optional]
-**subject** | Option<**String**> | The \"subject\" identifies the principal that is the subject of the JWT. | [optional]
+**scope** | Option<**Vec<String>**> | The scopes that JWT assertions from this issuer may request. A token request for a scope that none of these values allows fails with `invalid_scope`. | [optional]
+**subject** | Option<**String**> | The subject of the JWT assertions, matched against their `sub` claim. It is empty when `allow_any_subject` is true. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

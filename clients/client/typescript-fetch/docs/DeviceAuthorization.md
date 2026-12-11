@@ -1,7 +1,7 @@
 
 # DeviceAuthorization
 
-# Ory\'s OAuth 2.0 Device Authorization API
+The response of the OAuth 2.0 device authorization endpoint.
 
 ## Properties
 
@@ -21,12 +21,12 @@ import type { DeviceAuthorization } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "device_code": ory_dc_smldfksmdfkl.mslkmlkmlk,
-  "expires_in": 16830,
+  "device_code": ory_dc_2CA78SQYK2WjMHCBr-7_DTjovrFm87fNDLvqp-ztUYg.XPZ_TUsr9JNvJhls1SB9GyE25QZcBTOT0566wWhAcaI,
+  "expires_in": 600,
   "interval": 5,
-  "user_code": AAAAAA,
-  "verification_uri": https://auth.ory.sh/tv,
-  "verification_uri_complete": https://auth.ory.sh/tv?user_code=AAAAAA,
+  "user_code": kT7pGx3M,
+  "verification_uri": https://{slug}.projects.oryapis.com/oauth2/device/verify,
+  "verification_uri_complete": https://{slug}.projects.oryapis.com/oauth2/device/verify?user_code=kT7pGx3M,
 } satisfies DeviceAuthorization
 
 console.log(example)

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**access_token** | Option<[**serde_json::Value**](.md)> | AccessToken sets session data for the access and refresh token, as well as any future tokens issued by the refresh grant. Keep in mind that this data will be available to anyone performing OAuth 2.0 Challenge Introspection. If only your services can perform OAuth 2.0 Challenge Introspection, this is usually fine. But if third parties can access that endpoint as well, sensitive data from the session might be exposed to them. Use with care! | [optional]
-**id_token** | Option<[**serde_json::Value**](.md)> | IDToken sets session data for the OpenID Connect ID token. Keep in mind that the session'id payloads are readable by anyone that has access to the ID Challenge. Use with care! | [optional]
+**access_token** | Option<[**serde_json::Value**](.md)> | Custom claims for the access token and for the tokens that later refresh grants issue. Token introspection returns them in `ext`. If the client uses JWT access tokens, the claims are part of the token, so anyone who has the token can read them. Don't put secrets here. | [optional]
+**id_token** | Option<[**serde_json::Value**](.md)> | Custom claims for the OpenID Connect ID token and the userinfo response. Anyone who has the ID token can read them, so don't put secrets here. They can't override standard claims such as `sub`, `iss`, `aud`, `exp`, `acr`, and `amr`. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

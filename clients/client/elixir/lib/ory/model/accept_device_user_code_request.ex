@@ -3,7 +3,7 @@
 
 defmodule Ory.Model.AcceptDeviceUserCodeRequest do
   @moduledoc """
-  Contains information on an device verification
+  
   """
 
   @derive Jason.Encoder

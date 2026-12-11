@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**errors** | **Dict[str, str]** | Errors contains a list of errors that caused the not ready status. | [optional] 
+**errors** | **Dict[str, str]** | The errors that caused the not ready status. | [optional] 
 
 ## Example
 

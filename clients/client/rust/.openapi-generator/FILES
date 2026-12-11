@@ -96,7 +96,6 @@ docs/DeviceAuthnIosAttestation.md
 docs/DeviceAuthnKey.md
 docs/DeviceAuthorization.md
 docs/DeviceType.md
-docs/DeviceUserAuthRequest.md
 docs/DomainVerificationStatus.md
 docs/ElementsApi.md
 docs/ElementsConfiguration.md
@@ -111,7 +110,21 @@ docs/EventStream.md
 docs/EventsApi.md
 docs/ExpandedPermissionTree.md
 docs/FeatureFlagsCatalogEntry.md
+docs/FeatureOverrideRecord.md
 docs/FlowError.md
+docs/FrontdeskAuditEvent.md
+docs/FrontdeskChangeResult.md
+docs/FrontdeskCreateOverrideBody.md
+docs/FrontdeskEffectiveFeature.md
+docs/FrontdeskEffectiveFeatures.md
+docs/FrontdeskEndOverrideBody.md
+docs/FrontdeskOverrideValue.md
+docs/FrontdeskProject.md
+docs/FrontdeskReplaceOverrideBody.md
+docs/FrontdeskSearchHit.md
+docs/FrontdeskSubscription.md
+docs/FrontdeskSubscriptionDetails.md
+docs/FrontdeskWorkspace.md
 docs/FrontendApi.md
 docs/GenericError.md
 docs/GenericErrorContent.md
@@ -190,8 +203,6 @@ docs/KetoNamespace.md
 docs/KeyState.md
 docs/KeyStatus.md
 docs/KeyVisibility.md
-docs/KeysetPaginationRequestParameters.md
-docs/KeysetPaginationResponseHeaders.md
 docs/LineItemV1.md
 docs/ListEventStreams.md
 docs/ListImportedApiKeysResponse.md
@@ -302,7 +313,6 @@ docs/RelationshipPatch.md
 docs/Relationships.md
 docs/RevisionAccountExperienceCustomTranslation.md
 docs/RevocationReason.md
-docs/Rfc6749ErrorJson.md
 docs/RotateIssuedApiKeyResponse.md
 docs/RotateOAuth2ClientSecretBody.md
 docs/RotateTalosKeyBody.md
@@ -335,8 +345,6 @@ docs/Token.md
 docs/TokenAlgorithm.md
 docs/TokenPagination.md
 docs/TokenPaginationHeaders.md
-docs/TokenPaginationRequestParameters.md
-docs/TokenPaginationResponseHeaders.md
 docs/TrustOAuth2JwtGrantIssuer.md
 docs/TrustedOAuth2JwtGrantIssuer.md
 docs/TrustedOAuth2JwtGrantJsonWebKey.md
@@ -408,7 +416,6 @@ docs/VerificationFlow.md
 docs/VerificationFlowState.md
 docs/VerifyApiKeyRequest.md
 docs/VerifyApiKeyResponse.md
-docs/VerifyUserCodeRequest.md
 docs/Version.md
 docs/Warning.md
 docs/WebAuthnRelatedOrigins.md
@@ -530,7 +537,6 @@ src/models/device_authn_ios_attestation.rs
 src/models/device_authn_key.rs
 src/models/device_authorization.rs
 src/models/device_type.rs
-src/models/device_user_auth_request.rs
 src/models/domain_verification_status.rs
 src/models/elements_configuration.rs
 src/models/email_template_data.rs
@@ -543,7 +549,21 @@ src/models/error_o_auth2.rs
 src/models/event_stream.rs
 src/models/expanded_permission_tree.rs
 src/models/feature_flags_catalog_entry.rs
+src/models/feature_override_record.rs
 src/models/flow_error.rs
+src/models/frontdesk_audit_event.rs
+src/models/frontdesk_change_result.rs
+src/models/frontdesk_create_override_body.rs
+src/models/frontdesk_effective_feature.rs
+src/models/frontdesk_effective_features.rs
+src/models/frontdesk_end_override_body.rs
+src/models/frontdesk_override_value.rs
+src/models/frontdesk_project.rs
+src/models/frontdesk_replace_override_body.rs
+src/models/frontdesk_search_hit.rs
+src/models/frontdesk_subscription.rs
+src/models/frontdesk_subscription_details.rs
+src/models/frontdesk_workspace.rs
 src/models/generic_error.rs
 src/models/generic_error_content.rs
 src/models/generic_oidc_provider.rs
@@ -619,8 +639,6 @@ src/models/keto_namespace.rs
 src/models/key_state.rs
 src/models/key_status.rs
 src/models/key_visibility.rs
-src/models/keyset_pagination_request_parameters.rs
-src/models/keyset_pagination_response_headers.rs
 src/models/line_item_v1.rs
 src/models/list_event_streams.rs
 src/models/list_imported_api_keys_response.rs
@@ -726,7 +744,6 @@ src/models/relationship_patch.rs
 src/models/relationships.rs
 src/models/revision_account_experience_custom_translation.rs
 src/models/revocation_reason.rs
-src/models/rfc6749_error_json.rs
 src/models/rotate_issued_api_key_response.rs
 src/models/rotate_o_auth2_client_secret_body.rs
 src/models/rotate_talos_key_body.rs
@@ -759,8 +776,6 @@ src/models/token.rs
 src/models/token_algorithm.rs
 src/models/token_pagination.rs
 src/models/token_pagination_headers.rs
-src/models/token_pagination_request_parameters.rs
-src/models/token_pagination_response_headers.rs
 src/models/trust_o_auth2_jwt_grant_issuer.rs
 src/models/trusted_o_auth2_jwt_grant_issuer.rs
 src/models/trusted_o_auth2_jwt_grant_json_web_key.rs
@@ -832,7 +847,6 @@ src/models/verification_flow.rs
 src/models/verification_flow_state.rs
 src/models/verify_api_key_request.rs
 src/models/verify_api_key_response.rs
-src/models/verify_user_code_request.rs
 src/models/version.rs
 src/models/warning.rs
 src/models/web_authn_related_origins.rs

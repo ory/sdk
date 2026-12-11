@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**version** | **str** | Version is the service&#39;s version. | [optional] 
+**version** | **str** | The version of the service. | [optional] 
 
 ## Example
 

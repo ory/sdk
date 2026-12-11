@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Format** | Pointer to **string** |  | [optional] 
+**Format** | Pointer to **string** | The format of the credential. Ory supports only &#x60;jwt_vc_json&#x60;. | [optional] 
 **Proof** | Pointer to [**VerifiableCredentialProof**](VerifiableCredentialProof.md) |  | [optional] 
-**Types** | Pointer to **[]string** |  | [optional] 
+**Types** | Pointer to **[]string** | The types of the credential. Ory ignores this value and issues credentials of the types &#x60;VerifiableCredential&#x60; and &#x60;UserInfoCredential&#x60;. | [optional] 
 
 ## Methods
 

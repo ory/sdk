@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -21,13 +21,13 @@ var _ MappedNullable = &AcceptOAuth2ConsentRequest{}
 // AcceptOAuth2ConsentRequest struct for AcceptOAuth2ConsentRequest
 type AcceptOAuth2ConsentRequest struct {
 	Context map[string]interface{} `json:"context,omitempty"`
-	// GrantedAudience sets the access token audiences approved by the user, including exact URIs from requested_resources. When resources are requested, grant at least one of them to accept consent.
+	// The access token audiences that the end-user approved. If the consent request lists `requested_resources`, include at least one of them as an exact URI; otherwise, the authorization fails with `invalid_target` when the browser follows `redirect_to`.
 	GrantAccessTokenAudience []string `json:"grant_access_token_audience,omitempty"`
-	// GrantScope sets the scope the user authorized the client to use. Should be a subset of `requested_scope`.
+	// The scopes that the end-user granted to the client. Should be a subset of `requested_scope`.
 	GrantScope []string `json:"grant_scope,omitempty"`
-	// Remember, if set to true, tells ORY Hydra to remember this consent authorization and reuse it if the same client asks the same user for the same, or a subset of, scope.
+	// If true, Ory reuses this consent for later authorization requests of the same client and end-user whose requested scopes, audiences, and resources it covers. The next consent request then has `skip` set to true. Ory never reuses consent for requests with `prompt=consent`, or for public clients that use the device flow or a redirect URI that isn't HTTPS or localhost.
 	Remember *bool `json:"remember,omitempty"`
-	// RememberFor sets how long the consent authorization should be remembered for in seconds. If set to `0`, the authorization will be remembered indefinitely.
+	// How long, in seconds, counted from the start of the authorization request, Ory reuses this consent and lists it in the consent sessions. If `0`, there is no limit.
 	RememberFor *int64 `json:"remember_for,omitempty"`
 	Session *AcceptOAuth2ConsentRequestSession `json:"session,omitempty"`
 	AdditionalProperties map[string]interface{}

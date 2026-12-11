@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Version** | Pointer to **string** | Version is the service&#39;s version. | [optional] 
+**Version** | Pointer to **string** | The version of the service. | [optional] 
 
 ## Methods
 

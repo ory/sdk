@@ -16,8 +16,8 @@ import type { VerifiableCredentialProof } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "jwt": null,
-  "proof_type": null,
+  "jwt": eyJhbGciOiJFUzI1NiIsImp3ayI6eyJhbGci…,
+  "proof_type": jwt,
 } satisfies VerifiableCredentialProof
 
 console.log(example)

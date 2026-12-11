@@ -6,7 +6,7 @@ Contains a redirect URL used to complete a login, consent, or logout request.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**redirect_to** | **string** | RedirectURL is the URL which you should redirect the user\&#39;s browser to once the authentication process is completed. | [default to undefined]
+**redirect_to** | **string** | The URL to redirect the end-user\&#39;s browser to next. | [default to undefined]
 
 ## Example
 

@@ -25,6 +25,7 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 | [**GetLoginFlow**](FrontendApi.md#getloginflow) | **GET** /self-service/login/flows | Get Login Flow |
 | [**GetRecoveryFlow**](FrontendApi.md#getrecoveryflow) | **GET** /self-service/recovery/flows | Get Recovery Flow |
 | [**GetRegistrationFlow**](FrontendApi.md#getregistrationflow) | **GET** /self-service/registration/flows | Get Registration Flow |
+| [**GetSamlAuthnRequestForm**](FrontendApi.md#getsamlauthnrequestform) | **GET** /self-service/methods/saml/authn-request | Get the Native SAML AuthnRequest Form |
 | [**GetSamlMetadata**](FrontendApi.md#getsamlmetadata) | **GET** /self-service/methods/saml/metadata | Get SAML SP Metadata |
 | [**GetSamlProviderMetadata**](FrontendApi.md#getsamlprovidermetadata) | **GET** /self-service/methods/saml/metadata/{provider} | Get Per-Connection SAML SP Metadata |
 | [**GetSettingsFlow**](FrontendApi.md#getsettingsflow) | **GET** /self-service/settings/flows | Get Settings Flow |
@@ -1591,6 +1592,76 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
+<a id="getsamlauthnrequestform"></a>
+# **GetSamlAuthnRequestForm**
+> Task&lt;IGetSamlAuthnRequestFormApiResponse&gt; GetSamlAuthnRequestFormAsync(string token, System.Threading.CancellationToken cancellationToken = default)
+
+Get the Native SAML AuthnRequest Form
+
+This endpoint returns the self-submitting HTML form that delivers the AuthnRequest of a native SAML sign-in to an identity provider that uses the HTTP-POST binding. A settings flow that links such a connection sends clients that submit JSON here with `redirect_browser_to`.  Only the browser that submitted the settings flow gets the form. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Ory.Client.Api;
+using Ory.Client.Client;
+using Ory.Client.Extensions;
+using Ory.Client.Model;
+
+namespace Example
+{
+    public class GetSamlAuthnRequestFormExample
+    {
+        public static async Task Main()
+        {
+            var host = Host.CreateDefaultBuilder()
+                .ConfigureApi((context, services, options) =>
+                {
+                    options.AddApiHttpClients();
+                })
+                .Build();
+
+            var api = host.Services.GetRequiredService<IFrontendApi>();
+            string token = default!; // The token of the SAML sign-in, as the settings flow returned it.
+            var response = await api.GetSamlAuthnRequestFormAsync(token);
+            string? model = response.Ok();
+        }
+    }
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **token** | **string** | The token of the SAML sign-in, as the settings flow returned it. |  |
+
+### Return type
+
+**string**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The self-submitting HTML form the HTTP-POST binding renders to deliver the AuthnRequest to the identity provider. It is never parsed by an API client: the browser executes its onload handler and submits it automatically. |  -  |
+| **404** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
 <a id="getsamlmetadata"></a>
 # **GetSamlMetadata**
 > Task&lt;IGetSamlMetadataApiResponse&gt; GetSamlMetadataAsync(System.Threading.CancellationToken cancellationToken = default)
@@ -2071,7 +2142,7 @@ No authorization required
 
 Initiate Native SAML Sign-In
 
-This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the `flow` query parameter exists as the kind named by `purpose`, builds a SAML AuthnRequest, and forwards the browser to the identity provider's Single Sign-On endpoint - - either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login, registration, or settings flow redirects here as a browser navigation once a SAML connection has been selected. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the `flow` query parameter exists as the kind named by `purpose`, builds a SAML AuthnRequest, and forwards the browser to the identity provider's Single Sign-On endpoint - - either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login or registration flow redirects here as a browser navigation once a SAML connection has been selected. A settings flow that links a SAML connection does not use this endpoint: its submit starts the sign-in. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
 
 ### Example
 ```csharp
@@ -2099,8 +2170,8 @@ namespace Example
 
             var api = host.Services.GetRequiredService<IFrontendApi>();
             string provider = default!; // The SAML connection ID to start a native SP-initiated sign-in for.
-            string flow = default!; // The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-            string purpose = default!; // The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+            string flow = default!; // The Login or Registration Flow ID this SAML sign-in continues.
+            string purpose = default!; // The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
             var response = await api.InitSamlLoginAsync(provider, flow, purpose);
             string? model = response.Ok();
         }
@@ -2113,8 +2184,8 @@ namespace Example
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **provider** | **string** | The SAML connection ID to start a native SP-initiated sign-in for. |  |
-| **flow** | **string** | The Login, Registration, or Settings Flow ID this SAML sign-in continues. |  |
-| **purpose** | **string** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. |  |
+| **flow** | **string** | The Login or Registration Flow ID this SAML sign-in continues. |  |
+| **purpose** | **string** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. |  |
 
 ### Return type
 
@@ -2175,8 +2246,8 @@ namespace Example
 
             var api = host.Services.GetRequiredService<IFrontendApi>();
             string provider = default!; // The SAML connection ID to start a native SP-initiated sign-in for.
-            string flow = default!; // The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-            string purpose = default!; // The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+            string flow = default!; // The Login or Registration Flow ID this SAML sign-in continues.
+            string purpose = default!; // The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
             var response = await api.InitSamlLoginRequestAsync(provider, flow, purpose);
             string? model = response.Ok();
         }
@@ -2189,8 +2260,8 @@ namespace Example
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **provider** | **string** | The SAML connection ID to start a native SP-initiated sign-in for. |  |
-| **flow** | **string** | The Login, Registration, or Settings Flow ID this SAML sign-in continues. |  |
-| **purpose** | **string** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. |  |
+| **flow** | **string** | The Login or Registration Flow ID this SAML sign-in continues. |  |
+| **purpose** | **string** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. |  |
 
 ### Return type
 

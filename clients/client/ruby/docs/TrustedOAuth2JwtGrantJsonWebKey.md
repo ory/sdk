@@ -4,8 +4,8 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **kid** | **String** | The \&quot;key_id\&quot; is key unique identifier (same as kid header in jws/jwt). | [optional] |
-| **set** | **String** | The \&quot;set\&quot; is basically a name for a group(set) of keys. Will be the same as \&quot;issuer\&quot; in grant. | [optional] |
+| **kid** | **String** | The key ID of the trusted public key. It matches the &#x60;kid&#x60; header of the JWT assertions it verifies. | [optional] |
+| **set** | **String** | The JSON Web Key Set that holds the trusted public key. It is always equal to &#x60;issuer&#x60;. Read the key with the &#x60;getJsonWebKey&#x60; operation. | [optional] |
 
 ## Example
 
@@ -13,7 +13,7 @@
 require 'ory-client'
 
 instance = OryClient::TrustedOAuth2JwtGrantJsonWebKey.new(
-  kid: 123e4567-e89b-12d3-a456-426655440000,
+  kid: b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15,
   set: https://jwt-idp.example.com
 )
 ```

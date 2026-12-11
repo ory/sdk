@@ -1,7 +1,6 @@
 
 # AcceptDeviceUserCodeRequest
 
-Contains information on an device verification
 
 ## Properties
 
@@ -16,7 +15,7 @@ import type { AcceptDeviceUserCodeRequest } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "user_code": null,
+  "user_code": kT7pGx3M,
 } satisfies AcceptDeviceUserCodeRequest
 
 console.log(example)

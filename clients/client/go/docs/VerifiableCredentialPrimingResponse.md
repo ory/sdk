@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CNonce** | Pointer to **string** |  | [optional] 
-**CNonceExpiresIn** | Pointer to **int64** |  | [optional] 
+**CNonce** | Pointer to **string** | The nonce to include in the &#x60;nonce&#x60; claim of the proof JWT. | [optional] 
+**CNonceExpiresIn** | Pointer to **int64** | The lifetime of the nonce in seconds. | [optional] 
 **Error** | Pointer to **string** |  | [optional] 
 **ErrorDebug** | Pointer to **string** |  | [optional] 
 **ErrorDescription** | Pointer to **string** |  | [optional] 
 **ErrorHint** | Pointer to **string** |  | [optional] 
-**Format** | Pointer to **string** |  | [optional] 
+**Format** | Pointer to **string** | The format of the credential. The priming response uses &#x60;jwt_vc&#x60;; send &#x60;jwt_vc_json&#x60; in the credential request. | [optional] 
 **StatusCode** | Pointer to **int64** |  | [optional] 
 
 ## Methods

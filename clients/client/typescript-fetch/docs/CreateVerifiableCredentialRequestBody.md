@@ -17,9 +17,9 @@ import type { CreateVerifiableCredentialRequestBody } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "format": null,
+  "format": jwt_vc_json,
   "proof": null,
-  "types": null,
+  "types": ["VerifiableCredential","UserInfoCredential"],
 } satisfies CreateVerifiableCredentialRequestBody
 
 console.log(example)

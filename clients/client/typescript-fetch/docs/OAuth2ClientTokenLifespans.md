@@ -1,7 +1,7 @@
 
 # OAuth2ClientTokenLifespans
 
-Lifespans of different token types issued for this OAuth 2.0 Client.
+Lifespans of different token types issued for this OAuth 2.0 Client. A lifespan that is `null` uses the server-wide lifespan of that token type.
 
 ## Properties
 
@@ -28,19 +28,19 @@ import type { OAuth2ClientTokenLifespans } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "authorization_code_grant_access_token_lifespan": null,
-  "authorization_code_grant_id_token_lifespan": null,
-  "authorization_code_grant_refresh_token_lifespan": null,
-  "client_credentials_grant_access_token_lifespan": null,
-  "device_authorization_grant_access_token_lifespan": null,
-  "device_authorization_grant_id_token_lifespan": null,
-  "device_authorization_grant_refresh_token_lifespan": null,
-  "implicit_grant_access_token_lifespan": null,
-  "implicit_grant_id_token_lifespan": null,
-  "jwt_bearer_grant_access_token_lifespan": null,
-  "refresh_token_grant_access_token_lifespan": null,
-  "refresh_token_grant_id_token_lifespan": null,
-  "refresh_token_grant_refresh_token_lifespan": null,
+  "authorization_code_grant_access_token_lifespan": 1h0m0s,
+  "authorization_code_grant_id_token_lifespan": 1h0m0s,
+  "authorization_code_grant_refresh_token_lifespan": 1h0m0s,
+  "client_credentials_grant_access_token_lifespan": 1h0m0s,
+  "device_authorization_grant_access_token_lifespan": 1h0m0s,
+  "device_authorization_grant_id_token_lifespan": 1h0m0s,
+  "device_authorization_grant_refresh_token_lifespan": 1h0m0s,
+  "implicit_grant_access_token_lifespan": 1h0m0s,
+  "implicit_grant_id_token_lifespan": 1h0m0s,
+  "jwt_bearer_grant_access_token_lifespan": 1h0m0s,
+  "refresh_token_grant_access_token_lifespan": 1h0m0s,
+  "refresh_token_grant_id_token_lifespan": 1h0m0s,
+  "refresh_token_grant_refresh_token_lifespan": 1h0m0s,
 } satisfies OAuth2ClientTokenLifespans
 
 console.log(example)

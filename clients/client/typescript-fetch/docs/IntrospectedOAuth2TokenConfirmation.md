@@ -1,7 +1,7 @@
 
 # IntrospectedOAuth2TokenConfirmation
 
-IntrospectionConfirmation is the confirmation claim of an introspected token as specified by [IETF RFC 7800](https://tools.ietf.org/html/rfc7800).
+The confirmation claim of an introspected token as specified by [IETF RFC 7800](https://tools.ietf.org/html/rfc7800).
 
 ## Properties
 
@@ -16,7 +16,7 @@ import type { IntrospectedOAuth2TokenConfirmation } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "jkt": null,
+  "jkt": 0ZcOCORZNYy-DWpqq30jZyJGHTN0d2HglBV3uiguA4I,
 } satisfies IntrospectedOAuth2TokenConfirmation
 
 console.log(example)

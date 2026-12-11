@@ -3,7 +3,7 @@
 
 defmodule Ory.Model.OAuth2ClientTokenLifespans do
   @moduledoc """
-  Lifespans of different token types issued for this OAuth 2.0 Client.
+  Lifespans of different token types issued for this OAuth 2.0 Client. A lifespan that is `null` uses the server-wide lifespan of that token type.
   """
 
   @derive Jason.Encoder

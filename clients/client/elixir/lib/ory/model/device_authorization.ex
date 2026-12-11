@@ -3,7 +3,7 @@
 
 defmodule Ory.Model.DeviceAuthorization do
   @moduledoc """
-  # Ory's OAuth 2.0 Device Authorization API
+  The response of the OAuth 2.0 device authorization endpoint.
   """
 
   @derive Jason.Encoder

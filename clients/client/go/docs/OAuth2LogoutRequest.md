@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Challenge** | Pointer to **string** | Challenge is used to retrieve/accept/deny the logout request. | [optional] 
+**Challenge** | Pointer to **string** | The logout challenge. Use it to get, accept, or reject the logout request. | [optional] 
 **Client** | Pointer to [**OAuth2Client**](OAuth2Client.md) |  | [optional] 
-**ExpiresAt** | Pointer to **time.Time** |  | [optional] 
-**RequestUrl** | Pointer to **string** | RequestURL is the original Logout URL requested. | [optional] 
-**RequestedAt** | Pointer to **time.Time** |  | [optional] 
-**RpInitiated** | Pointer to **bool** | RPInitiated is set to true if the request was initiated by a Relying Party (RP), also known as an OAuth 2.0 Client. | [optional] 
-**Sid** | Pointer to **string** | SessionID is the login session ID that was requested to log out. | [optional] 
-**Subject** | Pointer to **string** | Subject is the user for whom the logout was requested. | [optional] 
+**ExpiresAt** | Pointer to **time.Time** | The time after which the logout request can no longer be accepted or rejected. | [optional] 
+**RequestUrl** | Pointer to **string** | The path and query of the original logout request. | [optional] 
+**RequestedAt** | Pointer to **time.Time** | The time at which the logout was requested. | [optional] 
+**RpInitiated** | Pointer to **bool** | True if a relying party (RP), also known as an OAuth 2.0 client, initiated the logout. | [optional] 
+**Sid** | Pointer to **string** | The ID of the login session to log out. | [optional] 
+**Subject** | Pointer to **string** | The user ID of the end-user whose logout was requested. | [optional] 
 
 ## Methods
 

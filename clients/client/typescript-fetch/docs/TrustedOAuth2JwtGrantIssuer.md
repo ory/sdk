@@ -23,14 +23,14 @@ import type { TrustedOAuth2JwtGrantIssuer } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "allow_any_subject": null,
-  "created_at": null,
-  "expires_at": null,
-  "id": 9edc811f-4e28-453c-9b46-4de65f00217f,
+  "allow_any_subject": false,
+  "created_at": 2026-12-08T10:15:30Z,
+  "expires_at": 2027-12-08T10:15:30Z,
+  "id": c7e2a9d4-5b1f-4e8a-a3c6-9d0b2f4e6a81,
   "issuer": https://jwt-idp.example.com,
   "public_key": null,
-  "scope": ["openid","offline"],
-  "subject": mike@example.com,
+  "scope": ["read","write"],
+  "subject": jane.doe@example.com,
 } satisfies TrustedOAuth2JwtGrantIssuer
 
 console.log(example)

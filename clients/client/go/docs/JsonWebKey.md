@@ -4,23 +4,26 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Alg** | **string** | The \&quot;alg\&quot; (algorithm) parameter identifies the algorithm intended for use with the key.  The values used should either be registered in the IANA \&quot;JSON Web Signature and Encryption Algorithms\&quot; registry established by [JWA] or be a value that contains a Collision- Resistant Name. | 
-**Crv** | Pointer to **string** |  | [optional] 
-**D** | Pointer to **string** |  | [optional] 
-**Dp** | Pointer to **string** |  | [optional] 
-**Dq** | Pointer to **string** |  | [optional] 
-**E** | Pointer to **string** |  | [optional] 
-**K** | Pointer to **string** |  | [optional] 
+**Alg** | **string** | The \&quot;alg\&quot; (algorithm) parameter identifies the algorithm intended for use with the key, as registered in the IANA \&quot;JSON Web Signature and Encryption Algorithms\&quot; registry established by [JWA](https://datatracker.ietf.org/doc/html/rfc7518). | 
+**Crv** | Pointer to **string** | The curve of an EC key (&#x60;P-256&#x60;, &#x60;P-384&#x60;, or &#x60;P-521&#x60;) or of an OKP key (&#x60;Ed25519&#x60;). | [optional] 
+**D** | Pointer to **string** | The private exponent of an RSA key, or the private key of an EC or OKP key, base64url-encoded. Present only in private keys. | [optional] 
+**Dp** | Pointer to **string** | The first factor CRT exponent of an RSA private key, base64url-encoded. | [optional] 
+**Dq** | Pointer to **string** | The second factor CRT exponent of an RSA private key, base64url-encoded. | [optional] 
+**E** | Pointer to **string** | The exponent of an RSA public key, base64url-encoded. | [optional] 
+**K** | Pointer to **string** | The secret of a symmetric (&#x60;oct&#x60;) key, base64url-encoded. | [optional] 
 **Kid** | **string** | The \&quot;kid\&quot; (key ID) parameter is used to match a specific key.  This is used, for instance, to choose among a set of keys within a JWK Set during key rollover.  The structure of the \&quot;kid\&quot; value is unspecified.  When \&quot;kid\&quot; values are used within a JWK Set, different keys within the JWK Set SHOULD use distinct \&quot;kid\&quot; values.  (One example in which different keys might use the same \&quot;kid\&quot; value is if they have different \&quot;kty\&quot; (key type) values but are considered to be equivalent alternatives by the application using them.)  The \&quot;kid\&quot; value is a case-sensitive string. | 
-**Kty** | **string** | The \&quot;kty\&quot; (key type) parameter identifies the cryptographic algorithm family used with the key, such as \&quot;RSA\&quot; or \&quot;EC\&quot;. \&quot;kty\&quot; values should either be registered in the IANA \&quot;JSON Web Key Types\&quot; registry established by [JWA] or be a value that contains a Collision- Resistant Name.  The \&quot;kty\&quot; value is a case-sensitive string. | 
-**N** | Pointer to **string** |  | [optional] 
-**P** | Pointer to **string** |  | [optional] 
-**Q** | Pointer to **string** |  | [optional] 
-**Qi** | Pointer to **string** |  | [optional] 
-**Use** | **string** | Use (\&quot;public key use\&quot;) identifies the intended use of the public key. The \&quot;use\&quot; parameter is employed to indicate whether a public key is used for encrypting data or verifying the signature on data. Values are commonly \&quot;sig\&quot; (signature) or \&quot;enc\&quot; (encryption). | 
-**X** | Pointer to **string** |  | [optional] 
+**Kty** | **string** | The \&quot;kty\&quot; (key type) parameter identifies the cryptographic algorithm family used with the key: \&quot;RSA\&quot;, \&quot;EC\&quot;, \&quot;OKP\&quot; (EdDSA), or \&quot;oct\&quot; (symmetric keys), as registered in the IANA \&quot;JSON Web Key Types\&quot; registry established by [JWA](https://datatracker.ietf.org/doc/html/rfc7518). The value is case-sensitive. | 
+**N** | Pointer to **string** | The modulus of an RSA public key, base64url-encoded. | [optional] 
+**P** | Pointer to **string** | The first prime factor of an RSA private key, base64url-encoded. | [optional] 
+**Q** | Pointer to **string** | The second prime factor of an RSA private key, base64url-encoded. | [optional] 
+**Qi** | Pointer to **string** | The first CRT coefficient of an RSA private key, base64url-encoded. | [optional] 
+**Use** | **string** | The \&quot;public key use\&quot; identifies the intended use of the public key. The \&quot;use\&quot; parameter is employed to indicate whether a public key is used for encrypting data or verifying the signature on data. Values are commonly \&quot;sig\&quot; (signature) or \&quot;enc\&quot; (encryption). | 
+**X** | Pointer to **string** | The x coordinate of an EC public key, or the public key of an OKP key, base64url-encoded. | [optional] 
 **X5c** | Pointer to **[]string** | The \&quot;x5c\&quot; (X.509 certificate chain) parameter contains a chain of one or more PKIX certificates [RFC5280].  The certificate chain is represented as a JSON array of certificate value strings.  Each string in the array is a base64-encoded (Section 4 of [RFC4648] -- not base64url-encoded) DER [ITU.X690.1994] PKIX certificate value. The PKIX certificate containing the key value MUST be the first certificate. | [optional] 
-**Y** | Pointer to **string** |  | [optional] 
+**X5t** | Pointer to **string** | The base64url-encoded SHA-1 thumbprint of the X.509 certificate of the key. | [optional] 
+**X5tS256** | Pointer to **string** | The base64url-encoded SHA-256 thumbprint of the X.509 certificate of the key. | [optional] 
+**X5u** | Pointer to **string** | The URL of the X.509 certificate chain of the key. | [optional] 
+**Y** | Pointer to **string** | The y coordinate of an EC public key, base64url-encoded. | [optional] 
 
 ## Methods
 
@@ -420,6 +423,81 @@ SetX5c sets X5c field to given value.
 `func (o *JsonWebKey) HasX5c() bool`
 
 HasX5c returns a boolean if a field has been set.
+
+### GetX5t
+
+`func (o *JsonWebKey) GetX5t() string`
+
+GetX5t returns the X5t field if non-nil, zero value otherwise.
+
+### GetX5tOk
+
+`func (o *JsonWebKey) GetX5tOk() (*string, bool)`
+
+GetX5tOk returns a tuple with the X5t field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetX5t
+
+`func (o *JsonWebKey) SetX5t(v string)`
+
+SetX5t sets X5t field to given value.
+
+### HasX5t
+
+`func (o *JsonWebKey) HasX5t() bool`
+
+HasX5t returns a boolean if a field has been set.
+
+### GetX5tS256
+
+`func (o *JsonWebKey) GetX5tS256() string`
+
+GetX5tS256 returns the X5tS256 field if non-nil, zero value otherwise.
+
+### GetX5tS256Ok
+
+`func (o *JsonWebKey) GetX5tS256Ok() (*string, bool)`
+
+GetX5tS256Ok returns a tuple with the X5tS256 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetX5tS256
+
+`func (o *JsonWebKey) SetX5tS256(v string)`
+
+SetX5tS256 sets X5tS256 field to given value.
+
+### HasX5tS256
+
+`func (o *JsonWebKey) HasX5tS256() bool`
+
+HasX5tS256 returns a boolean if a field has been set.
+
+### GetX5u
+
+`func (o *JsonWebKey) GetX5u() string`
+
+GetX5u returns the X5u field if non-nil, zero value otherwise.
+
+### GetX5uOk
+
+`func (o *JsonWebKey) GetX5uOk() (*string, bool)`
+
+GetX5uOk returns a tuple with the X5u field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetX5u
+
+`func (o *JsonWebKey) SetX5u(v string)`
+
+SetX5u sets X5u field to given value.
+
+### HasX5u
+
+`func (o *JsonWebKey) HasX5u() bool`
+
+HasX5u returns a boolean if a field has been set.
 
 ### GetY
 

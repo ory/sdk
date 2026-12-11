@@ -25,6 +25,7 @@ Method | HTTP request | Description
 [**GetLoginFlow**](FrontendAPI.md#GetLoginFlow) | **Get** /self-service/login/flows | Get Login Flow
 [**GetRecoveryFlow**](FrontendAPI.md#GetRecoveryFlow) | **Get** /self-service/recovery/flows | Get Recovery Flow
 [**GetRegistrationFlow**](FrontendAPI.md#GetRegistrationFlow) | **Get** /self-service/registration/flows | Get Registration Flow
+[**GetSamlAuthnRequestForm**](FrontendAPI.md#GetSamlAuthnRequestForm) | **Get** /self-service/methods/saml/authn-request | Get the Native SAML AuthnRequest Form
 [**GetSamlMetadata**](FrontendAPI.md#GetSamlMetadata) | **Get** /self-service/methods/saml/metadata | Get SAML SP Metadata
 [**GetSamlProviderMetadata**](FrontendAPI.md#GetSamlProviderMetadata) | **Get** /self-service/methods/saml/metadata/{provider} | Get Per-Connection SAML SP Metadata
 [**GetSettingsFlow**](FrontendAPI.md#GetSettingsFlow) | **Get** /self-service/settings/flows | Get Settings Flow
@@ -1496,6 +1497,72 @@ No authorization required
 [[Back to README]](../README.md)
 
 
+## GetSamlAuthnRequestForm
+
+> string GetSamlAuthnRequestForm(ctx).Token(token).Execute()
+
+Get the Native SAML AuthnRequest Form
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/ory/client-go"
+)
+
+func main() {
+	token := "token_example" // string | The token of the SAML sign-in, as the settings flow returned it.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FrontendAPI.GetSamlAuthnRequestForm(context.Background()).Token(token).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FrontendAPI.GetSamlAuthnRequestForm``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSamlAuthnRequestForm`: string
+	fmt.Fprintf(os.Stdout, "Response from `FrontendAPI.GetSamlAuthnRequestForm`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSamlAuthnRequestFormRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **token** | **string** | The token of the SAML sign-in, as the settings flow returned it. | 
+
+### Return type
+
+**string**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetSamlMetadata
 
 > string GetSamlMetadata(ctx).Execute()
@@ -1970,8 +2037,8 @@ import (
 
 func main() {
 	provider := "provider_example" // string | The SAML connection ID to start a native SP-initiated sign-in for.
-	flow := "flow_example" // string | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-	purpose := "purpose_example" // string | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+	flow := "flow_example" // string | The Login or Registration Flow ID this SAML sign-in continues.
+	purpose := "purpose_example" // string | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2001,8 +2068,8 @@ Other parameters are passed through a pointer to a apiInitSamlLoginRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **flow** | **string** | The Login, Registration, or Settings Flow ID this SAML sign-in continues. | 
- **purpose** | **string** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | 
+ **flow** | **string** | The Login or Registration Flow ID this SAML sign-in continues. | 
+ **purpose** | **string** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. | 
 
 ### Return type
 
@@ -2044,8 +2111,8 @@ import (
 
 func main() {
 	provider := "provider_example" // string | The SAML connection ID to start a native SP-initiated sign-in for.
-	flow := "flow_example" // string | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-	purpose := "purpose_example" // string | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+	flow := "flow_example" // string | The Login or Registration Flow ID this SAML sign-in continues.
+	purpose := "purpose_example" // string | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2075,8 +2142,8 @@ Other parameters are passed through a pointer to a apiInitSamlLoginRequestReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **flow** | **string** | The Login, Registration, or Settings Flow ID this SAML sign-in continues. | 
- **purpose** | **string** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | 
+ **flow** | **string** | The Login or Registration Flow ID this SAML sign-in continues. | 
+ **purpose** | **string** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. | 
 
 ### Return type
 

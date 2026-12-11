@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -571,6 +571,27 @@ More information can be found at [Ory Kratos User Login](https://www.ory.com/doc
 	GetRegistrationFlowExecute(r FrontendAPIGetRegistrationFlowRequest) (*RegistrationFlow, *http.Response, error)
 
 	/*
+	GetSamlAuthnRequestForm Get the Native SAML AuthnRequest Form
+
+	This endpoint returns the self-submitting HTML form that delivers the
+AuthnRequest of a native SAML sign-in to an identity provider that uses the
+HTTP-POST binding. A settings flow that links such a connection sends
+clients that submit JSON here with `redirect_browser_to`.
+
+Only the browser that submitted the settings flow gets the form. This
+endpoint is NOT INTENDED to be called directly by API clients: it is a
+browser navigation target, not a JSON API.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return FrontendAPIGetSamlAuthnRequestFormRequest
+	*/
+	GetSamlAuthnRequestForm(ctx context.Context) FrontendAPIGetSamlAuthnRequestFormRequest
+
+	// GetSamlAuthnRequestFormExecute executes the request
+	//  @return string
+	GetSamlAuthnRequestFormExecute(r FrontendAPIGetSamlAuthnRequestFormRequest) (string, *http.Response, error)
+
+	/*
 	GetSamlMetadata Get SAML SP Metadata
 
 	This endpoint serves the per-project SAML Service Provider metadata
@@ -756,8 +777,10 @@ forwards the browser to the identity provider's Single Sign-On endpoint -- eithe
 an HTTP 302 redirect (HTTP-Redirect binding) or by returning a
 self-submitting HTML form (HTTP-POST binding).
 
-A login, registration, or settings flow redirects here as a browser
-navigation once a SAML connection has been selected. This endpoint is NOT
+A login or registration flow redirects here as a browser navigation once a
+SAML connection has been selected. A settings flow that links a SAML
+connection does not use this endpoint: its submit starts the sign-in. This
+endpoint is NOT
 INTENDED to be called directly by API clients: it is a browser navigation
 target, not a JSON API.
 
@@ -4584,6 +4607,142 @@ func (a *FrontendAPIService) GetRegistrationFlowExecute(r FrontendAPIGetRegistra
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type FrontendAPIGetSamlAuthnRequestFormRequest struct {
+	ctx context.Context
+	ApiService FrontendAPI
+	token *string
+}
+
+// The token of the SAML sign-in, as the settings flow returned it.
+func (r FrontendAPIGetSamlAuthnRequestFormRequest) Token(token string) FrontendAPIGetSamlAuthnRequestFormRequest {
+	r.token = &token
+	return r
+}
+
+func (r FrontendAPIGetSamlAuthnRequestFormRequest) Execute() (string, *http.Response, error) {
+	return r.ApiService.GetSamlAuthnRequestFormExecute(r)
+}
+
+/*
+GetSamlAuthnRequestForm Get the Native SAML AuthnRequest Form
+
+This endpoint returns the self-submitting HTML form that delivers the
+AuthnRequest of a native SAML sign-in to an identity provider that uses the
+HTTP-POST binding. A settings flow that links such a connection sends
+clients that submit JSON here with `redirect_browser_to`.
+
+Only the browser that submitted the settings flow gets the form. This
+endpoint is NOT INTENDED to be called directly by API clients: it is a
+browser navigation target, not a JSON API.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return FrontendAPIGetSamlAuthnRequestFormRequest
+*/
+func (a *FrontendAPIService) GetSamlAuthnRequestForm(ctx context.Context) FrontendAPIGetSamlAuthnRequestFormRequest {
+	return FrontendAPIGetSamlAuthnRequestFormRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return string
+func (a *FrontendAPIService) GetSamlAuthnRequestFormExecute(r FrontendAPIGetSamlAuthnRequestFormRequest) (string, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  string
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FrontendAPIService.GetSamlAuthnRequestForm")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/self-service/methods/saml/authn-request"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.token == nil {
+		return localVarReturnValue, nil, reportError("token is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "token", r.token, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorGeneric
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v ErrorGeneric
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type FrontendAPIGetSamlMetadataRequest struct {
 	ctx context.Context
 	ApiService FrontendAPI
@@ -5546,13 +5705,13 @@ type FrontendAPIInitSamlLoginRequest struct {
 	purpose *string
 }
 
-// The Login, Registration, or Settings Flow ID this SAML sign-in continues.
+// The Login or Registration Flow ID this SAML sign-in continues.
 func (r FrontendAPIInitSamlLoginRequest) Flow(flow string) FrontendAPIInitSamlLoginRequest {
 	r.flow = &flow
 	return r
 }
 
-// The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+// The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found.
 func (r FrontendAPIInitSamlLoginRequest) Purpose(purpose string) FrontendAPIInitSamlLoginRequest {
 	r.purpose = &purpose
 	return r
@@ -5572,8 +5731,10 @@ forwards the browser to the identity provider's Single Sign-On endpoint -- eithe
 an HTTP 302 redirect (HTTP-Redirect binding) or by returning a
 self-submitting HTML form (HTTP-POST binding).
 
-A login, registration, or settings flow redirects here as a browser
-navigation once a SAML connection has been selected. This endpoint is NOT
+A login or registration flow redirects here as a browser navigation once a
+SAML connection has been selected. A settings flow that links a SAML
+connection does not use this endpoint: its submit starts the sign-in. This
+endpoint is NOT
 INTENDED to be called directly by API clients: it is a browser navigation
 target, not a JSON API.
 
@@ -5711,13 +5872,13 @@ type FrontendAPIInitSamlLoginRequestRequest struct {
 	purpose *string
 }
 
-// The Login, Registration, or Settings Flow ID this SAML sign-in continues.
+// The Login or Registration Flow ID this SAML sign-in continues.
 func (r FrontendAPIInitSamlLoginRequestRequest) Flow(flow string) FrontendAPIInitSamlLoginRequestRequest {
 	r.flow = &flow
 	return r
 }
 
-// The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+// The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found.
 func (r FrontendAPIInitSamlLoginRequestRequest) Purpose(purpose string) FrontendAPIInitSamlLoginRequestRequest {
 	r.purpose = &purpose
 	return r

@@ -25,6 +25,7 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 | [**get_login_flow**](FrontendApi.md#get_login_flow) | **GET** /self-service/login/flows | Get Login Flow |
 | [**get_recovery_flow**](FrontendApi.md#get_recovery_flow) | **GET** /self-service/recovery/flows | Get Recovery Flow |
 | [**get_registration_flow**](FrontendApi.md#get_registration_flow) | **GET** /self-service/registration/flows | Get Registration Flow |
+| [**get_saml_authn_request_form**](FrontendApi.md#get_saml_authn_request_form) | **GET** /self-service/methods/saml/authn-request | Get the Native SAML AuthnRequest Form |
 | [**get_saml_metadata**](FrontendApi.md#get_saml_metadata) | **GET** /self-service/methods/saml/metadata | Get SAML SP Metadata |
 | [**get_saml_provider_metadata**](FrontendApi.md#get_saml_provider_metadata) | **GET** /self-service/methods/saml/metadata/{provider} | Get Per-Connection SAML SP Metadata |
 | [**get_settings_flow**](FrontendApi.md#get_settings_flow) | **GET** /self-service/settings/flows | Get Settings Flow |
@@ -1483,6 +1484,70 @@ No authorization required
 - **Accept**: application/json
 
 
+## get_saml_authn_request_form
+
+> String get_saml_authn_request_form(token)
+
+Get the Native SAML AuthnRequest Form
+
+This endpoint returns the self-submitting HTML form that delivers the AuthnRequest of a native SAML sign-in to an identity provider that uses the HTTP-POST binding. A settings flow that links such a connection sends clients that submit JSON here with `redirect_browser_to`.  Only the browser that submitted the settings flow gets the form. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+
+### Examples
+
+```ruby
+require 'time'
+require 'ory-client'
+
+api_instance = OryClient::FrontendApi.new
+token = 'token_example' # String | The token of the SAML sign-in, as the settings flow returned it.
+
+begin
+  # Get the Native SAML AuthnRequest Form
+  result = api_instance.get_saml_authn_request_form(token)
+  p result
+rescue OryClient::ApiError => e
+  puts "Error when calling FrontendApi->get_saml_authn_request_form: #{e}"
+end
+```
+
+#### Using the get_saml_authn_request_form_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(String, Integer, Hash)> get_saml_authn_request_form_with_http_info(token)
+
+```ruby
+begin
+  # Get the Native SAML AuthnRequest Form
+  data, status_code, headers = api_instance.get_saml_authn_request_form_with_http_info(token)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => String
+rescue OryClient::ApiError => e
+  puts "Error when calling FrontendApi->get_saml_authn_request_form_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **token** | **String** | The token of the SAML sign-in, as the settings flow returned it. |  |
+
+### Return type
+
+**String**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_saml_metadata
 
 > String get_saml_metadata
@@ -1935,7 +2000,7 @@ No authorization required
 
 Initiate Native SAML Sign-In
 
-This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the `flow` query parameter exists as the kind named by `purpose`, builds a SAML AuthnRequest, and forwards the browser to the identity provider's Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login, registration, or settings flow redirects here as a browser navigation once a SAML connection has been selected. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the `flow` query parameter exists as the kind named by `purpose`, builds a SAML AuthnRequest, and forwards the browser to the identity provider's Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login or registration flow redirects here as a browser navigation once a SAML connection has been selected. A settings flow that links a SAML connection does not use this endpoint: its submit starts the sign-in. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
 
 ### Examples
 
@@ -1945,8 +2010,8 @@ require 'ory-client'
 
 api_instance = OryClient::FrontendApi.new
 provider = 'provider_example' # String | The SAML connection ID to start a native SP-initiated sign-in for.
-flow = 'flow_example' # String | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-purpose = 'login' # String | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+flow = 'flow_example' # String | The Login or Registration Flow ID this SAML sign-in continues.
+purpose = 'login' # String | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
 
 begin
   # Initiate Native SAML Sign-In
@@ -1980,8 +2045,8 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **provider** | **String** | The SAML connection ID to start a native SP-initiated sign-in for. |  |
-| **flow** | **String** | The Login, Registration, or Settings Flow ID this SAML sign-in continues. |  |
-| **purpose** | **String** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. |  |
+| **flow** | **String** | The Login or Registration Flow ID this SAML sign-in continues. |  |
+| **purpose** | **String** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. |  |
 
 ### Return type
 
@@ -2013,8 +2078,8 @@ require 'ory-client'
 
 api_instance = OryClient::FrontendApi.new
 provider = 'provider_example' # String | The SAML connection ID to start a native SP-initiated sign-in for.
-flow = 'flow_example' # String | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-purpose = 'login' # String | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+flow = 'flow_example' # String | The Login or Registration Flow ID this SAML sign-in continues.
+purpose = 'login' # String | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
 
 begin
   # Initiate Native SAML Sign-In (Direct POST)
@@ -2048,8 +2113,8 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **provider** | **String** | The SAML connection ID to start a native SP-initiated sign-in for. |  |
-| **flow** | **String** | The Login, Registration, or Settings Flow ID this SAML sign-in continues. |  |
-| **purpose** | **String** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. |  |
+| **flow** | **String** | The Login or Registration Flow ID this SAML sign-in continues. |  |
+| **purpose** | **String** | The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. |  |
 
 ### Return type
 

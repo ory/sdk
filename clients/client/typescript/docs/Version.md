@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**version** | **string** | Version is the service\&#39;s version. | [optional] [default to undefined]
+**version** | **string** | The version of the service. | [optional] [default to undefined]
 
 ## Example
 

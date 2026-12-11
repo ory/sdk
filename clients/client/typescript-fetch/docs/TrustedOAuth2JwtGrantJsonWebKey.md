@@ -17,7 +17,7 @@ import type { TrustedOAuth2JwtGrantJsonWebKey } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "kid": 123e4567-e89b-12d3-a456-426655440000,
+  "kid": b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15,
   "set": https://jwt-idp.example.com,
 } satisfies TrustedOAuth2JwtGrantJsonWebKey
 

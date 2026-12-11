@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AllowAnySubject** | Pointer to **bool** | The \&quot;allow_any_subject\&quot; indicates that the issuer is allowed to have any principal as the subject of the JWT. | [optional] 
-**CreatedAt** | Pointer to **time.Time** | The \&quot;created_at\&quot; indicates, when grant was created. | [optional] 
-**ExpiresAt** | Pointer to **time.Time** | The \&quot;expires_at\&quot; indicates, when grant will expire, so we will reject assertion from \&quot;issuer\&quot; targeting \&quot;subject\&quot;. | [optional] 
-**Id** | Pointer to **string** |  | [optional] 
-**Issuer** | Pointer to **string** | The \&quot;issuer\&quot; identifies the principal that issued the JWT assertion (same as \&quot;iss\&quot; claim in JWT). | [optional] 
+**AllowAnySubject** | Pointer to **bool** | Whether JWT assertions from this issuer may have any subject. | [optional] 
+**CreatedAt** | Pointer to **time.Time** | The time when the trust relationship was created. | [optional] 
+**ExpiresAt** | Pointer to **time.Time** | The time when the trust relationship expires. Ory rejects JWT assertions that rely on it after this time. | [optional] 
+**Id** | Pointer to **string** | The ID of the trust relationship. | [optional] 
+**Issuer** | Pointer to **string** | The issuer of the JWT assertions, matched against their &#x60;iss&#x60; claim. | [optional] 
 **PublicKey** | Pointer to [**TrustedOAuth2JwtGrantJsonWebKey**](TrustedOAuth2JwtGrantJsonWebKey.md) |  | [optional] 
-**Scope** | Pointer to **[]string** | The \&quot;scope\&quot; contains list of scope values (as described in Section 3.3 of OAuth 2.0 [RFC6749]) | [optional] 
-**Subject** | Pointer to **string** | The \&quot;subject\&quot; identifies the principal that is the subject of the JWT. | [optional] 
+**Scope** | Pointer to **[]string** | The scopes that JWT assertions from this issuer may request. A token request for a scope that none of these values allows fails with &#x60;invalid_scope&#x60;. | [optional] 
+**Subject** | Pointer to **string** | The subject of the JWT assertions, matched against their &#x60;sub&#x60; claim. It is empty when &#x60;allow_any_subject&#x60; is true. | [optional] 
 
 ## Methods
 

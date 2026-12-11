@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -18,20 +18,33 @@ import (
 // checks if the OAuth2ClientTokenLifespans type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OAuth2ClientTokenLifespans{}
 
-// OAuth2ClientTokenLifespans Lifespans of different token types issued for this OAuth 2.0 Client.
+// OAuth2ClientTokenLifespans Lifespans of different token types issued for this OAuth 2.0 Client. A lifespan that is `null` uses the server-wide lifespan of that token type.
 type OAuth2ClientTokenLifespans struct {
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	AuthorizationCodeGrantAccessTokenLifespan NullableString `json:"authorization_code_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	AuthorizationCodeGrantIdTokenLifespan NullableString `json:"authorization_code_grant_id_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	AuthorizationCodeGrantRefreshTokenLifespan NullableString `json:"authorization_code_grant_refresh_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	ClientCredentialsGrantAccessTokenLifespan NullableString `json:"client_credentials_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	DeviceAuthorizationGrantAccessTokenLifespan NullableString `json:"device_authorization_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	DeviceAuthorizationGrantIdTokenLifespan NullableString `json:"device_authorization_grant_id_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	DeviceAuthorizationGrantRefreshTokenLifespan NullableString `json:"device_authorization_grant_refresh_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	ImplicitGrantAccessTokenLifespan NullableString `json:"implicit_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	ImplicitGrantIdTokenLifespan NullableString `json:"implicit_grant_id_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	JwtBearerGrantAccessTokenLifespan NullableString `json:"jwt_bearer_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	RefreshTokenGrantAccessTokenLifespan NullableString `json:"refresh_token_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	RefreshTokenGrantIdTokenLifespan NullableString `json:"refresh_token_grant_id_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
+	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	RefreshTokenGrantRefreshTokenLifespan NullableString `json:"refresh_token_grant_refresh_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
 	AdditionalProperties map[string]interface{}
 }

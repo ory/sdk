@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -20,15 +20,15 @@ var _ MappedNullable = &RejectOAuth2Request{}
 
 // RejectOAuth2Request struct for RejectOAuth2Request
 type RejectOAuth2Request struct {
-	// The error should follow the OAuth2 error format (e.g. `invalid_request`, `login_required`).  Defaults to `request_denied`.
+	// The error code that the OAuth 2.0 client receives. Use an OAuth 2.0 or OpenID Connect error code, for example `access_denied`, `login_required`, `consent_required`, or `interaction_required`.  If empty, Ory uses `login request denied` when rejecting a login request and `consent request denied` when rejecting a consent request. These defaults aren't standard OAuth 2.0 error codes, so set `error`, for example to `access_denied`, to let clients handle the denial.
 	Error *string `json:"error,omitempty"`
-	// Debug contains information to help resolve the problem as a developer. Usually not exposed to the public but only in the server logs.
+	// Technical details for developers. Ory adds them to the `error_description` sent to the client only if `oauth2.expose_internal_errors` is enabled. In Ory Network, that is the case unless the project uses strict security mode. Don't include sensitive information.
 	ErrorDebug *string `json:"error_debug,omitempty"`
 	// Description of the error in a human readable format.
 	ErrorDescription *string `json:"error_description,omitempty"`
-	// Hint to help resolve the error.
+	// A hint that helps resolve the error. Ory appends it to the `error_description` sent to the client.
 	ErrorHint *string `json:"error_hint,omitempty"`
-	// Represents the HTTP status code of the error (e.g. 401 or 403)  Defaults to 400
+	// Represents the HTTP status code of the error (e.g. 401 or 403)  Defaults to 400.
 	StatusCode *int64 `json:"status_code,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

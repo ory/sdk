@@ -16,7 +16,7 @@ import type { RotateOAuth2ClientSecretBody } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "client_secret": null,
+  "client_secret": Zr8.Kq2~mN5xW7vB-yH3tL9pD4,
 } satisfies RotateOAuth2ClientSecretBody
 
 console.log(example)

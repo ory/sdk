@@ -15,10 +15,10 @@
 require 'ory-client'
 
 instance = OryClient::CredentialSupportedDraft00.new(
-  cryptographic_binding_methods_supported: null,
-  cryptographic_suites_supported: null,
-  format: null,
-  types: null
+  cryptographic_binding_methods_supported: [&quot;jwk&quot;],
+  cryptographic_suites_supported: [&quot;PS256&quot;,&quot;RS256&quot;,&quot;ES256&quot;,&quot;PS384&quot;,&quot;RS384&quot;,&quot;ES384&quot;,&quot;PS512&quot;,&quot;RS512&quot;,&quot;ES512&quot;,&quot;EdDSA&quot;],
+  format: jwt_vc_json,
+  types: [&quot;VerifiableCredential&quot;,&quot;UserInfoCredential&quot;]
 )
 ```
 

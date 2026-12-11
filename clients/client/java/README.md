@@ -1,8 +1,8 @@
 # client
 
 Ory APIs
-- API version: v1.22.102
-  - Build date: 2026-12-09T12:22:56.244856888Z[Etc/UTC]
+- API version: v1.22.103
+  - Build date: 2026-12-11T12:23:05.761475367Z[Etc/UTC]
   - Generator version: 7.7.0
 
 # Introduction
@@ -61,7 +61,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>sh.ory</groupId>
   <artifactId>client</artifactId>
-  <version>v1.22.102</version>
+  <version>v1.22.103</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -77,7 +77,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "sh.ory:client:v1.22.102"
+     implementation "sh.ory:client:v1.22.103"
   }
 ```
 
@@ -91,7 +91,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-* `target/client-v1.22.102.jar`
+* `target/client-v1.22.103.jar`
 * `target/lib/*.jar`
 
 ## Getting Started
@@ -186,6 +186,7 @@ Class | Method | HTTP request | Description
 *FrontendApi* | [**getLoginFlow**](docs/FrontendApi.md#getLoginFlow) | **GET** /self-service/login/flows | Get Login Flow
 *FrontendApi* | [**getRecoveryFlow**](docs/FrontendApi.md#getRecoveryFlow) | **GET** /self-service/recovery/flows | Get Recovery Flow
 *FrontendApi* | [**getRegistrationFlow**](docs/FrontendApi.md#getRegistrationFlow) | **GET** /self-service/registration/flows | Get Registration Flow
+*FrontendApi* | [**getSamlAuthnRequestForm**](docs/FrontendApi.md#getSamlAuthnRequestForm) | **GET** /self-service/methods/saml/authn-request | Get the Native SAML AuthnRequest Form
 *FrontendApi* | [**getSamlMetadata**](docs/FrontendApi.md#getSamlMetadata) | **GET** /self-service/methods/saml/metadata | Get SAML SP Metadata
 *FrontendApi* | [**getSamlProviderMetadata**](docs/FrontendApi.md#getSamlProviderMetadata) | **GET** /self-service/methods/saml/metadata/{provider} | Get Per-Connection SAML SP Metadata
 *FrontendApi* | [**getSettingsFlow**](docs/FrontendApi.md#getSettingsFlow) | **GET** /self-service/settings/flows | Get Settings Flow
@@ -233,15 +234,15 @@ Class | Method | HTTP request | Description
 *JwkApi* | [**getJsonWebKey**](docs/JwkApi.md#getJsonWebKey) | **GET** /admin/keys/{set}/{kid} | Get JSON Web Key
 *JwkApi* | [**getJsonWebKeySet**](docs/JwkApi.md#getJsonWebKeySet) | **GET** /admin/keys/{set} | Retrieve a JSON Web Key Set
 *JwkApi* | [**setJsonWebKey**](docs/JwkApi.md#setJsonWebKey) | **PUT** /admin/keys/{set}/{kid} | Set JSON Web Key
-*JwkApi* | [**setJsonWebKeySet**](docs/JwkApi.md#setJsonWebKeySet) | **PUT** /admin/keys/{set} | Update a JSON Web Key Set
+*JwkApi* | [**setJsonWebKeySet**](docs/JwkApi.md#setJsonWebKeySet) | **PUT** /admin/keys/{set} | Create or Replace a JSON Web Key Set
 *MetadataApi* | [**getVersion**](docs/MetadataApi.md#getVersion) | **GET** /version | Return Running Software Version.
 *OAuth2Api* | [**acceptOAuth2ConsentRequest**](docs/OAuth2Api.md#acceptOAuth2ConsentRequest) | **PUT** /admin/oauth2/auth/requests/consent/accept | Accept OAuth 2.0 Consent Request
 *OAuth2Api* | [**acceptOAuth2LoginRequest**](docs/OAuth2Api.md#acceptOAuth2LoginRequest) | **PUT** /admin/oauth2/auth/requests/login/accept | Accept OAuth 2.0 Login Request
 *OAuth2Api* | [**acceptOAuth2LogoutRequest**](docs/OAuth2Api.md#acceptOAuth2LogoutRequest) | **PUT** /admin/oauth2/auth/requests/logout/accept | Accept OAuth 2.0 Session Logout Request
-*OAuth2Api* | [**acceptUserCodeRequest**](docs/OAuth2Api.md#acceptUserCodeRequest) | **PUT** /admin/oauth2/auth/requests/device/accept | Accepts a device grant user_code request
+*OAuth2Api* | [**acceptUserCodeRequest**](docs/OAuth2Api.md#acceptUserCodeRequest) | **PUT** /admin/oauth2/auth/requests/device/accept | Accept OAuth 2.0 Device User Code Request
 *OAuth2Api* | [**createOAuth2Client**](docs/OAuth2Api.md#createOAuth2Client) | **POST** /admin/clients | Create OAuth 2.0 Client
 *OAuth2Api* | [**deleteOAuth2Client**](docs/OAuth2Api.md#deleteOAuth2Client) | **DELETE** /admin/clients/{id} | Delete OAuth 2.0 Client
-*OAuth2Api* | [**deleteOAuth2Token**](docs/OAuth2Api.md#deleteOAuth2Token) | **DELETE** /admin/oauth2/tokens | Delete OAuth 2.0 Access Tokens from specific OAuth 2.0 Client
+*OAuth2Api* | [**deleteOAuth2Token**](docs/OAuth2Api.md#deleteOAuth2Token) | **DELETE** /admin/oauth2/tokens | Delete All Access Tokens of an OAuth 2.0 Client
 *OAuth2Api* | [**deleteRotatedOAuth2ClientSecrets**](docs/OAuth2Api.md#deleteRotatedOAuth2ClientSecrets) | **DELETE** /admin/clients/{id}/secrets/rotate | Delete Rotated OAuth 2.0 Client Secrets
 *OAuth2Api* | [**deleteTrustedOAuth2JwtGrantIssuer**](docs/OAuth2Api.md#deleteTrustedOAuth2JwtGrantIssuer) | **DELETE** /admin/trust/grants/jwt-bearer/issuers/{id} | Delete Trusted OAuth2 JWT Bearer Grant Type Issuer
 *OAuth2Api* | [**getOAuth2Client**](docs/OAuth2Api.md#getOAuth2Client) | **GET** /admin/clients/{id} | Get an OAuth 2.0 Client
@@ -254,7 +255,7 @@ Class | Method | HTTP request | Description
 *OAuth2Api* | [**listOAuth2ConsentSessions**](docs/OAuth2Api.md#listOAuth2ConsentSessions) | **GET** /admin/oauth2/auth/sessions/consent | List OAuth 2.0 Consent Sessions of a Subject
 *OAuth2Api* | [**listTrustedOAuth2JwtGrantIssuers**](docs/OAuth2Api.md#listTrustedOAuth2JwtGrantIssuers) | **GET** /admin/trust/grants/jwt-bearer/issuers | List Trusted OAuth2 JWT Bearer Grant Type Issuers
 *OAuth2Api* | [**oAuth2Authorize**](docs/OAuth2Api.md#oAuth2Authorize) | **GET** /oauth2/auth | OAuth 2.0 Authorize Endpoint
-*OAuth2Api* | [**oAuth2DeviceFlow**](docs/OAuth2Api.md#oAuth2DeviceFlow) | **POST** /oauth2/device/auth | The OAuth 2.0 Device Authorize Endpoint
+*OAuth2Api* | [**oAuth2DeviceFlow**](docs/OAuth2Api.md#oAuth2DeviceFlow) | **POST** /oauth2/device/auth | OAuth 2.0 Device Authorization Endpoint
 *OAuth2Api* | [**oauth2TokenExchange**](docs/OAuth2Api.md#oauth2TokenExchange) | **POST** /oauth2/token | The OAuth 2.0 Token Endpoint
 *OAuth2Api* | [**patchOAuth2Client**](docs/OAuth2Api.md#patchOAuth2Client) | **PATCH** /admin/clients/{id} | Patch OAuth 2.0 Client
 *OAuth2Api* | [**performOAuth2DeviceVerificationFlow**](docs/OAuth2Api.md#performOAuth2DeviceVerificationFlow) | **GET** /oauth2/device/verify | OAuth 2.0 Device Verification Endpoint
@@ -262,20 +263,20 @@ Class | Method | HTTP request | Description
 *OAuth2Api* | [**rejectOAuth2LoginRequest**](docs/OAuth2Api.md#rejectOAuth2LoginRequest) | **PUT** /admin/oauth2/auth/requests/login/reject | Reject OAuth 2.0 Login Request
 *OAuth2Api* | [**rejectOAuth2LogoutRequest**](docs/OAuth2Api.md#rejectOAuth2LogoutRequest) | **PUT** /admin/oauth2/auth/requests/logout/reject | Reject OAuth 2.0 Session Logout Request
 *OAuth2Api* | [**revokeOAuth2ConsentSessions**](docs/OAuth2Api.md#revokeOAuth2ConsentSessions) | **DELETE** /admin/oauth2/auth/sessions/consent | Revoke OAuth 2.0 Consent Sessions of a Subject
-*OAuth2Api* | [**revokeOAuth2LoginSessions**](docs/OAuth2Api.md#revokeOAuth2LoginSessions) | **DELETE** /admin/oauth2/auth/sessions/login | Revokes OAuth 2.0 Login Sessions by either a Subject or a SessionID
+*OAuth2Api* | [**revokeOAuth2LoginSessions**](docs/OAuth2Api.md#revokeOAuth2LoginSessions) | **DELETE** /admin/oauth2/auth/sessions/login | Revoke OAuth 2.0 Login Sessions by Subject or Session ID
 *OAuth2Api* | [**revokeOAuth2Token**](docs/OAuth2Api.md#revokeOAuth2Token) | **POST** /oauth2/revoke | Revoke OAuth 2.0 Access or Refresh Token
 *OAuth2Api* | [**rotateOAuth2ClientSecret**](docs/OAuth2Api.md#rotateOAuth2ClientSecret) | **POST** /admin/clients/{id}/secrets/rotate | Rotate OAuth 2.0 Client Secret
 *OAuth2Api* | [**setOAuth2Client**](docs/OAuth2Api.md#setOAuth2Client) | **PUT** /admin/clients/{id} | Set OAuth 2.0 Client
-*OAuth2Api* | [**setOAuth2ClientLifespans**](docs/OAuth2Api.md#setOAuth2ClientLifespans) | **PUT** /admin/clients/{id}/lifespans | Set OAuth2 Client Token Lifespans
+*OAuth2Api* | [**setOAuth2ClientLifespans**](docs/OAuth2Api.md#setOAuth2ClientLifespans) | **PUT** /admin/clients/{id}/lifespans | Set OAuth 2.0 Client Token Lifespans
 *OAuth2Api* | [**trustOAuth2JwtGrantIssuer**](docs/OAuth2Api.md#trustOAuth2JwtGrantIssuer) | **POST** /admin/trust/grants/jwt-bearer/issuers | Trust OAuth2 JWT Bearer Grant Type Issuer
-*OidcApi* | [**createOidcDynamicClient**](docs/OidcApi.md#createOidcDynamicClient) | **POST** /oauth2/register | Register OAuth2 Client using OpenID Dynamic Client Registration
+*OidcApi* | [**createOidcDynamicClient**](docs/OidcApi.md#createOidcDynamicClient) | **POST** /oauth2/register | Register OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 *OidcApi* | [**createVerifiableCredential**](docs/OidcApi.md#createVerifiableCredential) | **POST** /credentials | Issues a Verifiable Credential
-*OidcApi* | [**deleteOidcDynamicClient**](docs/OidcApi.md#deleteOidcDynamicClient) | **DELETE** /oauth2/register/{id} | Delete OAuth 2.0 Client using the OpenID Dynamic Client Registration Management Protocol
+*OidcApi* | [**deleteOidcDynamicClient**](docs/OidcApi.md#deleteOidcDynamicClient) | **DELETE** /oauth2/register/{id} | Delete OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 *OidcApi* | [**discoverOidcConfiguration**](docs/OidcApi.md#discoverOidcConfiguration) | **GET** /.well-known/openid-configuration | OpenID Connect Discovery
-*OidcApi* | [**getOidcDynamicClient**](docs/OidcApi.md#getOidcDynamicClient) | **GET** /oauth2/register/{id} | Get OAuth2 Client using OpenID Dynamic Client Registration
+*OidcApi* | [**getOidcDynamicClient**](docs/OidcApi.md#getOidcDynamicClient) | **GET** /oauth2/register/{id} | Get OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 *OidcApi* | [**getOidcUserInfo**](docs/OidcApi.md#getOidcUserInfo) | **GET** /userinfo | OpenID Connect Userinfo
 *OidcApi* | [**revokeOidcSession**](docs/OidcApi.md#revokeOidcSession) | **GET** /oauth2/sessions/logout | OpenID Connect Front- and Back-channel Enabled Logout
-*OidcApi* | [**setOidcDynamicClient**](docs/OidcApi.md#setOidcDynamicClient) | **PUT** /oauth2/register/{id} | Set OAuth2 Client using OpenID Dynamic Client Registration
+*OidcApi* | [**setOidcDynamicClient**](docs/OidcApi.md#setOidcDynamicClient) | **PUT** /oauth2/register/{id} | Set OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 *PermissionApi* | [**batchCheckPermission**](docs/PermissionApi.md#batchCheckPermission) | **POST** /relation-tuples/batch/check | Batch check permissions
 *PermissionApi* | [**checkPermission**](docs/PermissionApi.md#checkPermission) | **GET** /relation-tuples/check/openapi | Check a permission
 *PermissionApi* | [**checkPermissionOrError**](docs/PermissionApi.md#checkPermissionOrError) | **GET** /relation-tuples/check | Check a permission
@@ -414,7 +415,6 @@ Class | Method | HTTP request | Description
  - [DeviceAuthnKey](docs/DeviceAuthnKey.md)
  - [DeviceAuthorization](docs/DeviceAuthorization.md)
  - [DeviceType](docs/DeviceType.md)
- - [DeviceUserAuthRequest](docs/DeviceUserAuthRequest.md)
  - [DomainVerificationStatus](docs/DomainVerificationStatus.md)
  - [ElementsConfiguration](docs/ElementsConfiguration.md)
  - [EmailTemplateData](docs/EmailTemplateData.md)
@@ -427,7 +427,21 @@ Class | Method | HTTP request | Description
  - [EventStream](docs/EventStream.md)
  - [ExpandedPermissionTree](docs/ExpandedPermissionTree.md)
  - [FeatureFlagsCatalogEntry](docs/FeatureFlagsCatalogEntry.md)
+ - [FeatureOverrideRecord](docs/FeatureOverrideRecord.md)
  - [FlowError](docs/FlowError.md)
+ - [FrontdeskAuditEvent](docs/FrontdeskAuditEvent.md)
+ - [FrontdeskChangeResult](docs/FrontdeskChangeResult.md)
+ - [FrontdeskCreateOverrideBody](docs/FrontdeskCreateOverrideBody.md)
+ - [FrontdeskEffectiveFeature](docs/FrontdeskEffectiveFeature.md)
+ - [FrontdeskEffectiveFeatures](docs/FrontdeskEffectiveFeatures.md)
+ - [FrontdeskEndOverrideBody](docs/FrontdeskEndOverrideBody.md)
+ - [FrontdeskOverrideValue](docs/FrontdeskOverrideValue.md)
+ - [FrontdeskProject](docs/FrontdeskProject.md)
+ - [FrontdeskReplaceOverrideBody](docs/FrontdeskReplaceOverrideBody.md)
+ - [FrontdeskSearchHit](docs/FrontdeskSearchHit.md)
+ - [FrontdeskSubscription](docs/FrontdeskSubscription.md)
+ - [FrontdeskSubscriptionDetails](docs/FrontdeskSubscriptionDetails.md)
+ - [FrontdeskWorkspace](docs/FrontdeskWorkspace.md)
  - [GenericError](docs/GenericError.md)
  - [GenericErrorContent](docs/GenericErrorContent.md)
  - [GenericOIDCProvider](docs/GenericOIDCProvider.md)
@@ -503,8 +517,6 @@ Class | Method | HTTP request | Description
  - [KeyState](docs/KeyState.md)
  - [KeyStatus](docs/KeyStatus.md)
  - [KeyVisibility](docs/KeyVisibility.md)
- - [KeysetPaginationRequestParameters](docs/KeysetPaginationRequestParameters.md)
- - [KeysetPaginationResponseHeaders](docs/KeysetPaginationResponseHeaders.md)
  - [LineItemV1](docs/LineItemV1.md)
  - [ListEventStreams](docs/ListEventStreams.md)
  - [ListImportedApiKeysResponse](docs/ListImportedApiKeysResponse.md)
@@ -593,7 +605,6 @@ Class | Method | HTTP request | Description
  - [Provider](docs/Provider.md)
  - [PublicMemberInvite](docs/PublicMemberInvite.md)
  - [QuotaUsage](docs/QuotaUsage.md)
- - [RFC6749ErrorJson](docs/RFC6749ErrorJson.md)
  - [RateLimitPolicy](docs/RateLimitPolicy.md)
  - [RecoveryCodeForIdentity](docs/RecoveryCodeForIdentity.md)
  - [RecoveryFlow](docs/RecoveryFlow.md)
@@ -642,8 +653,6 @@ Class | Method | HTTP request | Description
  - [TokenAlgorithm](docs/TokenAlgorithm.md)
  - [TokenPagination](docs/TokenPagination.md)
  - [TokenPaginationHeaders](docs/TokenPaginationHeaders.md)
- - [TokenPaginationRequestParameters](docs/TokenPaginationRequestParameters.md)
- - [TokenPaginationResponseHeaders](docs/TokenPaginationResponseHeaders.md)
  - [TrustOAuth2JwtGrantIssuer](docs/TrustOAuth2JwtGrantIssuer.md)
  - [TrustedOAuth2JwtGrantIssuer](docs/TrustedOAuth2JwtGrantIssuer.md)
  - [TrustedOAuth2JwtGrantJsonWebKey](docs/TrustedOAuth2JwtGrantJsonWebKey.md)
@@ -715,7 +724,6 @@ Class | Method | HTTP request | Description
  - [VerificationFlowState](docs/VerificationFlowState.md)
  - [VerifyApiKeyRequest](docs/VerifyApiKeyRequest.md)
  - [VerifyApiKeyResponse](docs/VerifyApiKeyResponse.md)
- - [VerifyUserCodeRequest](docs/VerifyUserCodeRequest.md)
  - [Version](docs/Version.md)
  - [Warning](docs/Warning.md)
  - [WebAuthnRelatedOrigins](docs/WebAuthnRelatedOrigins.md)
@@ -747,7 +755,7 @@ Authentication schemes defined for the API:
 
 - **Type**: OAuth
 - **Flow**: accessCode
-- **Authorization URL**: https://hydra.demo.ory.sh/oauth2/auth
+- **Authorization URL**: oauth2/auth
 - **Scopes**: 
   - offline: A scope required when requesting refresh tokens (alias for &#x60;offline_access&#x60;)
   - offline_access: A scope required when requesting refresh tokens

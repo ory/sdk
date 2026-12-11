@@ -12,7 +12,7 @@
 require 'ory-client'
 
 instance = OryClient::GetVersion200Response.new(
-  version: null
+  version: v26.4.29
 )
 ```
 

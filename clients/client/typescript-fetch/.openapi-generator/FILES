@@ -95,7 +95,6 @@ docs/DeviceAuthnIOSAttestation.md
 docs/DeviceAuthnKey.md
 docs/DeviceAuthorization.md
 docs/DeviceType.md
-docs/DeviceUserAuthRequest.md
 docs/DomainVerificationStatus.md
 docs/ElementsApi.md
 docs/ElementsConfiguration.md
@@ -110,7 +109,21 @@ docs/EventStream.md
 docs/EventsApi.md
 docs/ExpandedPermissionTree.md
 docs/FeatureFlagsCatalogEntry.md
+docs/FeatureOverrideRecord.md
 docs/FlowError.md
+docs/FrontdeskAuditEvent.md
+docs/FrontdeskChangeResult.md
+docs/FrontdeskCreateOverrideBody.md
+docs/FrontdeskEffectiveFeature.md
+docs/FrontdeskEffectiveFeatures.md
+docs/FrontdeskEndOverrideBody.md
+docs/FrontdeskOverrideValue.md
+docs/FrontdeskProject.md
+docs/FrontdeskReplaceOverrideBody.md
+docs/FrontdeskSearchHit.md
+docs/FrontdeskSubscription.md
+docs/FrontdeskSubscriptionDetails.md
+docs/FrontdeskWorkspace.md
 docs/FrontendApi.md
 docs/GenericError.md
 docs/GenericErrorContent.md
@@ -189,8 +202,6 @@ docs/KetoNamespace.md
 docs/KeyState.md
 docs/KeyStatus.md
 docs/KeyVisibility.md
-docs/KeysetPaginationRequestParameters.md
-docs/KeysetPaginationResponseHeaders.md
 docs/LineItemV1.md
 docs/ListEventStreams.md
 docs/ListImportedApiKeysResponse.md
@@ -284,7 +295,6 @@ docs/ProjectServices.md
 docs/Provider.md
 docs/PublicMemberInvite.md
 docs/QuotaUsage.md
-docs/RFC6749ErrorJson.md
 docs/RateLimitPolicy.md
 docs/RecoveryCodeForIdentity.md
 docs/RecoveryFlow.md
@@ -334,8 +344,6 @@ docs/Token.md
 docs/TokenAlgorithm.md
 docs/TokenPagination.md
 docs/TokenPaginationHeaders.md
-docs/TokenPaginationRequestParameters.md
-docs/TokenPaginationResponseHeaders.md
 docs/TrustOAuth2JwtGrantIssuer.md
 docs/TrustedOAuth2JwtGrantIssuer.md
 docs/TrustedOAuth2JwtGrantJsonWebKey.md
@@ -407,7 +415,6 @@ docs/VerificationFlow.md
 docs/VerificationFlowState.md
 docs/VerifyApiKeyRequest.md
 docs/VerifyApiKeyResponse.md
-docs/VerifyUserCodeRequest.md
 docs/Version.md
 docs/Warning.md
 docs/WebAuthnRelatedOrigins.md
@@ -535,7 +542,6 @@ src/models/DeviceAuthnIOSAttestation.ts
 src/models/DeviceAuthnKey.ts
 src/models/DeviceAuthorization.ts
 src/models/DeviceType.ts
-src/models/DeviceUserAuthRequest.ts
 src/models/DomainVerificationStatus.ts
 src/models/ElementsConfiguration.ts
 src/models/EmailTemplateData.ts
@@ -548,7 +554,21 @@ src/models/ErrorOAuth2.ts
 src/models/EventStream.ts
 src/models/ExpandedPermissionTree.ts
 src/models/FeatureFlagsCatalogEntry.ts
+src/models/FeatureOverrideRecord.ts
 src/models/FlowError.ts
+src/models/FrontdeskAuditEvent.ts
+src/models/FrontdeskChangeResult.ts
+src/models/FrontdeskCreateOverrideBody.ts
+src/models/FrontdeskEffectiveFeature.ts
+src/models/FrontdeskEffectiveFeatures.ts
+src/models/FrontdeskEndOverrideBody.ts
+src/models/FrontdeskOverrideValue.ts
+src/models/FrontdeskProject.ts
+src/models/FrontdeskReplaceOverrideBody.ts
+src/models/FrontdeskSearchHit.ts
+src/models/FrontdeskSubscription.ts
+src/models/FrontdeskSubscriptionDetails.ts
+src/models/FrontdeskWorkspace.ts
 src/models/GenericError.ts
 src/models/GenericErrorContent.ts
 src/models/GenericOIDCProvider.ts
@@ -624,8 +644,6 @@ src/models/KetoNamespace.ts
 src/models/KeyState.ts
 src/models/KeyStatus.ts
 src/models/KeyVisibility.ts
-src/models/KeysetPaginationRequestParameters.ts
-src/models/KeysetPaginationResponseHeaders.ts
 src/models/LineItemV1.ts
 src/models/ListEventStreams.ts
 src/models/ListImportedApiKeysResponse.ts
@@ -714,7 +732,6 @@ src/models/ProjectServices.ts
 src/models/Provider.ts
 src/models/PublicMemberInvite.ts
 src/models/QuotaUsage.ts
-src/models/RFC6749ErrorJson.ts
 src/models/RateLimitPolicy.ts
 src/models/RecoveryCodeForIdentity.ts
 src/models/RecoveryFlow.ts
@@ -763,8 +780,6 @@ src/models/Token.ts
 src/models/TokenAlgorithm.ts
 src/models/TokenPagination.ts
 src/models/TokenPaginationHeaders.ts
-src/models/TokenPaginationRequestParameters.ts
-src/models/TokenPaginationResponseHeaders.ts
 src/models/TrustOAuth2JwtGrantIssuer.ts
 src/models/TrustedOAuth2JwtGrantIssuer.ts
 src/models/TrustedOAuth2JwtGrantJsonWebKey.ts
@@ -836,7 +851,6 @@ src/models/VerificationFlow.ts
 src/models/VerificationFlowState.ts
 src/models/VerifyApiKeyRequest.ts
 src/models/VerifyApiKeyResponse.ts
-src/models/VerifyUserCodeRequest.ts
 src/models/Version.ts
 src/models/Warning.ts
 src/models/WebAuthnRelatedOrigins.ts

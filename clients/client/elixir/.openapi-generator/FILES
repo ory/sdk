@@ -112,7 +112,6 @@ lib/ory/model/device_authn_ios_attestation.ex
 lib/ory/model/device_authn_key.ex
 lib/ory/model/device_authorization.ex
 lib/ory/model/device_type.ex
-lib/ory/model/device_user_auth_request.ex
 lib/ory/model/domain_verification_status.ex
 lib/ory/model/elements_configuration.ex
 lib/ory/model/email_template_data.ex
@@ -125,7 +124,21 @@ lib/ory/model/error_o_auth2.ex
 lib/ory/model/event_stream.ex
 lib/ory/model/expanded_permission_tree.ex
 lib/ory/model/feature_flags_catalog_entry.ex
+lib/ory/model/feature_override_record.ex
 lib/ory/model/flow_error.ex
+lib/ory/model/frontdesk_audit_event.ex
+lib/ory/model/frontdesk_change_result.ex
+lib/ory/model/frontdesk_create_override_body.ex
+lib/ory/model/frontdesk_effective_feature.ex
+lib/ory/model/frontdesk_effective_features.ex
+lib/ory/model/frontdesk_end_override_body.ex
+lib/ory/model/frontdesk_override_value.ex
+lib/ory/model/frontdesk_project.ex
+lib/ory/model/frontdesk_replace_override_body.ex
+lib/ory/model/frontdesk_search_hit.ex
+lib/ory/model/frontdesk_subscription.ex
+lib/ory/model/frontdesk_subscription_details.ex
+lib/ory/model/frontdesk_workspace.ex
 lib/ory/model/generic_error.ex
 lib/ory/model/generic_error_content.ex
 lib/ory/model/generic_oidc_provider.ex
@@ -201,8 +214,6 @@ lib/ory/model/keto_namespace.ex
 lib/ory/model/key_state.ex
 lib/ory/model/key_status.ex
 lib/ory/model/key_visibility.ex
-lib/ory/model/keyset_pagination_request_parameters.ex
-lib/ory/model/keyset_pagination_response_headers.ex
 lib/ory/model/line_item_v1.ex
 lib/ory/model/list_event_streams.ex
 lib/ory/model/list_imported_api_keys_response.ex
@@ -307,7 +318,6 @@ lib/ory/model/relationship_patch.ex
 lib/ory/model/relationships.ex
 lib/ory/model/revision_account_experience_custom_translation.ex
 lib/ory/model/revocation_reason.ex
-lib/ory/model/rfc6749_error_json.ex
 lib/ory/model/rotate_issued_api_key_response.ex
 lib/ory/model/rotate_o_auth2_client_secret_body.ex
 lib/ory/model/rotate_talos_key_body.ex
@@ -340,8 +350,6 @@ lib/ory/model/token.ex
 lib/ory/model/token_algorithm.ex
 lib/ory/model/token_pagination.ex
 lib/ory/model/token_pagination_headers.ex
-lib/ory/model/token_pagination_request_parameters.ex
-lib/ory/model/token_pagination_response_headers.ex
 lib/ory/model/trust_o_auth2_jwt_grant_issuer.ex
 lib/ory/model/trusted_o_auth2_jwt_grant_issuer.ex
 lib/ory/model/trusted_o_auth2_jwt_grant_json_web_key.ex
@@ -413,7 +421,6 @@ lib/ory/model/verification_flow.ex
 lib/ory/model/verification_flow_state.ex
 lib/ory/model/verify_api_key_request.ex
 lib/ory/model/verify_api_key_response.ex
-lib/ory/model/verify_user_code_request.ex
 lib/ory/model/version.ex
 lib/ory/model/warning.ex
 lib/ory/model/web_authn_related_origins.ex

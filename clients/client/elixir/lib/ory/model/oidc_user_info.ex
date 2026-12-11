@@ -3,17 +3,23 @@
 
 defmodule Ory.Model.OidcUserInfo do
   @moduledoc """
-  OpenID Connect Userinfo
+  The claims of the ID token issued with the access token. Claims such as `email` or `name` are present only if the consent app sets them in `session.id_token` when it accepts the consent request; they appear here as top-level claims. Ory Hydra returns these claims as the consent app set them and does not validate their format.
   """
 
   @derive Jason.Encoder
   defstruct [
+    :acr,
+    :amr,
+    :aud,
+    :auth_time,
     :birthdate,
     :email,
     :email_verified,
     :family_name,
     :gender,
     :given_name,
+    :iat,
+    :iss,
     :locale,
     :middle_name,
     :name,
@@ -23,6 +29,7 @@ defmodule Ory.Model.OidcUserInfo do
     :picture,
     :preferred_username,
     :profile,
+    :rat,
     :sub,
     :updated_at,
     :website,
@@ -30,12 +37,18 @@ defmodule Ory.Model.OidcUserInfo do
   ]
 
   @type t :: %__MODULE__{
+    :acr => String.t | nil,
+    :amr => [String.t] | nil,
+    :aud => [String.t] | nil,
+    :auth_time => integer() | nil,
     :birthdate => String.t | nil,
     :email => String.t | nil,
     :email_verified => boolean() | nil,
     :family_name => String.t | nil,
     :gender => String.t | nil,
     :given_name => String.t | nil,
+    :iat => integer() | nil,
+    :iss => String.t | nil,
     :locale => String.t | nil,
     :middle_name => String.t | nil,
     :name => String.t | nil,
@@ -45,6 +58,7 @@ defmodule Ory.Model.OidcUserInfo do
     :picture => String.t | nil,
     :preferred_username => String.t | nil,
     :profile => String.t | nil,
+    :rat => integer() | nil,
     :sub => String.t | nil,
     :updated_at => integer() | nil,
     :website => String.t | nil,

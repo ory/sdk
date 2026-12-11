@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UserCode** | Pointer to **string** |  | [optional] 
+**UserCode** | Pointer to **string** | The user code that the end user entered on the device verification page. | [optional] 
 
 ## Methods
 

@@ -7,11 +7,11 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**error** | **String** | The error should follow the OAuth2 error format (e.g. &#x60;invalid_request&#x60;, &#x60;login_required&#x60;).  Defaults to &#x60;request_denied&#x60;. |  [optional] |
-|**errorDebug** | **String** | Debug contains information to help resolve the problem as a developer. Usually not exposed to the public but only in the server logs. |  [optional] |
+|**error** | **String** | The error code that the OAuth 2.0 client receives. Use an OAuth 2.0 or OpenID Connect error code, for example &#x60;access_denied&#x60;, &#x60;login_required&#x60;, &#x60;consent_required&#x60;, or &#x60;interaction_required&#x60;.  If empty, Ory uses &#x60;login request denied&#x60; when rejecting a login request and &#x60;consent request denied&#x60; when rejecting a consent request. These defaults aren&#39;t standard OAuth 2.0 error codes, so set &#x60;error&#x60;, for example to &#x60;access_denied&#x60;, to let clients handle the denial. |  [optional] |
+|**errorDebug** | **String** | Technical details for developers. Ory adds them to the &#x60;error_description&#x60; sent to the client only if &#x60;oauth2.expose_internal_errors&#x60; is enabled. In Ory Network, that is the case unless the project uses strict security mode. Don&#39;t include sensitive information. |  [optional] |
 |**errorDescription** | **String** | Description of the error in a human readable format. |  [optional] |
-|**errorHint** | **String** | Hint to help resolve the error. |  [optional] |
-|**statusCode** | **Long** | Represents the HTTP status code of the error (e.g. 401 or 403)  Defaults to 400 |  [optional] |
+|**errorHint** | **String** | A hint that helps resolve the error. Ory appends it to the &#x60;error_description&#x60; sent to the client. |  [optional] |
+|**statusCode** | **Long** | Represents the HTTP status code of the error (e.g. 401 or 403)  Defaults to 400. |  [optional] |
 
 
 

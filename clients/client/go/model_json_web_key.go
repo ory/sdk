@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -21,27 +21,45 @@ var _ MappedNullable = &JsonWebKey{}
 
 // JsonWebKey struct for JsonWebKey
 type JsonWebKey struct {
-	// The \"alg\" (algorithm) parameter identifies the algorithm intended for use with the key.  The values used should either be registered in the IANA \"JSON Web Signature and Encryption Algorithms\" registry established by [JWA] or be a value that contains a Collision- Resistant Name.
+	// The \"alg\" (algorithm) parameter identifies the algorithm intended for use with the key, as registered in the IANA \"JSON Web Signature and Encryption Algorithms\" registry established by [JWA](https://datatracker.ietf.org/doc/html/rfc7518).
 	Alg string `json:"alg"`
+	// The curve of an EC key (`P-256`, `P-384`, or `P-521`) or of an OKP key (`Ed25519`).
 	Crv *string `json:"crv,omitempty"`
+	// The private exponent of an RSA key, or the private key of an EC or OKP key, base64url-encoded. Present only in private keys.
 	D *string `json:"d,omitempty"`
+	// The first factor CRT exponent of an RSA private key, base64url-encoded.
 	Dp *string `json:"dp,omitempty"`
+	// The second factor CRT exponent of an RSA private key, base64url-encoded.
 	Dq *string `json:"dq,omitempty"`
+	// The exponent of an RSA public key, base64url-encoded.
 	E *string `json:"e,omitempty"`
+	// The secret of a symmetric (`oct`) key, base64url-encoded.
 	K *string `json:"k,omitempty"`
 	// The \"kid\" (key ID) parameter is used to match a specific key.  This is used, for instance, to choose among a set of keys within a JWK Set during key rollover.  The structure of the \"kid\" value is unspecified.  When \"kid\" values are used within a JWK Set, different keys within the JWK Set SHOULD use distinct \"kid\" values.  (One example in which different keys might use the same \"kid\" value is if they have different \"kty\" (key type) values but are considered to be equivalent alternatives by the application using them.)  The \"kid\" value is a case-sensitive string.
 	Kid string `json:"kid"`
-	// The \"kty\" (key type) parameter identifies the cryptographic algorithm family used with the key, such as \"RSA\" or \"EC\". \"kty\" values should either be registered in the IANA \"JSON Web Key Types\" registry established by [JWA] or be a value that contains a Collision- Resistant Name.  The \"kty\" value is a case-sensitive string.
+	// The \"kty\" (key type) parameter identifies the cryptographic algorithm family used with the key: \"RSA\", \"EC\", \"OKP\" (EdDSA), or \"oct\" (symmetric keys), as registered in the IANA \"JSON Web Key Types\" registry established by [JWA](https://datatracker.ietf.org/doc/html/rfc7518). The value is case-sensitive.
 	Kty string `json:"kty"`
+	// The modulus of an RSA public key, base64url-encoded.
 	N *string `json:"n,omitempty"`
+	// The first prime factor of an RSA private key, base64url-encoded.
 	P *string `json:"p,omitempty"`
+	// The second prime factor of an RSA private key, base64url-encoded.
 	Q *string `json:"q,omitempty"`
+	// The first CRT coefficient of an RSA private key, base64url-encoded.
 	Qi *string `json:"qi,omitempty"`
-	// Use (\"public key use\") identifies the intended use of the public key. The \"use\" parameter is employed to indicate whether a public key is used for encrypting data or verifying the signature on data. Values are commonly \"sig\" (signature) or \"enc\" (encryption).
+	// The \"public key use\" identifies the intended use of the public key. The \"use\" parameter is employed to indicate whether a public key is used for encrypting data or verifying the signature on data. Values are commonly \"sig\" (signature) or \"enc\" (encryption).
 	Use string `json:"use"`
+	// The x coordinate of an EC public key, or the public key of an OKP key, base64url-encoded.
 	X *string `json:"x,omitempty"`
 	// The \"x5c\" (X.509 certificate chain) parameter contains a chain of one or more PKIX certificates [RFC5280].  The certificate chain is represented as a JSON array of certificate value strings.  Each string in the array is a base64-encoded (Section 4 of [RFC4648] -- not base64url-encoded) DER [ITU.X690.1994] PKIX certificate value. The PKIX certificate containing the key value MUST be the first certificate.
 	X5c []string `json:"x5c,omitempty"`
+	// The base64url-encoded SHA-1 thumbprint of the X.509 certificate of the key.
+	X5t *string `json:"x5t,omitempty"`
+	// The base64url-encoded SHA-256 thumbprint of the X.509 certificate of the key.
+	X5tS256 *string `json:"x5t#S256,omitempty"`
+	// The URL of the X.509 certificate chain of the key.
+	X5u *string `json:"x5u,omitempty"`
+	// The y coordinate of an EC public key, base64url-encoded.
 	Y *string `json:"y,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -549,6 +567,102 @@ func (o *JsonWebKey) SetX5c(v []string) {
 	o.X5c = v
 }
 
+// GetX5t returns the X5t field value if set, zero value otherwise.
+func (o *JsonWebKey) GetX5t() string {
+	if o == nil || IsNil(o.X5t) {
+		var ret string
+		return ret
+	}
+	return *o.X5t
+}
+
+// GetX5tOk returns a tuple with the X5t field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *JsonWebKey) GetX5tOk() (*string, bool) {
+	if o == nil || IsNil(o.X5t) {
+		return nil, false
+	}
+	return o.X5t, true
+}
+
+// HasX5t returns a boolean if a field has been set.
+func (o *JsonWebKey) HasX5t() bool {
+	if o != nil && !IsNil(o.X5t) {
+		return true
+	}
+
+	return false
+}
+
+// SetX5t gets a reference to the given string and assigns it to the X5t field.
+func (o *JsonWebKey) SetX5t(v string) {
+	o.X5t = &v
+}
+
+// GetX5tS256 returns the X5tS256 field value if set, zero value otherwise.
+func (o *JsonWebKey) GetX5tS256() string {
+	if o == nil || IsNil(o.X5tS256) {
+		var ret string
+		return ret
+	}
+	return *o.X5tS256
+}
+
+// GetX5tS256Ok returns a tuple with the X5tS256 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *JsonWebKey) GetX5tS256Ok() (*string, bool) {
+	if o == nil || IsNil(o.X5tS256) {
+		return nil, false
+	}
+	return o.X5tS256, true
+}
+
+// HasX5tS256 returns a boolean if a field has been set.
+func (o *JsonWebKey) HasX5tS256() bool {
+	if o != nil && !IsNil(o.X5tS256) {
+		return true
+	}
+
+	return false
+}
+
+// SetX5tS256 gets a reference to the given string and assigns it to the X5tS256 field.
+func (o *JsonWebKey) SetX5tS256(v string) {
+	o.X5tS256 = &v
+}
+
+// GetX5u returns the X5u field value if set, zero value otherwise.
+func (o *JsonWebKey) GetX5u() string {
+	if o == nil || IsNil(o.X5u) {
+		var ret string
+		return ret
+	}
+	return *o.X5u
+}
+
+// GetX5uOk returns a tuple with the X5u field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *JsonWebKey) GetX5uOk() (*string, bool) {
+	if o == nil || IsNil(o.X5u) {
+		return nil, false
+	}
+	return o.X5u, true
+}
+
+// HasX5u returns a boolean if a field has been set.
+func (o *JsonWebKey) HasX5u() bool {
+	if o != nil && !IsNil(o.X5u) {
+		return true
+	}
+
+	return false
+}
+
+// SetX5u gets a reference to the given string and assigns it to the X5u field.
+func (o *JsonWebKey) SetX5u(v string) {
+	o.X5u = &v
+}
+
 // GetY returns the Y field value if set, zero value otherwise.
 func (o *JsonWebKey) GetY() string {
 	if o == nil || IsNil(o.Y) {
@@ -631,6 +745,15 @@ func (o JsonWebKey) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.X5c) {
 		toSerialize["x5c"] = o.X5c
 	}
+	if !IsNil(o.X5t) {
+		toSerialize["x5t"] = o.X5t
+	}
+	if !IsNil(o.X5tS256) {
+		toSerialize["x5t#S256"] = o.X5tS256
+	}
+	if !IsNil(o.X5u) {
+		toSerialize["x5u"] = o.X5u
+	}
 	if !IsNil(o.Y) {
 		toSerialize["y"] = o.Y
 	}
@@ -696,6 +819,9 @@ func (o *JsonWebKey) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "use")
 		delete(additionalProperties, "x")
 		delete(additionalProperties, "x5c")
+		delete(additionalProperties, "x5t")
+		delete(additionalProperties, "x5t#S256")
+		delete(additionalProperties, "x5u")
 		delete(additionalProperties, "y")
 		o.AdditionalProperties = additionalProperties
 	}

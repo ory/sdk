@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -23,17 +23,17 @@ var _ MappedNullable = &OidcConfiguration{}
 type OidcConfiguration struct {
 	// OAuth 2.0 Authorization Endpoint URL
 	AuthorizationEndpoint string `json:"authorization_endpoint"`
-	// OpenID Connect Back-Channel Logout Session Required  Boolean value specifying whether the OP can pass a sid (session ID) Claim in the Logout Token to identify the RP session with the OP. If supported, the sid Claim is also included in ID Tokens issued by the OP
+	// OpenID Connect Back-Channel Logout Session Supported  Boolean value specifying whether the OP can pass a sid (session ID) Claim in the Logout Token to identify the RP session with the OP. If supported, the sid Claim is also included in ID Tokens issued by the OP
 	BackchannelLogoutSessionSupported *bool `json:"backchannel_logout_session_supported,omitempty"`
 	// OpenID Connect Back-Channel Logout Supported  Boolean value specifying whether the OP supports back-channel logout, with true indicating support.
 	BackchannelLogoutSupported *bool `json:"backchannel_logout_supported,omitempty"`
-	// OpenID Connect Claims Parameter Parameter Supported  Boolean value specifying whether the OP supports use of the claims parameter, with true indicating support.
+	// OpenID Connect Claims Parameter Supported  Boolean value specifying whether the OP supports use of the claims parameter, with true indicating support.
 	ClaimsParameterSupported *bool `json:"claims_parameter_supported,omitempty"`
 	// OpenID Connect Supported Claims  JSON array containing a list of the Claim Names of the Claims that the OpenID Provider MAY be able to supply values for. Note that for privacy or other reasons, this might not be an exhaustive list.
 	ClaimsSupported []string `json:"claims_supported,omitempty"`
 	// Whether this server resolves a client_id that is the URL of a Client ID Metadata Document, as draft-ietf-oauth-client-id-metadata-document section 6 describes. Absent when it does not.
 	ClientIdMetadataDocumentSupported *bool `json:"client_id_metadata_document_supported,omitempty"`
-	// OAuth 2.0 PKCE Supported Code Challenge Methods  JSON array containing a list of Proof Key for Code Exchange (PKCE) [RFC7636] code challenge methods supported by this authorization server.
+	// OAuth 2.0 PKCE Supported Code Challenge Methods  JSON array containing a list of Proof Key for Code Exchange (PKCE) [RFC7636] code challenge methods supported by this authorization server. Ory Hydra supports only `S256`.
 	CodeChallengeMethodsSupported []string `json:"code_challenge_methods_supported,omitempty"`
 	// OpenID Connect Verifiable Credentials Endpoint  Contains the URL of the Verifiable Credentials Endpoint.
 	CredentialsEndpointDraft00 *string `json:"credentials_endpoint_draft_00,omitempty"`
@@ -45,21 +45,21 @@ type OidcConfiguration struct {
 	DpopSigningAlgValuesSupported []string `json:"dpop_signing_alg_values_supported,omitempty"`
 	// OpenID Connect End-Session Endpoint  URL at the OP to which an RP can perform a redirect to request that the End-User be logged out at the OP.
 	EndSessionEndpoint *string `json:"end_session_endpoint,omitempty"`
-	// OpenID Connect Front-Channel Logout Session Required  Boolean value specifying whether the OP can pass iss (issuer) and sid (session ID) query parameters to identify the RP session with the OP when the frontchannel_logout_uri is used. If supported, the sid Claim is also included in ID Tokens issued by the OP.
+	// OpenID Connect Front-Channel Logout Session Supported  Boolean value specifying whether the OP can pass iss (issuer) and sid (session ID) query parameters to identify the RP session with the OP when the frontchannel_logout_uri is used. If supported, the sid Claim is also included in ID Tokens issued by the OP.
 	FrontchannelLogoutSessionSupported *bool `json:"frontchannel_logout_session_supported,omitempty"`
 	// OpenID Connect Front-Channel Logout Supported  Boolean value specifying whether the OP supports HTTP-based logout, with true indicating support.
 	FrontchannelLogoutSupported *bool `json:"frontchannel_logout_supported,omitempty"`
-	// OAuth 2.0 Supported Grant Types  JSON array containing a list of the OAuth 2.0 Grant Type values that this OP supports.
+	// OAuth 2.0 Supported Grant Types  JSON array containing a list of the OAuth 2.0 Grant Type values that this OP supports. It lists the grant types that new clients can register, and never lists `password`, even where the resource owner password credentials grant is available.
 	GrantTypesSupported []string `json:"grant_types_supported,omitempty"`
-	// OpenID Connect Default ID Token Signing Algorithms  Algorithm used to sign OpenID Connect ID Tokens.
+	// OpenID Connect Default ID Token Signing Algorithms  Algorithm used to sign OpenID Connect ID Tokens. This field is not part of OpenID Connect Discovery.
 	IdTokenSignedResponseAlg []string `json:"id_token_signed_response_alg"`
 	// OpenID Connect Supported ID Token Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the OP for the ID Token to encode the Claims in a JWT.
 	IdTokenSigningAlgValuesSupported []string `json:"id_token_signing_alg_values_supported"`
-	// OpenID Connect Issuer URL  An URL using the https scheme with no query or fragment component that the OP asserts as its IssuerURL Identifier. If IssuerURL discovery is supported , this value MUST be identical to the issuer value returned by WebFinger. This also MUST be identical to the iss Claim value in ID Tokens issued from this IssuerURL.
+	// OpenID Connect Issuer URL  A URL using the https scheme with no query or fragment component that the OP asserts as its Issuer Identifier. If issuer discovery is supported, this value MUST be identical to the issuer value returned by WebFinger. This also MUST be identical to the iss Claim value in ID Tokens issued from this issuer.
 	Issuer string `json:"issuer"`
 	// OpenID Connect Well-Known JSON Web Keys URL  URL of the OP's JSON Web Key Set [JWK] document. This contains the signing key(s) the RP uses to validate signatures from the OP. The JWK Set MAY also contain the Server's encryption key(s), which are used by RPs to encrypt requests to the Server. When both signing and encryption keys are made available, a use (Key Use) parameter value is REQUIRED for all keys in the referenced JWK Set to indicate each key's intended usage. Although some algorithms allow the same key to be used for both signatures and encryption, doing so is NOT RECOMMENDED, as it is less secure. The JWK x5c parameter MAY be used to provide X.509 representations of keys provided. When used, the bare key values MUST still be present and MUST match those in the certificate.
 	JwksUri string `json:"jwks_uri"`
-	// OpenID Connect Dynamic Client Registration Endpoint URL
+	// OpenID Connect Dynamic Client Registration Endpoint URL  URL of the OpenID Connect Dynamic Client Registration endpoint. Present only if a client registration URL is configured.
 	RegistrationEndpoint *string `json:"registration_endpoint,omitempty"`
 	// OpenID Connect Supported Request Object Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the OP for Request Objects, which are described in Section 6.1 of OpenID Connect Core 1.0 [OpenID.Core]. These algorithms are used both when the Request Object is passed by value (using the request parameter) and when it is passed by reference (using the request_uri parameter).
 	RequestObjectSigningAlgValuesSupported []string `json:"request_object_signing_alg_values_supported,omitempty"`
@@ -71,21 +71,27 @@ type OidcConfiguration struct {
 	RequireRequestUriRegistration *bool `json:"require_request_uri_registration,omitempty"`
 	// OAuth 2.0 Supported Response Modes  JSON array containing a list of the OAuth 2.0 response_mode values that this OP supports.
 	ResponseModesSupported []string `json:"response_modes_supported,omitempty"`
-	// OAuth 2.0 Supported Response Types  JSON array containing a list of the OAuth 2.0 response_type values that this OP supports. Dynamic OpenID Providers MUST support the code, id_token, and the token id_token Response Type values.
+	// OAuth 2.0 Supported Response Types  JSON array containing a list of the OAuth 2.0 response_type values that this OP supports. It lists only `code` when the implicit grant is disabled.
 	ResponseTypesSupported []string `json:"response_types_supported"`
 	// OAuth 2.0 Token Revocation URL  URL of the authorization server's OAuth 2.0 revocation endpoint.
 	RevocationEndpoint *string `json:"revocation_endpoint,omitempty"`
-	// OAuth 2.0 Supported Scope Values  JSON array containing a list of the OAuth 2.0 [RFC6749] scope values that this server supports. The server MUST support the openid scope value. Servers MAY choose not to advertise some supported scope values even when this parameter is used
+	// OAuth 2.0 Revocation Endpoint Authentication Methods  JSON array containing a list of client authentication methods supported by the revocation endpoint.
+	RevocationEndpointAuthMethodsSupported []string `json:"revocation_endpoint_auth_methods_supported,omitempty"`
+	// OAuth 2.0 Revocation Endpoint Authentication Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the revocation endpoint for the signature on the JWT used to authenticate the client with the private_key_jwt method.
+	RevocationEndpointAuthSigningAlgValuesSupported []string `json:"revocation_endpoint_auth_signing_alg_values_supported,omitempty"`
+	// OAuth 2.0 Supported Scope Values  JSON array containing a list of the OAuth 2.0 [RFC6749] scope values that this server supports. The server MUST support the openid scope value. Servers MAY choose not to advertise some supported scope values even when this parameter is used.
 	ScopesSupported []string `json:"scopes_supported,omitempty"`
 	// OpenID Connect Supported Subject Types  JSON array containing a list of the Subject Identifier types that this OP supports. Valid types include pairwise and public.
 	SubjectTypesSupported []string `json:"subject_types_supported"`
 	// OAuth 2.0 Token Endpoint URL
 	TokenEndpoint string `json:"token_endpoint"`
-	// OAuth 2.0 Supported Client Authentication Methods  JSON array containing a list of Client Authentication methods supported by this Token Endpoint. The options are client_secret_post, client_secret_basic, client_secret_jwt, and private_key_jwt, as described in Section 9 of OpenID Connect Core 1.0
+	// OAuth 2.0 Supported Client Authentication Methods  JSON array containing a list of Client Authentication methods supported by this Token Endpoint, as described in Section 9 of OpenID Connect Core 1.0.
 	TokenEndpointAuthMethodsSupported []string `json:"token_endpoint_auth_methods_supported,omitempty"`
+	// OAuth 2.0 Token Endpoint Authentication Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the token endpoint for the signature on the JWT used to authenticate the client with the private_key_jwt method.
+	TokenEndpointAuthSigningAlgValuesSupported []string `json:"token_endpoint_auth_signing_alg_values_supported,omitempty"`
 	// OpenID Connect Userinfo URL  URL of the OP's UserInfo Endpoint.
 	UserinfoEndpoint *string `json:"userinfo_endpoint,omitempty"`
-	// OpenID Connect User Userinfo Signing Algorithm  Algorithm used to sign OpenID Connect Userinfo Responses.
+	// OpenID Connect Userinfo Signing Algorithm  Algorithm used to sign OpenID Connect Userinfo Responses. This field is not part of OpenID Connect Discovery.
 	UserinfoSignedResponseAlg []string `json:"userinfo_signed_response_alg"`
 	// OpenID Connect Supported Userinfo Signing Algorithm  JSON array containing a list of the JWS [JWS] signing algorithms (alg values) [JWA] supported by the UserInfo Endpoint to encode the Claims in a JWT [JWT].
 	UserinfoSigningAlgValuesSupported []string `json:"userinfo_signing_alg_values_supported,omitempty"`
@@ -929,6 +935,70 @@ func (o *OidcConfiguration) SetRevocationEndpoint(v string) {
 	o.RevocationEndpoint = &v
 }
 
+// GetRevocationEndpointAuthMethodsSupported returns the RevocationEndpointAuthMethodsSupported field value if set, zero value otherwise.
+func (o *OidcConfiguration) GetRevocationEndpointAuthMethodsSupported() []string {
+	if o == nil || IsNil(o.RevocationEndpointAuthMethodsSupported) {
+		var ret []string
+		return ret
+	}
+	return o.RevocationEndpointAuthMethodsSupported
+}
+
+// GetRevocationEndpointAuthMethodsSupportedOk returns a tuple with the RevocationEndpointAuthMethodsSupported field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OidcConfiguration) GetRevocationEndpointAuthMethodsSupportedOk() ([]string, bool) {
+	if o == nil || IsNil(o.RevocationEndpointAuthMethodsSupported) {
+		return nil, false
+	}
+	return o.RevocationEndpointAuthMethodsSupported, true
+}
+
+// HasRevocationEndpointAuthMethodsSupported returns a boolean if a field has been set.
+func (o *OidcConfiguration) HasRevocationEndpointAuthMethodsSupported() bool {
+	if o != nil && !IsNil(o.RevocationEndpointAuthMethodsSupported) {
+		return true
+	}
+
+	return false
+}
+
+// SetRevocationEndpointAuthMethodsSupported gets a reference to the given []string and assigns it to the RevocationEndpointAuthMethodsSupported field.
+func (o *OidcConfiguration) SetRevocationEndpointAuthMethodsSupported(v []string) {
+	o.RevocationEndpointAuthMethodsSupported = v
+}
+
+// GetRevocationEndpointAuthSigningAlgValuesSupported returns the RevocationEndpointAuthSigningAlgValuesSupported field value if set, zero value otherwise.
+func (o *OidcConfiguration) GetRevocationEndpointAuthSigningAlgValuesSupported() []string {
+	if o == nil || IsNil(o.RevocationEndpointAuthSigningAlgValuesSupported) {
+		var ret []string
+		return ret
+	}
+	return o.RevocationEndpointAuthSigningAlgValuesSupported
+}
+
+// GetRevocationEndpointAuthSigningAlgValuesSupportedOk returns a tuple with the RevocationEndpointAuthSigningAlgValuesSupported field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OidcConfiguration) GetRevocationEndpointAuthSigningAlgValuesSupportedOk() ([]string, bool) {
+	if o == nil || IsNil(o.RevocationEndpointAuthSigningAlgValuesSupported) {
+		return nil, false
+	}
+	return o.RevocationEndpointAuthSigningAlgValuesSupported, true
+}
+
+// HasRevocationEndpointAuthSigningAlgValuesSupported returns a boolean if a field has been set.
+func (o *OidcConfiguration) HasRevocationEndpointAuthSigningAlgValuesSupported() bool {
+	if o != nil && !IsNil(o.RevocationEndpointAuthSigningAlgValuesSupported) {
+		return true
+	}
+
+	return false
+}
+
+// SetRevocationEndpointAuthSigningAlgValuesSupported gets a reference to the given []string and assigns it to the RevocationEndpointAuthSigningAlgValuesSupported field.
+func (o *OidcConfiguration) SetRevocationEndpointAuthSigningAlgValuesSupported(v []string) {
+	o.RevocationEndpointAuthSigningAlgValuesSupported = v
+}
+
 // GetScopesSupported returns the ScopesSupported field value if set, zero value otherwise.
 func (o *OidcConfiguration) GetScopesSupported() []string {
 	if o == nil || IsNil(o.ScopesSupported) {
@@ -1039,6 +1109,38 @@ func (o *OidcConfiguration) HasTokenEndpointAuthMethodsSupported() bool {
 // SetTokenEndpointAuthMethodsSupported gets a reference to the given []string and assigns it to the TokenEndpointAuthMethodsSupported field.
 func (o *OidcConfiguration) SetTokenEndpointAuthMethodsSupported(v []string) {
 	o.TokenEndpointAuthMethodsSupported = v
+}
+
+// GetTokenEndpointAuthSigningAlgValuesSupported returns the TokenEndpointAuthSigningAlgValuesSupported field value if set, zero value otherwise.
+func (o *OidcConfiguration) GetTokenEndpointAuthSigningAlgValuesSupported() []string {
+	if o == nil || IsNil(o.TokenEndpointAuthSigningAlgValuesSupported) {
+		var ret []string
+		return ret
+	}
+	return o.TokenEndpointAuthSigningAlgValuesSupported
+}
+
+// GetTokenEndpointAuthSigningAlgValuesSupportedOk returns a tuple with the TokenEndpointAuthSigningAlgValuesSupported field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OidcConfiguration) GetTokenEndpointAuthSigningAlgValuesSupportedOk() ([]string, bool) {
+	if o == nil || IsNil(o.TokenEndpointAuthSigningAlgValuesSupported) {
+		return nil, false
+	}
+	return o.TokenEndpointAuthSigningAlgValuesSupported, true
+}
+
+// HasTokenEndpointAuthSigningAlgValuesSupported returns a boolean if a field has been set.
+func (o *OidcConfiguration) HasTokenEndpointAuthSigningAlgValuesSupported() bool {
+	if o != nil && !IsNil(o.TokenEndpointAuthSigningAlgValuesSupported) {
+		return true
+	}
+
+	return false
+}
+
+// SetTokenEndpointAuthSigningAlgValuesSupported gets a reference to the given []string and assigns it to the TokenEndpointAuthSigningAlgValuesSupported field.
+func (o *OidcConfiguration) SetTokenEndpointAuthSigningAlgValuesSupported(v []string) {
+	o.TokenEndpointAuthSigningAlgValuesSupported = v
 }
 
 // GetUserinfoEndpoint returns the UserinfoEndpoint field value if set, zero value otherwise.
@@ -1206,6 +1308,12 @@ func (o OidcConfiguration) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RevocationEndpoint) {
 		toSerialize["revocation_endpoint"] = o.RevocationEndpoint
 	}
+	if !IsNil(o.RevocationEndpointAuthMethodsSupported) {
+		toSerialize["revocation_endpoint_auth_methods_supported"] = o.RevocationEndpointAuthMethodsSupported
+	}
+	if !IsNil(o.RevocationEndpointAuthSigningAlgValuesSupported) {
+		toSerialize["revocation_endpoint_auth_signing_alg_values_supported"] = o.RevocationEndpointAuthSigningAlgValuesSupported
+	}
 	if !IsNil(o.ScopesSupported) {
 		toSerialize["scopes_supported"] = o.ScopesSupported
 	}
@@ -1213,6 +1321,9 @@ func (o OidcConfiguration) ToMap() (map[string]interface{}, error) {
 	toSerialize["token_endpoint"] = o.TokenEndpoint
 	if !IsNil(o.TokenEndpointAuthMethodsSupported) {
 		toSerialize["token_endpoint_auth_methods_supported"] = o.TokenEndpointAuthMethodsSupported
+	}
+	if !IsNil(o.TokenEndpointAuthSigningAlgValuesSupported) {
+		toSerialize["token_endpoint_auth_signing_alg_values_supported"] = o.TokenEndpointAuthSigningAlgValuesSupported
 	}
 	if !IsNil(o.UserinfoEndpoint) {
 		toSerialize["userinfo_endpoint"] = o.UserinfoEndpoint
@@ -1300,10 +1411,13 @@ func (o *OidcConfiguration) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "response_modes_supported")
 		delete(additionalProperties, "response_types_supported")
 		delete(additionalProperties, "revocation_endpoint")
+		delete(additionalProperties, "revocation_endpoint_auth_methods_supported")
+		delete(additionalProperties, "revocation_endpoint_auth_signing_alg_values_supported")
 		delete(additionalProperties, "scopes_supported")
 		delete(additionalProperties, "subject_types_supported")
 		delete(additionalProperties, "token_endpoint")
 		delete(additionalProperties, "token_endpoint_auth_methods_supported")
+		delete(additionalProperties, "token_endpoint_auth_signing_alg_values_supported")
 		delete(additionalProperties, "userinfo_endpoint")
 		delete(additionalProperties, "userinfo_signed_response_alg")
 		delete(additionalProperties, "userinfo_signing_alg_values_supported")

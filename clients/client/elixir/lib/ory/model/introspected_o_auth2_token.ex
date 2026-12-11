@@ -3,7 +3,7 @@
 
 defmodule Ory.Model.IntrospectedOAuth2Token do
   @moduledoc """
-  Introspection contains an access token's session data as specified by [IETF RFC 7662](https://tools.ietf.org/html/rfc7662)
+  The session data of an access or refresh token as specified by [IETF RFC 7662](https://tools.ietf.org/html/rfc7662).
   """
 
   @derive Jason.Encoder

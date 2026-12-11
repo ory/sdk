@@ -6,12 +6,12 @@ Trust OAuth2 JWT Bearer Grant Type Issuer Request Body
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**allow_any_subject** | **boolean** | The \&quot;allow_any_subject\&quot; indicates that the issuer is allowed to have any principal as the subject of the JWT. | [optional] [default to undefined]
-**expires_at** | **string** | The \&quot;expires_at\&quot; indicates, when grant will expire, so we will reject assertion from \&quot;issuer\&quot; targeting \&quot;subject\&quot;. | [default to undefined]
-**issuer** | **string** | The \&quot;issuer\&quot; identifies the principal that issued the JWT assertion (same as \&quot;iss\&quot; claim in JWT). | [default to undefined]
+**allow_any_subject** | **boolean** | Whether JWT assertions from this issuer may have any subject. Set either &#x60;subject&#x60; or &#x60;allow_any_subject&#x60;, but not both. | [optional] [default to undefined]
+**expires_at** | **string** | The time when the trust relationship expires. Ory rejects JWT assertions that rely on it after this time. Ory rounds it to whole seconds. | [default to undefined]
+**issuer** | **string** | The issuer of the JWT assertions, matched against their &#x60;iss&#x60; claim. | [default to undefined]
 **jwk** | [**JsonWebKey**](JsonWebKey.md) |  | [default to undefined]
-**scope** | **Array&lt;string&gt;** | The \&quot;scope\&quot; contains list of scope values (as described in Section 3.3 of OAuth 2.0 [RFC6749]) | [default to undefined]
-**subject** | **string** | The \&quot;subject\&quot; identifies the principal that is the subject of the JWT. | [optional] [default to undefined]
+**scope** | **Array&lt;string&gt;** | The scopes that JWT assertions from this issuer may request. A token request for a scope that none of these values allows fails with &#x60;invalid_scope&#x60;. | [default to undefined]
+**subject** | **string** | The subject of the JWT assertions, matched against their &#x60;sub&#x60; claim. Set either &#x60;subject&#x60; or &#x60;allow_any_subject&#x60;, but not both. | [optional] [default to undefined]
 
 ## Example
 

@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **status** | **String** | Status always contains \&quot;ok\&quot;. | [optional] |
+| **status** | **String** | Always \&quot;ok\&quot;. | [optional] |
 
 ## Example
 
@@ -12,7 +12,7 @@
 require 'ory-client'
 
 instance = OryClient::HealthStatus.new(
-  status: null
+  status: ok
 )
 ```
 

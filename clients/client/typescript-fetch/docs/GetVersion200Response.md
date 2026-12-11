@@ -15,7 +15,7 @@ import type { GetVersion200Response } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "version": null,
+  "version": v26.4.29,
 } satisfies GetVersion200Response
 
 console.log(example)

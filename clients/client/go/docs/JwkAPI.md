@@ -10,7 +10,7 @@ Method | HTTP request | Description
 [**GetJsonWebKey**](JwkAPI.md#GetJsonWebKey) | **Get** /admin/keys/{set}/{kid} | Get JSON Web Key
 [**GetJsonWebKeySet**](JwkAPI.md#GetJsonWebKeySet) | **Get** /admin/keys/{set} | Retrieve a JSON Web Key Set
 [**SetJsonWebKey**](JwkAPI.md#SetJsonWebKey) | **Put** /admin/keys/{set}/{kid} | Set JSON Web Key
-[**SetJsonWebKeySet**](JwkAPI.md#SetJsonWebKeySet) | **Put** /admin/keys/{set} | Update a JSON Web Key Set
+[**SetJsonWebKeySet**](JwkAPI.md#SetJsonWebKeySet) | **Put** /admin/keys/{set} | Create or Replace a JSON Web Key Set
 
 
 
@@ -35,8 +35,8 @@ import (
 )
 
 func main() {
-	set := "set_example" // string | The JSON Web Key Set ID
-	createJsonWebKeySet := *openapiclient.NewCreateJsonWebKeySet("Alg_example", "Kid_example", "Use_example") // CreateJsonWebKeySet | 
+	set := "my-key-set" // string | The ID of the JSON Web Key Set.
+	createJsonWebKeySet := *openapiclient.NewCreateJsonWebKeySet("RS256", "b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15", "sig") // CreateJsonWebKeySet | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -56,7 +56,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**set** | **string** | The JSON Web Key Set ID | 
+**set** | **string** | The ID of the JSON Web Key Set. | 
 
 ### Other Parameters
 
@@ -107,8 +107,8 @@ import (
 )
 
 func main() {
-	set := "set_example" // string | The JSON Web Key Set
-	kid := "kid_example" // string | The JSON Web Key ID (kid)
+	set := "my-key-set" // string | The ID of the JSON Web Key Set.
+	kid := "b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15" // string | The key ID (`kid`) of the JSON Web Key.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -126,8 +126,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**set** | **string** | The JSON Web Key Set | 
-**kid** | **string** | The JSON Web Key ID (kid) | 
+**set** | **string** | The ID of the JSON Web Key Set. | 
+**kid** | **string** | The key ID (&#x60;kid&#x60;) of the JSON Web Key. | 
 
 ### Other Parameters
 
@@ -178,7 +178,7 @@ import (
 )
 
 func main() {
-	set := "set_example" // string | The JSON Web Key Set
+	set := "my-key-set" // string | The ID of the JSON Web Key Set.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -196,7 +196,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**set** | **string** | The JSON Web Key Set | 
+**set** | **string** | The ID of the JSON Web Key Set. | 
 
 ### Other Parameters
 
@@ -246,8 +246,8 @@ import (
 )
 
 func main() {
-	set := "set_example" // string | JSON Web Key Set ID
-	kid := "kid_example" // string | JSON Web Key ID
+	set := "hydra.openid.id-token" // string | The ID of the JSON Web Key Set.
+	kid := "b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15" // string | The key ID (`kid`) of the JSON Web Key.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -267,8 +267,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**set** | **string** | JSON Web Key Set ID | 
-**kid** | **string** | JSON Web Key ID | 
+**set** | **string** | The ID of the JSON Web Key Set. | 
+**kid** | **string** | The key ID (&#x60;kid&#x60;) of the JSON Web Key. | 
 
 ### Other Parameters
 
@@ -319,7 +319,7 @@ import (
 )
 
 func main() {
-	set := "set_example" // string | JSON Web Key Set ID
+	set := "hydra.openid.id-token" // string | The ID of the JSON Web Key Set.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -339,7 +339,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**set** | **string** | JSON Web Key Set ID | 
+**set** | **string** | The ID of the JSON Web Key Set. | 
 
 ### Other Parameters
 
@@ -389,9 +389,9 @@ import (
 )
 
 func main() {
-	set := "set_example" // string | The JSON Web Key Set ID
-	kid := "kid_example" // string | JSON Web Key ID
-	jsonWebKey := *openapiclient.NewJsonWebKey("RS256", "1603dfe0af8f4596", "RSA", "sig") // JsonWebKey |  (optional)
+	set := "hydra.openid.id-token" // string | The ID of the JSON Web Key Set.
+	kid := "b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15" // string | The key ID (`kid`) of the JSON Web Key.
+	jsonWebKey := *openapiclient.NewJsonWebKey("RS256", "b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15", "RSA", "sig") // JsonWebKey |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -411,8 +411,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**set** | **string** | The JSON Web Key Set ID | 
-**kid** | **string** | JSON Web Key ID | 
+**set** | **string** | The ID of the JSON Web Key Set. | 
+**kid** | **string** | The key ID (&#x60;kid&#x60;) of the JSON Web Key. | 
 
 ### Other Parameters
 
@@ -447,7 +447,7 @@ Name | Type | Description  | Notes
 
 > JsonWebKeySet SetJsonWebKeySet(ctx, set).JsonWebKeySet(jsonWebKeySet).Execute()
 
-Update a JSON Web Key Set
+Create or Replace a JSON Web Key Set
 
 
 
@@ -464,7 +464,7 @@ import (
 )
 
 func main() {
-	set := "set_example" // string | The JSON Web Key Set ID
+	set := "my-key-set" // string | The ID of the JSON Web Key Set.
 	jsonWebKeySet := *openapiclient.NewJsonWebKeySet() // JsonWebKeySet |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -485,7 +485,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**set** | **string** | The JSON Web Key Set ID | 
+**set** | **string** | The ID of the JSON Web Key Set. | 
 
 ### Other Parameters
 

@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -18,21 +18,33 @@ import (
 // checks if the OidcUserInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OidcUserInfo{}
 
-// OidcUserInfo OpenID Connect Userinfo
+// OidcUserInfo The claims of the ID token issued with the access token. Claims such as `email` or `name` are present only if the consent app sets them in `session.id_token` when it accepts the consent request; they appear here as top-level claims. Ory Hydra returns these claims as the consent app set them and does not validate their format.
 type OidcUserInfo struct {
-	// End-User's birthday, represented as an ISO 8601:2004 [ISO8601‑2004] YYYY-MM-DD format. The year MAY be 0000, indicating that it is omitted. To represent only the year, YYYY format is allowed. Note that depending on the underlying platform's date related function, providing just year can result in varying month and day, so the implementers need to take this factor into account to correctly process the dates.
+	// Authentication Context Class Reference that the login app set when it accepted the login request.
+	Acr *string `json:"acr,omitempty"`
+	// Authentication Methods References that the login app set when it accepted the login request.
+	Amr []string `json:"amr,omitempty"`
+	// Audience of the claims: the OAuth 2.0 client ID the access token was issued to.
+	Aud []string `json:"aud,omitempty"`
+	// Time at which the End-User authenticated, in seconds since the Unix epoch.
+	AuthTime *int64 `json:"auth_time,omitempty"`
+	// The End-User's birthday in the format `YYYY-MM-DD`, or `YYYY` if only the year is known. The year `0000` means that it is omitted.
 	Birthdate *string `json:"birthdate,omitempty"`
-	// End-User's preferred e-mail address. Its value MUST conform to the RFC 5322 [RFC5322] addr-spec syntax. The RP MUST NOT rely upon this value being unique, as discussed in Section 5.7.
+	// The End-User's preferred email address. Don't rely on it being unique.
 	Email *string `json:"email,omitempty"`
-	// True if the End-User's e-mail address has been verified; otherwise false. When this Claim Value is true, this means that the OP took affirmative steps to ensure that this e-mail address was controlled by the End-User at the time the verification was performed. The means by which an e-mail address is verified is context-specific, and dependent upon the trust framework or contractual agreements within which the parties are operating.
+	// True if the End-User's email address was verified, otherwise false.
 	EmailVerified *bool `json:"email_verified,omitempty"`
 	// Surname(s) or last name(s) of the End-User. Note that in some cultures, people can have multiple family names or no family name; all can be present, with the names being separated by space characters.
 	FamilyName *string `json:"family_name,omitempty"`
-	// End-User's gender. Values defined by this specification are female and male. Other values MAY be used when neither of the defined values are applicable.
+	// The End-User's gender, for example `female` or `male`.
 	Gender *string `json:"gender,omitempty"`
 	// Given name(s) or first name(s) of the End-User. Note that in some cultures, people can have multiple given names; all can be present, with the names being separated by space characters.
 	GivenName *string `json:"given_name,omitempty"`
-	// End-User's locale, represented as a BCP47 [RFC5646] language tag. This is typically an ISO 639-1 Alpha-2 [ISO639‑1] language code in lowercase and an ISO 3166-1 Alpha-2 [ISO3166‑1] country code in uppercase, separated by a dash. For example, en-US or fr-CA. As a compatibility note, some implementations have used an underscore as the separator rather than a dash, for example, en_US; Relying Parties MAY choose to accept this locale syntax as well.
+	// Time at which the ID token was issued, in seconds since the Unix epoch.
+	Iat *int64 `json:"iat,omitempty"`
+	// Issuer of the claims.
+	Iss *string `json:"iss,omitempty"`
+	// The End-User's locale as a BCP 47 language tag, for example `en-US` or `fr-CA`.
 	Locale *string `json:"locale,omitempty"`
 	// Middle name(s) of the End-User. Note that in some cultures, people can have multiple middle names; all can be present, with the names being separated by space characters. Also note that in some cultures, middle names are not used.
 	MiddleName *string `json:"middle_name,omitempty"`
@@ -40,23 +52,25 @@ type OidcUserInfo struct {
 	Name *string `json:"name,omitempty"`
 	// Casual name of the End-User that may or may not be the same as the given_name. For instance, a nickname value of Mike might be returned alongside a given_name value of Michael.
 	Nickname *string `json:"nickname,omitempty"`
-	// End-User's preferred telephone number. E.164 [E.164] is RECOMMENDED as the format of this Claim, for example, +1 (425) 555-1212 or +56 (2) 687 2400. If the phone number contains an extension, it is RECOMMENDED that the extension be represented using the RFC 3966 [RFC3966] extension syntax, for example, +1 (604) 555-1234;ext=5678.
+	// The End-User's preferred telephone number, recommended in E.164 format, for example `+14255551212`.
 	PhoneNumber *string `json:"phone_number,omitempty"`
-	// True if the End-User's phone number has been verified; otherwise false. When this Claim Value is true, this means that the OP took affirmative steps to ensure that this phone number was controlled by the End-User at the time the verification was performed. The means by which a phone number is verified is context-specific, and dependent upon the trust framework or contractual agreements within which the parties are operating. When true, the phone_number Claim MUST be in E.164 format and any extensions MUST be represented in RFC 3966 format.
+	// True if the End-User's phone number was verified, otherwise false.
 	PhoneNumberVerified *bool `json:"phone_number_verified,omitempty"`
-	// URL of the End-User's profile picture. This URL MUST refer to an image file (for example, a PNG, JPEG, or GIF image file), rather than to a Web page containing an image. Note that this URL SHOULD specifically reference a profile photo of the End-User suitable for displaying when describing the End-User, rather than an arbitrary photo taken by the End-User.
+	// The URL of an image file with the End-User's profile picture.
 	Picture *string `json:"picture,omitempty"`
-	// Non-unique shorthand name by which the End-User wishes to be referred to at the RP, such as janedoe or j.doe. This value MAY be any valid JSON string including special characters such as @, /, or whitespace.
+	// A shorthand name by which the End-User wishes to be referred to, such as `janedoe` or `j.doe`. It is not necessarily unique.
 	PreferredUsername *string `json:"preferred_username,omitempty"`
 	// URL of the End-User's profile page. The contents of this Web page SHOULD be about the End-User.
 	Profile *string `json:"profile,omitempty"`
-	// Subject - Identifier for the End-User at the IssuerURL.
+	// Time at which the authorization was requested, in seconds since the Unix epoch.
+	Rat *int64 `json:"rat,omitempty"`
+	// Identifier for the End-User at the issuer.
 	Sub *string `json:"sub,omitempty"`
-	// Time the End-User's information was last updated. Its value is a JSON number representing the number of seconds from 1970-01-01T0:0:0Z as measured in UTC until the date/time.
+	// The time the End-User's information was last updated, in seconds since the Unix epoch.
 	UpdatedAt *int64 `json:"updated_at,omitempty"`
 	// URL of the End-User's Web page or blog. This Web page SHOULD contain information published by the End-User or an organization that the End-User is affiliated with.
 	Website *string `json:"website,omitempty"`
-	// String from zoneinfo [zoneinfo] time zone database representing the End-User's time zone. For example, Europe/Paris or America/Los_Angeles.
+	// The End-User's time zone from the IANA time zone database, for example `Europe/Paris` or `America/Los_Angeles`.
 	Zoneinfo *string `json:"zoneinfo,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -78,6 +92,134 @@ func NewOidcUserInfo() *OidcUserInfo {
 func NewOidcUserInfoWithDefaults() *OidcUserInfo {
 	this := OidcUserInfo{}
 	return &this
+}
+
+// GetAcr returns the Acr field value if set, zero value otherwise.
+func (o *OidcUserInfo) GetAcr() string {
+	if o == nil || IsNil(o.Acr) {
+		var ret string
+		return ret
+	}
+	return *o.Acr
+}
+
+// GetAcrOk returns a tuple with the Acr field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OidcUserInfo) GetAcrOk() (*string, bool) {
+	if o == nil || IsNil(o.Acr) {
+		return nil, false
+	}
+	return o.Acr, true
+}
+
+// HasAcr returns a boolean if a field has been set.
+func (o *OidcUserInfo) HasAcr() bool {
+	if o != nil && !IsNil(o.Acr) {
+		return true
+	}
+
+	return false
+}
+
+// SetAcr gets a reference to the given string and assigns it to the Acr field.
+func (o *OidcUserInfo) SetAcr(v string) {
+	o.Acr = &v
+}
+
+// GetAmr returns the Amr field value if set, zero value otherwise.
+func (o *OidcUserInfo) GetAmr() []string {
+	if o == nil || IsNil(o.Amr) {
+		var ret []string
+		return ret
+	}
+	return o.Amr
+}
+
+// GetAmrOk returns a tuple with the Amr field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OidcUserInfo) GetAmrOk() ([]string, bool) {
+	if o == nil || IsNil(o.Amr) {
+		return nil, false
+	}
+	return o.Amr, true
+}
+
+// HasAmr returns a boolean if a field has been set.
+func (o *OidcUserInfo) HasAmr() bool {
+	if o != nil && !IsNil(o.Amr) {
+		return true
+	}
+
+	return false
+}
+
+// SetAmr gets a reference to the given []string and assigns it to the Amr field.
+func (o *OidcUserInfo) SetAmr(v []string) {
+	o.Amr = v
+}
+
+// GetAud returns the Aud field value if set, zero value otherwise.
+func (o *OidcUserInfo) GetAud() []string {
+	if o == nil || IsNil(o.Aud) {
+		var ret []string
+		return ret
+	}
+	return o.Aud
+}
+
+// GetAudOk returns a tuple with the Aud field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OidcUserInfo) GetAudOk() ([]string, bool) {
+	if o == nil || IsNil(o.Aud) {
+		return nil, false
+	}
+	return o.Aud, true
+}
+
+// HasAud returns a boolean if a field has been set.
+func (o *OidcUserInfo) HasAud() bool {
+	if o != nil && !IsNil(o.Aud) {
+		return true
+	}
+
+	return false
+}
+
+// SetAud gets a reference to the given []string and assigns it to the Aud field.
+func (o *OidcUserInfo) SetAud(v []string) {
+	o.Aud = v
+}
+
+// GetAuthTime returns the AuthTime field value if set, zero value otherwise.
+func (o *OidcUserInfo) GetAuthTime() int64 {
+	if o == nil || IsNil(o.AuthTime) {
+		var ret int64
+		return ret
+	}
+	return *o.AuthTime
+}
+
+// GetAuthTimeOk returns a tuple with the AuthTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OidcUserInfo) GetAuthTimeOk() (*int64, bool) {
+	if o == nil || IsNil(o.AuthTime) {
+		return nil, false
+	}
+	return o.AuthTime, true
+}
+
+// HasAuthTime returns a boolean if a field has been set.
+func (o *OidcUserInfo) HasAuthTime() bool {
+	if o != nil && !IsNil(o.AuthTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthTime gets a reference to the given int64 and assigns it to the AuthTime field.
+func (o *OidcUserInfo) SetAuthTime(v int64) {
+	o.AuthTime = &v
 }
 
 // GetBirthdate returns the Birthdate field value if set, zero value otherwise.
@@ -270,6 +412,70 @@ func (o *OidcUserInfo) HasGivenName() bool {
 // SetGivenName gets a reference to the given string and assigns it to the GivenName field.
 func (o *OidcUserInfo) SetGivenName(v string) {
 	o.GivenName = &v
+}
+
+// GetIat returns the Iat field value if set, zero value otherwise.
+func (o *OidcUserInfo) GetIat() int64 {
+	if o == nil || IsNil(o.Iat) {
+		var ret int64
+		return ret
+	}
+	return *o.Iat
+}
+
+// GetIatOk returns a tuple with the Iat field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OidcUserInfo) GetIatOk() (*int64, bool) {
+	if o == nil || IsNil(o.Iat) {
+		return nil, false
+	}
+	return o.Iat, true
+}
+
+// HasIat returns a boolean if a field has been set.
+func (o *OidcUserInfo) HasIat() bool {
+	if o != nil && !IsNil(o.Iat) {
+		return true
+	}
+
+	return false
+}
+
+// SetIat gets a reference to the given int64 and assigns it to the Iat field.
+func (o *OidcUserInfo) SetIat(v int64) {
+	o.Iat = &v
+}
+
+// GetIss returns the Iss field value if set, zero value otherwise.
+func (o *OidcUserInfo) GetIss() string {
+	if o == nil || IsNil(o.Iss) {
+		var ret string
+		return ret
+	}
+	return *o.Iss
+}
+
+// GetIssOk returns a tuple with the Iss field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OidcUserInfo) GetIssOk() (*string, bool) {
+	if o == nil || IsNil(o.Iss) {
+		return nil, false
+	}
+	return o.Iss, true
+}
+
+// HasIss returns a boolean if a field has been set.
+func (o *OidcUserInfo) HasIss() bool {
+	if o != nil && !IsNil(o.Iss) {
+		return true
+	}
+
+	return false
+}
+
+// SetIss gets a reference to the given string and assigns it to the Iss field.
+func (o *OidcUserInfo) SetIss(v string) {
+	o.Iss = &v
 }
 
 // GetLocale returns the Locale field value if set, zero value otherwise.
@@ -560,6 +766,38 @@ func (o *OidcUserInfo) SetProfile(v string) {
 	o.Profile = &v
 }
 
+// GetRat returns the Rat field value if set, zero value otherwise.
+func (o *OidcUserInfo) GetRat() int64 {
+	if o == nil || IsNil(o.Rat) {
+		var ret int64
+		return ret
+	}
+	return *o.Rat
+}
+
+// GetRatOk returns a tuple with the Rat field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OidcUserInfo) GetRatOk() (*int64, bool) {
+	if o == nil || IsNil(o.Rat) {
+		return nil, false
+	}
+	return o.Rat, true
+}
+
+// HasRat returns a boolean if a field has been set.
+func (o *OidcUserInfo) HasRat() bool {
+	if o != nil && !IsNil(o.Rat) {
+		return true
+	}
+
+	return false
+}
+
+// SetRat gets a reference to the given int64 and assigns it to the Rat field.
+func (o *OidcUserInfo) SetRat(v int64) {
+	o.Rat = &v
+}
+
 // GetSub returns the Sub field value if set, zero value otherwise.
 func (o *OidcUserInfo) GetSub() string {
 	if o == nil || IsNil(o.Sub) {
@@ -698,6 +936,18 @@ func (o OidcUserInfo) MarshalJSON() ([]byte, error) {
 
 func (o OidcUserInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Acr) {
+		toSerialize["acr"] = o.Acr
+	}
+	if !IsNil(o.Amr) {
+		toSerialize["amr"] = o.Amr
+	}
+	if !IsNil(o.Aud) {
+		toSerialize["aud"] = o.Aud
+	}
+	if !IsNil(o.AuthTime) {
+		toSerialize["auth_time"] = o.AuthTime
+	}
 	if !IsNil(o.Birthdate) {
 		toSerialize["birthdate"] = o.Birthdate
 	}
@@ -715,6 +965,12 @@ func (o OidcUserInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.GivenName) {
 		toSerialize["given_name"] = o.GivenName
+	}
+	if !IsNil(o.Iat) {
+		toSerialize["iat"] = o.Iat
+	}
+	if !IsNil(o.Iss) {
+		toSerialize["iss"] = o.Iss
 	}
 	if !IsNil(o.Locale) {
 		toSerialize["locale"] = o.Locale
@@ -742,6 +998,9 @@ func (o OidcUserInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Profile) {
 		toSerialize["profile"] = o.Profile
+	}
+	if !IsNil(o.Rat) {
+		toSerialize["rat"] = o.Rat
 	}
 	if !IsNil(o.Sub) {
 		toSerialize["sub"] = o.Sub
@@ -777,12 +1036,18 @@ func (o *OidcUserInfo) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "acr")
+		delete(additionalProperties, "amr")
+		delete(additionalProperties, "aud")
+		delete(additionalProperties, "auth_time")
 		delete(additionalProperties, "birthdate")
 		delete(additionalProperties, "email")
 		delete(additionalProperties, "email_verified")
 		delete(additionalProperties, "family_name")
 		delete(additionalProperties, "gender")
 		delete(additionalProperties, "given_name")
+		delete(additionalProperties, "iat")
+		delete(additionalProperties, "iss")
 		delete(additionalProperties, "locale")
 		delete(additionalProperties, "middle_name")
 		delete(additionalProperties, "name")
@@ -792,6 +1057,7 @@ func (o *OidcUserInfo) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "picture")
 		delete(additionalProperties, "preferred_username")
 		delete(additionalProperties, "profile")
+		delete(additionalProperties, "rat")
 		delete(additionalProperties, "sub")
 		delete(additionalProperties, "updated_at")
 		delete(additionalProperties, "website")

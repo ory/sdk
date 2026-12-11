@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Errors** | Pointer to **map[string]string** | Errors contains a list of errors that caused the not ready status. | [optional] 
+**Errors** | Pointer to **map[string]string** | The errors that caused the not ready status. | [optional] 
 
 ## Methods
 

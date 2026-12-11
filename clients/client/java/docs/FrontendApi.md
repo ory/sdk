@@ -25,6 +25,7 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 | [**getLoginFlow**](FrontendApi.md#getLoginFlow) | **GET** /self-service/login/flows | Get Login Flow |
 | [**getRecoveryFlow**](FrontendApi.md#getRecoveryFlow) | **GET** /self-service/recovery/flows | Get Recovery Flow |
 | [**getRegistrationFlow**](FrontendApi.md#getRegistrationFlow) | **GET** /self-service/registration/flows | Get Registration Flow |
+| [**getSamlAuthnRequestForm**](FrontendApi.md#getSamlAuthnRequestForm) | **GET** /self-service/methods/saml/authn-request | Get the Native SAML AuthnRequest Form |
 | [**getSamlMetadata**](FrontendApi.md#getSamlMetadata) | **GET** /self-service/methods/saml/metadata | Get SAML SP Metadata |
 | [**getSamlProviderMetadata**](FrontendApi.md#getSamlProviderMetadata) | **GET** /self-service/methods/saml/metadata/{provider} | Get Per-Connection SAML SP Metadata |
 | [**getSettingsFlow**](FrontendApi.md#getSettingsFlow) | **GET** /self-service/settings/flows | Get Settings Flow |
@@ -1469,6 +1470,70 @@ No authorization required
 | **410** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
 
+<a id="getSamlAuthnRequestForm"></a>
+# **getSamlAuthnRequestForm**
+> String getSamlAuthnRequestForm(token)
+
+Get the Native SAML AuthnRequest Form
+
+This endpoint returns the self-submitting HTML form that delivers the AuthnRequest of a native SAML sign-in to an identity provider that uses the HTTP-POST binding. A settings flow that links such a connection sends clients that submit JSON here with &#x60;redirect_browser_to&#x60;.  Only the browser that submitted the settings flow gets the form. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+
+### Example
+```java
+// Import classes:
+import sh.ory.ApiClient;
+import sh.ory.ApiException;
+import sh.ory.Configuration;
+import sh.ory.models.*;
+import sh.ory.api.FrontendApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://playground.projects.oryapis.com");
+
+    FrontendApi apiInstance = new FrontendApi(defaultClient);
+    String token = "token_example"; // String | The token of the SAML sign-in, as the settings flow returned it.
+    try {
+      String result = apiInstance.getSamlAuthnRequestForm(token);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling FrontendApi#getSamlAuthnRequestForm");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **token** | **String**| The token of the SAML sign-in, as the settings flow returned it. | |
+
+### Return type
+
+**String**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The self-submitting HTML form the HTTP-POST binding renders to deliver the AuthnRequest to the identity provider. It is never parsed by an API client: the browser executes its onload handler and submits it automatically. |  -  |
+| **404** | JSON API Error Response |  -  |
+| **0** | JSON API Error Response |  -  |
+
 <a id="getSamlMetadata"></a>
 # **getSamlMetadata**
 > String getSamlMetadata()
@@ -1912,7 +1977,7 @@ No authorization required
 
 Initiate Native SAML Sign-In
 
-This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the &#x60;flow&#x60; query parameter exists as the kind named by &#x60;purpose&#x60;, builds a SAML AuthnRequest, and forwards the browser to the identity provider&#39;s Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login, registration, or settings flow redirects here as a browser navigation once a SAML connection has been selected. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the &#x60;flow&#x60; query parameter exists as the kind named by &#x60;purpose&#x60;, builds a SAML AuthnRequest, and forwards the browser to the identity provider&#39;s Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login or registration flow redirects here as a browser navigation once a SAML connection has been selected. A settings flow that links a SAML connection does not use this endpoint: its submit starts the sign-in. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
 
 ### Example
 ```java
@@ -1930,8 +1995,8 @@ public class Example {
 
     FrontendApi apiInstance = new FrontendApi(defaultClient);
     String provider = "provider_example"; // String | The SAML connection ID to start a native SP-initiated sign-in for.
-    String flow = "flow_example"; // String | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-    String purpose = "login"; // String | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+    String flow = "flow_example"; // String | The Login or Registration Flow ID this SAML sign-in continues.
+    String purpose = "login"; // String | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
     try {
       String result = apiInstance.initSamlLogin(provider, flow, purpose);
       System.out.println(result);
@@ -1951,8 +2016,8 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **provider** | **String**| The SAML connection ID to start a native SP-initiated sign-in for. | |
-| **flow** | **String**| The Login, Registration, or Settings Flow ID this SAML sign-in continues. | |
-| **purpose** | **String**| The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | [enum: login, registration, settings-link] |
+| **flow** | **String**| The Login or Registration Flow ID this SAML sign-in continues. | |
+| **purpose** | **String**| The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. | [enum: login, registration] |
 
 ### Return type
 
@@ -2000,8 +2065,8 @@ public class Example {
 
     FrontendApi apiInstance = new FrontendApi(defaultClient);
     String provider = "provider_example"; // String | The SAML connection ID to start a native SP-initiated sign-in for.
-    String flow = "flow_example"; // String | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-    String purpose = "login"; // String | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+    String flow = "flow_example"; // String | The Login or Registration Flow ID this SAML sign-in continues.
+    String purpose = "login"; // String | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
     try {
       String result = apiInstance.initSamlLoginRequest(provider, flow, purpose);
       System.out.println(result);
@@ -2021,8 +2086,8 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **provider** | **String**| The SAML connection ID to start a native SP-initiated sign-in for. | |
-| **flow** | **String**| The Login, Registration, or Settings Flow ID this SAML sign-in continues. | |
-| **purpose** | **String**| The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60;, &#x60;registration&#x60;, or &#x60;settings-link&#x60; (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | [enum: login, registration, settings-link] |
+| **flow** | **String**| The Login or Registration Flow ID this SAML sign-in continues. | |
+| **purpose** | **String**| The kind of flow &#x60;flow&#x60; names: &#x60;login&#x60; or &#x60;registration&#x60;. The flow must exist in the named kind, or the request is not found. | [enum: login, registration] |
 
 ### Return type
 

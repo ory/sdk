@@ -24,6 +24,9 @@ defmodule Ory.Model.JsonWebKey do
     :use,
     :x,
     :x5c,
+    :x5t,
+    :"x5t#S256",
+    :x5u,
     :y
   ]
 
@@ -44,6 +47,9 @@ defmodule Ory.Model.JsonWebKey do
     :use => String.t,
     :x => String.t | nil,
     :x5c => [String.t] | nil,
+    :x5t => String.t | nil,
+    :"x5t#S256" => String.t | nil,
+    :x5u => String.t | nil,
     :y => String.t | nil
   }
 

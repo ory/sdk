@@ -25,13 +25,13 @@ import type { OAuth2ConsentSession } from '@ory/client-fetch'
 // TODO: Update the object below with actual values
 const example = {
   "consent_request": null,
-  "consent_request_id": null,
+  "consent_request_id": 7c1e5a3f9b2d4c6e8a0f1b3d5e7c9a2b,
   "context": null,
-  "grant_access_token_audience": null,
-  "grant_scope": null,
+  "grant_access_token_audience": ["https://api.example.com"],
+  "grant_scope": ["openid","offline_access"],
   "handled_at": null,
-  "remember": null,
-  "remember_for": null,
+  "remember": true,
+  "remember_for": 3600,
   "session": null,
 } satisfies OAuth2ConsentSession
 

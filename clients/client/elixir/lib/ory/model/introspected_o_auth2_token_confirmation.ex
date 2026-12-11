@@ -3,7 +3,7 @@
 
 defmodule Ory.Model.IntrospectedOAuth2TokenConfirmation do
   @moduledoc """
-  IntrospectionConfirmation is the confirmation claim of an introspected token as specified by [IETF RFC 7800](https://tools.ietf.org/html/rfc7800).
+  The confirmation claim of an introspected token as specified by [IETF RFC 7800](https://tools.ietf.org/html/rfc7800).
   """
 
   @derive Jason.Encoder

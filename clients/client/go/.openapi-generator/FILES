@@ -113,7 +113,6 @@ docs/DeviceAuthnIOSAttestation.md
 docs/DeviceAuthnKey.md
 docs/DeviceAuthorization.md
 docs/DeviceType.md
-docs/DeviceUserAuthRequest.md
 docs/DomainVerificationStatus.md
 docs/ElementsAPI.md
 docs/ElementsConfiguration.md
@@ -128,7 +127,21 @@ docs/EventStream.md
 docs/EventsAPI.md
 docs/ExpandedPermissionTree.md
 docs/FeatureFlagsCatalogEntry.md
+docs/FeatureOverrideRecord.md
 docs/FlowError.md
+docs/FrontdeskAuditEvent.md
+docs/FrontdeskChangeResult.md
+docs/FrontdeskCreateOverrideBody.md
+docs/FrontdeskEffectiveFeature.md
+docs/FrontdeskEffectiveFeatures.md
+docs/FrontdeskEndOverrideBody.md
+docs/FrontdeskOverrideValue.md
+docs/FrontdeskProject.md
+docs/FrontdeskReplaceOverrideBody.md
+docs/FrontdeskSearchHit.md
+docs/FrontdeskSubscription.md
+docs/FrontdeskSubscriptionDetails.md
+docs/FrontdeskWorkspace.md
 docs/FrontendAPI.md
 docs/GenericError.md
 docs/GenericErrorContent.md
@@ -207,8 +220,6 @@ docs/KetoNamespace.md
 docs/KeyState.md
 docs/KeyStatus.md
 docs/KeyVisibility.md
-docs/KeysetPaginationRequestParameters.md
-docs/KeysetPaginationResponseHeaders.md
 docs/LineItemV1.md
 docs/ListEventStreams.md
 docs/ListImportedApiKeysResponse.md
@@ -302,7 +313,6 @@ docs/ProjectServices.md
 docs/Provider.md
 docs/PublicMemberInvite.md
 docs/QuotaUsage.md
-docs/RFC6749ErrorJson.md
 docs/RateLimitPolicy.md
 docs/RecoveryCodeForIdentity.md
 docs/RecoveryFlow.md
@@ -352,8 +362,6 @@ docs/Token.md
 docs/TokenAlgorithm.md
 docs/TokenPagination.md
 docs/TokenPaginationHeaders.md
-docs/TokenPaginationRequestParameters.md
-docs/TokenPaginationResponseHeaders.md
 docs/TrustOAuth2JwtGrantIssuer.md
 docs/TrustedOAuth2JwtGrantIssuer.md
 docs/TrustedOAuth2JwtGrantJsonWebKey.md
@@ -425,7 +433,6 @@ docs/VerificationFlow.md
 docs/VerificationFlowState.md
 docs/VerifyApiKeyRequest.md
 docs/VerifyApiKeyResponse.md
-docs/VerifyUserCodeRequest.md
 docs/Version.md
 docs/Warning.md
 docs/WebAuthnRelatedOrigins.md
@@ -531,7 +538,6 @@ model_device_authn_ios_attestation.go
 model_device_authn_key.go
 model_device_authorization.go
 model_device_type.go
-model_device_user_auth_request.go
 model_domain_verification_status.go
 model_elements_configuration.go
 model_email_template_data.go
@@ -544,7 +550,21 @@ model_error_o_auth2.go
 model_event_stream.go
 model_expanded_permission_tree.go
 model_feature_flags_catalog_entry.go
+model_feature_override_record.go
 model_flow_error.go
+model_frontdesk_audit_event.go
+model_frontdesk_change_result.go
+model_frontdesk_create_override_body.go
+model_frontdesk_effective_feature.go
+model_frontdesk_effective_features.go
+model_frontdesk_end_override_body.go
+model_frontdesk_override_value.go
+model_frontdesk_project.go
+model_frontdesk_replace_override_body.go
+model_frontdesk_search_hit.go
+model_frontdesk_subscription.go
+model_frontdesk_subscription_details.go
+model_frontdesk_workspace.go
 model_generic_error.go
 model_generic_error_content.go
 model_generic_oidc_provider.go
@@ -620,8 +640,6 @@ model_keto_namespace.go
 model_key_state.go
 model_key_status.go
 model_key_visibility.go
-model_keyset_pagination_request_parameters.go
-model_keyset_pagination_response_headers.go
 model_line_item_v1.go
 model_list_event_streams.go
 model_list_imported_api_keys_response.go
@@ -726,7 +744,6 @@ model_relationship_patch.go
 model_relationships.go
 model_revision_account_experience_custom_translation.go
 model_revocation_reason.go
-model_rfc6749_error_json.go
 model_rotate_issued_api_key_response.go
 model_rotate_o_auth2_client_secret_body.go
 model_rotate_talos_key_body.go
@@ -759,8 +776,6 @@ model_token.go
 model_token_algorithm.go
 model_token_pagination.go
 model_token_pagination_headers.go
-model_token_pagination_request_parameters.go
-model_token_pagination_response_headers.go
 model_trust_o_auth2_jwt_grant_issuer.go
 model_trusted_o_auth2_jwt_grant_issuer.go
 model_trusted_o_auth2_jwt_grant_json_web_key.go
@@ -832,7 +847,6 @@ model_verification_flow.go
 model_verification_flow_state.go
 model_verify_api_key_request.go
 model_verify_api_key_response.go
-model_verify_user_code_request.go
 model_version.go
 model_warning.go
 model_web_authn_related_origins.go

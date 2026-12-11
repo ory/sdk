@@ -5,38 +5,41 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthorizationEndpoint** | **string** | OAuth 2.0 Authorization Endpoint URL | 
-**BackchannelLogoutSessionSupported** | Pointer to **bool** | OpenID Connect Back-Channel Logout Session Required  Boolean value specifying whether the OP can pass a sid (session ID) Claim in the Logout Token to identify the RP session with the OP. If supported, the sid Claim is also included in ID Tokens issued by the OP | [optional] 
+**BackchannelLogoutSessionSupported** | Pointer to **bool** | OpenID Connect Back-Channel Logout Session Supported  Boolean value specifying whether the OP can pass a sid (session ID) Claim in the Logout Token to identify the RP session with the OP. If supported, the sid Claim is also included in ID Tokens issued by the OP | [optional] 
 **BackchannelLogoutSupported** | Pointer to **bool** | OpenID Connect Back-Channel Logout Supported  Boolean value specifying whether the OP supports back-channel logout, with true indicating support. | [optional] 
-**ClaimsParameterSupported** | Pointer to **bool** | OpenID Connect Claims Parameter Parameter Supported  Boolean value specifying whether the OP supports use of the claims parameter, with true indicating support. | [optional] 
+**ClaimsParameterSupported** | Pointer to **bool** | OpenID Connect Claims Parameter Supported  Boolean value specifying whether the OP supports use of the claims parameter, with true indicating support. | [optional] 
 **ClaimsSupported** | Pointer to **[]string** | OpenID Connect Supported Claims  JSON array containing a list of the Claim Names of the Claims that the OpenID Provider MAY be able to supply values for. Note that for privacy or other reasons, this might not be an exhaustive list. | [optional] 
 **ClientIdMetadataDocumentSupported** | Pointer to **bool** | Whether this server resolves a client_id that is the URL of a Client ID Metadata Document, as draft-ietf-oauth-client-id-metadata-document section 6 describes. Absent when it does not. | [optional] 
-**CodeChallengeMethodsSupported** | Pointer to **[]string** | OAuth 2.0 PKCE Supported Code Challenge Methods  JSON array containing a list of Proof Key for Code Exchange (PKCE) [RFC7636] code challenge methods supported by this authorization server. | [optional] 
+**CodeChallengeMethodsSupported** | Pointer to **[]string** | OAuth 2.0 PKCE Supported Code Challenge Methods  JSON array containing a list of Proof Key for Code Exchange (PKCE) [RFC7636] code challenge methods supported by this authorization server. Ory Hydra supports only &#x60;S256&#x60;. | [optional] 
 **CredentialsEndpointDraft00** | Pointer to **string** | OpenID Connect Verifiable Credentials Endpoint  Contains the URL of the Verifiable Credentials Endpoint. | [optional] 
 **CredentialsSupportedDraft00** | Pointer to [**[]CredentialSupportedDraft00**](CredentialSupportedDraft00.md) | OpenID Connect Verifiable Credentials Supported  JSON array containing a list of the Verifiable Credentials supported by this authorization server. | [optional] 
 **DeviceAuthorizationEndpoint** | **string** | OAuth 2.0 Device Authorization Endpoint URL | 
 **DpopSigningAlgValuesSupported** | Pointer to **[]string** | DPoP Signing Algorithms Supported  JSON array containing a list of the JWS algorithms supported for DPoP proof JWTs (RFC 9449 Section 5.1). Present only when DPoP is enabled. | [optional] 
 **EndSessionEndpoint** | Pointer to **string** | OpenID Connect End-Session Endpoint  URL at the OP to which an RP can perform a redirect to request that the End-User be logged out at the OP. | [optional] 
-**FrontchannelLogoutSessionSupported** | Pointer to **bool** | OpenID Connect Front-Channel Logout Session Required  Boolean value specifying whether the OP can pass iss (issuer) and sid (session ID) query parameters to identify the RP session with the OP when the frontchannel_logout_uri is used. If supported, the sid Claim is also included in ID Tokens issued by the OP. | [optional] 
+**FrontchannelLogoutSessionSupported** | Pointer to **bool** | OpenID Connect Front-Channel Logout Session Supported  Boolean value specifying whether the OP can pass iss (issuer) and sid (session ID) query parameters to identify the RP session with the OP when the frontchannel_logout_uri is used. If supported, the sid Claim is also included in ID Tokens issued by the OP. | [optional] 
 **FrontchannelLogoutSupported** | Pointer to **bool** | OpenID Connect Front-Channel Logout Supported  Boolean value specifying whether the OP supports HTTP-based logout, with true indicating support. | [optional] 
-**GrantTypesSupported** | Pointer to **[]string** | OAuth 2.0 Supported Grant Types  JSON array containing a list of the OAuth 2.0 Grant Type values that this OP supports. | [optional] 
-**IdTokenSignedResponseAlg** | **[]string** | OpenID Connect Default ID Token Signing Algorithms  Algorithm used to sign OpenID Connect ID Tokens. | 
+**GrantTypesSupported** | Pointer to **[]string** | OAuth 2.0 Supported Grant Types  JSON array containing a list of the OAuth 2.0 Grant Type values that this OP supports. It lists the grant types that new clients can register, and never lists &#x60;password&#x60;, even where the resource owner password credentials grant is available. | [optional] 
+**IdTokenSignedResponseAlg** | **[]string** | OpenID Connect Default ID Token Signing Algorithms  Algorithm used to sign OpenID Connect ID Tokens. This field is not part of OpenID Connect Discovery. | 
 **IdTokenSigningAlgValuesSupported** | **[]string** | OpenID Connect Supported ID Token Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the OP for the ID Token to encode the Claims in a JWT. | 
-**Issuer** | **string** | OpenID Connect Issuer URL  An URL using the https scheme with no query or fragment component that the OP asserts as its IssuerURL Identifier. If IssuerURL discovery is supported , this value MUST be identical to the issuer value returned by WebFinger. This also MUST be identical to the iss Claim value in ID Tokens issued from this IssuerURL. | 
+**Issuer** | **string** | OpenID Connect Issuer URL  A URL using the https scheme with no query or fragment component that the OP asserts as its Issuer Identifier. If issuer discovery is supported, this value MUST be identical to the issuer value returned by WebFinger. This also MUST be identical to the iss Claim value in ID Tokens issued from this issuer. | 
 **JwksUri** | **string** | OpenID Connect Well-Known JSON Web Keys URL  URL of the OP&#39;s JSON Web Key Set [JWK] document. This contains the signing key(s) the RP uses to validate signatures from the OP. The JWK Set MAY also contain the Server&#39;s encryption key(s), which are used by RPs to encrypt requests to the Server. When both signing and encryption keys are made available, a use (Key Use) parameter value is REQUIRED for all keys in the referenced JWK Set to indicate each key&#39;s intended usage. Although some algorithms allow the same key to be used for both signatures and encryption, doing so is NOT RECOMMENDED, as it is less secure. The JWK x5c parameter MAY be used to provide X.509 representations of keys provided. When used, the bare key values MUST still be present and MUST match those in the certificate. | 
-**RegistrationEndpoint** | Pointer to **string** | OpenID Connect Dynamic Client Registration Endpoint URL | [optional] 
+**RegistrationEndpoint** | Pointer to **string** | OpenID Connect Dynamic Client Registration Endpoint URL  URL of the OpenID Connect Dynamic Client Registration endpoint. Present only if a client registration URL is configured. | [optional] 
 **RequestObjectSigningAlgValuesSupported** | Pointer to **[]string** | OpenID Connect Supported Request Object Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the OP for Request Objects, which are described in Section 6.1 of OpenID Connect Core 1.0 [OpenID.Core]. These algorithms are used both when the Request Object is passed by value (using the request parameter) and when it is passed by reference (using the request_uri parameter). | [optional] 
 **RequestParameterSupported** | Pointer to **bool** | OpenID Connect Request Parameter Supported  Boolean value specifying whether the OP supports use of the request parameter, with true indicating support. | [optional] 
 **RequestUriParameterSupported** | Pointer to **bool** | OpenID Connect Request URI Parameter Supported  Boolean value specifying whether the OP supports use of the request_uri parameter, with true indicating support. | [optional] 
 **RequireRequestUriRegistration** | Pointer to **bool** | OpenID Connect Requires Request URI Registration  Boolean value specifying whether the OP requires any request_uri values used to be pre-registered using the request_uris registration parameter. | [optional] 
 **ResponseModesSupported** | Pointer to **[]string** | OAuth 2.0 Supported Response Modes  JSON array containing a list of the OAuth 2.0 response_mode values that this OP supports. | [optional] 
-**ResponseTypesSupported** | **[]string** | OAuth 2.0 Supported Response Types  JSON array containing a list of the OAuth 2.0 response_type values that this OP supports. Dynamic OpenID Providers MUST support the code, id_token, and the token id_token Response Type values. | 
+**ResponseTypesSupported** | **[]string** | OAuth 2.0 Supported Response Types  JSON array containing a list of the OAuth 2.0 response_type values that this OP supports. It lists only &#x60;code&#x60; when the implicit grant is disabled. | 
 **RevocationEndpoint** | Pointer to **string** | OAuth 2.0 Token Revocation URL  URL of the authorization server&#39;s OAuth 2.0 revocation endpoint. | [optional] 
-**ScopesSupported** | Pointer to **[]string** | OAuth 2.0 Supported Scope Values  JSON array containing a list of the OAuth 2.0 [RFC6749] scope values that this server supports. The server MUST support the openid scope value. Servers MAY choose not to advertise some supported scope values even when this parameter is used | [optional] 
+**RevocationEndpointAuthMethodsSupported** | Pointer to **[]string** | OAuth 2.0 Revocation Endpoint Authentication Methods  JSON array containing a list of client authentication methods supported by the revocation endpoint. | [optional] 
+**RevocationEndpointAuthSigningAlgValuesSupported** | Pointer to **[]string** | OAuth 2.0 Revocation Endpoint Authentication Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the revocation endpoint for the signature on the JWT used to authenticate the client with the private_key_jwt method. | [optional] 
+**ScopesSupported** | Pointer to **[]string** | OAuth 2.0 Supported Scope Values  JSON array containing a list of the OAuth 2.0 [RFC6749] scope values that this server supports. The server MUST support the openid scope value. Servers MAY choose not to advertise some supported scope values even when this parameter is used. | [optional] 
 **SubjectTypesSupported** | **[]string** | OpenID Connect Supported Subject Types  JSON array containing a list of the Subject Identifier types that this OP supports. Valid types include pairwise and public. | 
 **TokenEndpoint** | **string** | OAuth 2.0 Token Endpoint URL | 
-**TokenEndpointAuthMethodsSupported** | Pointer to **[]string** | OAuth 2.0 Supported Client Authentication Methods  JSON array containing a list of Client Authentication methods supported by this Token Endpoint. The options are client_secret_post, client_secret_basic, client_secret_jwt, and private_key_jwt, as described in Section 9 of OpenID Connect Core 1.0 | [optional] 
+**TokenEndpointAuthMethodsSupported** | Pointer to **[]string** | OAuth 2.0 Supported Client Authentication Methods  JSON array containing a list of Client Authentication methods supported by this Token Endpoint, as described in Section 9 of OpenID Connect Core 1.0. | [optional] 
+**TokenEndpointAuthSigningAlgValuesSupported** | Pointer to **[]string** | OAuth 2.0 Token Endpoint Authentication Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the token endpoint for the signature on the JWT used to authenticate the client with the private_key_jwt method. | [optional] 
 **UserinfoEndpoint** | Pointer to **string** | OpenID Connect Userinfo URL  URL of the OP&#39;s UserInfo Endpoint. | [optional] 
-**UserinfoSignedResponseAlg** | **[]string** | OpenID Connect User Userinfo Signing Algorithm  Algorithm used to sign OpenID Connect Userinfo Responses. | 
+**UserinfoSignedResponseAlg** | **[]string** | OpenID Connect Userinfo Signing Algorithm  Algorithm used to sign OpenID Connect Userinfo Responses. This field is not part of OpenID Connect Discovery. | 
 **UserinfoSigningAlgValuesSupported** | Pointer to **[]string** | OpenID Connect Supported Userinfo Signing Algorithm  JSON array containing a list of the JWS [JWS] signing algorithms (alg values) [JWA] supported by the UserInfo Endpoint to encode the Claims in a JWT [JWT]. | [optional] 
 
 ## Methods
@@ -698,6 +701,56 @@ SetRevocationEndpoint sets RevocationEndpoint field to given value.
 
 HasRevocationEndpoint returns a boolean if a field has been set.
 
+### GetRevocationEndpointAuthMethodsSupported
+
+`func (o *OidcConfiguration) GetRevocationEndpointAuthMethodsSupported() []string`
+
+GetRevocationEndpointAuthMethodsSupported returns the RevocationEndpointAuthMethodsSupported field if non-nil, zero value otherwise.
+
+### GetRevocationEndpointAuthMethodsSupportedOk
+
+`func (o *OidcConfiguration) GetRevocationEndpointAuthMethodsSupportedOk() (*[]string, bool)`
+
+GetRevocationEndpointAuthMethodsSupportedOk returns a tuple with the RevocationEndpointAuthMethodsSupported field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRevocationEndpointAuthMethodsSupported
+
+`func (o *OidcConfiguration) SetRevocationEndpointAuthMethodsSupported(v []string)`
+
+SetRevocationEndpointAuthMethodsSupported sets RevocationEndpointAuthMethodsSupported field to given value.
+
+### HasRevocationEndpointAuthMethodsSupported
+
+`func (o *OidcConfiguration) HasRevocationEndpointAuthMethodsSupported() bool`
+
+HasRevocationEndpointAuthMethodsSupported returns a boolean if a field has been set.
+
+### GetRevocationEndpointAuthSigningAlgValuesSupported
+
+`func (o *OidcConfiguration) GetRevocationEndpointAuthSigningAlgValuesSupported() []string`
+
+GetRevocationEndpointAuthSigningAlgValuesSupported returns the RevocationEndpointAuthSigningAlgValuesSupported field if non-nil, zero value otherwise.
+
+### GetRevocationEndpointAuthSigningAlgValuesSupportedOk
+
+`func (o *OidcConfiguration) GetRevocationEndpointAuthSigningAlgValuesSupportedOk() (*[]string, bool)`
+
+GetRevocationEndpointAuthSigningAlgValuesSupportedOk returns a tuple with the RevocationEndpointAuthSigningAlgValuesSupported field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRevocationEndpointAuthSigningAlgValuesSupported
+
+`func (o *OidcConfiguration) SetRevocationEndpointAuthSigningAlgValuesSupported(v []string)`
+
+SetRevocationEndpointAuthSigningAlgValuesSupported sets RevocationEndpointAuthSigningAlgValuesSupported field to given value.
+
+### HasRevocationEndpointAuthSigningAlgValuesSupported
+
+`func (o *OidcConfiguration) HasRevocationEndpointAuthSigningAlgValuesSupported() bool`
+
+HasRevocationEndpointAuthSigningAlgValuesSupported returns a boolean if a field has been set.
+
 ### GetScopesSupported
 
 `func (o *OidcConfiguration) GetScopesSupported() []string`
@@ -787,6 +840,31 @@ SetTokenEndpointAuthMethodsSupported sets TokenEndpointAuthMethodsSupported fiel
 `func (o *OidcConfiguration) HasTokenEndpointAuthMethodsSupported() bool`
 
 HasTokenEndpointAuthMethodsSupported returns a boolean if a field has been set.
+
+### GetTokenEndpointAuthSigningAlgValuesSupported
+
+`func (o *OidcConfiguration) GetTokenEndpointAuthSigningAlgValuesSupported() []string`
+
+GetTokenEndpointAuthSigningAlgValuesSupported returns the TokenEndpointAuthSigningAlgValuesSupported field if non-nil, zero value otherwise.
+
+### GetTokenEndpointAuthSigningAlgValuesSupportedOk
+
+`func (o *OidcConfiguration) GetTokenEndpointAuthSigningAlgValuesSupportedOk() (*[]string, bool)`
+
+GetTokenEndpointAuthSigningAlgValuesSupportedOk returns a tuple with the TokenEndpointAuthSigningAlgValuesSupported field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTokenEndpointAuthSigningAlgValuesSupported
+
+`func (o *OidcConfiguration) SetTokenEndpointAuthSigningAlgValuesSupported(v []string)`
+
+SetTokenEndpointAuthSigningAlgValuesSupported sets TokenEndpointAuthSigningAlgValuesSupported field to given value.
+
+### HasTokenEndpointAuthSigningAlgValuesSupported
+
+`func (o *OidcConfiguration) HasTokenEndpointAuthSigningAlgValuesSupported() bool`
+
+HasTokenEndpointAuthSigningAlgValuesSupported returns a boolean if a field has been set.
 
 ### GetUserinfoEndpoint
 

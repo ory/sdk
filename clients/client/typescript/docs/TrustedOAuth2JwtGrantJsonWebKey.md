@@ -6,8 +6,8 @@ OAuth2 JWT Bearer Grant Type Issuer Trusted JSON Web Key
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**kid** | **string** | The \&quot;key_id\&quot; is key unique identifier (same as kid header in jws/jwt). | [optional] [default to undefined]
-**set** | **string** | The \&quot;set\&quot; is basically a name for a group(set) of keys. Will be the same as \&quot;issuer\&quot; in grant. | [optional] [default to undefined]
+**kid** | **string** | The key ID of the trusted public key. It matches the &#x60;kid&#x60; header of the JWT assertions it verifies. | [optional] [default to undefined]
+**set** | **string** | The JSON Web Key Set that holds the trusted public key. It is always equal to &#x60;issuer&#x60;. Read the key with the &#x60;getJsonWebKey&#x60; operation. | [optional] [default to undefined]
 
 ## Example
 

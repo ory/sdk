@@ -4,21 +4,21 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**acr** | Option<**String**> | ACR represents the Authentication AuthorizationContext Class Reference value for this authentication session. You can use it to express that, for example, a user authenticated using two factor authentication. | [optional]
-**amr** | Option<**Vec<String>**> | AMR is the Authentication Methods References value for this authentication session. You can use it to specify the method a user used to authenticate. For example, if the acr indicates a user used two factor authentication, the amr can express they used a software-secured key. | [optional]
-**challenge** | **String** | Challenge is used to retrieve/accept/deny the consent request. | 
+**acr** | Option<**String**> | The Authentication Context Class Reference value that the login app set when it accepted the login request. | [optional]
+**amr** | Option<**Vec<String>**> | The Authentication Methods References values that the login app set when it accepted the login request. | [optional]
+**challenge** | **String** | The consent challenge. Use it to get, accept, or reject the consent request. | 
 **client** | Option<[**models::OAuth2Client**](oAuth2Client.md)> |  | [optional]
-**consent_request_id** | Option<**String**> | ConsentRequestID is the ID of the consent request. | [optional]
+**consent_request_id** | Option<**String**> | The ID of the consent request. | [optional]
 **context** | Option<[**serde_json::Value**](.md)> |  | [optional]
-**login_challenge** | Option<**String**> | LoginChallenge is the login challenge this consent challenge belongs to. It can be used to associate a login and consent request in the login & consent app. | [optional]
-**login_session_id** | Option<**String**> | LoginSessionID is the login session ID. If the user-agent reuses a login session (via cookie / remember flag) this ID will remain the same. If the user-agent did not have an existing authentication session (e.g. remember is false) this will be a new random value. This value is used as the \"sid\" parameter in the ID Token and in OIDC Front-/Back- channel logout. It's value can generally be used to associate consecutive login requests by a certain user. | [optional]
+**login_challenge** | Option<**String**> | The internal ID of the authorization flow that this consent request belongs to. It differs from the `login_challenge` that the login UI received. To relate a login request and a consent request, use `login_session_id` or data that you pass in `context` when you accept the login request. | [optional]
+**login_session_id** | Option<**String**> | The login session ID. It stays the same while the browser reuses a remembered login session, and is a new random value otherwise. Ory uses it as the `sid` claim of the ID token and in OpenID Connect front-channel and back-channel logout. Use it to associate consecutive login requests of the same end-user. | [optional]
 **oidc_context** | Option<[**models::OAuth2ConsentRequestOpenIdConnectContext**](oAuth2ConsentRequestOpenIDConnectContext.md)> |  | [optional]
-**request_url** | Option<**String**> | RequestURL is the original OAuth 2.0 Authorization URL requested by the OAuth 2.0 client. It is the URL which initiates the OAuth 2.0 Authorization Code or OAuth 2.0 Implicit flow. This URL is typically not needed, but might come in handy if you want to deal with additional request parameters. | [optional]
-**requested_access_token_audience** | Option<**Vec<String>**> | RequestedAudience contains the access token audience as requested by the OAuth 2.0 Client. | [optional]
-**requested_resources** | Option<**Vec<String>**> | RequestedResources contains the RFC 8707 resource indicators requested by the OAuth 2.0 Client. Approve a resource by including its exact URI in grant_access_token_audience. | [optional]
-**requested_scope** | Option<**Vec<String>**> | RequestedScope contains the OAuth 2.0 Scope requested by the OAuth 2.0 Client. | [optional]
-**skip** | Option<**bool**> | Skip, if true, implies that the client has requested the same scopes from the same user previously. If true, you must not ask the user to grant the requested scopes. You must however either allow or deny the consent request using the usual API call. | [optional]
-**subject** | Option<**String**> | Subject is the user ID of the end-user that authenticated. Now, that end user needs to grant or deny the scope requested by the OAuth 2.0 client. | [optional]
+**request_url** | Option<**String**> | The original OAuth 2.0 authorization URL that the OAuth 2.0 client requested to start the authorization code or implicit flow. You typically don't need it, but it's useful to read additional request parameters. | [optional]
+**requested_access_token_audience** | Option<**Vec<String>**> | The access token audiences that the OAuth 2.0 client requested. | [optional]
+**requested_resources** | Option<**Vec<String>**> | The RFC 8707 resource indicators that the OAuth 2.0 client requested. Approve a resource by including its exact URI in `grant_access_token_audience`. | [optional]
+**requested_scope** | Option<**Vec<String>**> | The OAuth 2.0 scopes that the OAuth 2.0 client requested. | [optional]
+**skip** | Option<**bool**> | True if a remembered consent covers all requested scopes, audiences, and resources. In that case, don't ask the end-user again, but still accept or reject the consent request. | [optional]
+**subject** | Option<**String**> | The user ID of the end-user that authenticated, who now grants or denies the scopes that the OAuth 2.0 client requested. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

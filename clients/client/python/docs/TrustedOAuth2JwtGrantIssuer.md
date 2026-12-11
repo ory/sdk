@@ -6,14 +6,14 @@ OAuth2 JWT Bearer Grant Type Issuer Trust Relationship
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**allow_any_subject** | **bool** | The \&quot;allow_any_subject\&quot; indicates that the issuer is allowed to have any principal as the subject of the JWT. | [optional] 
-**created_at** | **datetime** | The \&quot;created_at\&quot; indicates, when grant was created. | [optional] 
-**expires_at** | **datetime** | The \&quot;expires_at\&quot; indicates, when grant will expire, so we will reject assertion from \&quot;issuer\&quot; targeting \&quot;subject\&quot;. | [optional] 
-**id** | **str** |  | [optional] 
-**issuer** | **str** | The \&quot;issuer\&quot; identifies the principal that issued the JWT assertion (same as \&quot;iss\&quot; claim in JWT). | [optional] 
+**allow_any_subject** | **bool** | Whether JWT assertions from this issuer may have any subject. | [optional] 
+**created_at** | **datetime** | The time when the trust relationship was created. | [optional] 
+**expires_at** | **datetime** | The time when the trust relationship expires. Ory rejects JWT assertions that rely on it after this time. | [optional] 
+**id** | **str** | The ID of the trust relationship. | [optional] 
+**issuer** | **str** | The issuer of the JWT assertions, matched against their &#x60;iss&#x60; claim. | [optional] 
 **public_key** | [**TrustedOAuth2JwtGrantJsonWebKey**](TrustedOAuth2JwtGrantJsonWebKey.md) |  | [optional] 
-**scope** | **List[str]** | The \&quot;scope\&quot; contains list of scope values (as described in Section 3.3 of OAuth 2.0 [RFC6749]) | [optional] 
-**subject** | **str** | The \&quot;subject\&quot; identifies the principal that is the subject of the JWT. | [optional] 
+**scope** | **List[str]** | The scopes that JWT assertions from this issuer may request. A token request for a scope that none of these values allows fails with &#x60;invalid_scope&#x60;. | [optional] 
+**subject** | **str** | The subject of the JWT assertions, matched against their &#x60;sub&#x60; claim. It is empty when &#x60;allow_any_subject&#x60; is true. | [optional] 
 
 ## Example
 

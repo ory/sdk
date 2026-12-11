@@ -34,10 +34,13 @@ Name | Type
 `response_modes_supported` | Array&lt;string&gt;
 `response_types_supported` | Array&lt;string&gt;
 `revocation_endpoint` | string
+`revocation_endpoint_auth_methods_supported` | Array&lt;string&gt;
+`revocation_endpoint_auth_signing_alg_values_supported` | Array&lt;string&gt;
 `scopes_supported` | Array&lt;string&gt;
 `subject_types_supported` | Array&lt;string&gt;
 `token_endpoint` | string
 `token_endpoint_auth_methods_supported` | Array&lt;string&gt;
+`token_endpoint_auth_signing_alg_values_supported` | Array&lt;string&gt;
 `userinfo_endpoint` | string
 `userinfo_signed_response_alg` | Array&lt;string&gt;
 `userinfo_signing_alg_values_supported` | Array&lt;string&gt;
@@ -49,40 +52,43 @@ import type { OidcConfiguration } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "authorization_endpoint": https://playground.ory.sh/ory-hydra/public/oauth2/auth,
-  "backchannel_logout_session_supported": null,
-  "backchannel_logout_supported": null,
-  "claims_parameter_supported": null,
-  "claims_supported": null,
-  "client_id_metadata_document_supported": null,
-  "code_challenge_methods_supported": null,
-  "credentials_endpoint_draft_00": null,
+  "authorization_endpoint": https://{slug}.projects.oryapis.com/oauth2/auth,
+  "backchannel_logout_session_supported": true,
+  "backchannel_logout_supported": true,
+  "claims_parameter_supported": false,
+  "claims_supported": ["sub","email","email_verified","name"],
+  "client_id_metadata_document_supported": true,
+  "code_challenge_methods_supported": ["S256"],
+  "credentials_endpoint_draft_00": https://{slug}.projects.oryapis.com/credentials,
   "credentials_supported_draft_00": null,
-  "device_authorization_endpoint": https://playground.ory.sh/ory-hydra/public/oauth2/device/oauth,
+  "device_authorization_endpoint": https://{slug}.projects.oryapis.com/oauth2/device/auth,
   "dpop_signing_alg_values_supported": ["ES256","EdDSA","PS256"],
-  "end_session_endpoint": null,
-  "frontchannel_logout_session_supported": null,
-  "frontchannel_logout_supported": null,
-  "grant_types_supported": null,
-  "id_token_signed_response_alg": null,
-  "id_token_signing_alg_values_supported": null,
-  "issuer": https://playground.ory.sh/ory-hydra/public/,
+  "end_session_endpoint": https://{slug}.projects.oryapis.com/oauth2/sessions/logout,
+  "frontchannel_logout_session_supported": true,
+  "frontchannel_logout_supported": true,
+  "grant_types_supported": ["authorization_code","implicit","client_credentials","refresh_token","urn:ietf:params:oauth:grant-type:jwt-bearer","urn:ietf:params:oauth:grant-type:device_code"],
+  "id_token_signed_response_alg": ["RS256"],
+  "id_token_signing_alg_values_supported": ["RS256"],
+  "issuer": https://{slug}.projects.oryapis.com,
   "jwks_uri": https://{slug}.projects.oryapis.com/.well-known/jwks.json,
-  "registration_endpoint": https://playground.ory.sh/ory-hydra/admin/client,
-  "request_object_signing_alg_values_supported": null,
-  "request_parameter_supported": null,
-  "request_uri_parameter_supported": null,
-  "require_request_uri_registration": null,
-  "response_modes_supported": null,
-  "response_types_supported": null,
-  "revocation_endpoint": null,
-  "scopes_supported": null,
+  "registration_endpoint": https://{slug}.projects.oryapis.com/oauth2/register,
+  "request_object_signing_alg_values_supported": ["none","RS256","ES256"],
+  "request_parameter_supported": true,
+  "request_uri_parameter_supported": true,
+  "require_request_uri_registration": true,
+  "response_modes_supported": ["query","fragment","form_post"],
+  "response_types_supported": ["code","code id_token","id_token","token id_token","token","token id_token code"],
+  "revocation_endpoint": https://{slug}.projects.oryapis.com/oauth2/revoke,
+  "revocation_endpoint_auth_methods_supported": ["client_secret_post","client_secret_basic","private_key_jwt","none"],
+  "revocation_endpoint_auth_signing_alg_values_supported": ["RS256","RS384","RS512","PS256","PS384","PS512","ES256","ES384","ES512"],
+  "scopes_supported": ["offline_access","offline","openid","email","profile"],
   "subject_types_supported": ["public","pairwise"],
-  "token_endpoint": https://playground.ory.sh/ory-hydra/public/oauth2/token,
-  "token_endpoint_auth_methods_supported": null,
-  "userinfo_endpoint": null,
-  "userinfo_signed_response_alg": null,
-  "userinfo_signing_alg_values_supported": null,
+  "token_endpoint": https://{slug}.projects.oryapis.com/oauth2/token,
+  "token_endpoint_auth_methods_supported": ["client_secret_post","client_secret_basic","private_key_jwt","none"],
+  "token_endpoint_auth_signing_alg_values_supported": ["RS256","RS384","RS512","PS256","PS384","PS512","ES256","ES384","ES512"],
+  "userinfo_endpoint": https://{slug}.projects.oryapis.com/userinfo,
+  "userinfo_signed_response_alg": ["RS256"],
+  "userinfo_signing_alg_values_supported": ["none","RS256"],
 } satisfies OidcConfiguration
 
 console.log(example)

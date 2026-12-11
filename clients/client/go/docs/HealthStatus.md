@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Status** | Pointer to **string** | Status always contains \&quot;ok\&quot;. | [optional] 
+**Status** | Pointer to **string** | Always \&quot;ok\&quot;. | [optional] 
 
 ## Methods
 

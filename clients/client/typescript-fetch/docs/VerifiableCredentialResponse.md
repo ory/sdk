@@ -16,8 +16,8 @@ import type { VerifiableCredentialResponse } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "credential_draft_00": null,
-  "format": null,
+  "credential_draft_00": eyJhbGciOiJSUzI1NiIsImtpZCI6ImIyYjZj…,
+  "format": jwt_vc_json,
 } satisfies VerifiableCredentialResponse
 
 console.log(example)

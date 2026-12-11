@@ -16,8 +16,8 @@ import type { AcceptOAuth2ConsentRequestSession } from '@ory/client-fetch'
 
 // TODO: Update the object below with actual values
 const example = {
-  "access_token": null,
-  "id_token": null,
+  "access_token": {"roles":["admin"]},
+  "id_token": {"email":"jane.doe@example.com","email_verified":true,"name":"Jane Doe"},
 } satisfies AcceptOAuth2ConsentRequestSession
 
 console.log(example)

@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -24,19 +24,23 @@ import (
 type OidcAPI interface {
 
 	/*
-	CreateOidcDynamicClient Register OAuth2 Client using OpenID Dynamic Client Registration
+	CreateOidcDynamicClient Register OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 	This endpoint behaves like the administrative counterpart (`createOAuth2Client`) but is capable of facing the
-public internet directly and can be used in self-service. It implements the OpenID Connect
-Dynamic Client Registration Protocol. This feature needs to be enabled in the configuration. This endpoint
-is disabled by default. It can be enabled by an administrator.
+public internet directly and can be used in self-service. It implements OpenID Connect Dynamic Client
+Registration. It is disabled by default, and an administrator can enable it. While it is disabled, it returns
+`404`.
 
-Please note that using this endpoint you are not able to choose the `client_secret` nor the `client_id` as those
-values will be server generated when specifying `token_endpoint_auth_method` as `client_secret_basic` or
-`client_secret_post`.
+Ory always generates the `client_id` and ignores a value you send. You cannot set `client_secret`: a request that
+includes it fails with `400`. Ory generates a secret for every client and returns it in the response, except for
+public clients (`token_endpoint_auth_method` `none`). Write the secret down and keep it somewhere safe; you can't
+retrieve it later. Requests that set `metadata`, `access_token_strategy`, `skip_consent`, `skip_logout_consent`,
+or a token lifespan fail with `400`; set these with the admin API. If you omit `audience`, the client gets the
+audience configured in `oidc.dynamic_client_registration.default_audience`. Ory ignores client metadata it does
+not support.
 
-The `client_secret` will be returned in the response and you will not be able to retrieve it later on.
-Write the secret down and keep it somewhere safe.
+The response contains the registration access token for managing the client with the other OpenID Connect
+Dynamic Client Registration endpoints.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OidcAPICreateOidcDynamicClientRequest
@@ -50,9 +54,13 @@ Write the secret down and keep it somewhere safe.
 	/*
 	CreateVerifiableCredential Issues a Verifiable Credential
 
-	This endpoint creates a verifiable credential that attests that the user
-authenticated with the provided access token owns a certain public/private key
-pair.
+	Issues a verifiable credential that attests that the end-user who authorized the access token controls a key pair
+(OpenID Connect UserInfo Verifiable Credentials, draft 00). The access token must have been granted the `openid`
+and `userinfo_credential_draft_00` scopes.
+
+Send the request first without `proof`: the response has status 400, the error `missing_proof`, and a `c_nonce`.
+Then send it again with a `proof` JWT whose `nonce` claim is that value. The token endpoint also returns a nonce in
+`c_nonce_draft_00` when it grants these scopes for an authenticated end-user.
 
 More information can be found at
 https://openid.net/specs/openid-connect-userinfo-vc-1_0.html.
@@ -67,22 +75,19 @@ https://openid.net/specs/openid-connect-userinfo-vc-1_0.html.
 	CreateVerifiableCredentialExecute(r OidcAPICreateVerifiableCredentialRequest) (*VerifiableCredentialResponse, *http.Response, error)
 
 	/*
-	DeleteOidcDynamicClient Delete OAuth 2.0 Client using the OpenID Dynamic Client Registration Management Protocol
+	DeleteOidcDynamicClient Delete OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 	This endpoint behaves like the administrative counterpart (`deleteOAuth2Client`) but is capable of facing the
-public internet directly and can be used in self-service. It implements the OpenID Connect
-Dynamic Client Registration Protocol. This feature needs to be enabled in the configuration. This endpoint
-is disabled by default. It can be enabled by an administrator.
+public internet directly and can be used in self-service. It implements the OAuth 2.0 Dynamic Client
+Registration Management Protocol (RFC 7592). It is disabled by default, and an administrator can enable it.
 
-To use this endpoint, you will need to present the client's authentication credentials. If the OAuth2 Client
-uses the Token Endpoint Authentication Method `client_secret_post`, you need to present the client secret in the URL query.
-If it uses `client_secret_basic`, present the Client ID and the Client Secret in the Authorization header.
-
-OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Authenticate with the client's registration access token as a bearer token:
+`Authorization: Bearer <registration_access_token>`. The client ID and client secret are not accepted. A missing or
+wrong token, or an unknown client, returns `401`. If dynamic client registration is disabled, the endpoint returns
+`404`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The id of the OAuth 2.0 Client.
+	@param id The ID of the OAuth 2.0 client.
 	@return OidcAPIDeleteOidcDynamicClientRequest
 	*/
 	DeleteOidcDynamicClient(ctx context.Context, id string) OidcAPIDeleteOidcDynamicClientRequest
@@ -93,10 +98,10 @@ generated for applications which want to consume your OAuth 2.0 or OpenID Connec
 	/*
 	DiscoverOidcConfiguration OpenID Connect Discovery
 
-	A mechanism for an OpenID Connect Relying Party to discover the End-User's OpenID Provider and obtain information needed to interact with it, including its OAuth 2.0 endpoint locations.
-
-Popular libraries for OpenID Connect clients include oidc-client-js (JavaScript), go-oidc (Golang), and others.
-For a full list of clients go here: https://openid.net/developers/certified/
+	Returns the OpenID Connect discovery document. It contains the endpoint URLs, the supported grant types, and the
+supported signing algorithms that a client needs to interact with Ory Hydra. The same document is also served at
+`/.well-known/oauth-authorization-server` (RFC 8414). Use a certified OpenID Connect client library to consume it:
+https://openid.net/developers/certified/
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OidcAPIDiscoverOidcConfigurationRequest
@@ -108,18 +113,20 @@ For a full list of clients go here: https://openid.net/developers/certified/
 	DiscoverOidcConfigurationExecute(r OidcAPIDiscoverOidcConfigurationRequest) (*OidcConfiguration, *http.Response, error)
 
 	/*
-	GetOidcDynamicClient Get OAuth2 Client using OpenID Dynamic Client Registration
+	GetOidcDynamicClient Get OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 	This endpoint behaves like the administrative counterpart (`getOAuth2Client`) but is capable of facing the
-public internet directly and can be used in self-service. It implements the OpenID Connect
-Dynamic Client Registration Protocol.
+public internet directly and can be used in self-service. It implements the OAuth 2.0 Dynamic Client
+Registration Management Protocol (RFC 7592). It is disabled by default, and an administrator can enable it. The
+response does not include the client secret or `metadata`.
 
-To use this endpoint, you will need to present the client's authentication credentials. If the OAuth2 Client
-uses the Token Endpoint Authentication Method `client_secret_post`, you need to present the client secret in the URL query.
-If it uses `client_secret_basic`, present the Client ID and the Client Secret in the Authorization header.
+Authenticate with the client's registration access token as a bearer token:
+`Authorization: Bearer <registration_access_token>`. The client ID and client secret are not accepted. A missing or
+wrong token, or an unknown client, returns `401`. If dynamic client registration is disabled, the endpoint returns
+`404`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The id of the OAuth 2.0 Client.
+	@param id The ID of the OAuth 2.0 client.
 	@return OidcAPIGetOidcDynamicClientRequest
 	*/
 	GetOidcDynamicClient(ctx context.Context, id string) OidcAPIGetOidcDynamicClientRequest
@@ -134,9 +141,16 @@ If it uses `client_secret_basic`, present the Client ID and the Client Secret in
 	This endpoint returns the payload of the ID Token, including `session.id_token` values, of
 the provided OAuth 2.0 Access Token's consent request.
 
+If the OAuth 2.0 client's `userinfo_signed_response_alg` is `RS256`, the response is a JWT with the content type
+`application/jwt` instead of a JSON object, signed with the key that signs ID tokens. The endpoint also accepts
+POST requests, and the access token in the `access_token` parameter.
+
 In the case of authentication error, a WWW-Authenticate header might be set in the response
 with more information about the error. See [the spec](https://datatracker.ietf.org/doc/html/rfc6750#section-3)
 for more details about header format.
+
+Use an OpenID Connect library for your programming language instead of the Ory SDK to call this endpoint. You can
+find libraries at https://oauth.net/code/.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OidcAPIGetOidcUserInfoRequest
@@ -150,12 +164,20 @@ for more details about header format.
 	/*
 	RevokeOidcSession OpenID Connect Front- and Back-channel Enabled Logout
 
-	This endpoint initiates and completes user logout at the Ory OAuth2 & OpenID provider and initiates OpenID Connect Front- / Back-channel logout:
+	This endpoint initiates and completes end-user logout at Ory Hydra and initiates OpenID Connect front-channel and
+back-channel logout:
 
+- https://openid.net/specs/openid-connect-rpinitiated-1_0.html
 - https://openid.net/specs/openid-connect-frontchannel-1_0.html
 - https://openid.net/specs/openid-connect-backchannel-1_0.html
 
-Back-channel logout is performed asynchronously and does not affect logout flow.
+Back-channel logout is performed asynchronously and does not affect the logout flow.
+
+If a client that took part in the session has a `frontchannel_logout_uri`, the response is an HTML page with status
+200 that loads these URLs and then redirects to the post-logout URL. Errors redirect the end-user to the error UI.
+
+The endpoint also accepts the parameters as a form-encoded POST request. Redirect the end-user's browser to this
+endpoint instead of calling it through the Ory SDK.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OidcAPIRevokeOidcSessionRequest
@@ -163,29 +185,29 @@ Back-channel logout is performed asynchronously and does not affect logout flow.
 	RevokeOidcSession(ctx context.Context) OidcAPIRevokeOidcSessionRequest
 
 	// RevokeOidcSessionExecute executes the request
-	RevokeOidcSessionExecute(r OidcAPIRevokeOidcSessionRequest) (*http.Response, error)
+	//  @return string
+	RevokeOidcSessionExecute(r OidcAPIRevokeOidcSessionRequest) (string, *http.Response, error)
 
 	/*
-	SetOidcDynamicClient Set OAuth2 Client using OpenID Dynamic Client Registration
+	SetOidcDynamicClient Set OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 	This endpoint behaves like the administrative counterpart (`setOAuth2Client`) but is capable of facing the
-public internet directly to be used by third parties. It implements the OpenID Connect
-Dynamic Client Registration Protocol.
+public internet directly to be used by third parties. It implements the OAuth 2.0 Dynamic Client Registration
+Management Protocol (RFC 7592). It is disabled by default, and an administrator can enable it.
 
-This feature is disabled per default. It can be enabled by a system administrator.
+The request body replaces the client's metadata. You cannot set or change `client_secret` with this endpoint: a
+request that includes it fails with `403`. The client keeps its secret, and the response does not include it.
+Invalid metadata fails with `400`.
 
-If you pass `client_secret` the secret is used, otherwise the existing secret is used. If set, the secret is echoed in the response.
-It is not possible to retrieve it later on.
+The response contains a new `registration_access_token`. The previous token stops working, so store the new one.
 
-To use this endpoint, you will need to present the client's authentication credentials. If the OAuth2 Client
-uses the Token Endpoint Authentication Method `client_secret_post`, you need to present the client secret in the URL query.
-If it uses `client_secret_basic`, present the Client ID and the Client Secret in the Authorization header.
-
-OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Authenticate with the client's registration access token as a bearer token:
+`Authorization: Bearer <registration_access_token>`. The client ID and client secret are not accepted. A missing or
+wrong token, or an unknown client, returns `401`. If dynamic client registration is disabled, the endpoint returns
+`404`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id OAuth 2.0 Client ID
+	@param id The ID of the OAuth 2.0 client.
 	@return OidcAPISetOidcDynamicClientRequest
 	*/
 	SetOidcDynamicClient(ctx context.Context, id string) OidcAPISetOidcDynamicClientRequest
@@ -215,19 +237,23 @@ func (r OidcAPICreateOidcDynamicClientRequest) Execute() (*OAuth2Client, *http.R
 }
 
 /*
-CreateOidcDynamicClient Register OAuth2 Client using OpenID Dynamic Client Registration
+CreateOidcDynamicClient Register OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 This endpoint behaves like the administrative counterpart (`createOAuth2Client`) but is capable of facing the
-public internet directly and can be used in self-service. It implements the OpenID Connect
-Dynamic Client Registration Protocol. This feature needs to be enabled in the configuration. This endpoint
-is disabled by default. It can be enabled by an administrator.
+public internet directly and can be used in self-service. It implements OpenID Connect Dynamic Client
+Registration. It is disabled by default, and an administrator can enable it. While it is disabled, it returns
+`404`.
 
-Please note that using this endpoint you are not able to choose the `client_secret` nor the `client_id` as those
-values will be server generated when specifying `token_endpoint_auth_method` as `client_secret_basic` or
-`client_secret_post`.
+Ory always generates the `client_id` and ignores a value you send. You cannot set `client_secret`: a request that
+includes it fails with `400`. Ory generates a secret for every client and returns it in the response, except for
+public clients (`token_endpoint_auth_method` `none`). Write the secret down and keep it somewhere safe; you can't
+retrieve it later. Requests that set `metadata`, `access_token_strategy`, `skip_consent`, `skip_logout_consent`,
+or a token lifespan fail with `400`; set these with the admin API. If you omit `audience`, the client gets the
+audience configured in `oidc.dynamic_client_registration.default_audience`. Ory ignores client metadata it does
+not support.
 
-The `client_secret` will be returned in the response and you will not be able to retrieve it later on.
-Write the secret down and keep it somewhere safe.
+The response contains the registration access token for managing the client with the other OpenID Connect
+Dynamic Client Registration endpoints.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OidcAPICreateOidcDynamicClientRequest
@@ -315,6 +341,17 @@ func (a *OidcAPIService) CreateOidcDynamicClientExecute(r OidcAPICreateOidcDynam
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -356,9 +393,13 @@ func (r OidcAPICreateVerifiableCredentialRequest) Execute() (*VerifiableCredenti
 /*
 CreateVerifiableCredential Issues a Verifiable Credential
 
-This endpoint creates a verifiable credential that attests that the user
-authenticated with the provided access token owns a certain public/private key
-pair.
+Issues a verifiable credential that attests that the end-user who authorized the access token controls a key pair
+(OpenID Connect UserInfo Verifiable Credentials, draft 00). The access token must have been granted the `openid`
+and `userinfo_credential_draft_00` scopes.
+
+Send the request first without `proof`: the response has status 400, the error `missing_proof`, and a `c_nonce`.
+Then send it again with a `proof` JWT whose `nonce` claim is that value. The token endpoint also returns a nonce in
+`c_nonce_draft_00` when it grants these scopes for an authenticated end-user.
 
 More information can be found at
 https://openid.net/specs/openid-connect-userinfo-vc-1_0.html.
@@ -446,6 +487,17 @@ func (a *OidcAPIService) CreateVerifiableCredentialExecute(r OidcAPICreateVerifi
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -480,22 +532,19 @@ func (r OidcAPIDeleteOidcDynamicClientRequest) Execute() (*http.Response, error)
 }
 
 /*
-DeleteOidcDynamicClient Delete OAuth 2.0 Client using the OpenID Dynamic Client Registration Management Protocol
+DeleteOidcDynamicClient Delete OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 This endpoint behaves like the administrative counterpart (`deleteOAuth2Client`) but is capable of facing the
-public internet directly and can be used in self-service. It implements the OpenID Connect
-Dynamic Client Registration Protocol. This feature needs to be enabled in the configuration. This endpoint
-is disabled by default. It can be enabled by an administrator.
+public internet directly and can be used in self-service. It implements the OAuth 2.0 Dynamic Client
+Registration Management Protocol (RFC 7592). It is disabled by default, and an administrator can enable it.
 
-To use this endpoint, you will need to present the client's authentication credentials. If the OAuth2 Client
-uses the Token Endpoint Authentication Method `client_secret_post`, you need to present the client secret in the URL query.
-If it uses `client_secret_basic`, present the Client ID and the Client Secret in the Authorization header.
-
-OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Authenticate with the client's registration access token as a bearer token:
+`Authorization: Bearer <registration_access_token>`. The client ID and client secret are not accepted. A missing or
+wrong token, or an unknown client, returns `401`. If dynamic client registration is disabled, the endpoint returns
+`404`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The id of the OAuth 2.0 Client.
+ @param id The ID of the OAuth 2.0 client.
  @return OidcAPIDeleteOidcDynamicClientRequest
 */
 func (a *OidcAPIService) DeleteOidcDynamicClient(ctx context.Context, id string) OidcAPIDeleteOidcDynamicClientRequest {
@@ -565,7 +614,29 @@ func (a *OidcAPIService) DeleteOidcDynamicClientExecute(r OidcAPIDeleteOidcDynam
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-			var v GenericError
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -591,10 +662,10 @@ func (r OidcAPIDiscoverOidcConfigurationRequest) Execute() (*OidcConfiguration, 
 /*
 DiscoverOidcConfiguration OpenID Connect Discovery
 
-A mechanism for an OpenID Connect Relying Party to discover the End-User's OpenID Provider and obtain information needed to interact with it, including its OAuth 2.0 endpoint locations.
-
-Popular libraries for OpenID Connect clients include oidc-client-js (JavaScript), go-oidc (Golang), and others.
-For a full list of clients go here: https://openid.net/developers/certified/
+Returns the OpenID Connect discovery document. It contains the endpoint URLs, the supported grant types, and the
+supported signing algorithms that a client needs to interact with Ory Hydra. The same document is also served at
+`/.well-known/oauth-authorization-server` (RFC 8414). Use a certified OpenID Connect client library to consume it:
+https://openid.net/developers/certified/
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OidcAPIDiscoverOidcConfigurationRequest
@@ -700,18 +771,20 @@ func (r OidcAPIGetOidcDynamicClientRequest) Execute() (*OAuth2Client, *http.Resp
 }
 
 /*
-GetOidcDynamicClient Get OAuth2 Client using OpenID Dynamic Client Registration
+GetOidcDynamicClient Get OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 This endpoint behaves like the administrative counterpart (`getOAuth2Client`) but is capable of facing the
-public internet directly and can be used in self-service. It implements the OpenID Connect
-Dynamic Client Registration Protocol.
+public internet directly and can be used in self-service. It implements the OAuth 2.0 Dynamic Client
+Registration Management Protocol (RFC 7592). It is disabled by default, and an administrator can enable it. The
+response does not include the client secret or `metadata`.
 
-To use this endpoint, you will need to present the client's authentication credentials. If the OAuth2 Client
-uses the Token Endpoint Authentication Method `client_secret_post`, you need to present the client secret in the URL query.
-If it uses `client_secret_basic`, present the Client ID and the Client Secret in the Authorization header.
+Authenticate with the client's registration access token as a bearer token:
+`Authorization: Bearer <registration_access_token>`. The client ID and client secret are not accepted. A missing or
+wrong token, or an unknown client, returns `401`. If dynamic client registration is disabled, the endpoint returns
+`404`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The id of the OAuth 2.0 Client.
+ @param id The ID of the OAuth 2.0 client.
  @return OidcAPIGetOidcDynamicClientRequest
 */
 func (a *OidcAPIService) GetOidcDynamicClient(ctx context.Context, id string) OidcAPIGetOidcDynamicClientRequest {
@@ -783,6 +856,28 @@ func (a *OidcAPIService) GetOidcDynamicClientExecute(r OidcAPIGetOidcDynamicClie
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -809,6 +904,13 @@ func (a *OidcAPIService) GetOidcDynamicClientExecute(r OidcAPIGetOidcDynamicClie
 type OidcAPIGetOidcUserInfoRequest struct {
 	ctx context.Context
 	ApiService OidcAPI
+	dPoP *string
+}
+
+// A DPoP proof JWT (RFC 9449). Required when the access token is bound to a DPoP key, which the client then sends with the &#x60;DPoP&#x60; authorization scheme instead of &#x60;Bearer&#x60;. The proof&#39;s &#x60;htm&#x60; and &#x60;htu&#x60; claims are the request&#39;s method and URL, and its &#x60;ath&#x60; claim is the hash of the access token.
+func (r OidcAPIGetOidcUserInfoRequest) DPoP(dPoP string) OidcAPIGetOidcUserInfoRequest {
+	r.dPoP = &dPoP
+	return r
 }
 
 func (r OidcAPIGetOidcUserInfoRequest) Execute() (*OidcUserInfo, *http.Response, error) {
@@ -821,9 +923,16 @@ GetOidcUserInfo OpenID Connect Userinfo
 This endpoint returns the payload of the ID Token, including `session.id_token` values, of
 the provided OAuth 2.0 Access Token's consent request.
 
+If the OAuth 2.0 client's `userinfo_signed_response_alg` is `RS256`, the response is a JWT with the content type
+`application/jwt` instead of a JSON object, signed with the key that signs ID tokens. The endpoint also accepts
+POST requests, and the access token in the `access_token` parameter.
+
 In the case of authentication error, a WWW-Authenticate header might be set in the response
 with more information about the error. See [the spec](https://datatracker.ietf.org/doc/html/rfc6750#section-3)
 for more details about header format.
+
+Use an OpenID Connect library for your programming language instead of the Ory SDK to call this endpoint. You can
+find libraries at https://oauth.net/code/.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OidcAPIGetOidcUserInfoRequest
@@ -866,7 +975,181 @@ func (a *OidcAPIService) GetOidcUserInfoExecute(r OidcAPIGetOidcUserInfoRequest)
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/jwt"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.dPoP != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "DPoP", r.dPoP, "simple", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OidcAPIRevokeOidcSessionRequest struct {
+	ctx context.Context
+	ApiService OidcAPI
+	idTokenHint *string
+	postLogoutRedirectUri *string
+	state *string
+	logoutVerifier *string
+}
+
+// A previously issued ID token of the logged-in end-user. It identifies the end-user and the OAuth 2.0 client that requests the logout. Without it, the logout is treated as initiated by the OpenID provider, which does not allow &#x60;post_logout_redirect_uri&#x60; and &#x60;state&#x60;. An expired ID token is accepted, but it must contain the &#x60;sid&#x60; claim.
+func (r OidcAPIRevokeOidcSessionRequest) IdTokenHint(idTokenHint string) OidcAPIRevokeOidcSessionRequest {
+	r.idTokenHint = &idTokenHint
+	return r
+}
+
+// The URL to redirect the end-user to after the logout. It must exactly match one of the &#x60;post_logout_redirect_uris&#x60; of the OAuth 2.0 client named in &#x60;id_token_hint&#x60;. Requires &#x60;id_token_hint&#x60;. Without it, the end-user is redirected to the configured default post-logout URL.
+func (r OidcAPIRevokeOidcSessionRequest) PostLogoutRedirectUri(postLogoutRedirectUri string) OidcAPIRevokeOidcSessionRequest {
+	r.postLogoutRedirectUri = &postLogoutRedirectUri
+	return r
+}
+
+// An opaque value that is appended to &#x60;post_logout_redirect_uri&#x60;, so the client can restore its state after the logout. Requires &#x60;id_token_hint&#x60;.
+func (r OidcAPIRevokeOidcSessionRequest) State(state string) OidcAPIRevokeOidcSessionRequest {
+	r.state = &state
+	return r
+}
+
+// The logout verifier. Ory adds it to the URL when the logout UI accepts the logout request. Do not set it yourself.
+func (r OidcAPIRevokeOidcSessionRequest) LogoutVerifier(logoutVerifier string) OidcAPIRevokeOidcSessionRequest {
+	r.logoutVerifier = &logoutVerifier
+	return r
+}
+
+func (r OidcAPIRevokeOidcSessionRequest) Execute() (string, *http.Response, error) {
+	return r.ApiService.RevokeOidcSessionExecute(r)
+}
+
+/*
+RevokeOidcSession OpenID Connect Front- and Back-channel Enabled Logout
+
+This endpoint initiates and completes end-user logout at Ory Hydra and initiates OpenID Connect front-channel and
+back-channel logout:
+
+- https://openid.net/specs/openid-connect-rpinitiated-1_0.html
+- https://openid.net/specs/openid-connect-frontchannel-1_0.html
+- https://openid.net/specs/openid-connect-backchannel-1_0.html
+
+Back-channel logout is performed asynchronously and does not affect the logout flow.
+
+If a client that took part in the session has a `frontchannel_logout_uri`, the response is an HTML page with status
+200 that loads these URLs and then redirects to the post-logout URL. Errors redirect the end-user to the error UI.
+
+The endpoint also accepts the parameters as a form-encoded POST request. Redirect the end-user's browser to this
+endpoint instead of calling it through the Ory SDK.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return OidcAPIRevokeOidcSessionRequest
+*/
+func (a *OidcAPIService) RevokeOidcSession(ctx context.Context) OidcAPIRevokeOidcSessionRequest {
+	return OidcAPIRevokeOidcSessionRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return string
+func (a *OidcAPIService) RevokeOidcSessionExecute(r OidcAPIRevokeOidcSessionRequest) (string, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  string
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OidcAPIService.RevokeOidcSession")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/oauth2/sessions/logout"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.idTokenHint != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "id_token_hint", r.idTokenHint, "form", "")
+	}
+	if r.postLogoutRedirectUri != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "post_logout_redirect_uri", r.postLogoutRedirectUri, "form", "")
+	}
+	if r.state != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "state", r.state, "form", "")
+	}
+	if r.logoutVerifier != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "logout_verifier", r.logoutVerifier, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"text/html"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -895,14 +1178,6 @@ func (a *OidcAPIService) GetOidcUserInfoExecute(r OidcAPIGetOidcUserInfoRequest)
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-			var v ErrorOAuth2
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -916,99 +1191,6 @@ func (a *OidcAPIService) GetOidcUserInfoExecute(r OidcAPIGetOidcUserInfoRequest)
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type OidcAPIRevokeOidcSessionRequest struct {
-	ctx context.Context
-	ApiService OidcAPI
-}
-
-func (r OidcAPIRevokeOidcSessionRequest) Execute() (*http.Response, error) {
-	return r.ApiService.RevokeOidcSessionExecute(r)
-}
-
-/*
-RevokeOidcSession OpenID Connect Front- and Back-channel Enabled Logout
-
-This endpoint initiates and completes user logout at the Ory OAuth2 & OpenID provider and initiates OpenID Connect Front- / Back-channel logout:
-
-- https://openid.net/specs/openid-connect-frontchannel-1_0.html
-- https://openid.net/specs/openid-connect-backchannel-1_0.html
-
-Back-channel logout is performed asynchronously and does not affect logout flow.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return OidcAPIRevokeOidcSessionRequest
-*/
-func (a *OidcAPIService) RevokeOidcSession(ctx context.Context) OidcAPIRevokeOidcSessionRequest {
-	return OidcAPIRevokeOidcSessionRequest{
-		ApiService: a,
-		ctx: ctx,
-	}
-}
-
-// Execute executes the request
-func (a *OidcAPIService) RevokeOidcSessionExecute(r OidcAPIRevokeOidcSessionRequest) (*http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OidcAPIService.RevokeOidcSession")
-	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/oauth2/sessions/logout"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarHTTPResponse, newErr
-	}
-
-	return localVarHTTPResponse, nil
 }
 
 type OidcAPISetOidcDynamicClientRequest struct {
@@ -1029,26 +1211,25 @@ func (r OidcAPISetOidcDynamicClientRequest) Execute() (*OAuth2Client, *http.Resp
 }
 
 /*
-SetOidcDynamicClient Set OAuth2 Client using OpenID Dynamic Client Registration
+SetOidcDynamicClient Set OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 
 This endpoint behaves like the administrative counterpart (`setOAuth2Client`) but is capable of facing the
-public internet directly to be used by third parties. It implements the OpenID Connect
-Dynamic Client Registration Protocol.
+public internet directly to be used by third parties. It implements the OAuth 2.0 Dynamic Client Registration
+Management Protocol (RFC 7592). It is disabled by default, and an administrator can enable it.
 
-This feature is disabled per default. It can be enabled by a system administrator.
+The request body replaces the client's metadata. You cannot set or change `client_secret` with this endpoint: a
+request that includes it fails with `403`. The client keeps its secret, and the response does not include it.
+Invalid metadata fails with `400`.
 
-If you pass `client_secret` the secret is used, otherwise the existing secret is used. If set, the secret is echoed in the response.
-It is not possible to retrieve it later on.
+The response contains a new `registration_access_token`. The previous token stops working, so store the new one.
 
-To use this endpoint, you will need to present the client's authentication credentials. If the OAuth2 Client
-uses the Token Endpoint Authentication Method `client_secret_post`, you need to present the client secret in the URL query.
-If it uses `client_secret_basic`, present the Client ID and the Client Secret in the Authorization header.
-
-OAuth 2.0 clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are
-generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
+Authenticate with the client's registration access token as a bearer token:
+`Authorization: Bearer <registration_access_token>`. The client ID and client secret are not accepted. A missing or
+wrong token, or an unknown client, returns `401`. If dynamic client registration is disabled, the endpoint returns
+`404`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id OAuth 2.0 Client ID
+ @param id The ID of the OAuth 2.0 client.
  @return OidcAPISetOidcDynamicClientRequest
 */
 func (a *OidcAPIService) SetOidcDynamicClient(ctx context.Context, id string) OidcAPISetOidcDynamicClientRequest {
@@ -1124,6 +1305,39 @@ func (a *OidcAPIService) SetOidcDynamicClientExecute(r OidcAPISetOidcDynamicClie
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorOAuth2

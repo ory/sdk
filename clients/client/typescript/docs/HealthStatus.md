@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **string** | Status always contains \&quot;ok\&quot;. | [optional] [default to undefined]
+**status** | **string** | Always \&quot;ok\&quot;. | [optional] [default to undefined]
 
 ## Example
 

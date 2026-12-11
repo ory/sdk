@@ -25,6 +25,7 @@ Method | HTTP request | Description
 [**get_login_flow**](FrontendApi.md#get_login_flow) | **GET** /self-service/login/flows | Get Login Flow
 [**get_recovery_flow**](FrontendApi.md#get_recovery_flow) | **GET** /self-service/recovery/flows | Get Recovery Flow
 [**get_registration_flow**](FrontendApi.md#get_registration_flow) | **GET** /self-service/registration/flows | Get Registration Flow
+[**get_saml_authn_request_form**](FrontendApi.md#get_saml_authn_request_form) | **GET** /self-service/methods/saml/authn-request | Get the Native SAML AuthnRequest Form
 [**get_saml_metadata**](FrontendApi.md#get_saml_metadata) | **GET** /self-service/methods/saml/metadata | Get SAML SP Metadata
 [**get_saml_provider_metadata**](FrontendApi.md#get_saml_provider_metadata) | **GET** /self-service/methods/saml/metadata/{provider} | Get Per-Connection SAML SP Metadata
 [**get_settings_flow**](FrontendApi.md#get_settings_flow) | **GET** /self-service/settings/flows | Get Settings Flow
@@ -1095,6 +1096,53 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_saml_authn_request_form
+
+> String get_saml_authn_request_form(token)
+Get the Native SAML AuthnRequest Form
+
+This endpoint returns the self-submitting HTML form that delivers the AuthnRequest of a native SAML sign-in to an identity provider that uses the HTTP-POST binding. A settings flow that links such a connection sends clients that submit JSON here with `redirect_browser_to`.  Only the browser that submitted the settings flow gets the form. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+
+### Example
+
+```rust
+use ory_client::apis::configuration::Configuration;
+use ory_client::apis::frontend_api;
+
+#[tokio::main]
+async fn main() {
+    let mut configuration = Configuration::new();
+    let token = "token_example"; // String | The token of the SAML sign-in, as the settings flow returned it.
+    match frontend_api::get_saml_authn_request_form(&configuration, token).await {
+        Ok(response) => println!("FrontendApi::get_saml_authn_request_form: {:?}", response),
+        Err(error) => eprintln!("Error calling FrontendApi::get_saml_authn_request_form: {:?}", error),
+    }
+}
+```
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**token** | **String** | The token of the SAML sign-in, as the settings flow returned it. | [required] |
+
+### Return type
+
+**String**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_saml_metadata
 
 > String get_saml_metadata()
@@ -1419,7 +1467,7 @@ No authorization required
 > String init_saml_login(provider, flow, purpose)
 Initiate Native SAML Sign-In
 
-This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the `flow` query parameter exists as the kind named by `purpose`, builds a SAML AuthnRequest, and forwards the browser to the identity provider's Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login, registration, or settings flow redirects here as a browser navigation once a SAML connection has been selected. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
+This endpoint starts a native SP-initiated SAML sign-in for the given connection. It checks that the flow named by the `flow` query parameter exists as the kind named by `purpose`, builds a SAML AuthnRequest, and forwards the browser to the identity provider's Single Sign-On endpoint -- either with an HTTP 302 redirect (HTTP-Redirect binding) or by returning a self-submitting HTML form (HTTP-POST binding).  A login or registration flow redirects here as a browser navigation once a SAML connection has been selected. A settings flow that links a SAML connection does not use this endpoint: its submit starts the sign-in. This endpoint is NOT INTENDED to be called directly by API clients: it is a browser navigation target, not a JSON API.
 
 ### Example
 
@@ -1431,8 +1479,8 @@ use ory_client::apis::frontend_api;
 async fn main() {
     let mut configuration = Configuration::new();
     let provider = "provider_example"; // String | The SAML connection ID to start a native SP-initiated sign-in for.
-    let flow = "flow_example"; // String | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-    let purpose = "purpose_example"; // String | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+    let flow = "flow_example"; // String | The Login or Registration Flow ID this SAML sign-in continues.
+    let purpose = "purpose_example"; // String | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
     match frontend_api::init_saml_login(&configuration, provider, flow, purpose).await {
         Ok(response) => println!("FrontendApi::init_saml_login: {:?}", response),
         Err(error) => eprintln!("Error calling FrontendApi::init_saml_login: {:?}", error),
@@ -1446,8 +1494,8 @@ async fn main() {
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **provider** | **String** | The SAML connection ID to start a native SP-initiated sign-in for. | [required] |
-**flow** | **String** | The Login, Registration, or Settings Flow ID this SAML sign-in continues. | [required] |
-**purpose** | **String** | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | [required] |
+**flow** | **String** | The Login or Registration Flow ID this SAML sign-in continues. | [required] |
+**purpose** | **String** | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found. | [required] |
 
 ### Return type
 
@@ -1482,8 +1530,8 @@ use ory_client::apis::frontend_api;
 async fn main() {
     let mut configuration = Configuration::new();
     let provider = "provider_example"; // String | The SAML connection ID to start a native SP-initiated sign-in for.
-    let flow = "flow_example"; // String | The Login, Registration, or Settings Flow ID this SAML sign-in continues.
-    let purpose = "purpose_example"; // String | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found.
+    let flow = "flow_example"; // String | The Login or Registration Flow ID this SAML sign-in continues.
+    let purpose = "purpose_example"; // String | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found.
     match frontend_api::init_saml_login_request(&configuration, provider, flow, purpose).await {
         Ok(response) => println!("FrontendApi::init_saml_login_request: {:?}", response),
         Err(error) => eprintln!("Error calling FrontendApi::init_saml_login_request: {:?}", error),
@@ -1497,8 +1545,8 @@ async fn main() {
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **provider** | **String** | The SAML connection ID to start a native SP-initiated sign-in for. | [required] |
-**flow** | **String** | The Login, Registration, or Settings Flow ID this SAML sign-in continues. | [required] |
-**purpose** | **String** | The kind of flow `flow` names: `login`, `registration`, or `settings-link` (a settings flow linking a new SAML credential). The flow must exist in the named kind, or the request is not found. | [required] |
+**flow** | **String** | The Login or Registration Flow ID this SAML sign-in continues. | [required] |
+**purpose** | **String** | The kind of flow `flow` names: `login` or `registration`. The flow must exist in the named kind, or the request is not found. | [required] |
 
 ### Return type
 

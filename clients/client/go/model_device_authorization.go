@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -18,7 +18,7 @@ import (
 // checks if the DeviceAuthorization type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceAuthorization{}
 
-// DeviceAuthorization # Ory's OAuth 2.0 Device Authorization API
+// DeviceAuthorization The response of the OAuth 2.0 device authorization endpoint.
 type DeviceAuthorization struct {
 	// The device verification code.
 	DeviceCode *string `json:"device_code,omitempty"`
@@ -28,9 +28,9 @@ type DeviceAuthorization struct {
 	Interval *int64 `json:"interval,omitempty"`
 	// The end-user verification code.
 	UserCode *string `json:"user_code,omitempty"`
-	// The end-user verification URI on the authorization server.  The URI should be short and easy to remember as end users will be asked to manually type it into their user agent.
+	// The device verification endpoint, `/oauth2/device/verify` at the public URL. The device shows it to the end-user, who opens it and enters the user code. A device can show a shorter vanity URL instead, such as `https://example.com/tv`, that redirects to this URL.
 	VerificationUri *string `json:"verification_uri,omitempty"`
-	// A verification URI that includes the \"user_code\" (or other information with the same function as the \"user_code\"), which is designed for non-textual transmission.
+	// The device verification endpoint with the user code in the `user_code` query parameter, for example to show as a QR code. The end-user doesn't have to enter the user code. A device can show a shorter vanity URL instead, such as `https://example.com/tv?user_code=kT7pGx3M`, that redirects to this URL and keeps the `user_code` query parameter.
 	VerificationUriComplete *string `json:"verification_uri_complete,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

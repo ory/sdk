@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Challenge** | **string** | Challenge is used to retrieve/accept/deny the logout request. | [optional] 
+**Challenge** | **string** | The logout challenge. Use it to get, accept, or reject the logout request. | [optional] 
 **VarClient** | [**ClientOAuth2Client**](ClientOAuth2Client.md) |  | [optional] 
-**ExpiresAt** | **DateTime** |  | [optional] 
-**RequestUrl** | **string** | RequestURL is the original Logout URL requested. | [optional] 
-**RequestedAt** | **DateTime** |  | [optional] 
-**RpInitiated** | **bool** | RPInitiated is set to true if the request was initiated by a Relying Party (RP), also known as an OAuth 2.0 Client. | [optional] 
-**Sid** | **string** | SessionID is the login session ID that was requested to log out. | [optional] 
-**Subject** | **string** | Subject is the user for whom the logout was requested. | [optional] 
+**ExpiresAt** | **DateTime** | The time after which the logout request can no longer be accepted or rejected. | [optional] 
+**RequestUrl** | **string** | The path and query of the original logout request. | [optional] 
+**RequestedAt** | **DateTime** | The time at which the logout was requested. | [optional] 
+**RpInitiated** | **bool** | True if a relying party (RP), also known as an OAuth 2.0 client, initiated the logout. | [optional] 
+**Sid** | **string** | The ID of the login session to log out. | [optional] 
+**Subject** | **string** | The user ID of the end-user whose logout was requested. | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)
 
