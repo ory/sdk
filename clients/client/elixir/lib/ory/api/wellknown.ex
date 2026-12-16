@@ -38,4 +38,34 @@ defmodule Ory.Api.Wellknown do
       {:default, Ory.Model.ErrorOAuth2}
     ])
   end
+
+  @doc """
+  OpenID Connect Discovery
+  Returns the OpenID Connect discovery document. It contains the endpoint URLs, the supported grant types, and the supported signing algorithms that a client needs to interact with Ory Hydra. The same document is also served at `/.well-known/oauth-authorization-server` (RFC 8414). Use a certified OpenID Connect client library to consume it: https://openid.net/developers/certified/
+
+  ### Parameters
+
+  - `connection` (Ory.Connection): Connection to server
+  - `opts` (keyword): Optional parameters
+
+  ### Returns
+
+  - `{:ok, Ory.Model.OidcConfiguration.t}` on success
+  - `{:error, Tesla.Env.t}` on failure
+  """
+  @spec discover_oidc_configuration(Tesla.Env.client, keyword()) :: {:ok, Ory.Model.OidcConfiguration.t} | {:ok, Ory.Model.ErrorOAuth2.t} | {:error, Tesla.Env.t}
+  def discover_oidc_configuration(connection, _opts \\ []) do
+    request =
+      %{}
+      |> method(:get)
+      |> url("/.well-known/openid-configuration")
+      |> Enum.into([])
+
+    connection
+    |> Connection.request(request)
+    |> evaluate_response([
+      {200, Ory.Model.OidcConfiguration},
+      {:default, Ory.Model.ErrorOAuth2}
+    ])
+  end
 end

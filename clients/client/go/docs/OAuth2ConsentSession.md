@@ -7,11 +7,11 @@ Name | Type | Description | Notes
 **ConsentRequest** | Pointer to [**OAuth2ConsentRequest**](OAuth2ConsentRequest.md) |  | [optional] 
 **ConsentRequestId** | Pointer to **string** | The ID of the consent request that started this consent session. | [optional] 
 **Context** | Pointer to **map[string]interface{}** |  | [optional] 
-**GrantAccessTokenAudience** | Pointer to **[]string** | Audience Granted  The access token audiences that the end-user approved, including resource URIs. | [optional] 
-**GrantScope** | Pointer to **[]string** | Scope Granted  The scopes that the end-user granted to the client. | [optional] 
+**GrantAccessTokenAudience** | Pointer to **[]string** | The access token audiences that the end-user approved, including resource URIs. | [optional] 
+**GrantScope** | Pointer to **[]string** | The scopes that the end-user granted to the client. | [optional] 
 **HandledAt** | Pointer to **time.Time** |  | [optional] 
-**Remember** | Pointer to **bool** | Remember Consent  Whether Ory reuses this consent for later authorization requests of the same client and end-user. | [optional] 
-**RememberFor** | Pointer to **int64** | Remember Consent For  How long, in seconds, counted from the start of the authorization request, Ory reuses this consent. &#x60;0&#x60; means no limit. | [optional] 
+**Remember** | Pointer to **bool** | Whether Ory reuses this consent for later authorization requests of the same client and end-user. | [optional] 
+**RememberFor** | Pointer to **int64** | How long, in seconds, counted from the start of the authorization request, Ory reuses this consent. &#x60;0&#x60; means no limit. | [optional] 
 **Session** | Pointer to [**AcceptOAuth2ConsentRequestSession**](AcceptOAuth2ConsentRequestSession.md) |  | [optional] 
 
 ## Methods

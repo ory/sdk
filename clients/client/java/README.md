@@ -1,8 +1,8 @@
 # client
 
 Ory APIs
-- API version: v1.22.103
-  - Build date: 2026-12-11T12:23:05.761475367Z[Etc/UTC]
+- API version: v1.22.104
+  - Build date: 2026-12-16T11:33:40.674515458Z[Etc/UTC]
   - Generator version: 7.7.0
 
 # Introduction
@@ -61,7 +61,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>sh.ory</groupId>
   <artifactId>client</artifactId>
-  <version>v1.22.103</version>
+  <version>v1.22.104</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -77,7 +77,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "sh.ory:client:v1.22.103"
+     implementation "sh.ory:client:v1.22.104"
   }
 ```
 
@@ -91,7 +91,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-* `target/client-v1.22.103.jar`
+* `target/client-v1.22.104.jar`
 * `target/lib/*.jar`
 
 ## Getting Started
@@ -272,7 +272,6 @@ Class | Method | HTTP request | Description
 *OidcApi* | [**createOidcDynamicClient**](docs/OidcApi.md#createOidcDynamicClient) | **POST** /oauth2/register | Register OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 *OidcApi* | [**createVerifiableCredential**](docs/OidcApi.md#createVerifiableCredential) | **POST** /credentials | Issues a Verifiable Credential
 *OidcApi* | [**deleteOidcDynamicClient**](docs/OidcApi.md#deleteOidcDynamicClient) | **DELETE** /oauth2/register/{id} | Delete OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
-*OidcApi* | [**discoverOidcConfiguration**](docs/OidcApi.md#discoverOidcConfiguration) | **GET** /.well-known/openid-configuration | OpenID Connect Discovery
 *OidcApi* | [**getOidcDynamicClient**](docs/OidcApi.md#getOidcDynamicClient) | **GET** /oauth2/register/{id} | Get OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 *OidcApi* | [**getOidcUserInfo**](docs/OidcApi.md#getOidcUserInfo) | **GET** /userinfo | OpenID Connect Userinfo
 *OidcApi* | [**revokeOidcSession**](docs/OidcApi.md#revokeOidcSession) | **GET** /oauth2/sessions/logout | OpenID Connect Front- and Back-channel Enabled Logout
@@ -312,6 +311,7 @@ Class | Method | HTTP request | Description
 *RelationshipApi* | [**listRelationshipNamespaces**](docs/RelationshipApi.md#listRelationshipNamespaces) | **GET** /namespaces | Query namespaces
 *RelationshipApi* | [**patchRelationships**](docs/RelationshipApi.md#patchRelationships) | **PATCH** /admin/relation-tuples | Patch Multiple Relationships
 *WellknownApi* | [**discoverJsonWebKeys**](docs/WellknownApi.md#discoverJsonWebKeys) | **GET** /.well-known/jwks.json | Discover Well-Known JSON Web Keys
+*WellknownApi* | [**discoverOidcConfiguration**](docs/WellknownApi.md#discoverOidcConfiguration) | **GET** /.well-known/openid-configuration | OpenID Connect Discovery
 *WorkspaceApi* | [**createWorkspace**](docs/WorkspaceApi.md#createWorkspace) | **POST** /workspaces | Create a new workspace
 *WorkspaceApi* | [**createWorkspaceApiKey**](docs/WorkspaceApi.md#createWorkspaceApiKey) | **POST** /workspaces/{workspace}/tokens | Create workspace API key
 *WorkspaceApi* | [**deleteWorkspaceApiKey**](docs/WorkspaceApi.md#deleteWorkspaceApiKey) | **DELETE** /workspaces/{workspace}/tokens/{token_id} | Delete workspace API key
@@ -431,12 +431,14 @@ Class | Method | HTTP request | Description
  - [FlowError](docs/FlowError.md)
  - [FrontdeskAuditEvent](docs/FrontdeskAuditEvent.md)
  - [FrontdeskChangeResult](docs/FrontdeskChangeResult.md)
- - [FrontdeskCreateOverrideBody](docs/FrontdeskCreateOverrideBody.md)
+ - [FrontdeskCreateOverridesBody](docs/FrontdeskCreateOverridesBody.md)
  - [FrontdeskEffectiveFeature](docs/FrontdeskEffectiveFeature.md)
  - [FrontdeskEffectiveFeatures](docs/FrontdeskEffectiveFeatures.md)
  - [FrontdeskEndOverrideBody](docs/FrontdeskEndOverrideBody.md)
+ - [FrontdeskOverrideInput](docs/FrontdeskOverrideInput.md)
  - [FrontdeskOverrideValue](docs/FrontdeskOverrideValue.md)
  - [FrontdeskProject](docs/FrontdeskProject.md)
+ - [FrontdeskReleaseOrganizationDomainBody](docs/FrontdeskReleaseOrganizationDomainBody.md)
  - [FrontdeskReplaceOverrideBody](docs/FrontdeskReplaceOverrideBody.md)
  - [FrontdeskSearchHit](docs/FrontdeskSearchHit.md)
  - [FrontdeskSubscription](docs/FrontdeskSubscription.md)
@@ -548,6 +550,7 @@ Class | Method | HTTP request | Description
  - [NormalizedProjectRevision](docs/NormalizedProjectRevision.md)
  - [NormalizedProjectRevisionCourierChannel](docs/NormalizedProjectRevisionCourierChannel.md)
  - [NormalizedProjectRevisionHook](docs/NormalizedProjectRevisionHook.md)
+ - [NormalizedProjectRevisionHookRule](docs/NormalizedProjectRevisionHookRule.md)
  - [NormalizedProjectRevisionIdentitySchema](docs/NormalizedProjectRevisionIdentitySchema.md)
  - [NormalizedProjectRevisionSAMLProvider](docs/NormalizedProjectRevisionSAMLProvider.md)
  - [NormalizedProjectRevisionScimClient](docs/NormalizedProjectRevisionScimClient.md)

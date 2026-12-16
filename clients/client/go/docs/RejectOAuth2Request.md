@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **ErrorDebug** | Pointer to **string** | Technical details for developers. Ory adds them to the &#x60;error_description&#x60; sent to the client only if &#x60;oauth2.expose_internal_errors&#x60; is enabled. In Ory Network, that is the case unless the project uses strict security mode. Don&#39;t include sensitive information. | [optional] 
 **ErrorDescription** | Pointer to **string** | Description of the error in a human readable format. | [optional] 
 **ErrorHint** | Pointer to **string** | A hint that helps resolve the error. Ory appends it to the &#x60;error_description&#x60; sent to the client. | [optional] 
-**StatusCode** | Pointer to **int64** | Represents the HTTP status code of the error (e.g. 401 or 403)  Defaults to 400. | [optional] 
+**StatusCode** | Pointer to **int64** | The HTTP status code of the error, such as &#x60;401&#x60; or &#x60;403&#x60;. Defaults to &#x60;400&#x60;. | [optional] 
 
 ## Methods
 

@@ -123,7 +123,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Login Flow |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **403** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
@@ -258,7 +258,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A Recovery Flow |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
 
@@ -331,7 +331,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **0** | JSON API Error Response |  -  |
 
 <a id="createBrowserSettingsFlow"></a>
@@ -399,7 +399,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Flow represents a Settings Flow |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **401** | JSON API Error Response |  -  |
 | **403** | JSON API Error Response |  -  |
@@ -466,7 +466,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A Verification Flow |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **0** | JSON API Error Response |  -  |
 
 <a id="createFedcmFlow"></a>
@@ -591,7 +591,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **0** | JSON API Error Response |  -  |
 
 <a id="createNativeLoginFlow"></a>
@@ -994,7 +994,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **403** | JSON API Error Response |  -  |
 | **404** | JSON API Error Response |  -  |
@@ -1130,7 +1130,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **401** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
@@ -1968,7 +1968,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **0** | JSON API Error Response |  -  |
 
 <a id="initSamlLogin"></a>
@@ -2036,7 +2036,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The self-submitting HTML form the HTTP-POST binding renders to deliver the AuthnRequest to the identity provider. It is never parsed by an API client: the browser executes its onload handler and submits it automatically. |  -  |
-| **302** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **302** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **404** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
@@ -2106,7 +2106,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The self-submitting HTML form the HTTP-POST binding renders to deliver the AuthnRequest to the identity provider. It is never parsed by an API client: the browser executes its onload handler and submits it automatically. |  -  |
-| **302** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **302** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **404** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
@@ -2246,7 +2246,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
 
@@ -2314,7 +2314,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
 
@@ -2449,7 +2449,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The Response for Login Flows via API |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **400** | Login Flow |  -  |
 | **410** | JSON API Error Response |  -  |
 | **422** | Is sent when a flow requires a browser to change its location. |  -  |
@@ -2522,7 +2522,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The Response for Login Flows via API |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **400** | Login Flow |  -  |
 | **410** | JSON API Error Response |  -  |
 | **422** | Is sent when a flow requires a browser to change its location. |  -  |
@@ -2591,8 +2591,8 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **0** | JSON API Error Response |  -  |
 
 <a id="updateRecoveryFlow"></a>
@@ -2662,7 +2662,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A Recovery Flow |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **400** | A Recovery Flow |  -  |
 | **410** | JSON API Error Response |  -  |
 | **422** | Is sent when a flow requires a browser to change its location. |  -  |
@@ -2733,7 +2733,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The Response for Registration Flows via API |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **400** | Bad Request |  -  |
 | **410** | JSON API Error Response |  -  |
 | **422** | Is sent when a flow requires a browser to change its location. |  -  |
@@ -2806,7 +2806,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Flow represents a Settings Flow |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **400** | Flow represents a Settings Flow |  -  |
 | **401** | JSON API Error Response |  -  |
 | **403** | JSON API Error Response |  -  |
@@ -2881,7 +2881,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A Verification Flow |  -  |
-| **303** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **303** | The request succeeded. The response has no body. |  -  |
 | **400** | A Verification Flow |  -  |
 | **410** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |

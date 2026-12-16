@@ -6,7 +6,7 @@ JSON Web Key Set
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**keys** | [**Array&lt;JsonWebKey&gt;**](JsonWebKey.md) | List of JSON Web Keys  The JSON Web Keys of the set. | [optional] [default to undefined]
+**keys** | [**Array&lt;JsonWebKey&gt;**](JsonWebKey.md) | The JSON Web Keys of the set. | [optional] [default to undefined]
 
 ## Example
 

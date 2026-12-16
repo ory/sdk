@@ -6,10 +6,10 @@ Includes information about the supported verifiable credentials.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cryptographic_binding_methods_supported** | **List[str]** | OpenID Connect Verifiable Credentials Cryptographic Binding Methods Supported  Contains a list of cryptographic binding methods supported for signing the proof. | [optional] 
-**cryptographic_suites_supported** | **List[str]** | OpenID Connect Verifiable Credentials Cryptographic Suites Supported  Contains a list of cryptographic suites methods supported for signing the proof. | [optional] 
-**format** | **str** | OpenID Connect Verifiable Credentials Format  Contains the format that is supported by this authorization server. | [optional] 
-**types** | **List[str]** | OpenID Connect Verifiable Credentials Types  Contains the types of verifiable credentials supported. | [optional] 
+**cryptographic_binding_methods_supported** | **List[str]** | The methods that bind a credential to the key of its holder. | [optional] 
+**cryptographic_suites_supported** | **List[str]** | The algorithms that Ory accepts for the signature of the proof of possession. | [optional] 
+**format** | **str** | The format of the credentials. | [optional] 
+**types** | **List[str]** | The types of the credentials. | [optional] 
 
 ## Example
 

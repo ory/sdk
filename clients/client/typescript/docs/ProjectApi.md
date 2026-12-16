@@ -308,7 +308,7 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+|**204** | The request succeeded. The response has no body. |  -  |
 |**400** | JSON API Error Response |  -  |
 |**403** | JSON API Error Response |  -  |
 |**404** | JSON API Error Response |  -  |
@@ -370,7 +370,7 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+|**204** | The request succeeded. The response has no body. |  -  |
 |**400** | JSON API Error Response |  -  |
 |**403** | JSON API Error Response |  -  |
 |**0** | JSON API Error Response |  -  |
@@ -427,7 +427,7 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+|**204** | The request succeeded. The response has no body. |  -  |
 |**0** | JSON API Error Response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -988,7 +988,7 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+|**204** | The request succeeded. The response has no body. |  -  |
 |**401** | Error response |  -  |
 |**403** | Error response |  -  |
 |**404** | Error response |  -  |
@@ -1046,7 +1046,7 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+|**204** | The request succeeded. The response has no body. |  -  |
 |**401** | Error response |  -  |
 |**406** | Error response |  -  |
 |**0** | Error response |  -  |

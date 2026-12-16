@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **error_debug** | Option<**String**> | Technical details for developers. Ory adds them to the `error_description` sent to the client only if `oauth2.expose_internal_errors` is enabled. In Ory Network, that is the case unless the project uses strict security mode. Don't include sensitive information. | [optional]
 **error_description** | Option<**String**> | Description of the error in a human readable format. | [optional]
 **error_hint** | Option<**String**> | A hint that helps resolve the error. Ory appends it to the `error_description` sent to the client. | [optional]
-**status_code** | Option<**i64**> | Represents the HTTP status code of the error (e.g. 401 or 403)  Defaults to 400. | [optional]
+**status_code** | Option<**i64**> | The HTTP status code of the error, such as `401` or `403`. Defaults to `400`. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

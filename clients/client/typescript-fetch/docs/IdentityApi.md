@@ -467,7 +467,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **404** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
 
@@ -546,7 +546,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **404** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
@@ -620,7 +620,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **401** | JSON API Error Response |  -  |
 | **404** | JSON API Error Response |  -  |
@@ -695,7 +695,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **401** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
@@ -770,7 +770,7 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A Session. For requests from an origin in &#x60;security.restricted_origins&#x60;, public endpoints return only &#x60;id&#x60; and &#x60;active&#x60;. |  -  |
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **404** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |

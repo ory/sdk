@@ -77,7 +77,7 @@ const example = {
   "request_uri_parameter_supported": true,
   "require_request_uri_registration": true,
   "response_modes_supported": ["query","fragment","form_post"],
-  "response_types_supported": ["code","code id_token","id_token","token id_token","token","token id_token code"],
+  "response_types_supported": ["code","code id_token","code token","id_token","token id_token","token","token id_token code"],
   "revocation_endpoint": https://{slug}.projects.oryapis.com/oauth2/revoke,
   "revocation_endpoint_auth_methods_supported": ["client_secret_post","client_secret_basic","private_key_jwt","none"],
   "revocation_endpoint_auth_signing_alg_values_supported": ["RS256","RS384","RS512","PS256","PS384","PS512","ES256","ES384","ES512"],

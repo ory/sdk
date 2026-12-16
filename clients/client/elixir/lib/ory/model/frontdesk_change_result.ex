@@ -17,7 +17,7 @@ defmodule Ory.Model.FrontdeskChangeResult do
   ]
 
   @type t :: %__MODULE__{
-    :created => Ory.Model.FeatureOverrideRecord.t | nil,
+    :created => [Ory.Model.FeatureOverrideRecord.t],
     :dry_run => boolean(),
     :effective_after => Ory.Model.FrontdeskEffectiveFeatures.t,
     :effective_before => Ory.Model.FrontdeskEffectiveFeatures.t,
@@ -29,7 +29,7 @@ defmodule Ory.Model.FrontdeskChangeResult do
 
   def decode(value) do
     value
-     |> Deserializer.deserialize(:created, :struct, Ory.Model.FeatureOverrideRecord)
+     |> Deserializer.deserialize(:created, :list, Ory.Model.FeatureOverrideRecord)
      |> Deserializer.deserialize(:effective_after, :struct, Ory.Model.FrontdeskEffectiveFeatures)
      |> Deserializer.deserialize(:effective_before, :struct, Ory.Model.FrontdeskEffectiveFeatures)
      |> Deserializer.deserialize(:ended, :list, Ory.Model.FeatureOverrideRecord)

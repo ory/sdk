@@ -5,6 +5,7 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
 | [**discover_json_web_keys**](WellknownApi.md#discover_json_web_keys) | **GET** /.well-known/jwks.json | Discover Well-Known JSON Web Keys |
+| [**discover_oidc_configuration**](WellknownApi.md#discover_oidc_configuration) | **GET** /.well-known/openid-configuration | OpenID Connect Discovery |
 
 
 ## discover_json_web_keys
@@ -57,6 +58,67 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**JsonWebKeySet**](JsonWebKeySet.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## discover_oidc_configuration
+
+> <OidcConfiguration> discover_oidc_configuration
+
+OpenID Connect Discovery
+
+Returns the OpenID Connect discovery document. It contains the endpoint URLs, the supported grant types, and the supported signing algorithms that a client needs to interact with Ory Hydra. The same document is also served at `/.well-known/oauth-authorization-server` (RFC 8414). Use a certified OpenID Connect client library to consume it: https://openid.net/developers/certified/
+
+### Examples
+
+```ruby
+require 'time'
+require 'ory-client'
+
+api_instance = OryClient::WellknownApi.new
+
+begin
+  # OpenID Connect Discovery
+  result = api_instance.discover_oidc_configuration
+  p result
+rescue OryClient::ApiError => e
+  puts "Error when calling WellknownApi->discover_oidc_configuration: #{e}"
+end
+```
+
+#### Using the discover_oidc_configuration_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<OidcConfiguration>, Integer, Hash)> discover_oidc_configuration_with_http_info
+
+```ruby
+begin
+  # OpenID Connect Discovery
+  data, status_code, headers = api_instance.discover_oidc_configuration_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <OidcConfiguration>
+rescue OryClient::ApiError => e
+  puts "Error when calling WellknownApi->discover_oidc_configuration_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**OidcConfiguration**](OidcConfiguration.md)
 
 ### Authorization
 

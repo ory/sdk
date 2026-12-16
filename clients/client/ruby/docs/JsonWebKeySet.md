@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **keys** | [**Array&lt;JsonWebKey&gt;**](JsonWebKey.md) | List of JSON Web Keys  The JSON Web Keys of the set. | [optional] |
+| **keys** | [**Array&lt;JsonWebKey&gt;**](JsonWebKey.md) | The JSON Web Keys of the set. | [optional] |
 
 ## Example
 

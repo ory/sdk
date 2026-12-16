@@ -1,4 +1,4 @@
-## @ory/client@v1.22.103
+## @ory/client@v1.22.104
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @ory/client@v1.22.103 --save
+npm install @ory/client@v1.22.104 --save
 ```
 
 _unPublished (not recommended):_
@@ -183,7 +183,6 @@ Class | Method | HTTP request | Description
 *OidcApi* | [**createOidcDynamicClient**](docs/OidcApi.md#createoidcdynamicclient) | **POST** /oauth2/register | Register OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 *OidcApi* | [**createVerifiableCredential**](docs/OidcApi.md#createverifiablecredential) | **POST** /credentials | Issues a Verifiable Credential
 *OidcApi* | [**deleteOidcDynamicClient**](docs/OidcApi.md#deleteoidcdynamicclient) | **DELETE** /oauth2/register/{id} | Delete OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
-*OidcApi* | [**discoverOidcConfiguration**](docs/OidcApi.md#discoveroidcconfiguration) | **GET** /.well-known/openid-configuration | OpenID Connect Discovery
 *OidcApi* | [**getOidcDynamicClient**](docs/OidcApi.md#getoidcdynamicclient) | **GET** /oauth2/register/{id} | Get OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 *OidcApi* | [**getOidcUserInfo**](docs/OidcApi.md#getoidcuserinfo) | **GET** /userinfo | OpenID Connect Userinfo
 *OidcApi* | [**revokeOidcSession**](docs/OidcApi.md#revokeoidcsession) | **GET** /oauth2/sessions/logout | OpenID Connect Front- and Back-channel Enabled Logout
@@ -223,6 +222,7 @@ Class | Method | HTTP request | Description
 *RelationshipApi* | [**listRelationshipNamespaces**](docs/RelationshipApi.md#listrelationshipnamespaces) | **GET** /namespaces | Query namespaces
 *RelationshipApi* | [**patchRelationships**](docs/RelationshipApi.md#patchrelationships) | **PATCH** /admin/relation-tuples | Patch Multiple Relationships
 *WellknownApi* | [**discoverJsonWebKeys**](docs/WellknownApi.md#discoverjsonwebkeys) | **GET** /.well-known/jwks.json | Discover Well-Known JSON Web Keys
+*WellknownApi* | [**discoverOidcConfiguration**](docs/WellknownApi.md#discoveroidcconfiguration) | **GET** /.well-known/openid-configuration | OpenID Connect Discovery
 *WorkspaceApi* | [**createWorkspace**](docs/WorkspaceApi.md#createworkspace) | **POST** /workspaces | Create a new workspace
 *WorkspaceApi* | [**createWorkspaceApiKey**](docs/WorkspaceApi.md#createworkspaceapikey) | **POST** /workspaces/{workspace}/tokens | Create workspace API key
 *WorkspaceApi* | [**deleteWorkspaceApiKey**](docs/WorkspaceApi.md#deleteworkspaceapikey) | **DELETE** /workspaces/{workspace}/tokens/{token_id} | Delete workspace API key
@@ -342,12 +342,14 @@ Class | Method | HTTP request | Description
  - [FlowError](docs/FlowError.md)
  - [FrontdeskAuditEvent](docs/FrontdeskAuditEvent.md)
  - [FrontdeskChangeResult](docs/FrontdeskChangeResult.md)
- - [FrontdeskCreateOverrideBody](docs/FrontdeskCreateOverrideBody.md)
+ - [FrontdeskCreateOverridesBody](docs/FrontdeskCreateOverridesBody.md)
  - [FrontdeskEffectiveFeature](docs/FrontdeskEffectiveFeature.md)
  - [FrontdeskEffectiveFeatures](docs/FrontdeskEffectiveFeatures.md)
  - [FrontdeskEndOverrideBody](docs/FrontdeskEndOverrideBody.md)
+ - [FrontdeskOverrideInput](docs/FrontdeskOverrideInput.md)
  - [FrontdeskOverrideValue](docs/FrontdeskOverrideValue.md)
  - [FrontdeskProject](docs/FrontdeskProject.md)
+ - [FrontdeskReleaseOrganizationDomainBody](docs/FrontdeskReleaseOrganizationDomainBody.md)
  - [FrontdeskReplaceOverrideBody](docs/FrontdeskReplaceOverrideBody.md)
  - [FrontdeskSearchHit](docs/FrontdeskSearchHit.md)
  - [FrontdeskSubscription](docs/FrontdeskSubscription.md)
@@ -459,6 +461,7 @@ Class | Method | HTTP request | Description
  - [NormalizedProjectRevision](docs/NormalizedProjectRevision.md)
  - [NormalizedProjectRevisionCourierChannel](docs/NormalizedProjectRevisionCourierChannel.md)
  - [NormalizedProjectRevisionHook](docs/NormalizedProjectRevisionHook.md)
+ - [NormalizedProjectRevisionHookRule](docs/NormalizedProjectRevisionHookRule.md)
  - [NormalizedProjectRevisionIdentitySchema](docs/NormalizedProjectRevisionIdentitySchema.md)
  - [NormalizedProjectRevisionSAMLProvider](docs/NormalizedProjectRevisionSAMLProvider.md)
  - [NormalizedProjectRevisionScimClient](docs/NormalizedProjectRevisionScimClient.md)

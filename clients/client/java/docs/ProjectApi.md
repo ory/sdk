@@ -381,7 +381,7 @@ null (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **403** | JSON API Error Response |  -  |
 | **404** | JSON API Error Response |  -  |
@@ -456,7 +456,7 @@ null (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | JSON API Error Response |  -  |
 | **403** | JSON API Error Response |  -  |
 | **0** | JSON API Error Response |  -  |
@@ -527,7 +527,7 @@ null (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **0** | JSON API Error Response |  -  |
 
 <a id="getOrganization"></a>
@@ -1242,7 +1242,7 @@ null (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **401** | Error response |  -  |
 | **403** | Error response |  -  |
 | **404** | Error response |  -  |
@@ -1314,7 +1314,7 @@ null (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **401** | Error response |  -  |
 | **406** | Error response |  -  |
 | **0** | Error response |  -  |

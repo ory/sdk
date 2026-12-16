@@ -12,6 +12,7 @@ Name | Type
 `id` | string
 `notify_previous_addresses_config_recipients` | string
 `project_revision_id` | string
+`rules_config_rules` | [Array&lt;NormalizedProjectRevisionHookRule&gt;](NormalizedProjectRevisionHookRule.md)
 `updated_at` | Date
 `web_hook_config_auth_api_key_in` | string
 `web_hook_config_auth_api_key_name` | string
@@ -39,6 +40,7 @@ const example = {
   "id": null,
   "notify_previous_addresses_config_recipients": all_verified,
   "project_revision_id": null,
+  "rules_config_rules": null,
   "updated_at": null,
   "web_hook_config_auth_api_key_in": header,
   "web_hook_config_auth_api_key_name": X-API-Key,

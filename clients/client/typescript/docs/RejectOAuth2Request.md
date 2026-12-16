@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **error_debug** | **string** | Technical details for developers. Ory adds them to the &#x60;error_description&#x60; sent to the client only if &#x60;oauth2.expose_internal_errors&#x60; is enabled. In Ory Network, that is the case unless the project uses strict security mode. Don\&#39;t include sensitive information. | [optional] [default to undefined]
 **error_description** | **string** | Description of the error in a human readable format. | [optional] [default to undefined]
 **error_hint** | **string** | A hint that helps resolve the error. Ory appends it to the &#x60;error_description&#x60; sent to the client. | [optional] [default to undefined]
-**status_code** | **number** | Represents the HTTP status code of the error (e.g. 401 or 403)  Defaults to 400. | [optional] [default to undefined]
+**status_code** | **number** | The HTTP status code of the error, such as &#x60;401&#x60; or &#x60;403&#x60;. Defaults to &#x60;400&#x60;. | [optional] [default to undefined]
 
 ## Example
 

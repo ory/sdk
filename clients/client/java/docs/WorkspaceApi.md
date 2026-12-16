@@ -220,7 +220,7 @@ null (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **0** | JSON API Error Response |  -  |
 
 <a id="getWorkspace"></a>

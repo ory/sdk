@@ -15,6 +15,7 @@ defmodule Ory.Model.WorkspaceOrganization do
     :domains,
     :id,
     :label,
+    :max_domains,
     :providers,
     :session_lifespan
   ]
@@ -27,6 +28,7 @@ defmodule Ory.Model.WorkspaceOrganization do
     :domains => [String.t],
     :id => String.t,
     :label => String.t,
+    :max_domains => integer(),
     :providers => [String.t],
     :session_lifespan => String.t | nil
   }

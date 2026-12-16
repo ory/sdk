@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **expires_at** | **string** | The time after which the logout request can no longer be accepted or rejected. | [optional] [default to undefined]
 **request_url** | **string** | The path and query of the original logout request. | [optional] [default to undefined]
 **requested_at** | **string** | The time at which the logout was requested. | [optional] [default to undefined]
-**rp_initiated** | **boolean** | True if a relying party (RP), also known as an OAuth 2.0 client, initiated the logout. | [optional] [default to undefined]
+**rp_initiated** | **boolean** | True if a client started the logout and identified itself with an &#x60;id_token_hint&#x60;. False if the end-user opened the logout URL without one. | [optional] [default to undefined]
 **sid** | **string** | The ID of the login session to log out. | [optional] [default to undefined]
 **subject** | **string** | The user ID of the end-user whose logout was requested. | [optional] [default to undefined]
 

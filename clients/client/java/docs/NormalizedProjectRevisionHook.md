@@ -13,6 +13,7 @@
 |**id** | **String** | ID of the entry |  [optional] |
 |**notifyPreviousAddressesConfigRecipients** | **String** | The recipients to be notified in case of a change of the users verified email addresses. Possible values are: \&quot;all\&quot;, \&quot;all_verified\&quot;, \&quot;removed\&quot; (only notify about removed email addresses) |  [optional] |
 |**projectRevisionId** | **String** | The Revision&#39;s ID this schema belongs to |  [optional] |
+|**rulesConfigRules** | [**List&lt;NormalizedProjectRevisionHookRule&gt;**](NormalizedProjectRevisionHookRule.md) | Rules evaluated in order where the hook runs. |  [optional] |
 |**updatedAt** | **OffsetDateTime** | Last Time Project&#39;s Revision was Updated |  [optional] [readonly] |
 |**webHookConfigAuthApiKeyIn** | **String** | Whether to send the API Key in the HTTP Header or as a HTTP Cookie |  [optional] |
 |**webHookConfigAuthApiKeyName** | **String** | The name of the api key |  [optional] |

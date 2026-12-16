@@ -296,7 +296,7 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // string | OAuth 2.0 Device Request Challenge  The `device_challenge` query parameter that Ory appended to the device verification URL.
+    // string | The `device_challenge` query parameter that Ory appended to the device verification URL.
     deviceChallenge: gGrgELxqz78zfdC8Lyp7DgJwWyHFvsNn7F19t2ASbZX7XZGlavSN4UHI-vqJUVQH,
     // AcceptDeviceUserCodeRequest (optional)
     acceptDeviceUserCodeRequest: ...,
@@ -319,7 +319,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **deviceChallenge** | `string` | OAuth 2.0 Device Request Challenge  The &#x60;device_challenge&#x60; query parameter that Ory appended to the device verification URL. | [Defaults to `undefined`] |
+| **deviceChallenge** | `string` | The &#x60;device_challenge&#x60; query parameter that Ory appended to the device verification URL. | [Defaults to `undefined`] |
 | **acceptDeviceUserCodeRequest** | [AcceptDeviceUserCodeRequest](AcceptDeviceUserCodeRequest.md) |  | [Optional] |
 
 ### Return type
@@ -448,9 +448,9 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // string | The ID of the OAuth 2.0 client.
+    // string | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
     id: f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c,
-    // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    // string | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     clientId: https://app.example.com/oauth2/client-metadata.json,
   } satisfies DeleteOAuth2ClientRequest;
 
@@ -471,8 +471,8 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | `string` | The ID of the OAuth 2.0 client. | [Defaults to `undefined`] |
-| **clientId** | `string` | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. | [Optional] [Defaults to `undefined`] |
+| **id** | `string` | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to &#x60;-&#x60; and send the ID in the &#x60;client_id&#x60; query parameter. | [Defaults to `undefined`] |
+| **clientId** | `string` | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60; | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -491,7 +491,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | The request is invalid. |  -  |
 | **404** | The requested resource does not exist. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
@@ -565,7 +565,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | The request is invalid. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
@@ -598,9 +598,9 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // string | The ID of the OAuth 2.0 client.
+    // string | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
     id: f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c,
-    // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    // string | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     clientId: https://app.example.com/oauth2/client-metadata.json,
   } satisfies DeleteRotatedOAuth2ClientSecretsRequest;
 
@@ -621,8 +621,8 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | `string` | The ID of the OAuth 2.0 client. | [Defaults to `undefined`] |
-| **clientId** | `string` | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. | [Optional] [Defaults to `undefined`] |
+| **id** | `string` | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to &#x60;-&#x60; and send the ID in the &#x60;client_id&#x60; query parameter. | [Defaults to `undefined`] |
+| **clientId** | `string` | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60; | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -715,7 +715,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | The request is invalid. |  -  |
 | **404** | The requested resource does not exist. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
@@ -749,9 +749,9 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // string | The ID of the OAuth 2.0 client.
+    // string | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
     id: f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c,
-    // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    // string | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     clientId: https://app.example.com/oauth2/client-metadata.json,
   } satisfies GetOAuth2ClientRequest;
 
@@ -772,8 +772,8 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | `string` | The ID of the OAuth 2.0 client. | [Defaults to `undefined`] |
-| **clientId** | `string` | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. | [Optional] [Defaults to `undefined`] |
+| **id** | `string` | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to &#x60;-&#x60; and send the ID in the &#x60;client_id&#x60; query parameter. | [Defaults to `undefined`] |
+| **clientId** | `string` | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60; | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -1203,11 +1203,11 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // number | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
+    // number | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
     pageSize: 789,
-    // string | Next Page Token  The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
+    // string | The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
     pageToken: pageToken_example,
-    // string | Only return clients whose `client_name` is exactly this value. (optional)
+    // string | Only return clients whose `client_name` is exactly this value.  URL-encoded in the query: `client_name=Example%20App` (optional)
     clientName: Example App,
     // string | Only return clients whose `owner` is exactly this value. (optional)
     owner: example-org,
@@ -1230,9 +1230,9 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **pageSize** | `number` | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [Optional] [Defaults to `100`] |
-| **pageToken** | `string` | Next Page Token  The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page. | [Optional] [Defaults to `undefined`] |
-| **clientName** | `string` | Only return clients whose &#x60;client_name&#x60; is exactly this value. | [Optional] [Defaults to `undefined`] |
+| **pageSize** | `number` | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [Optional] [Defaults to `100`] |
+| **pageToken** | `string` | The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page. | [Optional] [Defaults to `undefined`] |
+| **clientName** | `string` | Only return clients whose &#x60;client_name&#x60; is exactly this value.  URL-encoded in the query: &#x60;client_name&#x3D;Example%20App&#x60; | [Optional] [Defaults to `undefined`] |
 | **owner** | `string` | Only return clients whose &#x60;owner&#x60; is exactly this value. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
@@ -1252,7 +1252,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Paginated OAuth2 Client List Response |  * link - The Link HTTP Header  Links to the first page and, except on the last page, to the next page. For example, for the client list:  &lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;first\&quot;,&lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;next\&quot;  To get the next page, request the &#x60;next&#x60; link or pass its &#x60;page_token&#x60;. <br>  |
+| **200** | Paginated OAuth2 Client List Response |  * link - Links to the first page and, except on the last page, to the next page. For example, for the client list:  &lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;first\&quot;,&lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;next\&quot;  To get the next page, request the &#x60;next&#x60; link or pass its &#x60;page_token&#x60;. <br>  |
 | **400** | The request is invalid. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
@@ -1287,9 +1287,9 @@ async function example() {
   const body = {
     // string | The subject to list the consent sessions for.
     subject: d7ef54b1-ec15-46e6-bccb-524b82c035e6,
-    // number | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
+    // number | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
     pageSize: 789,
-    // string | Next Page Token  The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
+    // string | The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
     pageToken: pageToken_example,
     // string | The login session id to list the consent sessions for. (optional)
     loginSessionId: 3f1b5d7e-9a2c-4b6d-8e0f-1a3c5e7b9d2f,
@@ -1313,8 +1313,8 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **subject** | `string` | The subject to list the consent sessions for. | [Defaults to `undefined`] |
-| **pageSize** | `number` | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [Optional] [Defaults to `100`] |
-| **pageToken** | `string` | Next Page Token  The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page. | [Optional] [Defaults to `undefined`] |
+| **pageSize** | `number` | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [Optional] [Defaults to `100`] |
+| **pageToken** | `string` | The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page. | [Optional] [Defaults to `undefined`] |
 | **loginSessionId** | `string` | The login session id to list the consent sessions for. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
@@ -1334,7 +1334,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Paginated OAuth 2.0 Consent Session List Response |  * link - The Link HTTP Header  Links to the first page and, except on the last page, to the next page. For example, for the client list:  &lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;first\&quot;,&lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;next\&quot;  To get the next page, request the &#x60;next&#x60; link or pass its &#x60;page_token&#x60;. <br>  |
+| **200** | Paginated OAuth 2.0 Consent Session List Response |  * link - Links to the first page and, except on the last page, to the next page. For example, for the client list:  &lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;first\&quot;,&lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;next\&quot;  To get the next page, request the &#x60;next&#x60; link or pass its &#x60;page_token&#x60;. <br>  |
 | **400** | The request is invalid. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
@@ -1367,11 +1367,11 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // number | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
+    // number | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
     pageSize: 789,
-    // string | Next Page Token  The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
+    // string | The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
     pageToken: pageToken_example,
-    // string | If set, only trust relationships with this issuer are returned. (optional)
+    // string | If set, only trust relationships with this issuer are returned.  URL-encoded in the query: `issuer=https%3A%2F%2Fjwt-idp.example.com` (optional)
     issuer: https://jwt-idp.example.com,
   } satisfies ListTrustedOAuth2JwtGrantIssuersRequest;
 
@@ -1392,9 +1392,9 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **pageSize** | `number` | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [Optional] [Defaults to `100`] |
-| **pageToken** | `string` | Next Page Token  The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page. | [Optional] [Defaults to `undefined`] |
-| **issuer** | `string` | If set, only trust relationships with this issuer are returned. | [Optional] [Defaults to `undefined`] |
+| **pageSize** | `number` | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). | [Optional] [Defaults to `100`] |
+| **pageToken** | `string` | The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page. | [Optional] [Defaults to `undefined`] |
+| **issuer** | `string` | If set, only trust relationships with this issuer are returned.  URL-encoded in the query: &#x60;issuer&#x3D;https%3A%2F%2Fjwt-idp.example.com&#x60; | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -1413,7 +1413,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Paginated Trust Relationship List Response |  * link - The Link HTTP Header  Links to the first page and, except on the last page, to the next page. For example, for the client list:  &lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;first\&quot;,&lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;next\&quot;  To get the next page, request the &#x60;next&#x60; link or pass its &#x60;page_token&#x60;. <br>  |
+| **200** | Paginated Trust Relationship List Response |  * link - Links to the first page and, except on the last page, to the next page. For example, for the client list:  &lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;first\&quot;,&lt;/admin/clients?page_size&#x3D;50&amp;page_token&#x3D;...&gt;; rel&#x3D;\&quot;next\&quot;  To get the next page, request the &#x60;next&#x60; link or pass its &#x60;page_token&#x60;. <br>  |
 | **400** | The request is invalid. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
@@ -1442,27 +1442,27 @@ async function example() {
   const api = new OAuth2Api();
 
   const body = {
-    // Array<string> | An RFC 8707 resource indicator, repeated for several resources. When resource indicators are enabled (`feature_flags.resource_indicators_enabled`), each value must be an absolute URI without a fragment that exactly matches an entry in the client\'s `audience` list; otherwise, the request fails with `invalid_target`. The consent request lists the requested resources. When resource indicators are disabled, the parameter is ignored. (optional)
+    // Array<string> | An RFC 8707 resource indicator, repeated for several resources. When resource indicators are enabled (`feature_flags.resource_indicators_enabled`), each value must be an absolute URI without a fragment that exactly matches an entry in the client\'s `audience` list; otherwise, the request fails with `invalid_target`. The consent request lists the requested resources. When resource indicators are disabled, the parameter is ignored.  URL-encoded in the query: `resource=https%3A%2F%2Fapi.example.com` (optional)
     resource: ["https://api.example.com"],
     // string | The response type determines the flow. Required. `code` starts the authorization code flow. The values `id_token`, `token`, and their space-delimited combinations with `code` start the implicit and hybrid flows, which require the client to have the `implicit` grant type. (optional)
     responseType: code,
     // string | The ID of the OAuth 2.0 client. Required. (optional)
     clientId: f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c,
-    // string | The URL to send the authorization response to. It must exactly match one of the client\'s `redirect_uris`. Required for OpenID Connect requests and for clients with more than one redirect URI. A loopback redirect URI (`http://127.0.0.1` or `http://[::1]`) matches any port. (optional)
+    // string | The URL to send the authorization response to. It must exactly match one of the client\'s `redirect_uris`. Required for OpenID Connect requests and for clients with more than one redirect URI. A loopback redirect URI (`http://127.0.0.1` or `http://[::1]`) matches any port.  URL-encoded in the query: `redirect_uri=https%3A%2F%2Fapp.example.com%2Foauth2%2Fcallback` (optional)
     redirectUri: https://app.example.com/oauth2/callback,
-    // string | The space-delimited scopes the client requests. Each scope must be allowed for the client. `openid` makes the request an OpenID Connect request, and `offline_access` or `offline` requests a refresh token. (optional)
+    // string | The space-delimited scopes the client requests. Each scope must be allowed for the client. `openid` makes the request an OpenID Connect request, and `offline_access` or `offline` requests a refresh token.  URL-encoded in the query: `scope=openid%20offline_access` (optional)
     scope: openid offline_access,
     // string | An opaque value that the authorization response returns unchanged, to protect against cross-site request forgery. Required. It must be at least 8 characters long. (optional)
     state: af0ifjsldkj,
     // string | A value that the ID token returns unchanged, to protect against replay attacks. Required for the implicit and hybrid flows that return an ID token. It must be at least 8 characters long. (optional)
     nonce: n-0S6_WzA2Mj,
-    // string | The PKCE code challenge (RFC 7636): the base64url-encoded SHA-256 hash of the `code_verifier` that the client sends to the token endpoint. Required when the server or the client enforces PKCE. (optional)
+    // string | The PKCE code challenge (RFC 7636), derived from the `code_verifier` that the client sends to the token endpoint. With `S256`, it is the SHA-256 hash of the verifier, base64url-encoded without padding. With `plain`, it is the verifier itself. Required when the server or the client enforces PKCE. (optional)
     codeChallenge: mDapWxPQskVIZyQvWwTeLPJ040lc5ffVvyNOCDaFKfU,
-    // string | The PKCE code challenge method. It must be `S256` when `code_challenge` is set. (optional)
+    // string | The PKCE code challenge method. Use `S256`. `plain` works only if the server allows it, as `code_challenge_methods_supported` in the discovery document shows. (optional)
     codeChallengeMethod: S256,
     // string | How the authorization response is returned to the redirect URI: `query`, `fragment`, or `form_post`. The default is `query` for `response_type=code` and `fragment` for all other response types. (optional)
     responseMode: query,
-    // string | The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client\'s `audience` list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path. (optional)
+    // string | The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client\'s `audience` list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path.  URL-encoded in the query: `audience=https%3A%2F%2Fapi.example.com` (optional)
     audience: https://api.example.com,
     // string | Space-delimited values that control the login and consent screens: `none` fails instead of showing a screen, `login` and `select_account` show the login screen even if the end-user is logged in, `consent` shows the consent screen even if the end-user consented before, and `registration` shows the registration screen instead of the login screen if a registration URL is configured. (optional)
     prompt: login,
@@ -1470,17 +1470,17 @@ async function example() {
     maxAge: 3600,
     // string | A previously issued ID token of the end-user. If the end-user is logged in as another subject, the request fails with `login_required`. (optional)
     idTokenHint: eyJhbGciOiJSUzI1NiIsImtpZCI6ImIyYjZj…,
-    // string | A hint about the end-user\'s login identifier, such as an email address. The login UI receives it in the login request\'s `oidc_context`. (optional)
+    // string | A hint about the end-user\'s login identifier, such as an email address. The login UI receives it in the login request\'s `oidc_context`.  URL-encoded in the query: `login_hint=jane.doe%40example.com` (optional)
     loginHint: jane.doe@example.com,
     // string | Space-delimited Authentication Context Class Reference values that the client requests, in order of preference. The login UI receives them in the login request\'s `oidc_context`. (optional)
     acrValues: aal2,
-    // string | The end-user\'s preferred languages for the login and consent screens, as space-delimited BCP 47 language tags in order of preference. The login UI receives them in the login request\'s `oidc_context`. (optional)
+    // string | The end-user\'s preferred languages for the login and consent screens, as space-delimited BCP 47 language tags in order of preference. The login UI receives them in the login request\'s `oidc_context`.  URL-encoded in the query: `ui_locales=de-DE%20en` (optional)
     uiLocales: de-DE en,
     // string | How the login and consent screens are displayed: `page`, `popup`, `touch`, or `wap`. The login UI receives it in the login request\'s `oidc_context`. (optional)
     display: page,
     // string | A request object (OpenID Connect Core 1.0, Section 6): a JWT whose claims are authorization request parameters. Its claims override the query parameters of the same name. It is used only if `scope` in the query contains `openid`, and the client must have `jwks` or `jwks_uri` set. It must be signed with the client\'s key using RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, or ES512, or the algorithm in the client\'s `request_object_signing_alg`. `none` is accepted for unsigned request objects. (optional)
     request: eyJhbGciOiJSUzI1NiIsImtpZCI6ImMxZTNh…,
-    // string | The URL of a request object, which Ory fetches. It must be one of the client\'s `request_uris`, and it is used only if `scope` contains `openid`. (optional)
+    // string | The URL of a request object, which Ory fetches. It must be one of the client\'s `request_uris`, and it is used only if `scope` contains `openid`.  URL-encoded in the query: `request_uri=https%3A%2F%2Fapp.example.com%2Foauth2%2Frequest.jwt` (optional)
     requestUri: https://app.example.com/oauth2/request.jwt,
     // string | The ID of the identity schema to use on the login or registration screen. It is passed to the login UI. (optional)
     identitySchema: customer,
@@ -1503,26 +1503,26 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **resource** | `Array<string>` | An RFC 8707 resource indicator, repeated for several resources. When resource indicators are enabled (&#x60;feature_flags.resource_indicators_enabled&#x60;), each value must be an absolute URI without a fragment that exactly matches an entry in the client\&#39;s &#x60;audience&#x60; list; otherwise, the request fails with &#x60;invalid_target&#x60;. The consent request lists the requested resources. When resource indicators are disabled, the parameter is ignored. | [Optional] |
+| **resource** | `Array<string>` | An RFC 8707 resource indicator, repeated for several resources. When resource indicators are enabled (&#x60;feature_flags.resource_indicators_enabled&#x60;), each value must be an absolute URI without a fragment that exactly matches an entry in the client\&#39;s &#x60;audience&#x60; list; otherwise, the request fails with &#x60;invalid_target&#x60;. The consent request lists the requested resources. When resource indicators are disabled, the parameter is ignored.  URL-encoded in the query: &#x60;resource&#x3D;https%3A%2F%2Fapi.example.com&#x60; | [Optional] |
 | **responseType** | `string` | The response type determines the flow. Required. &#x60;code&#x60; starts the authorization code flow. The values &#x60;id_token&#x60;, &#x60;token&#x60;, and their space-delimited combinations with &#x60;code&#x60; start the implicit and hybrid flows, which require the client to have the &#x60;implicit&#x60; grant type. | [Optional] [Defaults to `undefined`] |
 | **clientId** | `string` | The ID of the OAuth 2.0 client. Required. | [Optional] [Defaults to `undefined`] |
-| **redirectUri** | `string` | The URL to send the authorization response to. It must exactly match one of the client\&#39;s &#x60;redirect_uris&#x60;. Required for OpenID Connect requests and for clients with more than one redirect URI. A loopback redirect URI (&#x60;http://127.0.0.1&#x60; or &#x60;http://[::1]&#x60;) matches any port. | [Optional] [Defaults to `undefined`] |
-| **scope** | `string` | The space-delimited scopes the client requests. Each scope must be allowed for the client. &#x60;openid&#x60; makes the request an OpenID Connect request, and &#x60;offline_access&#x60; or &#x60;offline&#x60; requests a refresh token. | [Optional] [Defaults to `undefined`] |
+| **redirectUri** | `string` | The URL to send the authorization response to. It must exactly match one of the client\&#39;s &#x60;redirect_uris&#x60;. Required for OpenID Connect requests and for clients with more than one redirect URI. A loopback redirect URI (&#x60;http://127.0.0.1&#x60; or &#x60;http://[::1]&#x60;) matches any port.  URL-encoded in the query: &#x60;redirect_uri&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fcallback&#x60; | [Optional] [Defaults to `undefined`] |
+| **scope** | `string` | The space-delimited scopes the client requests. Each scope must be allowed for the client. &#x60;openid&#x60; makes the request an OpenID Connect request, and &#x60;offline_access&#x60; or &#x60;offline&#x60; requests a refresh token.  URL-encoded in the query: &#x60;scope&#x3D;openid%20offline_access&#x60; | [Optional] [Defaults to `undefined`] |
 | **state** | `string` | An opaque value that the authorization response returns unchanged, to protect against cross-site request forgery. Required. It must be at least 8 characters long. | [Optional] [Defaults to `undefined`] |
 | **nonce** | `string` | A value that the ID token returns unchanged, to protect against replay attacks. Required for the implicit and hybrid flows that return an ID token. It must be at least 8 characters long. | [Optional] [Defaults to `undefined`] |
-| **codeChallenge** | `string` | The PKCE code challenge (RFC 7636): the base64url-encoded SHA-256 hash of the &#x60;code_verifier&#x60; that the client sends to the token endpoint. Required when the server or the client enforces PKCE. | [Optional] [Defaults to `undefined`] |
-| **codeChallengeMethod** | `string` | The PKCE code challenge method. It must be &#x60;S256&#x60; when &#x60;code_challenge&#x60; is set. | [Optional] [Defaults to `undefined`] |
+| **codeChallenge** | `string` | The PKCE code challenge (RFC 7636), derived from the &#x60;code_verifier&#x60; that the client sends to the token endpoint. With &#x60;S256&#x60;, it is the SHA-256 hash of the verifier, base64url-encoded without padding. With &#x60;plain&#x60;, it is the verifier itself. Required when the server or the client enforces PKCE. | [Optional] [Defaults to `undefined`] |
+| **codeChallengeMethod** | `string` | The PKCE code challenge method. Use &#x60;S256&#x60;. &#x60;plain&#x60; works only if the server allows it, as &#x60;code_challenge_methods_supported&#x60; in the discovery document shows. | [Optional] [Defaults to `undefined`] |
 | **responseMode** | `string` | How the authorization response is returned to the redirect URI: &#x60;query&#x60;, &#x60;fragment&#x60;, or &#x60;form_post&#x60;. The default is &#x60;query&#x60; for &#x60;response_type&#x3D;code&#x60; and &#x60;fragment&#x60; for all other response types. | [Optional] [Defaults to `undefined`] |
-| **audience** | `string` | The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client\&#39;s &#x60;audience&#x60; list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path. | [Optional] [Defaults to `undefined`] |
+| **audience** | `string` | The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client\&#39;s &#x60;audience&#x60; list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path.  URL-encoded in the query: &#x60;audience&#x3D;https%3A%2F%2Fapi.example.com&#x60; | [Optional] [Defaults to `undefined`] |
 | **prompt** | `string` | Space-delimited values that control the login and consent screens: &#x60;none&#x60; fails instead of showing a screen, &#x60;login&#x60; and &#x60;select_account&#x60; show the login screen even if the end-user is logged in, &#x60;consent&#x60; shows the consent screen even if the end-user consented before, and &#x60;registration&#x60; shows the registration screen instead of the login screen if a registration URL is configured. | [Optional] [Defaults to `undefined`] |
 | **maxAge** | `number` | The maximum time in seconds since the end-user last authenticated. If it is older, the end-user must log in again. | [Optional] [Defaults to `undefined`] |
 | **idTokenHint** | `string` | A previously issued ID token of the end-user. If the end-user is logged in as another subject, the request fails with &#x60;login_required&#x60;. | [Optional] [Defaults to `undefined`] |
-| **loginHint** | `string` | A hint about the end-user\&#39;s login identifier, such as an email address. The login UI receives it in the login request\&#39;s &#x60;oidc_context&#x60;. | [Optional] [Defaults to `undefined`] |
+| **loginHint** | `string` | A hint about the end-user\&#39;s login identifier, such as an email address. The login UI receives it in the login request\&#39;s &#x60;oidc_context&#x60;.  URL-encoded in the query: &#x60;login_hint&#x3D;jane.doe%40example.com&#x60; | [Optional] [Defaults to `undefined`] |
 | **acrValues** | `string` | Space-delimited Authentication Context Class Reference values that the client requests, in order of preference. The login UI receives them in the login request\&#39;s &#x60;oidc_context&#x60;. | [Optional] [Defaults to `undefined`] |
-| **uiLocales** | `string` | The end-user\&#39;s preferred languages for the login and consent screens, as space-delimited BCP 47 language tags in order of preference. The login UI receives them in the login request\&#39;s &#x60;oidc_context&#x60;. | [Optional] [Defaults to `undefined`] |
+| **uiLocales** | `string` | The end-user\&#39;s preferred languages for the login and consent screens, as space-delimited BCP 47 language tags in order of preference. The login UI receives them in the login request\&#39;s &#x60;oidc_context&#x60;.  URL-encoded in the query: &#x60;ui_locales&#x3D;de-DE%20en&#x60; | [Optional] [Defaults to `undefined`] |
 | **display** | `string` | How the login and consent screens are displayed: &#x60;page&#x60;, &#x60;popup&#x60;, &#x60;touch&#x60;, or &#x60;wap&#x60;. The login UI receives it in the login request\&#39;s &#x60;oidc_context&#x60;. | [Optional] [Defaults to `undefined`] |
 | **request** | `string` | A request object (OpenID Connect Core 1.0, Section 6): a JWT whose claims are authorization request parameters. Its claims override the query parameters of the same name. It is used only if &#x60;scope&#x60; in the query contains &#x60;openid&#x60;, and the client must have &#x60;jwks&#x60; or &#x60;jwks_uri&#x60; set. It must be signed with the client\&#39;s key using RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, or ES512, or the algorithm in the client\&#39;s &#x60;request_object_signing_alg&#x60;. &#x60;none&#x60; is accepted for unsigned request objects. | [Optional] [Defaults to `undefined`] |
-| **requestUri** | `string` | The URL of a request object, which Ory fetches. It must be one of the client\&#39;s &#x60;request_uris&#x60;, and it is used only if &#x60;scope&#x60; contains &#x60;openid&#x60;. | [Optional] [Defaults to `undefined`] |
+| **requestUri** | `string` | The URL of a request object, which Ory fetches. It must be one of the client\&#39;s &#x60;request_uris&#x60;, and it is used only if &#x60;scope&#x60; contains &#x60;openid&#x60;.  URL-encoded in the query: &#x60;request_uri&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Frequest.jwt&#x60; | [Optional] [Defaults to `undefined`] |
 | **identitySchema** | `string` | The ID of the identity schema to use on the login or registration screen. It is passed to the login UI. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
@@ -1555,7 +1555,7 @@ No authorization required
 
 OAuth 2.0 Device Authorization Endpoint
 
-Starts the OAuth 2.0 device authorization grant (RFC 8628). The response contains a device code for the device and a user code for the end-user to enter at &#x60;verification_uri&#x60;. The device then polls the token endpoint with the &#x60;urn:ietf:params:oauth:grant-type:device_code&#x60; grant. Until the end-user has finished, the token endpoint returns &#x60;authorization_pending&#x60;, or &#x60;slow_down&#x60; if the device polls faster than &#x60;interval&#x60;. Use an OAuth 2.0 library instead of the Ory SDK to call this endpoint.
+Starts the OAuth 2.0 device authorization grant (RFC 8628). The response contains a device code for the device and a user code for the end-user to enter at &#x60;verification_uri&#x60;. The device then polls the token endpoint with the &#x60;urn:ietf:params:oauth:grant-type:device_code&#x60; grant, at most once per &#x60;interval&#x60; seconds. Until the end-user has finished, the token endpoint returns &#x60;authorization_pending&#x60;. Use an OAuth 2.0 library instead of the Ory SDK to call this endpoint.
 
 ### Example
 
@@ -1648,7 +1648,7 @@ example().catch(console.error);
 
 The OAuth 2.0 Token Endpoint
 
-Use an OAuth 2.0 and OpenID Connect library for your programming language instead of the Ory SDK to call this endpoint. You can find libraries at https://oauth.net/code/. The SDK includes this endpoint only for technical reasons.
+Use an OAuth 2.0 and OpenID Connect library for your programming language instead of the Ory SDK to call this endpoint. You can find libraries at https://oauth.net/code/. The SDK includes this endpoint only for technical reasons.  The endpoint returns these errors:  &#x60;error&#x60; | Status | Cause | --- | --- | --- | &#x60;invalid_request&#x60; | 400 | A parameter is missing, invalid, or repeated, or &#x60;grant_type&#x60; is unknown. | &#x60;invalid_client&#x60; | 401 | Client authentication failed: the client is unknown, sent wrong credentials, or used an authentication method it is not registered for. | &#x60;invalid_grant&#x60; | 400 | The authorization code, refresh token, device code, or assertion is invalid, expired, revoked, already used, or was issued to another client, or &#x60;redirect_uri&#x60; does not match the authorization request. | &#x60;unauthorized_client&#x60; | 400 | The client is not registered for the grant type. | &#x60;invalid_scope&#x60; | 400 | The client is not allowed to request a scope in &#x60;scope&#x60;. | &#x60;invalid_target&#x60; | 400 | The client is not allowed to request a &#x60;resource&#x60;. | &#x60;authorization_pending&#x60; | 400 | The end-user has not finished the device authorization yet. Poll again after the polling interval. | &#x60;access_denied&#x60; | 403 | The end-user denied the device authorization, or the token webhook denied the request. | &#x60;scope_not_granted&#x60; | 403 | The &#x60;refresh_token&#x60; grant needs an authorization that includes the &#x60;offline_access&#x60; or &#x60;offline&#x60; scope. | &#x60;expired_token&#x60; | 400 | The device code expired. Start a new device authorization. | &#x60;server_error&#x60; | 500 | Ory could not handle the request. |
 
 ### Example
 
@@ -1687,7 +1687,7 @@ async function example() {
     clientSecret: clientSecret_example,
     // string | The authorization code from the authorization response. Required for the `authorization_code` grant. (optional)
     code: code_example,
-    // string | The PKCE code verifier (RFC 7636): the secret whose hash the client sent as `code_challenge` in the authorization request. Required for the `authorization_code` grant when the authorization request contained a code challenge. (optional)
+    // string | The PKCE code verifier (RFC 7636): the secret from which the client derived the `code_challenge` of the authorization request. Required for the `authorization_code` grant when the authorization request contained a code challenge. (optional)
     codeVerifier: codeVerifier_example,
     // string | The device code from the device authorization response. Required for the `urn:ietf:params:oauth:grant-type:device_code` grant. (optional)
     deviceCode: deviceCode_example,
@@ -1731,7 +1731,7 @@ example().catch(console.error);
 | **clientId** | `string` | The ID of the OAuth 2.0 client. Required for public clients (&#x60;token_endpoint_auth_method&#x60; is &#x60;none&#x60;) and for clients that authenticate with &#x60;client_secret_post&#x60;. Clients that use &#x60;client_secret_basic&#x60; send it in the &#x60;Authorization&#x60; header instead. | [Optional] [Defaults to `undefined`] |
 | **clientSecret** | `string` | The client secret, for clients that authenticate with &#x60;client_secret_post&#x60;. | [Optional] [Defaults to `undefined`] |
 | **code** | `string` | The authorization code from the authorization response. Required for the &#x60;authorization_code&#x60; grant. | [Optional] [Defaults to `undefined`] |
-| **codeVerifier** | `string` | The PKCE code verifier (RFC 7636): the secret whose hash the client sent as &#x60;code_challenge&#x60; in the authorization request. Required for the &#x60;authorization_code&#x60; grant when the authorization request contained a code challenge. | [Optional] [Defaults to `undefined`] |
+| **codeVerifier** | `string` | The PKCE code verifier (RFC 7636): the secret from which the client derived the &#x60;code_challenge&#x60; of the authorization request. Required for the &#x60;authorization_code&#x60; grant when the authorization request contained a code challenge. | [Optional] [Defaults to `undefined`] |
 | **deviceCode** | `string` | The device code from the device authorization response. Required for the &#x60;urn:ietf:params:oauth:grant-type:device_code&#x60; grant. | [Optional] [Defaults to `undefined`] |
 | **password** | `string` | The resource owner\\\&#39;s password. Required for the &#x60;password&#x60; grant. | [Optional] [Defaults to `undefined`] |
 | **redirectUri** | `string` | The redirect URI of the authorization request. Required for the &#x60;authorization_code&#x60; grant when the authorization request contained it, and must then be identical. | [Optional] [Defaults to `undefined`] |
@@ -1758,8 +1758,9 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The response of the OAuth 2.0 token endpoint. |  -  |
-| **400** | The request is invalid. |  -  |
-| **401** | The request is not authenticated, or its credentials are invalid. |  -  |
+| **400** | The request is invalid, or the grant cannot be used. |  -  |
+| **401** | Client authentication failed. |  -  |
+| **403** | The end-user or the token webhook denied the request, or the authorization does not allow a refresh. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -1791,11 +1792,11 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // string | The ID of the OAuth 2.0 client.
+    // string | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
     id: f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c,
     // Array<JsonPatch> | OAuth 2.0 Client JSON Patch Body
     jsonPatch: ...,
-    // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    // string | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     clientId: https://app.example.com/oauth2/client-metadata.json,
   } satisfies PatchOAuth2ClientRequest;
 
@@ -1816,9 +1817,9 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | `string` | The ID of the OAuth 2.0 client. | [Defaults to `undefined`] |
+| **id** | `string` | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to &#x60;-&#x60; and send the ID in the &#x60;client_id&#x60; query parameter. | [Defaults to `undefined`] |
 | **jsonPatch** | `Array<JsonPatch>` | OAuth 2.0 Client JSON Patch Body | |
-| **clientId** | `string` | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. | [Optional] [Defaults to `undefined`] |
+| **clientId** | `string` | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60; | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -2146,7 +2147,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **401** | The request is not authenticated, or its credentials are invalid. |  -  |
 | **404** | The requested resource does not exist. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
@@ -2180,13 +2181,13 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // string | OAuth 2.0 Consent Subject  The subject whose consent sessions should be deleted. (optional)
+    // string | The subject whose consent sessions should be deleted. (optional)
     subject: d7ef54b1-ec15-46e6-bccb-524b82c035e6,
-    // string | OAuth 2.0 Client ID  If set, deletes only those consent sessions that have been granted to the specified OAuth 2.0 Client ID. (optional)
+    // string | If set, deletes only those consent sessions that have been granted to the specified OAuth 2.0 Client ID. (optional)
     client: f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c,
-    // string | Consent Request ID  If set, revoke all token chains derived from this particular consent request ID. (optional)
+    // string | If set, revoke all token chains derived from this particular consent request ID. (optional)
     consentRequestId: 7c1e5a3f9b2d4c6e8a0f1b3d5e7c9a2b,
-    // boolean | Revoke All Consent Sessions  If set to `true` deletes all consent sessions by the Subject that have been granted. (optional)
+    // boolean | If set to `true` deletes all consent sessions by the Subject that have been granted. (optional)
     all: true,
   } satisfies RevokeOAuth2ConsentSessionsRequest;
 
@@ -2207,10 +2208,10 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **subject** | `string` | OAuth 2.0 Consent Subject  The subject whose consent sessions should be deleted. | [Optional] [Defaults to `undefined`] |
-| **client** | `string` | OAuth 2.0 Client ID  If set, deletes only those consent sessions that have been granted to the specified OAuth 2.0 Client ID. | [Optional] [Defaults to `undefined`] |
-| **consentRequestId** | `string` | Consent Request ID  If set, revoke all token chains derived from this particular consent request ID. | [Optional] [Defaults to `undefined`] |
-| **all** | `boolean` | Revoke All Consent Sessions  If set to &#x60;true&#x60; deletes all consent sessions by the Subject that have been granted. | [Optional] [Defaults to `undefined`] |
+| **subject** | `string` | The subject whose consent sessions should be deleted. | [Optional] [Defaults to `undefined`] |
+| **client** | `string` | If set, deletes only those consent sessions that have been granted to the specified OAuth 2.0 Client ID. | [Optional] [Defaults to `undefined`] |
+| **consentRequestId** | `string` | If set, revoke all token chains derived from this particular consent request ID. | [Optional] [Defaults to `undefined`] |
+| **all** | `boolean` | If set to &#x60;true&#x60; deletes all consent sessions by the Subject that have been granted. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -2229,7 +2230,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | The request is invalid. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
@@ -2262,9 +2263,9 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // string | OAuth 2.0 Subject  The subject to revoke authentication sessions for. (optional)
+    // string | The subject to revoke authentication sessions for. (optional)
     subject: d7ef54b1-ec15-46e6-bccb-524b82c035e6,
-    // string | Login Session ID  The login session to revoke. (optional)
+    // string | The login session to revoke. (optional)
     sid: 3f1b5d7e-9a2c-4b6d-8e0f-1a3c5e7b9d2f,
   } satisfies RevokeOAuth2LoginSessionsRequest;
 
@@ -2285,8 +2286,8 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **subject** | `string` | OAuth 2.0 Subject  The subject to revoke authentication sessions for. | [Optional] [Defaults to `undefined`] |
-| **sid** | `string` | Login Session ID  The login session to revoke. | [Optional] [Defaults to `undefined`] |
+| **subject** | `string` | The subject to revoke authentication sessions for. | [Optional] [Defaults to `undefined`] |
+| **sid** | `string` | The login session to revoke. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -2305,7 +2306,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **400** | The request is invalid. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
@@ -2394,7 +2395,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **200** | The request succeeded. The response has no body. |  -  |
 | **400** | The request is invalid. |  -  |
 | **401** | The request is not authenticated, or its credentials are invalid. |  -  |
 | **503** | The server is temporarily unable to handle the request. Retry it later. |  -  |
@@ -2429,9 +2430,9 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // string | The ID of the OAuth 2.0 client.
+    // string | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
     id: f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c,
-    // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    // string | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     clientId: https://app.example.com/oauth2/client-metadata.json,
     // RotateOAuth2ClientSecretBody (optional)
     rotateOAuth2ClientSecretBody: ...,
@@ -2454,8 +2455,8 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | `string` | The ID of the OAuth 2.0 client. | [Defaults to `undefined`] |
-| **clientId** | `string` | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. | [Optional] [Defaults to `undefined`] |
+| **id** | `string` | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to &#x60;-&#x60; and send the ID in the &#x60;client_id&#x60; query parameter. | [Defaults to `undefined`] |
+| **clientId** | `string` | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60; | [Optional] [Defaults to `undefined`] |
 | **rotateOAuth2ClientSecretBody** | [RotateOAuth2ClientSecretBody](RotateOAuth2ClientSecretBody.md) |  | [Optional] |
 
 ### Return type
@@ -2510,11 +2511,11 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // string | The ID of the OAuth 2.0 client.
+    // string | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
     id: f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c,
     // OAuth2Client | OAuth 2.0 Client Request Body
     oAuth2Client: ...,
-    // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    // string | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     clientId: https://app.example.com/oauth2/client-metadata.json,
   } satisfies SetOAuth2ClientRequest;
 
@@ -2535,9 +2536,9 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | `string` | The ID of the OAuth 2.0 client. | [Defaults to `undefined`] |
+| **id** | `string` | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to &#x60;-&#x60; and send the ID in the &#x60;client_id&#x60; query parameter. | [Defaults to `undefined`] |
 | **oAuth2Client** | [OAuth2Client](OAuth2Client.md) | OAuth 2.0 Client Request Body | |
-| **clientId** | `string` | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. | [Optional] [Defaults to `undefined`] |
+| **clientId** | `string` | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60; | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -2590,9 +2591,9 @@ async function example() {
   const api = new OAuth2Api(config);
 
   const body = {
-    // string | The ID of the OAuth 2.0 client.
+    // string | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
     id: f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c,
-    // string | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    // string | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     clientId: https://app.example.com/oauth2/client-metadata.json,
     // OAuth2ClientTokenLifespans (optional)
     oAuth2ClientTokenLifespans: ...,
@@ -2615,8 +2616,8 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | `string` | The ID of the OAuth 2.0 client. | [Defaults to `undefined`] |
-| **clientId** | `string` | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. | [Optional] [Defaults to `undefined`] |
+| **id** | `string` | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to &#x60;-&#x60; and send the ID in the &#x60;client_id&#x60; query parameter. | [Defaults to `undefined`] |
+| **clientId** | `string` | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60; | [Optional] [Defaults to `undefined`] |
 | **oAuth2ClientTokenLifespans** | [OAuth2ClientTokenLifespans](OAuth2ClientTokenLifespans.md) |  | [Optional] |
 
 ### Return type

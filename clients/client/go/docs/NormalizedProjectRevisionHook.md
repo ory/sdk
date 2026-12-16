@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | ID of the entry | [optional] 
 **NotifyPreviousAddressesConfigRecipients** | Pointer to **string** | The recipients to be notified in case of a change of the users verified email addresses. Possible values are: \&quot;all\&quot;, \&quot;all_verified\&quot;, \&quot;removed\&quot; (only notify about removed email addresses) | [optional] 
 **ProjectRevisionId** | Pointer to **string** | The Revision&#39;s ID this schema belongs to | [optional] 
+**RulesConfigRules** | Pointer to [**[]NormalizedProjectRevisionHookRule**](NormalizedProjectRevisionHookRule.md) | Rules evaluated in order where the hook runs. | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | Last Time Project&#39;s Revision was Updated | [optional] [readonly] 
 **WebHookConfigAuthApiKeyIn** | Pointer to **string** | Whether to send the API Key in the HTTP Header or as a HTTP Cookie | [optional] 
 **WebHookConfigAuthApiKeyName** | Pointer to **string** | The name of the api key | [optional] 
@@ -182,6 +183,31 @@ SetProjectRevisionId sets ProjectRevisionId field to given value.
 `func (o *NormalizedProjectRevisionHook) HasProjectRevisionId() bool`
 
 HasProjectRevisionId returns a boolean if a field has been set.
+
+### GetRulesConfigRules
+
+`func (o *NormalizedProjectRevisionHook) GetRulesConfigRules() []NormalizedProjectRevisionHookRule`
+
+GetRulesConfigRules returns the RulesConfigRules field if non-nil, zero value otherwise.
+
+### GetRulesConfigRulesOk
+
+`func (o *NormalizedProjectRevisionHook) GetRulesConfigRulesOk() (*[]NormalizedProjectRevisionHookRule, bool)`
+
+GetRulesConfigRulesOk returns a tuple with the RulesConfigRules field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRulesConfigRules
+
+`func (o *NormalizedProjectRevisionHook) SetRulesConfigRules(v []NormalizedProjectRevisionHookRule)`
+
+SetRulesConfigRules sets RulesConfigRules field to given value.
+
+### HasRulesConfigRules
+
+`func (o *NormalizedProjectRevisionHook) HasRulesConfigRules() bool`
+
+HasRulesConfigRules returns a boolean if a field has been set.
 
 ### GetUpdatedAt
 

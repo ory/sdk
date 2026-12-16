@@ -21,10 +21,10 @@ import type { ErrorOAuth2 } from '@ory/client-fetch'
 // TODO: Update the object below with actual values
 const example = {
   "error": invalid_request,
-  "error_debug": go-jose/go-jose: error in cryptographic primitive,
+  "error_debug": null,
   "error_description": The request is missing a required parameter, includes an invalid parameter value, includes a parameter more than once, or is otherwise malformed. Request parameter 'grant_type' is missing,
-  "error_hint": Request parameter 'grant_type' is missing,
-  "status_code": 400,
+  "error_hint": null,
+  "status_code": null,
 } satisfies ErrorOAuth2
 
 console.log(example)

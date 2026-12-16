@@ -6,7 +6,7 @@
 
 Name | Type
 ------------ | -------------
-`created` | [FeatureOverrideRecord](FeatureOverrideRecord.md)
+`created` | [Array&lt;FeatureOverrideRecord&gt;](FeatureOverrideRecord.md)
 `dry_run` | boolean
 `effective_after` | [FrontdeskEffectiveFeatures](FrontdeskEffectiveFeatures.md)
 `effective_before` | [FrontdeskEffectiveFeatures](FrontdeskEffectiveFeatures.md)

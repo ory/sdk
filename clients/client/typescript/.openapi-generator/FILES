@@ -117,12 +117,14 @@ docs/FeatureOverrideRecord.md
 docs/FlowError.md
 docs/FrontdeskAuditEvent.md
 docs/FrontdeskChangeResult.md
-docs/FrontdeskCreateOverrideBody.md
+docs/FrontdeskCreateOverridesBody.md
 docs/FrontdeskEffectiveFeature.md
 docs/FrontdeskEffectiveFeatures.md
 docs/FrontdeskEndOverrideBody.md
+docs/FrontdeskOverrideInput.md
 docs/FrontdeskOverrideValue.md
 docs/FrontdeskProject.md
+docs/FrontdeskReleaseOrganizationDomainBody.md
 docs/FrontdeskReplaceOverrideBody.md
 docs/FrontdeskSearchHit.md
 docs/FrontdeskSubscription.md
@@ -238,6 +240,7 @@ docs/NormalizedProject.md
 docs/NormalizedProjectRevision.md
 docs/NormalizedProjectRevisionCourierChannel.md
 docs/NormalizedProjectRevisionHook.md
+docs/NormalizedProjectRevisionHookRule.md
 docs/NormalizedProjectRevisionIdentitySchema.md
 docs/NormalizedProjectRevisionSAMLProvider.md
 docs/NormalizedProjectRevisionScimClient.md

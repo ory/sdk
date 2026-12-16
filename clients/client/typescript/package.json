@@ -1,6 +1,6 @@
 {
   "name": "@ory/client",
-  "version": "v1.22.103",
+  "version": "v1.22.104",
   "description": "OpenAPI client for @ory/client",
   "author": "Ory Corp",
   "repository": {

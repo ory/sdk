@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**created** | [**FeatureOverrideRecord**](FeatureOverrideRecord.md) |  |  [optional] |
+|**created** | [**List&lt;FeatureOverrideRecord&gt;**](FeatureOverrideRecord.md) |  |  |
 |**dryRun** | **Boolean** |  |  |
 |**effectiveAfter** | [**FrontdeskEffectiveFeatures**](FrontdeskEffectiveFeatures.md) |  |  |
 |**effectiveBefore** | [**FrontdeskEffectiveFeatures**](FrontdeskEffectiveFeatures.md) |  |  |

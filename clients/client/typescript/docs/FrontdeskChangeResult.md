@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**created** | [**FeatureOverrideRecord**](FeatureOverrideRecord.md) |  | [optional] [default to undefined]
+**created** | [**Array&lt;FeatureOverrideRecord&gt;**](FeatureOverrideRecord.md) |  | [default to undefined]
 **dry_run** | **boolean** |  | [default to undefined]
 **effective_after** | [**FrontdeskEffectiveFeatures**](FrontdeskEffectiveFeatures.md) |  | [default to undefined]
 **effective_before** | [**FrontdeskEffectiveFeatures**](FrontdeskEffectiveFeatures.md) |  | [default to undefined]

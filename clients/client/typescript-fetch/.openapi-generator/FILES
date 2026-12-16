@@ -113,12 +113,14 @@ docs/FeatureOverrideRecord.md
 docs/FlowError.md
 docs/FrontdeskAuditEvent.md
 docs/FrontdeskChangeResult.md
-docs/FrontdeskCreateOverrideBody.md
+docs/FrontdeskCreateOverridesBody.md
 docs/FrontdeskEffectiveFeature.md
 docs/FrontdeskEffectiveFeatures.md
 docs/FrontdeskEndOverrideBody.md
+docs/FrontdeskOverrideInput.md
 docs/FrontdeskOverrideValue.md
 docs/FrontdeskProject.md
+docs/FrontdeskReleaseOrganizationDomainBody.md
 docs/FrontdeskReplaceOverrideBody.md
 docs/FrontdeskSearchHit.md
 docs/FrontdeskSubscription.md
@@ -234,6 +236,7 @@ docs/NormalizedProject.md
 docs/NormalizedProjectRevision.md
 docs/NormalizedProjectRevisionCourierChannel.md
 docs/NormalizedProjectRevisionHook.md
+docs/NormalizedProjectRevisionHookRule.md
 docs/NormalizedProjectRevisionIdentitySchema.md
 docs/NormalizedProjectRevisionSAMLProvider.md
 docs/NormalizedProjectRevisionScimClient.md
@@ -558,12 +561,14 @@ src/models/FeatureOverrideRecord.ts
 src/models/FlowError.ts
 src/models/FrontdeskAuditEvent.ts
 src/models/FrontdeskChangeResult.ts
-src/models/FrontdeskCreateOverrideBody.ts
+src/models/FrontdeskCreateOverridesBody.ts
 src/models/FrontdeskEffectiveFeature.ts
 src/models/FrontdeskEffectiveFeatures.ts
 src/models/FrontdeskEndOverrideBody.ts
+src/models/FrontdeskOverrideInput.ts
 src/models/FrontdeskOverrideValue.ts
 src/models/FrontdeskProject.ts
+src/models/FrontdeskReleaseOrganizationDomainBody.ts
 src/models/FrontdeskReplaceOverrideBody.ts
 src/models/FrontdeskSearchHit.ts
 src/models/FrontdeskSubscription.ts
@@ -675,6 +680,7 @@ src/models/NormalizedProject.ts
 src/models/NormalizedProjectRevision.ts
 src/models/NormalizedProjectRevisionCourierChannel.ts
 src/models/NormalizedProjectRevisionHook.ts
+src/models/NormalizedProjectRevisionHookRule.ts
 src/models/NormalizedProjectRevisionIdentitySchema.ts
 src/models/NormalizedProjectRevisionSAMLProvider.ts
 src/models/NormalizedProjectRevisionScimClient.ts

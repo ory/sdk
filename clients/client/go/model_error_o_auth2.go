@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.103
+API version: v1.22.104
 Contact: support@ory.sh
 */
 
@@ -20,15 +20,15 @@ var _ MappedNullable = &ErrorOAuth2{}
 
 // ErrorOAuth2 Error
 type ErrorOAuth2 struct {
-	// Error  The error code, for example one of the codes defined in RFC 6749 Section 5.2.
+	// The error code. The OAuth 2.0 and OpenID Connect endpoints return these codes:  - `invalid_request`: A parameter is missing, invalid, or repeated, or the grant type is unknown. - `invalid_client`: Client authentication failed, for example because the client is unknown or its secret is wrong. - `invalid_grant`: The authorization code, refresh token, device code, or assertion is invalid, expired, revoked, or was issued to another client. - `unauthorized_client`: The client is not allowed to use the grant type. - `invalid_scope`: The client is not allowed to request a scope. - `invalid_target`: A requested resource is not allowed. - `access_denied`: The end-user or a webhook denied the request. - `scope_not_granted`: The authorization does not include a scope that the request needs, such as `offline_access` for a refresh. - `authorization_pending` and `expired_token`: The end-user has not finished the device authorization yet, or the device code expired. - `request_unauthorized`: The access token or other credentials are missing or invalid, or a login, consent, or logout challenge expired. - `server_error` and `temporarily_unavailable`: Ory could not handle the request. Retry it later.  The client endpoints return `invalid_client_metadata` and `invalid_redirect_uri` for invalid client settings. Some admin API errors carry a short message instead of a code, such as `Not Found` or `Unable to locate the resource`.
 	Error *string `json:"error,omitempty"`
-	// Error Debug Information  Ory includes debug information in `error_description` when it is configured to share debug messages with clients, and does not return this field.
+	// Ory includes debug information in `error_description` when it is configured to share debug messages with clients, and does not return this field.
 	ErrorDebug *string `json:"error_debug,omitempty"`
-	// Error Description  A human-readable description of the error, followed by a hint that helps identify its cause.
+	// A human-readable description of the error. It can end with a hint about the cause. The wording can change, so don't parse it.
 	ErrorDescription *string `json:"error_description,omitempty"`
-	// Error Hint  Helps the user identify the error cause. Ory includes the hint in `error_description` and does not return this field.
+	// Ory includes the hint in `error_description` and does not return this field.
 	ErrorHint *string `json:"error_hint,omitempty"`
-	// HTTP Status Code  Ory sends the status code as the HTTP response status and does not return this field.
+	// Ory sends the status code as the HTTP response status and does not return this field.
 	StatusCode *int64 `json:"status_code,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

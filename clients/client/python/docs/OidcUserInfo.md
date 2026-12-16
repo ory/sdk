@@ -26,11 +26,11 @@ Name | Type | Description | Notes
 **phone_number_verified** | **bool** | True if the End-User&#39;s phone number was verified, otherwise false. | [optional] 
 **picture** | **str** | The URL of an image file with the End-User&#39;s profile picture. | [optional] 
 **preferred_username** | **str** | A shorthand name by which the End-User wishes to be referred to, such as &#x60;janedoe&#x60; or &#x60;j.doe&#x60;. It is not necessarily unique. | [optional] 
-**profile** | **str** | URL of the End-User&#39;s profile page. The contents of this Web page SHOULD be about the End-User. | [optional] 
+**profile** | **str** | The URL of the end-user&#39;s profile page. | [optional] 
 **rat** | **int** | Time at which the authorization was requested, in seconds since the Unix epoch. | [optional] 
 **sub** | **str** | Identifier for the End-User at the issuer. | [optional] 
 **updated_at** | **int** | The time the End-User&#39;s information was last updated, in seconds since the Unix epoch. | [optional] 
-**website** | **str** | URL of the End-User&#39;s Web page or blog. This Web page SHOULD contain information published by the End-User or an organization that the End-User is affiliated with. | [optional] 
+**website** | **str** | The URL of the end-user&#39;s website or blog. | [optional] 
 **zoneinfo** | **str** | The End-User&#39;s time zone from the IANA time zone database, for example &#x60;Europe/Paris&#x60; or &#x60;America/Los_Angeles&#x60;. | [optional] 
 
 ## Example

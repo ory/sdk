@@ -128,12 +128,14 @@ lib/ory/model/feature_override_record.ex
 lib/ory/model/flow_error.ex
 lib/ory/model/frontdesk_audit_event.ex
 lib/ory/model/frontdesk_change_result.ex
-lib/ory/model/frontdesk_create_override_body.ex
+lib/ory/model/frontdesk_create_overrides_body.ex
 lib/ory/model/frontdesk_effective_feature.ex
 lib/ory/model/frontdesk_effective_features.ex
 lib/ory/model/frontdesk_end_override_body.ex
+lib/ory/model/frontdesk_override_input.ex
 lib/ory/model/frontdesk_override_value.ex
 lib/ory/model/frontdesk_project.ex
+lib/ory/model/frontdesk_release_organization_domain_body.ex
 lib/ory/model/frontdesk_replace_override_body.ex
 lib/ory/model/frontdesk_search_hit.ex
 lib/ory/model/frontdesk_subscription.ex
@@ -245,6 +247,7 @@ lib/ory/model/normalized_project.ex
 lib/ory/model/normalized_project_revision.ex
 lib/ory/model/normalized_project_revision_courier_channel.ex
 lib/ory/model/normalized_project_revision_hook.ex
+lib/ory/model/normalized_project_revision_hook_rule.ex
 lib/ory/model/normalized_project_revision_identity_schema.ex
 lib/ory/model/normalized_project_revision_saml_provider.ex
 lib/ory/model/normalized_project_revision_scim_client.ex

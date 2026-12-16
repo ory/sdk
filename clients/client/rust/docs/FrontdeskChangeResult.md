@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**created** | Option<[**models::FeatureOverrideRecord**](FeatureOverrideRecord.md)> |  | [optional]
+**created** | [**Vec<models::FeatureOverrideRecord>**](FeatureOverrideRecord.md) |  | 
 **dry_run** | **bool** |  | 
 **effective_after** | [**models::FrontdeskEffectiveFeatures**](frontdeskEffectiveFeatures.md) |  | 
 **effective_before** | [**models::FrontdeskEffectiveFeatures**](frontdeskEffectiveFeatures.md) |  | 

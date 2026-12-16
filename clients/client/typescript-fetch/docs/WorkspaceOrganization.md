@@ -13,6 +13,7 @@ Name | Type
 `domains` | Array&lt;string&gt;
 `id` | string
 `label` | string
+`max_domains` | number
 `providers` | Array&lt;string&gt;
 `session_lifespan` | string
 
@@ -30,6 +31,7 @@ const example = {
   "domains": null,
   "id": null,
   "label": null,
+  "max_domains": null,
   "providers": null,
   "session_lifespan": 24h,
 } satisfies WorkspaceOrganization

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Domains** | **[]string** | The list of organization&#39;s domains. | 
 **Id** | **string** | The organization&#39;s ID. | 
 **Label** | **string** | The organization&#39;s human-readable label. | 
+**MaxDomains** | **int64** | The maximum number of domains the organization can have. | 
 **Providers** | **[]string** |  | 
 **SessionLifespan** | Pointer to **string** | SessionLifespan overrides the project-level session lifespan for sessions issued for this organization. A Go duration string between 1m and 8760h. A null (or zero) value means the project default applies. | [optional] 
 
@@ -18,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewWorkspaceOrganization
 
-`func NewWorkspaceOrganization(createdAt time.Time, domains []string, id string, label string, providers []string, ) *WorkspaceOrganization`
+`func NewWorkspaceOrganization(createdAt time.Time, domains []string, id string, label string, maxDomains int64, providers []string, ) *WorkspaceOrganization`
 
 NewWorkspaceOrganization instantiates a new WorkspaceOrganization object
 This constructor will assign default values to properties that have it defined,
@@ -186,6 +187,26 @@ and a boolean to check if the value has been set.
 `func (o *WorkspaceOrganization) SetLabel(v string)`
 
 SetLabel sets Label field to given value.
+
+
+### GetMaxDomains
+
+`func (o *WorkspaceOrganization) GetMaxDomains() int64`
+
+GetMaxDomains returns the MaxDomains field if non-nil, zero value otherwise.
+
+### GetMaxDomainsOk
+
+`func (o *WorkspaceOrganization) GetMaxDomainsOk() (*int64, bool)`
+
+GetMaxDomainsOk returns a tuple with the MaxDomains field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxDomains
+
+`func (o *WorkspaceOrganization) SetMaxDomains(v int64)`
+
+SetMaxDomains sets MaxDomains field to given value.
 
 
 ### GetProviders

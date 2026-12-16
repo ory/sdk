@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Keys** | Pointer to [**[]JsonWebKey**](JsonWebKey.md) | List of JSON Web Keys  The JSON Web Keys of the set. | [optional] 
+**Keys** | Pointer to [**[]JsonWebKey**](JsonWebKey.md) | The JSON Web Keys of the set. | [optional] 
 
 ## Methods
 

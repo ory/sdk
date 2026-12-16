@@ -9,11 +9,11 @@ Name | Type | Description | Notes
 **consent_request** | [**OAuth2ConsentRequest**](OAuth2ConsentRequest.md) |  | [optional] 
 **consent_request_id** | **str** | The ID of the consent request that started this consent session. | [optional] 
 **context** | **object** |  | [optional] 
-**grant_access_token_audience** | **List[str]** | Audience Granted  The access token audiences that the end-user approved, including resource URIs. | [optional] 
-**grant_scope** | **List[str]** | Scope Granted  The scopes that the end-user granted to the client. | [optional] 
+**grant_access_token_audience** | **List[str]** | The access token audiences that the end-user approved, including resource URIs. | [optional] 
+**grant_scope** | **List[str]** | The scopes that the end-user granted to the client. | [optional] 
 **handled_at** | **datetime** |  | [optional] 
-**remember** | **bool** | Remember Consent  Whether Ory reuses this consent for later authorization requests of the same client and end-user. | [optional] 
-**remember_for** | **int** | Remember Consent For  How long, in seconds, counted from the start of the authorization request, Ory reuses this consent. &#x60;0&#x60; means no limit. | [optional] 
+**remember** | **bool** | Whether Ory reuses this consent for later authorization requests of the same client and end-user. | [optional] 
+**remember_for** | **int** | How long, in seconds, counted from the start of the authorization request, Ory reuses this consent. &#x60;0&#x60; means no limit. | [optional] 
 **session** | [**AcceptOAuth2ConsentRequestSession**](AcceptOAuth2ConsentRequestSession.md) |  | [optional] 
 
 ## Example

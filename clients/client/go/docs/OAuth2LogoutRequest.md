@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **ExpiresAt** | Pointer to **time.Time** | The time after which the logout request can no longer be accepted or rejected. | [optional] 
 **RequestUrl** | Pointer to **string** | The path and query of the original logout request. | [optional] 
 **RequestedAt** | Pointer to **time.Time** | The time at which the logout was requested. | [optional] 
-**RpInitiated** | Pointer to **bool** | True if a relying party (RP), also known as an OAuth 2.0 client, initiated the logout. | [optional] 
+**RpInitiated** | Pointer to **bool** | True if a client started the logout and identified itself with an &#x60;id_token_hint&#x60;. False if the end-user opened the logout URL without one. | [optional] 
 **Sid** | Pointer to **string** | The ID of the login session to log out. | [optional] 
 **Subject** | Pointer to **string** | The user ID of the end-user whose logout was requested. | [optional] 
 

@@ -24,11 +24,11 @@ Name | Type | Description | Notes
 **PhoneNumberVerified** | Pointer to **bool** | True if the End-User&#39;s phone number was verified, otherwise false. | [optional] 
 **Picture** | Pointer to **string** | The URL of an image file with the End-User&#39;s profile picture. | [optional] 
 **PreferredUsername** | Pointer to **string** | A shorthand name by which the End-User wishes to be referred to, such as &#x60;janedoe&#x60; or &#x60;j.doe&#x60;. It is not necessarily unique. | [optional] 
-**Profile** | Pointer to **string** | URL of the End-User&#39;s profile page. The contents of this Web page SHOULD be about the End-User. | [optional] 
+**Profile** | Pointer to **string** | The URL of the end-user&#39;s profile page. | [optional] 
 **Rat** | Pointer to **int64** | Time at which the authorization was requested, in seconds since the Unix epoch. | [optional] 
 **Sub** | Pointer to **string** | Identifier for the End-User at the issuer. | [optional] 
 **UpdatedAt** | Pointer to **int64** | The time the End-User&#39;s information was last updated, in seconds since the Unix epoch. | [optional] 
-**Website** | Pointer to **string** | URL of the End-User&#39;s Web page or blog. This Web page SHOULD contain information published by the End-User or an organization that the End-User is affiliated with. | [optional] 
+**Website** | Pointer to **string** | The URL of the end-user&#39;s website or blog. | [optional] 
 **Zoneinfo** | Pointer to **string** | The End-User&#39;s time zone from the IANA time zone database, for example &#x60;Europe/Paris&#x60; or &#x60;America/Los_Angeles&#x60;. | [optional] 
 
 ## Methods

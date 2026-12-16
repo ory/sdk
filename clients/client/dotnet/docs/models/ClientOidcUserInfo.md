@@ -25,11 +25,11 @@ Name | Type | Description | Notes
 **PhoneNumberVerified** | **bool** | True if the End-User&#39;s phone number was verified, otherwise false. | [optional] 
 **Picture** | **string** | The URL of an image file with the End-User&#39;s profile picture. | [optional] 
 **PreferredUsername** | **string** | A shorthand name by which the End-User wishes to be referred to, such as &#x60;janedoe&#x60; or &#x60;j.doe&#x60;. It is not necessarily unique. | [optional] 
-**Profile** | **string** | URL of the End-User&#39;s profile page. The contents of this Web page SHOULD be about the End-User. | [optional] 
+**Profile** | **string** | The URL of the end-user&#39;s profile page. | [optional] 
 **Rat** | **long** | Time at which the authorization was requested, in seconds since the Unix epoch. | [optional] 
 **Sub** | **string** | Identifier for the End-User at the issuer. | [optional] 
 **UpdatedAt** | **long** | The time the End-User&#39;s information was last updated, in seconds since the Unix epoch. | [optional] 
-**Website** | **string** | URL of the End-User&#39;s Web page or blog. This Web page SHOULD contain information published by the End-User or an organization that the End-User is affiliated with. | [optional] 
+**Website** | **string** | The URL of the end-user&#39;s website or blog. | [optional] 
 **Zoneinfo** | **string** | The End-User&#39;s time zone from the IANA time zone database, for example &#x60;Europe/Paris&#x60; or &#x60;America/Los_Angeles&#x60;. | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)

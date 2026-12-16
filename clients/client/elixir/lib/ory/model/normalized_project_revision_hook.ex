@@ -14,6 +14,7 @@ defmodule Ory.Model.NormalizedProjectRevisionHook do
     :id,
     :notify_previous_addresses_config_recipients,
     :project_revision_id,
+    :rules_config_rules,
     :updated_at,
     :web_hook_config_auth_api_key_in,
     :web_hook_config_auth_api_key_name,
@@ -36,6 +37,7 @@ defmodule Ory.Model.NormalizedProjectRevisionHook do
     :id => String.t | nil,
     :notify_previous_addresses_config_recipients => String.t | nil,
     :project_revision_id => String.t | nil,
+    :rules_config_rules => [Ory.Model.NormalizedProjectRevisionHookRule.t] | nil,
     :updated_at => DateTime.t | nil,
     :web_hook_config_auth_api_key_in => String.t | nil,
     :web_hook_config_auth_api_key_name => String.t | nil,
@@ -56,6 +58,7 @@ defmodule Ory.Model.NormalizedProjectRevisionHook do
   def decode(value) do
     value
      |> Deserializer.deserialize(:created_at, :datetime, nil)
+     |> Deserializer.deserialize(:rules_config_rules, :list, Ory.Model.NormalizedProjectRevisionHookRule)
      |> Deserializer.deserialize(:updated_at, :datetime, nil)
   end
 end

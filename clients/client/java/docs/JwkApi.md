@@ -151,7 +151,7 @@ null (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
 <a id="deleteJsonWebKeySet"></a>
@@ -218,7 +218,7 @@ null (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+| **204** | The request succeeded. The response has no body. |  -  |
 | **0** | An error occurred. The &#x60;error&#x60; field contains the error code. |  -  |
 
 <a id="getJsonWebKey"></a>

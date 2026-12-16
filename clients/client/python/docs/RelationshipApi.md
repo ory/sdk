@@ -256,7 +256,7 @@ void (empty response body)
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+**204** | The request succeeded. The response has no body. |  -  |
 **400** | errorGeneric |  -  |
 **0** | errorGeneric |  -  |
 
@@ -505,7 +505,7 @@ void (empty response body)
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**204** | Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is typically 201. |  -  |
+**204** | The request succeeded. The response has no body. |  -  |
 **400** | errorGeneric |  -  |
 **404** | errorGeneric |  -  |
 **0** | errorGeneric |  -  |

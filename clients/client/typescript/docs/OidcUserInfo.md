@@ -26,11 +26,11 @@ Name | Type | Description | Notes
 **phone_number_verified** | **boolean** | True if the End-User\&#39;s phone number was verified, otherwise false. | [optional] [default to undefined]
 **picture** | **string** | The URL of an image file with the End-User\&#39;s profile picture. | [optional] [default to undefined]
 **preferred_username** | **string** | A shorthand name by which the End-User wishes to be referred to, such as &#x60;janedoe&#x60; or &#x60;j.doe&#x60;. It is not necessarily unique. | [optional] [default to undefined]
-**profile** | **string** | URL of the End-User\&#39;s profile page. The contents of this Web page SHOULD be about the End-User. | [optional] [default to undefined]
+**profile** | **string** | The URL of the end-user\&#39;s profile page. | [optional] [default to undefined]
 **rat** | **number** | Time at which the authorization was requested, in seconds since the Unix epoch. | [optional] [default to undefined]
 **sub** | **string** | Identifier for the End-User at the issuer. | [optional] [default to undefined]
 **updated_at** | **number** | The time the End-User\&#39;s information was last updated, in seconds since the Unix epoch. | [optional] [default to undefined]
-**website** | **string** | URL of the End-User\&#39;s Web page or blog. This Web page SHOULD contain information published by the End-User or an organization that the End-User is affiliated with. | [optional] [default to undefined]
+**website** | **string** | The URL of the end-user\&#39;s website or blog. | [optional] [default to undefined]
 **zoneinfo** | **string** | The End-User\&#39;s time zone from the IANA time zone database, for example &#x60;Europe/Paris&#x60; or &#x60;America/Los_Angeles&#x60;. | [optional] [default to undefined]
 
 ## Example

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **id** | **string** | ID of the entry | [optional]
 **notifyPreviousAddressesConfigRecipients** | **string** | The recipients to be notified in case of a change of the users verified email addresses. Possible values are: \&quot;all\&quot;, \&quot;all_verified\&quot;, \&quot;removed\&quot; (only notify about removed email addresses) | [optional]
 **projectRevisionId** | **string** | The Revision&#39;s ID this schema belongs to | [optional]
+**rulesConfigRules** | [**\Ory\Client\Model\NormalizedProjectRevisionHookRule[]**](NormalizedProjectRevisionHookRule.md) | Rules evaluated in order where the hook runs. | [optional]
 **updatedAt** | **\DateTime** | Last Time Project&#39;s Revision was Updated | [optional] [readonly]
 **webHookConfigAuthApiKeyIn** | **string** | Whether to send the API Key in the HTTP Header or as a HTTP Cookie | [optional]
 **webHookConfigAuthApiKeyName** | **string** | The name of the api key | [optional]

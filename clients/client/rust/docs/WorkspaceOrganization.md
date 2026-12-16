@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **domains** | **Vec<String>** | The list of organization's domains. | 
 **id** | **String** | The organization's ID. | 
 **label** | **String** | The organization's human-readable label. | 
+**max_domains** | **i64** | The maximum number of domains the organization can have. | 
 **providers** | **Vec<String>** |  | 
 **session_lifespan** | Option<**String**> | SessionLifespan overrides the project-level session lifespan for sessions issued for this organization. A Go duration string between 1m and 8760h. A null (or zero) value means the project default applies. | [optional]
 

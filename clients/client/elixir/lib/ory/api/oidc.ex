@@ -116,36 +116,6 @@ defmodule Ory.Api.Oidc do
   end
 
   @doc """
-  OpenID Connect Discovery
-  Returns the OpenID Connect discovery document. It contains the endpoint URLs, the supported grant types, and the supported signing algorithms that a client needs to interact with Ory Hydra. The same document is also served at `/.well-known/oauth-authorization-server` (RFC 8414). Use a certified OpenID Connect client library to consume it: https://openid.net/developers/certified/
-
-  ### Parameters
-
-  - `connection` (Ory.Connection): Connection to server
-  - `opts` (keyword): Optional parameters
-
-  ### Returns
-
-  - `{:ok, Ory.Model.OidcConfiguration.t}` on success
-  - `{:error, Tesla.Env.t}` on failure
-  """
-  @spec discover_oidc_configuration(Tesla.Env.client, keyword()) :: {:ok, Ory.Model.OidcConfiguration.t} | {:ok, Ory.Model.ErrorOAuth2.t} | {:error, Tesla.Env.t}
-  def discover_oidc_configuration(connection, _opts \\ []) do
-    request =
-      %{}
-      |> method(:get)
-      |> url("/.well-known/openid-configuration")
-      |> Enum.into([])
-
-    connection
-    |> Connection.request(request)
-    |> evaluate_response([
-      {200, Ory.Model.OidcConfiguration},
-      {:default, Ory.Model.ErrorOAuth2}
-    ])
-  end
-
-  @doc """
   Get OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
   This endpoint behaves like the administrative counterpart (`getOAuth2Client`) but is capable of facing the public internet directly and can be used in self-service. It implements the OAuth 2.0 Dynamic Client Registration Management Protocol (RFC 7592). It is disabled by default, and an administrator can enable it. The response does not include the client secret or `metadata`.  Authenticate with the client's registration access token as a bearer token: `Authorization: Bearer <registration_access_token>`. The client ID and client secret are not accepted. A missing or wrong token, or an unknown client, returns `401`. If dynamic client registration is disabled, the endpoint returns `404`.
 
@@ -224,7 +194,7 @@ defmodule Ory.Api.Oidc do
   - `connection` (Ory.Connection): Connection to server
   - `opts` (keyword): Optional parameters
     - `:id_token_hint` (String.t): A previously issued ID token of the logged-in end-user. It identifies the end-user and the OAuth 2.0 client that requests the logout. Without it, the logout is treated as initiated by the OpenID provider, which does not allow `post_logout_redirect_uri` and `state`. An expired ID token is accepted, but it must contain the `sid` claim.
-    - `:post_logout_redirect_uri` (String.t): The URL to redirect the end-user to after the logout. It must exactly match one of the `post_logout_redirect_uris` of the OAuth 2.0 client named in `id_token_hint`. Requires `id_token_hint`. Without it, the end-user is redirected to the configured default post-logout URL.
+    - `:post_logout_redirect_uri` (String.t): The URL to redirect the end-user to after the logout. It must exactly match one of the `post_logout_redirect_uris` of the OAuth 2.0 client named in `id_token_hint`. Requires `id_token_hint`. Without it, the end-user is redirected to the configured default post-logout URL.  URL-encoded in the query: `post_logout_redirect_uri=https%3A%2F%2Fapp.example.com%2Flogout%2Fcallback`
     - `:state` (String.t): An opaque value that is appended to `post_logout_redirect_uri`, so the client can restore its state after the logout. Requires `id_token_hint`.
     - `:logout_verifier` (String.t): The logout verifier. Ory adds it to the URL when the logout UI accepts the logout request. Do not set it yourself.
 

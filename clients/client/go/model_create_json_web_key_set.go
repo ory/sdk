@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.103
+API version: v1.22.104
 Contact: support@ory.sh
 */
 
@@ -21,11 +21,11 @@ var _ MappedNullable = &CreateJsonWebKeySet{}
 
 // CreateJsonWebKeySet Create JSON Web Key Set Request Body
 type CreateJsonWebKeySet struct {
-	// JSON Web Key Algorithm  The algorithm of the key to generate: `RS256`, `RS384`, `RS512` (4096-bit RSA), `PS256`, `PS384`, `PS512` (2048-bit RSA), `ES256` (P-256), `ES384` (P-384), `ES512` (P-521), or `EdDSA` (Ed25519). A Hardware Security Module (HSM) supports only `RS256`, `ES256`, and `ES512`.
+	// The algorithm of the key to generate: `RS256`, `RS384`, `RS512` (4096-bit RSA), `PS256`, `PS384`, `PS512` (2048-bit RSA), `ES256` (P-256), `ES384` (P-384), `ES512` (P-521), or `EdDSA` (Ed25519). A Hardware Security Module (HSM) supports only `RS256`, `ES256`, and `ES512`.
 	Alg string `json:"alg"`
-	// JSON Web Key ID  The key ID of the generated key. If empty, Ory Hydra uses a random UUID.
+	// The key ID of the generated key. If empty, Ory Hydra uses a random UUID.
 	Kid string `json:"kid"`
-	// JSON Web Key Use  The \"use\" (public key use) parameter of the generated key. Ory Hydra generates key pairs for the signature algorithms listed in `alg` only, so use `sig`, the default. Ory Hydra stores the value as given.
+	// The \"use\" (public key use) parameter of the generated key. Ory Hydra generates key pairs for the signature algorithms listed in `alg` only, so use `sig`, the default. Ory Hydra stores the value as given.
 	Use string `json:"use"`
 	AdditionalProperties map[string]interface{}
 }

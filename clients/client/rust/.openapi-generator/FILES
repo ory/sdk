@@ -114,12 +114,14 @@ docs/FeatureOverrideRecord.md
 docs/FlowError.md
 docs/FrontdeskAuditEvent.md
 docs/FrontdeskChangeResult.md
-docs/FrontdeskCreateOverrideBody.md
+docs/FrontdeskCreateOverridesBody.md
 docs/FrontdeskEffectiveFeature.md
 docs/FrontdeskEffectiveFeatures.md
 docs/FrontdeskEndOverrideBody.md
+docs/FrontdeskOverrideInput.md
 docs/FrontdeskOverrideValue.md
 docs/FrontdeskProject.md
+docs/FrontdeskReleaseOrganizationDomainBody.md
 docs/FrontdeskReplaceOverrideBody.md
 docs/FrontdeskSearchHit.md
 docs/FrontdeskSubscription.md
@@ -235,6 +237,7 @@ docs/NormalizedProject.md
 docs/NormalizedProjectRevision.md
 docs/NormalizedProjectRevisionCourierChannel.md
 docs/NormalizedProjectRevisionHook.md
+docs/NormalizedProjectRevisionHookRule.md
 docs/NormalizedProjectRevisionIdentitySchema.md
 docs/NormalizedProjectRevisionSamlProvider.md
 docs/NormalizedProjectRevisionScimClient.md
@@ -553,12 +556,14 @@ src/models/feature_override_record.rs
 src/models/flow_error.rs
 src/models/frontdesk_audit_event.rs
 src/models/frontdesk_change_result.rs
-src/models/frontdesk_create_override_body.rs
+src/models/frontdesk_create_overrides_body.rs
 src/models/frontdesk_effective_feature.rs
 src/models/frontdesk_effective_features.rs
 src/models/frontdesk_end_override_body.rs
+src/models/frontdesk_override_input.rs
 src/models/frontdesk_override_value.rs
 src/models/frontdesk_project.rs
+src/models/frontdesk_release_organization_domain_body.rs
 src/models/frontdesk_replace_override_body.rs
 src/models/frontdesk_search_hit.rs
 src/models/frontdesk_subscription.rs
@@ -671,6 +676,7 @@ src/models/normalized_project.rs
 src/models/normalized_project_revision.rs
 src/models/normalized_project_revision_courier_channel.rs
 src/models/normalized_project_revision_hook.rs
+src/models/normalized_project_revision_hook_rule.rs
 src/models/normalized_project_revision_identity_schema.rs
 src/models/normalized_project_revision_saml_provider.rs
 src/models/normalized_project_revision_scim_client.rs

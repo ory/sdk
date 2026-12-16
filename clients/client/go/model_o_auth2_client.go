@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.103
+API version: v1.22.104
 Contact: support@ory.sh
 */
 
@@ -21,11 +21,11 @@ var _ MappedNullable = &OAuth2Client{}
 
 // OAuth2Client OAuth 2.0 Clients are used to perform OAuth 2.0 and OpenID Connect flows. Usually, OAuth 2.0 clients are generated for applications which want to consume your OAuth 2.0 or OpenID Connect capabilities.
 type OAuth2Client struct {
-	// OAuth 2.0 Access Token Strategy  The strategy used to generate access tokens. Valid options are `jwt` and `opaque`. Ory recommends `opaque`, see https://www.ory.com/docs/oauth2-oidc/jwt-access-token. Setting the strategy here overrides the global setting in `strategies.access_token`. With `jwt`, the `pairwise` subject type is not available. Dynamic client registration cannot set this field.
+	// The strategy used to generate access tokens. Valid options are `jwt` and `opaque`. Ory recommends `opaque`, see https://www.ory.com/docs/oauth2-oidc/jwt-access-token. Setting the strategy here overrides the global setting in `strategies.access_token`. With `jwt`, the `pairwise` subject type is not available. Dynamic client registration cannot set this field.
 	AccessTokenStrategy *string `json:"access_token_strategy,omitempty"`
-	// OAuth 2.0 Client Allowed CORS Origins  One or more origins (scheme://host[:port]) which are allowed to make CORS requests for this client to the public OAuth 2.0 endpoints, such as the token endpoint. These origins are allowed in addition to the server's CORS origins (`serve.public.cors.allowed_origins`). CORS must be enabled on the server (`serve.public.cors.enabled`) for this to work.
+	// One or more origins (scheme://host[:port]) which are allowed to make CORS requests for this client to the public OAuth 2.0 endpoints, such as the token endpoint. These origins are allowed in addition to the server's CORS origins (`serve.public.cors.allowed_origins`). CORS must be enabled on the server (`serve.public.cors.enabled`) for this to work.
 	AllowedCorsOrigins []string `json:"allowed_cors_origins,omitempty"`
-	// OAuth 2.0 Client Audience  An allow-list defining the audiences this client is allowed to request tokens for. An audience limits the applicability of an OAuth 2.0 Access Token to, for example, certain API endpoints. The value is a list of URLs, which must not contain whitespace.  A requested audience matches an entry if it has the same scheme and host and the same path or a path below it. Other values, such as URNs, must match exactly. With dynamic client registration, an omitted audience is set to the server's `oidc.dynamic_client_registration.default_audience`, and an update that omits it keeps the current value.
+	// An allow-list defining the audiences this client is allowed to request tokens for. An audience limits the applicability of an OAuth 2.0 Access Token to, for example, certain API endpoints. The value is a list of URLs, which must not contain whitespace.  A requested audience matches an entry if it has the same scheme and host and the same path or a path below it. Other values, such as URNs, must match exactly. With dynamic client registration, an omitted audience is set to the server's `oidc.dynamic_client_registration.default_audience`, and an update that omits it keeps the current value.
 	Audience []string `json:"audience,omitempty"`
 	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	AuthorizationCodeGrantAccessTokenLifespan NullableString `json:"authorization_code_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
@@ -33,25 +33,25 @@ type OAuth2Client struct {
 	AuthorizationCodeGrantIdTokenLifespan NullableString `json:"authorization_code_grant_id_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
 	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	AuthorizationCodeGrantRefreshTokenLifespan NullableString `json:"authorization_code_grant_refresh_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
-	// OpenID Connect Back-Channel Logout Session Required  Boolean value specifying whether the RP requires that a sid (session ID) Claim be included in the Logout Token to identify the RP session with the OP when the backchannel_logout_uri is used. If omitted, the default value is false. Ory always includes the `sid` claim, so this field has no effect.
+	// Whether the client requires a `sid` claim in the logout token that identifies the login session. Ory always includes it, so this field has no effect. Defaults to `false`.
 	BackchannelLogoutSessionRequired *bool `json:"backchannel_logout_session_required,omitempty"`
-	// OpenID Connect Back-Channel Logout URI  RP URL that will cause the RP to log itself out when sent a Logout Token by the OP.
+	// The URL to which Ory sends a logout token when the end-user logs out, so that the client can log the end-user out too.
 	BackchannelLogoutUri *string `json:"backchannel_logout_uri,omitempty"`
 	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	ClientCredentialsGrantAccessTokenLifespan NullableString `json:"client_credentials_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
-	// OAuth 2.0 Client ID  The client ID. It is immutable. If you omit it, Ory generates a UUID. Dynamic client registration always generates the ID and ignores a value you send.
+	// The client ID. It is immutable. If you omit it, Ory generates a UUID. Dynamic client registration always generates the ID and ignores a value you send.
 	ClientId *string `json:"client_id,omitempty"`
-	// OAuth 2.0 Client Name  The human-readable name of the client to be presented to the end-user during authorization.
+	// The human-readable name of the client to be presented to the end-user during authorization.
 	ClientName *string `json:"client_name,omitempty"`
-	// OAuth 2.0 Client Secret  The client secret in plain text. Ory stores only a hash of it and returns the secret only in the response to the request that sets it: `createOAuth2Client`, `setOAuth2Client` and `patchOAuth2Client` when they set a new secret, `rotateOAuth2ClientSecret`, and `createOidcDynamicClient`. If you omit it when you create a client, Ory generates a random secret. The secret must be at least 6 bytes long, and no longer than 72 bytes when the server hashes secrets with bcrypt. Ory does not return the secret of a public client, whose `token_endpoint_auth_method` is `none`. Dynamic client registration does not accept this field.
+	// The client secret in plain text. Ory stores only a hash of it and returns the secret only in the response to the request that sets it: `createOAuth2Client`, `setOAuth2Client` and `patchOAuth2Client` when they set a new secret, `rotateOAuth2ClientSecret`, and `createOidcDynamicClient`. If you omit it when you create a client, Ory generates a random secret. The secret must be at least 6 bytes long, and no longer than 72 bytes when the server hashes secrets with bcrypt. When Ory creates a public client, whose `token_endpoint_auth_method` is `none`, the response contains no secret. Dynamic client registration does not accept this field.
 	ClientSecret *string `json:"client_secret,omitempty"`
-	// OAuth 2.0 Client Secret Expires At  Client secrets do not expire, so the value is always 0.
+	// Client secrets do not expire, so the value is always 0.
 	ClientSecretExpiresAt *int64 `json:"client_secret_expires_at,omitempty"`
-	// OAuth 2.0 Client URI  The URL of a web page that provides information about the client. Consent UIs can show it to the end-user as a link. It must use the `http` or `https` scheme.
+	// The URL of a web page that provides information about the client. Consent UIs can show it to the end-user as a link. It must use the `http` or `https` scheme.
 	ClientUri *string `json:"client_uri,omitempty"`
-	// OAuth 2.0 Client Contact  An array of strings representing ways to contact people responsible for this client, typically email addresses.
+	// An array of strings representing ways to contact people responsible for this client, typically email addresses.
 	Contacts []string `json:"contacts,omitempty"`
-	// OAuth 2.0 Client Creation Date  The time at which the client was created.
+	// The time at which the client was created.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	DeviceAuthorizationGrantAccessTokenLifespan NullableString `json:"device_authorization_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
@@ -59,31 +59,31 @@ type OAuth2Client struct {
 	DeviceAuthorizationGrantIdTokenLifespan NullableString `json:"device_authorization_grant_id_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
 	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	DeviceAuthorizationGrantRefreshTokenLifespan NullableString `json:"device_authorization_grant_refresh_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
-	// OpenID Connect Front-Channel Logout Session Required  Boolean value specifying whether the RP requires that iss (issuer) and sid (session ID) query parameters be included to identify the RP session with the OP when the frontchannel_logout_uri is used. If omitted, the default value is false. Ory always includes both parameters, so this field has no effect.
+	// Whether the client requires the `iss` and `sid` query parameters on `frontchannel_logout_uri`. Ory always adds both, so this field has no effect. Defaults to `false`.
 	FrontchannelLogoutSessionRequired *bool `json:"frontchannel_logout_session_required,omitempty"`
-	// OpenID Connect Front-Channel Logout URI  RP URL that will cause the RP to log itself out when rendered in an iframe by the OP. An iss (issuer) query parameter and a sid (session ID) query parameter MAY be included by the OP to enable the RP to validate the request and to determine which of the potentially multiple sessions is to be logged out; if either is included, both MUST be.
+	// The URL that Ory loads in an iframe when the end-user logs out, so that the client can log the end-user out too. Ory adds the `iss` and `sid` query parameters, which identify the issuer and the login session.
 	FrontchannelLogoutUri *string `json:"frontchannel_logout_uri,omitempty"`
-	// OAuth 2.0 Client Grant Types  An array of OAuth 2.0 grant types the client is allowed to use. Can be one of:  - Client Credentials Grant: `client_credentials` - Authorization Code Grant: `authorization_code` - OpenID Connect Implicit Grant (deprecated!): `implicit` - Refresh Token Grant: `refresh_token` - JWT Bearer Grant (RFC 7523): `urn:ietf:params:oauth:grant-type:jwt-bearer` - OAuth 2.0 Device Code Grant: `urn:ietf:params:oauth:grant-type:device_code` - Resource Owner Password Credentials Grant (deprecated!): `password`, if the server supports it  If omitted, the client can only use the Authorization Code Grant.
+	// An array of OAuth 2.0 grant types the client is allowed to use. Can be one of:  - Client Credentials Grant: `client_credentials` - Authorization Code Grant: `authorization_code` - OpenID Connect Implicit Grant (deprecated!): `implicit` - Refresh Token Grant: `refresh_token` - JWT Bearer Grant (RFC 7523): `urn:ietf:params:oauth:grant-type:jwt-bearer` - OAuth 2.0 Device Code Grant: `urn:ietf:params:oauth:grant-type:device_code` - Resource Owner Password Credentials Grant (deprecated!): `password`, if the server supports it  If omitted, the client can only use the Authorization Code Grant.
 	GrantTypes []string `json:"grant_types,omitempty"`
 	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	ImplicitGrantAccessTokenLifespan NullableString `json:"implicit_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
 	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	ImplicitGrantIdTokenLifespan NullableString `json:"implicit_grant_id_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
 	Jwks *JsonWebKeySet `json:"jwks,omitempty"`
-	// OAuth 2.0 Client JSON Web Key Set URL  The URL of the client's JSON Web Key Set. Ory uses its keys to verify the client's `private_key_jwt` client assertions and signed request objects. Set either `jwks_uri` or `jwks`, not both. Clients that use `private_key_jwt` must set one of them.
+	// The URL of the client's JSON Web Key Set. Ory uses its keys to verify the client's `private_key_jwt` client assertions and signed request objects. Set either `jwks_uri` or `jwks`, not both. Clients that use `private_key_jwt` must set one of them.
 	JwksUri *string `json:"jwks_uri,omitempty"`
 	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	JwtBearerGrantAccessTokenLifespan NullableString `json:"jwt_bearer_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
-	// OAuth 2.0 Client Logo URI  The URL of the client's logo. It must use the `http` or `https` scheme.
+	// The URL of the client's logo. It must use the `http` or `https` scheme.
 	LogoUri *string `json:"logo_uri,omitempty"`
 	Metadata map[string]interface{} `json:"metadata,omitempty"`
-	// OAuth 2.0 Client Owner  A free-form string that identifies the owner of the client, for example a team or an organization.
+	// A free-form string that identifies the owner of the client, for example a team or an organization.
 	Owner *string `json:"owner,omitempty"`
-	// OAuth 2.0 Client Policy URI  The URL of a human-readable privacy policy document that describes how the deployment organization collects, uses, retains, and discloses personal data. It must use the `http` or `https` scheme.
+	// The URL of a human-readable privacy policy document that describes how the deployment organization collects, uses, retains, and discloses personal data. It must use the `http` or `https` scheme.
 	PolicyUri *string `json:"policy_uri,omitempty"`
-	// OAuth 2.0 Client Post-Logout Redirect URIs  The URLs to which the client may ask Ory to redirect the end-user's browser after a logout, using the `post_logout_redirect_uri` parameter. Each URL must have the scheme, host, and port of one of the client's redirect URIs.
+	// The URLs to which the client may ask Ory to redirect the end-user's browser after a logout, using the `post_logout_redirect_uri` parameter. Each URL must have the scheme, host, and port of one of the client's redirect URIs.
 	PostLogoutRedirectUris []string `json:"post_logout_redirect_uris,omitempty"`
-	// OAuth 2.0 Client Redirect URIs  The redirect URIs that the client may use in authorization requests.
+	// The redirect URIs that the client may use in authorization requests.
 	RedirectUris []string `json:"redirect_uris,omitempty"`
 	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	RefreshTokenGrantAccessTokenLifespan NullableString `json:"refresh_token_grant_access_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
@@ -91,35 +91,35 @@ type OAuth2Client struct {
 	RefreshTokenGrantIdTokenLifespan NullableString `json:"refresh_token_grant_id_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
 	// A duration such as `1h30m`, `45m`, or `500ms`, using the units `ns`, `us`, `ms`, `s`, `m`, and `h`. Ory returns `null` for a lifespan that uses the server-wide value.
 	RefreshTokenGrantRefreshTokenLifespan NullableString `json:"refresh_token_grant_refresh_token_lifespan,omitempty" validate:"regexp=^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"`
-	// OpenID Connect Dynamic Client Registration Access Token  The registration access token for `getOidcDynamicClient`, `setOidcDynamicClient`, and `deleteOidcDynamicClient`. Send it as a bearer token. Ory returns it only when it creates the client, through `createOidcDynamicClient` or `createOAuth2Client`, and after each `setOidcDynamicClient` call, which replaces the previous token. Ory stores only a hash of the token, so you can't retrieve it later.
+	// The registration access token for `getOidcDynamicClient`, `setOidcDynamicClient`, and `deleteOidcDynamicClient`. Send it as a bearer token. Ory returns it only when it creates the client, through `createOidcDynamicClient` or `createOAuth2Client`, and after each `setOidcDynamicClient` call, which replaces the previous token. Ory stores only a hash of the token, so you can't retrieve it later.
 	RegistrationAccessToken *string `json:"registration_access_token,omitempty"`
-	// OpenID Connect Dynamic Client Registration URL  The URL for getting, updating, or deleting the client with OpenID Connect Dynamic Client Registration. Ory returns it when it creates the client.
+	// The URL for getting, updating, or deleting the client with OpenID Connect Dynamic Client Registration. Ory returns it when it creates the client.
 	RegistrationClientUri *string `json:"registration_client_uri,omitempty"`
-	// OpenID Connect Request Object Signing Algorithm  The algorithm that request objects from this client must be signed with. Ory rejects request objects signed with another algorithm. If empty, Ory accepts any supported algorithm, including `none`.
+	// The algorithm that request objects from this client must be signed with. Ory rejects request objects signed with another algorithm. If empty, Ory accepts any supported algorithm, including `none`.
 	RequestObjectSigningAlg *string `json:"request_object_signing_alg,omitempty"`
-	// OpenID Connect Request URIs  The URLs of request objects that the client may pass in the `request_uri` authorization parameter. A `request_uri` must exactly match one of them. Ory fetches the request object from the URL.
+	// The URLs of request objects that the client may pass in the `request_uri` authorization parameter. A `request_uri` must exactly match one of them. Ory fetches the request object from the URL.
 	RequestUris []string `json:"request_uris,omitempty"`
-	// OAuth 2.0 Client Response Types  An array of the OAuth 2.0 response type strings that the client can use at the authorization endpoint. Possible values are:  - `code` for Authorization Code Grant. - `token` or `id_token` or `token id_token` for OpenID Connect Implicit Grant (not recommended). - `code token` or `code id_token` or `code token id_token` for OpenID Connect Hybrid Flow (not recommended).  If omitted, the client can only use `code`.
+	// An array of the OAuth 2.0 response type strings that the client can use at the authorization endpoint. Possible values are:  - `code` for Authorization Code Grant. - `token` or `id_token` or `token id_token` for OpenID Connect Implicit Grant (not recommended). - `code token` or `code id_token` or `code token id_token` for OpenID Connect Hybrid Flow (not recommended).  If omitted, the client can only use `code`.
 	ResponseTypes []string `json:"response_types,omitempty"`
-	// OAuth 2.0 Client Scope  A space-separated list of scope values (as described in Section 3.3 of OAuth 2.0 [RFC6749]) that the client can use when requesting access tokens. If omitted, the client gets the scope set in the server's `oidc.dynamic_client_registration.default_scope` configuration, which defaults to `offline_access offline openid`.
+	// A space-separated list of scope values (as described in Section 3.3 of OAuth 2.0 [RFC6749]) that the client can use when requesting access tokens. If omitted, the client gets the scope set in the server's `oidc.dynamic_client_registration.default_scope` configuration, which defaults to `offline_access offline openid`.
 	Scope *string `json:"scope,omitempty"`
-	// OpenID Connect Sector Identifier URI  An HTTPS URL of a JSON file that contains an array of redirect URIs. Ory fetches the file when the client is saved and requires every entry of `redirect_uris` to be listed in it. Ory uses the URL to compute pairwise subject identifiers. Pairwise clients with more than one redirect URI must set it.
+	// An HTTPS URL of a JSON file that contains an array of redirect URIs. Ory fetches the file when the client is saved and requires every entry of `redirect_uris` to be listed in it. Ory uses the URL to compute pairwise subject identifiers. Pairwise clients with more than one redirect URI must set it.
 	SectorIdentifierUri *string `json:"sector_identifier_uri,omitempty"`
-	// Skip Consent  Tells the consent UI to accept consent for this client without asking the end-user. Ory includes the client in the consent request; Ory's hosted consent UI honors this flag, and a custom consent UI must check `client.skip_consent` itself. Only the admin API can set this field.
+	// Tells the consent UI to accept consent for this client without asking the end-user. Ory includes the client in the consent request; Ory's hosted consent UI honors this flag, and a custom consent UI must check `client.skip_consent` itself. Only the admin API can set this field.
 	SkipConsent *bool `json:"skip_consent,omitempty"`
-	// Skip Logout Consent  Tells the logout UI to accept logout requests of this client without asking the end-user. Ory includes the client in the logout request; Ory's hosted logout UI honors this flag, and a custom logout UI must check `client.skip_logout_consent` itself. Only the admin API can set this field.
+	// Tells the logout UI to accept logout requests of this client without asking the end-user. Ory includes the client in the logout request; Ory's hosted logout UI honors this flag, and a custom logout UI must check `client.skip_logout_consent` itself. Only the admin API can set this field.
 	SkipLogoutConsent *bool `json:"skip_logout_consent,omitempty"`
-	// OpenID Connect Subject Type  The subject identifier type of the ID tokens and userinfo responses for this client: `public` or `pairwise`. The `subject_types_supported` Discovery parameter lists the types this server supports. If omitted, `public` is used if the server supports it. `pairwise` is not available for clients that use JWT access tokens.
+	// The subject identifier type of the ID tokens and userinfo responses for this client: `public` or `pairwise`. The `subject_types_supported` Discovery parameter lists the types this server supports. If omitted, `public` is used if the server supports it. `pairwise` is not available for clients that use JWT access tokens.
 	SubjectType *string `json:"subject_type,omitempty"`
-	// OAuth 2.0 Token Endpoint Authentication Method  Requested Client Authentication method for the Token Endpoint. The options are:  - `client_secret_basic`: (default) Send the client ID and secret as HTTP Basic credentials in the `Authorization` header, each `application/x-www-form-urlencoded` encoded first. - `client_secret_post`: Send `client_id` and `client_secret` as `application/x-www-form-urlencoded` parameters in the HTTP body. - `private_key_jwt`: Authenticate with a JWT signed with the client's private key. - `none`: Used for public clients (native apps, mobile apps) which cannot keep secrets.  Creating a client with any other method, such as `client_secret_jwt`, or changing a client to one fails with `invalid_client_metadata`.
+	// Requested Client Authentication method for the Token Endpoint. The options are:  - `client_secret_basic`: (default) Send the client ID and secret as HTTP Basic credentials in the `Authorization` header, each `application/x-www-form-urlencoded` encoded first. - `client_secret_post`: Send `client_id` and `client_secret` as `application/x-www-form-urlencoded` parameters in the HTTP body. - `private_key_jwt`: Authenticate with a JWT signed with the client's private key. - `none`: Used for public clients (native apps, mobile apps) which cannot keep secrets.  Creating a client with any other method, such as `client_secret_jwt`, or changing a client to one fails with `invalid_client_metadata`.
 	TokenEndpointAuthMethod *string `json:"token_endpoint_auth_method,omitempty"`
-	// OAuth 2.0 Token Endpoint Signing Algorithm  Requested Client Authentication signing algorithm for the Token Endpoint, used with the `private_key_jwt` authentication method. Supported values are `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, and `ES512`. Ory rejects client assertions signed with any other algorithm. If you omit this field, Ory requires `RS256`.
+	// Requested Client Authentication signing algorithm for the Token Endpoint, used with the `private_key_jwt` authentication method. Supported values are `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, and `ES512`. Ory rejects client assertions signed with any other algorithm. If you omit this field, Ory requires `RS256`.
 	TokenEndpointAuthSigningAlg *string `json:"token_endpoint_auth_signing_alg,omitempty"`
-	// OAuth 2.0 Client Terms of Service URI  The URL of a human-readable terms of service document for the client that describes a contractual relationship between the end-user and the client that the end-user accepts when authorizing the client. It must use the `http` or `https` scheme.
+	// The URL of a human-readable terms of service document for the client that describes a contractual relationship between the end-user and the client that the end-user accepts when authorizing the client. It must use the `http` or `https` scheme.
 	TosUri *string `json:"tos_uri,omitempty"`
-	// OAuth 2.0 Client Last Update Date  The time at which the client was last updated.
+	// The time at which the client was last updated.
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
-	// OpenID Connect Userinfo Signed Response Algorithm  The algorithm for signing userinfo responses. With `RS256`, the userinfo endpoint returns a signed JWT. With `none`, the default, it returns the claims as a JSON object with the `application/json` content type. Supported values are `none` and `RS256`.
+	// The algorithm for signing userinfo responses. With `RS256`, the userinfo endpoint returns a signed JWT. With `none`, the default, it returns the claims as a JSON object with the `application/json` content type. Supported values are `none` and `RS256`.
 	UserinfoSignedResponseAlg *string `json:"userinfo_signed_response_alg,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

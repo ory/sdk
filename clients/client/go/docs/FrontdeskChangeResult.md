@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Created** | Pointer to [**FeatureOverrideRecord**](FeatureOverrideRecord.md) |  | [optional] 
+**Created** | [**[]FeatureOverrideRecord**](FeatureOverrideRecord.md) |  | 
 **DryRun** | **bool** |  | 
 **EffectiveAfter** | [**FrontdeskEffectiveFeatures**](FrontdeskEffectiveFeatures.md) |  | 
 **EffectiveBefore** | [**FrontdeskEffectiveFeatures**](FrontdeskEffectiveFeatures.md) |  | 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewFrontdeskChangeResult
 
-`func NewFrontdeskChangeResult(dryRun bool, effectiveAfter FrontdeskEffectiveFeatures, effectiveBefore FrontdeskEffectiveFeatures, ended []FeatureOverrideRecord, warnings []string, ) *FrontdeskChangeResult`
+`func NewFrontdeskChangeResult(created []FeatureOverrideRecord, dryRun bool, effectiveAfter FrontdeskEffectiveFeatures, effectiveBefore FrontdeskEffectiveFeatures, ended []FeatureOverrideRecord, warnings []string, ) *FrontdeskChangeResult`
 
 NewFrontdeskChangeResult instantiates a new FrontdeskChangeResult object
 This constructor will assign default values to properties that have it defined,
@@ -32,28 +32,23 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetCreated
 
-`func (o *FrontdeskChangeResult) GetCreated() FeatureOverrideRecord`
+`func (o *FrontdeskChangeResult) GetCreated() []FeatureOverrideRecord`
 
 GetCreated returns the Created field if non-nil, zero value otherwise.
 
 ### GetCreatedOk
 
-`func (o *FrontdeskChangeResult) GetCreatedOk() (*FeatureOverrideRecord, bool)`
+`func (o *FrontdeskChangeResult) GetCreatedOk() (*[]FeatureOverrideRecord, bool)`
 
 GetCreatedOk returns a tuple with the Created field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreated
 
-`func (o *FrontdeskChangeResult) SetCreated(v FeatureOverrideRecord)`
+`func (o *FrontdeskChangeResult) SetCreated(v []FeatureOverrideRecord)`
 
 SetCreated sets Created field to given value.
 
-### HasCreated
-
-`func (o *FrontdeskChangeResult) HasCreated() bool`
-
-HasCreated returns a boolean if a field has been set.
 
 ### GetDryRun
 

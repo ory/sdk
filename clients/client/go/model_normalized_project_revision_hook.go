@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.103
+API version: v1.22.104
 Contact: support@ory.sh
 */
 
@@ -34,6 +34,8 @@ type NormalizedProjectRevisionHook struct {
 	NotifyPreviousAddressesConfigRecipients *string `json:"notify_previous_addresses_config_recipients,omitempty"`
 	// The Revision's ID this schema belongs to
 	ProjectRevisionId *string `json:"project_revision_id,omitempty"`
+	// Rules evaluated in order where the hook runs.
+	RulesConfigRules []NormalizedProjectRevisionHookRule `json:"rules_config_rules,omitempty"`
 	// Last Time Project's Revision was Updated
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// Whether to send the API Key in the HTTP Header or as a HTTP Cookie
@@ -258,6 +260,38 @@ func (o *NormalizedProjectRevisionHook) HasProjectRevisionId() bool {
 // SetProjectRevisionId gets a reference to the given string and assigns it to the ProjectRevisionId field.
 func (o *NormalizedProjectRevisionHook) SetProjectRevisionId(v string) {
 	o.ProjectRevisionId = &v
+}
+
+// GetRulesConfigRules returns the RulesConfigRules field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionHook) GetRulesConfigRules() []NormalizedProjectRevisionHookRule {
+	if o == nil || IsNil(o.RulesConfigRules) {
+		var ret []NormalizedProjectRevisionHookRule
+		return ret
+	}
+	return o.RulesConfigRules
+}
+
+// GetRulesConfigRulesOk returns a tuple with the RulesConfigRules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionHook) GetRulesConfigRulesOk() ([]NormalizedProjectRevisionHookRule, bool) {
+	if o == nil || IsNil(o.RulesConfigRules) {
+		return nil, false
+	}
+	return o.RulesConfigRules, true
+}
+
+// HasRulesConfigRules returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionHook) HasRulesConfigRules() bool {
+	if o != nil && !IsNil(o.RulesConfigRules) {
+		return true
+	}
+
+	return false
+}
+
+// SetRulesConfigRules gets a reference to the given []NormalizedProjectRevisionHookRule and assigns it to the RulesConfigRules field.
+func (o *NormalizedProjectRevisionHook) SetRulesConfigRules(v []NormalizedProjectRevisionHookRule) {
+	o.RulesConfigRules = v
 }
 
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise.
@@ -700,6 +734,9 @@ func (o NormalizedProjectRevisionHook) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ProjectRevisionId) {
 		toSerialize["project_revision_id"] = o.ProjectRevisionId
 	}
+	if !IsNil(o.RulesConfigRules) {
+		toSerialize["rules_config_rules"] = o.RulesConfigRules
+	}
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updated_at"] = o.UpdatedAt
 	}
@@ -789,6 +826,7 @@ func (o *NormalizedProjectRevisionHook) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "notify_previous_addresses_config_recipients")
 		delete(additionalProperties, "project_revision_id")
+		delete(additionalProperties, "rules_config_rules")
 		delete(additionalProperties, "updated_at")
 		delete(additionalProperties, "web_hook_config_auth_api_key_in")
 		delete(additionalProperties, "web_hook_config_auth_api_key_name")

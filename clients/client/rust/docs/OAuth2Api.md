@@ -205,7 +205,7 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let device_challenge = "gGrgELxqz78zfdC8Lyp7DgJwWyHFvsNn7F19t2ASbZX7XZGlavSN4UHI-vqJUVQH"; // String | OAuth 2.0 Device Request Challenge  The `device_challenge` query parameter that Ory appended to the device verification URL.
+    let device_challenge = "gGrgELxqz78zfdC8Lyp7DgJwWyHFvsNn7F19t2ASbZX7XZGlavSN4UHI-vqJUVQH"; // String | The `device_challenge` query parameter that Ory appended to the device verification URL.
     let accept_device_user_code_request = Some(Default::default()); // AcceptDeviceUserCodeRequest (optional)
     match o_auth2_api::accept_user_code_request(&configuration, device_challenge, accept_device_user_code_request).await {
         Ok(response) => println!("OAuth2Api::accept_user_code_request: {:?}", response),
@@ -219,7 +219,7 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**device_challenge** | **String** | OAuth 2.0 Device Request Challenge  The `device_challenge` query parameter that Ory appended to the device verification URL. | [required] |
+**device_challenge** | **String** | The `device_challenge` query parameter that Ory appended to the device verification URL. | [required] |
 **accept_device_user_code_request** | Option<[**AcceptDeviceUserCodeRequest**](AcceptDeviceUserCodeRequest.md)> |  |  |
 
 ### Return type
@@ -303,8 +303,8 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client.
-    let client_id = None; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
+    let client_id = None; // String | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     match o_auth2_api::delete_o_auth2_client(&configuration, id, client_id).await {
         Ok(_) => println!("OAuth2Api::delete_o_auth2_client"),
         Err(error) => eprintln!("Error calling OAuth2Api::delete_o_auth2_client: {:?}", error),
@@ -317,8 +317,8 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**id** | **String** | The ID of the OAuth 2.0 client. | [required] |
-**client_id** | Option<**String**> | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. |  |
+**id** | **String** | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter. | [required] |
+**client_id** | Option<**String**> | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` |  |
 
 ### Return type
 
@@ -401,8 +401,8 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client.
-    let client_id = None; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
+    let client_id = None; // String | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     match o_auth2_api::delete_rotated_o_auth2_client_secrets(&configuration, id, client_id).await {
         Ok(response) => println!("OAuth2Api::delete_rotated_o_auth2_client_secrets: {:?}", response),
         Err(error) => eprintln!("Error calling OAuth2Api::delete_rotated_o_auth2_client_secrets: {:?}", error),
@@ -415,8 +415,8 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**id** | **String** | The ID of the OAuth 2.0 client. | [required] |
-**client_id** | Option<**String**> | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. |  |
+**id** | **String** | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter. | [required] |
+**client_id** | Option<**String**> | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` |  |
 
 ### Return type
 
@@ -499,8 +499,8 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client.
-    let client_id = None; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
+    let client_id = None; // String | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     match o_auth2_api::get_o_auth2_client(&configuration, id, client_id).await {
         Ok(response) => println!("OAuth2Api::get_o_auth2_client: {:?}", response),
         Err(error) => eprintln!("Error calling OAuth2Api::get_o_auth2_client: {:?}", error),
@@ -513,8 +513,8 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**id** | **String** | The ID of the OAuth 2.0 client. | [required] |
-**client_id** | Option<**String**> | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. |  |
+**id** | **String** | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter. | [required] |
+**client_id** | Option<**String**> | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` |  |
 
 ### Return type
 
@@ -793,9 +793,9 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let page_size = None; // i64 | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
-    let page_token = None; // String | Next Page Token  The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
-    let client_name = None; // String | Only return clients whose `client_name` is exactly this value. (optional)
+    let page_size = None; // i64 | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
+    let page_token = None; // String | The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
+    let client_name = None; // String | Only return clients whose `client_name` is exactly this value.  URL-encoded in the query: `client_name=Example%20App` (optional)
     let owner = None; // String | Only return clients whose `owner` is exactly this value. (optional)
     match o_auth2_api::list_o_auth2_clients(&configuration, page_size, page_token, client_name, owner).await {
         Ok(response) => println!("OAuth2Api::list_o_auth2_clients: {:?}", response),
@@ -809,9 +809,9 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**page_size** | Option<**i64**> | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). |  |[default to 100]
-**page_token** | Option<**String**> | Next Page Token  The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. |  |
-**client_name** | Option<**String**> | Only return clients whose `client_name` is exactly this value. |  |
+**page_size** | Option<**i64**> | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). |  |[default to 100]
+**page_token** | Option<**String**> | The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. |  |
+**client_name** | Option<**String**> | Only return clients whose `client_name` is exactly this value.  URL-encoded in the query: `client_name=Example%20App` |  |
 **owner** | Option<**String**> | Only return clients whose `owner` is exactly this value. |  |
 
 ### Return type
@@ -848,8 +848,8 @@ async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
     let subject = "d7ef54b1-ec15-46e6-bccb-524b82c035e6"; // String | The subject to list the consent sessions for.
-    let page_size = None; // i64 | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
-    let page_token = None; // String | Next Page Token  The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
+    let page_size = None; // i64 | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
+    let page_token = None; // String | The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
     let login_session_id = None; // String | The login session id to list the consent sessions for. (optional)
     match o_auth2_api::list_o_auth2_consent_sessions(&configuration, subject, page_size, page_token, login_session_id).await {
         Ok(response) => println!("OAuth2Api::list_o_auth2_consent_sessions: {:?}", response),
@@ -864,8 +864,8 @@ async fn main() {
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **subject** | **String** | The subject to list the consent sessions for. | [required] |
-**page_size** | Option<**i64**> | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). |  |[default to 100]
-**page_token** | Option<**String**> | Next Page Token  The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. |  |
+**page_size** | Option<**i64**> | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). |  |[default to 100]
+**page_token** | Option<**String**> | The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. |  |
 **login_session_id** | Option<**String**> | The login session id to list the consent sessions for. |  |
 
 ### Return type
@@ -901,9 +901,9 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let page_size = None; // i64 | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
-    let page_token = None; // String | Next Page Token  The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
-    let issuer = None; // String | If set, only trust relationships with this issuer are returned. (optional)
+    let page_size = None; // i64 | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). (optional)
+    let page_token = None; // String | The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. (optional)
+    let issuer = None; // String | If set, only trust relationships with this issuer are returned.  URL-encoded in the query: `issuer=https%3A%2F%2Fjwt-idp.example.com` (optional)
     match o_auth2_api::list_trusted_o_auth2_jwt_grant_issuers(&configuration, page_size, page_token, issuer).await {
         Ok(response) => println!("OAuth2Api::list_trusted_o_auth2_jwt_grant_issuers: {:?}", response),
         Err(error) => eprintln!("Error calling OAuth2Api::list_trusted_o_auth2_jwt_grant_issuers: {:?}", error),
@@ -916,9 +916,9 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**page_size** | Option<**i64**> | Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). |  |[default to 100]
-**page_token** | Option<**String**> | Next Page Token  The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. |  |
-**issuer** | Option<**String**> | If set, only trust relationships with this issuer are returned. |  |
+**page_size** | Option<**i64**> | The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination). |  |[default to 100]
+**page_token** | Option<**String**> | The `page_token` of the `next` link in the `Link` header of the previous page. Omit it to get the first page. |  |
+**issuer** | Option<**String**> | If set, only trust relationships with this issuer are returned.  URL-encoded in the query: `issuer=https%3A%2F%2Fjwt-idp.example.com` |  |
 
 ### Return type
 
@@ -952,26 +952,26 @@ use ory_client::apis::o_auth2_api;
 #[tokio::main]
 async fn main() {
     let mut configuration = Configuration::new();
-    let resource = None; // Vec<String> | An RFC 8707 resource indicator, repeated for several resources. When resource indicators are enabled (`feature_flags.resource_indicators_enabled`), each value must be an absolute URI without a fragment that exactly matches an entry in the client's `audience` list; otherwise, the request fails with `invalid_target`. The consent request lists the requested resources. When resource indicators are disabled, the parameter is ignored. (optional)
+    let resource = None; // Vec<String> | An RFC 8707 resource indicator, repeated for several resources. When resource indicators are enabled (`feature_flags.resource_indicators_enabled`), each value must be an absolute URI without a fragment that exactly matches an entry in the client's `audience` list; otherwise, the request fails with `invalid_target`. The consent request lists the requested resources. When resource indicators are disabled, the parameter is ignored.  URL-encoded in the query: `resource=https%3A%2F%2Fapi.example.com` (optional)
     let response_type = None; // String | The response type determines the flow. Required. `code` starts the authorization code flow. The values `id_token`, `token`, and their space-delimited combinations with `code` start the implicit and hybrid flows, which require the client to have the `implicit` grant type. (optional)
     let client_id = None; // String | The ID of the OAuth 2.0 client. Required. (optional)
-    let redirect_uri = None; // String | The URL to send the authorization response to. It must exactly match one of the client's `redirect_uris`. Required for OpenID Connect requests and for clients with more than one redirect URI. A loopback redirect URI (`http://127.0.0.1` or `http://[::1]`) matches any port. (optional)
-    let scope = None; // String | The space-delimited scopes the client requests. Each scope must be allowed for the client. `openid` makes the request an OpenID Connect request, and `offline_access` or `offline` requests a refresh token. (optional)
+    let redirect_uri = None; // String | The URL to send the authorization response to. It must exactly match one of the client's `redirect_uris`. Required for OpenID Connect requests and for clients with more than one redirect URI. A loopback redirect URI (`http://127.0.0.1` or `http://[::1]`) matches any port.  URL-encoded in the query: `redirect_uri=https%3A%2F%2Fapp.example.com%2Foauth2%2Fcallback` (optional)
+    let scope = None; // String | The space-delimited scopes the client requests. Each scope must be allowed for the client. `openid` makes the request an OpenID Connect request, and `offline_access` or `offline` requests a refresh token.  URL-encoded in the query: `scope=openid%20offline_access` (optional)
     let state = None; // String | An opaque value that the authorization response returns unchanged, to protect against cross-site request forgery. Required. It must be at least 8 characters long. (optional)
     let nonce = None; // String | A value that the ID token returns unchanged, to protect against replay attacks. Required for the implicit and hybrid flows that return an ID token. It must be at least 8 characters long. (optional)
-    let code_challenge = None; // String | The PKCE code challenge (RFC 7636): the base64url-encoded SHA-256 hash of the `code_verifier` that the client sends to the token endpoint. Required when the server or the client enforces PKCE. (optional)
-    let code_challenge_method = None; // String | The PKCE code challenge method. It must be `S256` when `code_challenge` is set. (optional)
+    let code_challenge = None; // String | The PKCE code challenge (RFC 7636), derived from the `code_verifier` that the client sends to the token endpoint. With `S256`, it is the SHA-256 hash of the verifier, base64url-encoded without padding. With `plain`, it is the verifier itself. Required when the server or the client enforces PKCE. (optional)
+    let code_challenge_method = None; // String | The PKCE code challenge method. Use `S256`. `plain` works only if the server allows it, as `code_challenge_methods_supported` in the discovery document shows. (optional)
     let response_mode = None; // String | How the authorization response is returned to the redirect URI: `query`, `fragment`, or `form_post`. The default is `query` for `response_type=code` and `fragment` for all other response types. (optional)
-    let audience = None; // String | The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client's `audience` list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path. (optional)
+    let audience = None; // String | The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client's `audience` list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path.  URL-encoded in the query: `audience=https%3A%2F%2Fapi.example.com` (optional)
     let prompt = None; // String | Space-delimited values that control the login and consent screens: `none` fails instead of showing a screen, `login` and `select_account` show the login screen even if the end-user is logged in, `consent` shows the consent screen even if the end-user consented before, and `registration` shows the registration screen instead of the login screen if a registration URL is configured. (optional)
     let max_age = None; // i64 | The maximum time in seconds since the end-user last authenticated. If it is older, the end-user must log in again. (optional)
     let id_token_hint = None; // String | A previously issued ID token of the end-user. If the end-user is logged in as another subject, the request fails with `login_required`. (optional)
-    let login_hint = None; // String | A hint about the end-user's login identifier, such as an email address. The login UI receives it in the login request's `oidc_context`. (optional)
+    let login_hint = None; // String | A hint about the end-user's login identifier, such as an email address. The login UI receives it in the login request's `oidc_context`.  URL-encoded in the query: `login_hint=jane.doe%40example.com` (optional)
     let acr_values = None; // String | Space-delimited Authentication Context Class Reference values that the client requests, in order of preference. The login UI receives them in the login request's `oidc_context`. (optional)
-    let ui_locales = None; // String | The end-user's preferred languages for the login and consent screens, as space-delimited BCP 47 language tags in order of preference. The login UI receives them in the login request's `oidc_context`. (optional)
+    let ui_locales = None; // String | The end-user's preferred languages for the login and consent screens, as space-delimited BCP 47 language tags in order of preference. The login UI receives them in the login request's `oidc_context`.  URL-encoded in the query: `ui_locales=de-DE%20en` (optional)
     let display = None; // String | How the login and consent screens are displayed: `page`, `popup`, `touch`, or `wap`. The login UI receives it in the login request's `oidc_context`. (optional)
     let request = None; // String | A request object (OpenID Connect Core 1.0, Section 6): a JWT whose claims are authorization request parameters. Its claims override the query parameters of the same name. It is used only if `scope` in the query contains `openid`, and the client must have `jwks` or `jwks_uri` set. It must be signed with the client's key using RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, or ES512, or the algorithm in the client's `request_object_signing_alg`. `none` is accepted for unsigned request objects. (optional)
-    let request_uri = None; // String | The URL of a request object, which Ory fetches. It must be one of the client's `request_uris`, and it is used only if `scope` contains `openid`. (optional)
+    let request_uri = None; // String | The URL of a request object, which Ory fetches. It must be one of the client's `request_uris`, and it is used only if `scope` contains `openid`.  URL-encoded in the query: `request_uri=https%3A%2F%2Fapp.example.com%2Foauth2%2Frequest.jwt` (optional)
     let identity_schema = None; // String | The ID of the identity schema to use on the login or registration screen. It is passed to the login UI. (optional)
     match o_auth2_api::o_auth2_authorize(&configuration, resource, response_type, client_id, redirect_uri, scope, state, nonce, code_challenge, code_challenge_method, response_mode, audience, prompt, max_age, id_token_hint, login_hint, acr_values, ui_locales, display, request, request_uri, identity_schema).await {
         Ok(response) => println!("OAuth2Api::o_auth2_authorize: {:?}", response),
@@ -985,26 +985,26 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**resource** | Option<[**Vec<String>**](String.md)> | An RFC 8707 resource indicator, repeated for several resources. When resource indicators are enabled (`feature_flags.resource_indicators_enabled`), each value must be an absolute URI without a fragment that exactly matches an entry in the client's `audience` list; otherwise, the request fails with `invalid_target`. The consent request lists the requested resources. When resource indicators are disabled, the parameter is ignored. |  |
+**resource** | Option<[**Vec<String>**](String.md)> | An RFC 8707 resource indicator, repeated for several resources. When resource indicators are enabled (`feature_flags.resource_indicators_enabled`), each value must be an absolute URI without a fragment that exactly matches an entry in the client's `audience` list; otherwise, the request fails with `invalid_target`. The consent request lists the requested resources. When resource indicators are disabled, the parameter is ignored.  URL-encoded in the query: `resource=https%3A%2F%2Fapi.example.com` |  |
 **response_type** | Option<**String**> | The response type determines the flow. Required. `code` starts the authorization code flow. The values `id_token`, `token`, and their space-delimited combinations with `code` start the implicit and hybrid flows, which require the client to have the `implicit` grant type. |  |
 **client_id** | Option<**String**> | The ID of the OAuth 2.0 client. Required. |  |
-**redirect_uri** | Option<**String**> | The URL to send the authorization response to. It must exactly match one of the client's `redirect_uris`. Required for OpenID Connect requests and for clients with more than one redirect URI. A loopback redirect URI (`http://127.0.0.1` or `http://[::1]`) matches any port. |  |
-**scope** | Option<**String**> | The space-delimited scopes the client requests. Each scope must be allowed for the client. `openid` makes the request an OpenID Connect request, and `offline_access` or `offline` requests a refresh token. |  |
+**redirect_uri** | Option<**String**> | The URL to send the authorization response to. It must exactly match one of the client's `redirect_uris`. Required for OpenID Connect requests and for clients with more than one redirect URI. A loopback redirect URI (`http://127.0.0.1` or `http://[::1]`) matches any port.  URL-encoded in the query: `redirect_uri=https%3A%2F%2Fapp.example.com%2Foauth2%2Fcallback` |  |
+**scope** | Option<**String**> | The space-delimited scopes the client requests. Each scope must be allowed for the client. `openid` makes the request an OpenID Connect request, and `offline_access` or `offline` requests a refresh token.  URL-encoded in the query: `scope=openid%20offline_access` |  |
 **state** | Option<**String**> | An opaque value that the authorization response returns unchanged, to protect against cross-site request forgery. Required. It must be at least 8 characters long. |  |
 **nonce** | Option<**String**> | A value that the ID token returns unchanged, to protect against replay attacks. Required for the implicit and hybrid flows that return an ID token. It must be at least 8 characters long. |  |
-**code_challenge** | Option<**String**> | The PKCE code challenge (RFC 7636): the base64url-encoded SHA-256 hash of the `code_verifier` that the client sends to the token endpoint. Required when the server or the client enforces PKCE. |  |
-**code_challenge_method** | Option<**String**> | The PKCE code challenge method. It must be `S256` when `code_challenge` is set. |  |
+**code_challenge** | Option<**String**> | The PKCE code challenge (RFC 7636), derived from the `code_verifier` that the client sends to the token endpoint. With `S256`, it is the SHA-256 hash of the verifier, base64url-encoded without padding. With `plain`, it is the verifier itself. Required when the server or the client enforces PKCE. |  |
+**code_challenge_method** | Option<**String**> | The PKCE code challenge method. Use `S256`. `plain` works only if the server allows it, as `code_challenge_methods_supported` in the discovery document shows. |  |
 **response_mode** | Option<**String**> | How the authorization response is returned to the redirect URI: `query`, `fragment`, or `form_post`. The default is `query` for `response_type=code` and `fragment` for all other response types. |  |
-**audience** | Option<**String**> | The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client's `audience` list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path. |  |
+**audience** | Option<**String**> | The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client's `audience` list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path.  URL-encoded in the query: `audience=https%3A%2F%2Fapi.example.com` |  |
 **prompt** | Option<**String**> | Space-delimited values that control the login and consent screens: `none` fails instead of showing a screen, `login` and `select_account` show the login screen even if the end-user is logged in, `consent` shows the consent screen even if the end-user consented before, and `registration` shows the registration screen instead of the login screen if a registration URL is configured. |  |
 **max_age** | Option<**i64**> | The maximum time in seconds since the end-user last authenticated. If it is older, the end-user must log in again. |  |
 **id_token_hint** | Option<**String**> | A previously issued ID token of the end-user. If the end-user is logged in as another subject, the request fails with `login_required`. |  |
-**login_hint** | Option<**String**> | A hint about the end-user's login identifier, such as an email address. The login UI receives it in the login request's `oidc_context`. |  |
+**login_hint** | Option<**String**> | A hint about the end-user's login identifier, such as an email address. The login UI receives it in the login request's `oidc_context`.  URL-encoded in the query: `login_hint=jane.doe%40example.com` |  |
 **acr_values** | Option<**String**> | Space-delimited Authentication Context Class Reference values that the client requests, in order of preference. The login UI receives them in the login request's `oidc_context`. |  |
-**ui_locales** | Option<**String**> | The end-user's preferred languages for the login and consent screens, as space-delimited BCP 47 language tags in order of preference. The login UI receives them in the login request's `oidc_context`. |  |
+**ui_locales** | Option<**String**> | The end-user's preferred languages for the login and consent screens, as space-delimited BCP 47 language tags in order of preference. The login UI receives them in the login request's `oidc_context`.  URL-encoded in the query: `ui_locales=de-DE%20en` |  |
 **display** | Option<**String**> | How the login and consent screens are displayed: `page`, `popup`, `touch`, or `wap`. The login UI receives it in the login request's `oidc_context`. |  |
 **request** | Option<**String**> | A request object (OpenID Connect Core 1.0, Section 6): a JWT whose claims are authorization request parameters. Its claims override the query parameters of the same name. It is used only if `scope` in the query contains `openid`, and the client must have `jwks` or `jwks_uri` set. It must be signed with the client's key using RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, or ES512, or the algorithm in the client's `request_object_signing_alg`. `none` is accepted for unsigned request objects. |  |
-**request_uri** | Option<**String**> | The URL of a request object, which Ory fetches. It must be one of the client's `request_uris`, and it is used only if `scope` contains `openid`. |  |
+**request_uri** | Option<**String**> | The URL of a request object, which Ory fetches. It must be one of the client's `request_uris`, and it is used only if `scope` contains `openid`.  URL-encoded in the query: `request_uri=https%3A%2F%2Fapp.example.com%2Foauth2%2Frequest.jwt` |  |
 **identity_schema** | Option<**String**> | The ID of the identity schema to use on the login or registration screen. It is passed to the login UI. |  |
 
 ### Return type
@@ -1028,7 +1028,7 @@ No authorization required
 > models::DeviceAuthorization o_auth2_device_flow(client_id, audience, client_assertion, client_assertion_type, client_secret, resource, scope)
 OAuth 2.0 Device Authorization Endpoint
 
-Starts the OAuth 2.0 device authorization grant (RFC 8628). The response contains a device code for the device and a user code for the end-user to enter at `verification_uri`. The device then polls the token endpoint with the `urn:ietf:params:oauth:grant-type:device_code` grant. Until the end-user has finished, the token endpoint returns `authorization_pending`, or `slow_down` if the device polls faster than `interval`. Use an OAuth 2.0 library instead of the Ory SDK to call this endpoint.
+Starts the OAuth 2.0 device authorization grant (RFC 8628). The response contains a device code for the device and a user code for the end-user to enter at `verification_uri`. The device then polls the token endpoint with the `urn:ietf:params:oauth:grant-type:device_code` grant, at most once per `interval` seconds. Until the end-user has finished, the token endpoint returns `authorization_pending`. Use an OAuth 2.0 library instead of the Ory SDK to call this endpoint.
 
 ### Example
 
@@ -1088,7 +1088,7 @@ Name | Type | Description  | Required | Notes
 > models::OAuth2TokenExchange oauth2_token_exchange(grant_type, dpo_p, assertion, audience, client_assertion, client_assertion_type, client_id, client_secret, code, code_verifier, device_code, password, redirect_uri, refresh_token, resource, scope, username)
 The OAuth 2.0 Token Endpoint
 
-Use an OAuth 2.0 and OpenID Connect library for your programming language instead of the Ory SDK to call this endpoint. You can find libraries at https://oauth.net/code/. The SDK includes this endpoint only for technical reasons.
+Use an OAuth 2.0 and OpenID Connect library for your programming language instead of the Ory SDK to call this endpoint. You can find libraries at https://oauth.net/code/. The SDK includes this endpoint only for technical reasons.  The endpoint returns these errors:  `error` | Status | Cause | --- | --- | --- | `invalid_request` | 400 | A parameter is missing, invalid, or repeated, or `grant_type` is unknown. | `invalid_client` | 401 | Client authentication failed: the client is unknown, sent wrong credentials, or used an authentication method it is not registered for. | `invalid_grant` | 400 | The authorization code, refresh token, device code, or assertion is invalid, expired, revoked, already used, or was issued to another client, or `redirect_uri` does not match the authorization request. | `unauthorized_client` | 400 | The client is not registered for the grant type. | `invalid_scope` | 400 | The client is not allowed to request a scope in `scope`. | `invalid_target` | 400 | The client is not allowed to request a `resource`. | `authorization_pending` | 400 | The end-user has not finished the device authorization yet. Poll again after the polling interval. | `access_denied` | 403 | The end-user denied the device authorization, or the token webhook denied the request. | `scope_not_granted` | 403 | The `refresh_token` grant needs an authorization that includes the `offline_access` or `offline` scope. | `expired_token` | 400 | The device code expired. Start a new device authorization. | `server_error` | 500 | Ory could not handle the request. |
 
 ### Example
 
@@ -1109,7 +1109,7 @@ async fn main() {
     let client_id = None; // String | The ID of the OAuth 2.0 client. Required for public clients (`token_endpoint_auth_method` is `none`) and for clients that authenticate with `client_secret_post`. Clients that use `client_secret_basic` send it in the `Authorization` header instead. (optional)
     let client_secret = None; // String | The client secret, for clients that authenticate with `client_secret_post`. (optional)
     let code = None; // String | The authorization code from the authorization response. Required for the `authorization_code` grant. (optional)
-    let code_verifier = None; // String | The PKCE code verifier (RFC 7636): the secret whose hash the client sent as `code_challenge` in the authorization request. Required for the `authorization_code` grant when the authorization request contained a code challenge. (optional)
+    let code_verifier = None; // String | The PKCE code verifier (RFC 7636): the secret from which the client derived the `code_challenge` of the authorization request. Required for the `authorization_code` grant when the authorization request contained a code challenge. (optional)
     let device_code = None; // String | The device code from the device authorization response. Required for the `urn:ietf:params:oauth:grant-type:device_code` grant. (optional)
     let password = None; // String | The resource owner's password. Required for the `password` grant. (optional)
     let redirect_uri = None; // String | The redirect URI of the authorization request. Required for the `authorization_code` grant when the authorization request contained it, and must then be identical. (optional)
@@ -1138,7 +1138,7 @@ Name | Type | Description  | Required | Notes
 **client_id** | Option<**String**> | The ID of the OAuth 2.0 client. Required for public clients (`token_endpoint_auth_method` is `none`) and for clients that authenticate with `client_secret_post`. Clients that use `client_secret_basic` send it in the `Authorization` header instead. |  |
 **client_secret** | Option<**String**> | The client secret, for clients that authenticate with `client_secret_post`. |  |
 **code** | Option<**String**> | The authorization code from the authorization response. Required for the `authorization_code` grant. |  |
-**code_verifier** | Option<**String**> | The PKCE code verifier (RFC 7636): the secret whose hash the client sent as `code_challenge` in the authorization request. Required for the `authorization_code` grant when the authorization request contained a code challenge. |  |
+**code_verifier** | Option<**String**> | The PKCE code verifier (RFC 7636): the secret from which the client derived the `code_challenge` of the authorization request. Required for the `authorization_code` grant when the authorization request contained a code challenge. |  |
 **device_code** | Option<**String**> | The device code from the device authorization response. Required for the `urn:ietf:params:oauth:grant-type:device_code` grant. |  |
 **password** | Option<**String**> | The resource owner's password. Required for the `password` grant. |  |
 **redirect_uri** | Option<**String**> | The redirect URI of the authorization request. Required for the `authorization_code` grant when the authorization request contained it, and must then be identical. |  |
@@ -1180,9 +1180,9 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client.
+    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
     let json_patch = Default::default(); // Vec<models::JsonPatch> | OAuth 2.0 Client JSON Patch Body
-    let client_id = None; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    let client_id = None; // String | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     match o_auth2_api::patch_o_auth2_client(&configuration, id, json_patch, client_id).await {
         Ok(response) => println!("OAuth2Api::patch_o_auth2_client: {:?}", response),
         Err(error) => eprintln!("Error calling OAuth2Api::patch_o_auth2_client: {:?}", error),
@@ -1195,9 +1195,9 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**id** | **String** | The ID of the OAuth 2.0 client. | [required] |
+**id** | **String** | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter. | [required] |
 **json_patch** | [**Vec<models::JsonPatch>**](jsonPatch.md) | OAuth 2.0 Client JSON Patch Body | [required] |
-**client_id** | Option<**String**> | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. |  |
+**client_id** | Option<**String**> | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` |  |
 
 ### Return type
 
@@ -1435,10 +1435,10 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let subject = None; // String | OAuth 2.0 Consent Subject  The subject whose consent sessions should be deleted. (optional)
-    let client = None; // String | OAuth 2.0 Client ID  If set, deletes only those consent sessions that have been granted to the specified OAuth 2.0 Client ID. (optional)
-    let consent_request_id = None; // String | Consent Request ID  If set, revoke all token chains derived from this particular consent request ID. (optional)
-    let all = None; // bool | Revoke All Consent Sessions  If set to `true` deletes all consent sessions by the Subject that have been granted. (optional)
+    let subject = None; // String | The subject whose consent sessions should be deleted. (optional)
+    let client = None; // String | If set, deletes only those consent sessions that have been granted to the specified OAuth 2.0 Client ID. (optional)
+    let consent_request_id = None; // String | If set, revoke all token chains derived from this particular consent request ID. (optional)
+    let all = None; // bool | If set to `true` deletes all consent sessions by the Subject that have been granted. (optional)
     match o_auth2_api::revoke_o_auth2_consent_sessions(&configuration, subject, client, consent_request_id, all).await {
         Ok(_) => println!("OAuth2Api::revoke_o_auth2_consent_sessions"),
         Err(error) => eprintln!("Error calling OAuth2Api::revoke_o_auth2_consent_sessions: {:?}", error),
@@ -1451,10 +1451,10 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**subject** | Option<**String**> | OAuth 2.0 Consent Subject  The subject whose consent sessions should be deleted. |  |
-**client** | Option<**String**> | OAuth 2.0 Client ID  If set, deletes only those consent sessions that have been granted to the specified OAuth 2.0 Client ID. |  |
-**consent_request_id** | Option<**String**> | Consent Request ID  If set, revoke all token chains derived from this particular consent request ID. |  |
-**all** | Option<**bool**> | Revoke All Consent Sessions  If set to `true` deletes all consent sessions by the Subject that have been granted. |  |
+**subject** | Option<**String**> | The subject whose consent sessions should be deleted. |  |
+**client** | Option<**String**> | If set, deletes only those consent sessions that have been granted to the specified OAuth 2.0 Client ID. |  |
+**consent_request_id** | Option<**String**> | If set, revoke all token chains derived from this particular consent request ID. |  |
+**all** | Option<**bool**> | If set to `true` deletes all consent sessions by the Subject that have been granted. |  |
 
 ### Return type
 
@@ -1489,8 +1489,8 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let subject = None; // String | OAuth 2.0 Subject  The subject to revoke authentication sessions for. (optional)
-    let sid = None; // String | Login Session ID  The login session to revoke. (optional)
+    let subject = None; // String | The subject to revoke authentication sessions for. (optional)
+    let sid = None; // String | The login session to revoke. (optional)
     match o_auth2_api::revoke_o_auth2_login_sessions(&configuration, subject, sid).await {
         Ok(_) => println!("OAuth2Api::revoke_o_auth2_login_sessions"),
         Err(error) => eprintln!("Error calling OAuth2Api::revoke_o_auth2_login_sessions: {:?}", error),
@@ -1503,8 +1503,8 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**subject** | Option<**String**> | OAuth 2.0 Subject  The subject to revoke authentication sessions for. |  |
-**sid** | Option<**String**> | Login Session ID  The login session to revoke. |  |
+**subject** | Option<**String**> | The subject to revoke authentication sessions for. |  |
+**sid** | Option<**String**> | The login session to revoke. |  |
 
 ### Return type
 
@@ -1597,8 +1597,8 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client.
-    let client_id = None; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
+    let client_id = None; // String | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     let rotate_o_auth2_client_secret_body = Some(Default::default()); // RotateOAuth2ClientSecretBody (optional)
     match o_auth2_api::rotate_o_auth2_client_secret(&configuration, id, client_id, rotate_o_auth2_client_secret_body).await {
         Ok(response) => println!("OAuth2Api::rotate_o_auth2_client_secret: {:?}", response),
@@ -1612,8 +1612,8 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**id** | **String** | The ID of the OAuth 2.0 client. | [required] |
-**client_id** | Option<**String**> | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. |  |
+**id** | **String** | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter. | [required] |
+**client_id** | Option<**String**> | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` |  |
 **rotate_o_auth2_client_secret_body** | Option<[**RotateOAuth2ClientSecretBody**](RotateOAuth2ClientSecretBody.md)> |  |  |
 
 ### Return type
@@ -1649,9 +1649,9 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client.
+    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
     let o_auth2_client = Default::default(); // OAuth2Client | OAuth 2.0 Client Request Body
-    let client_id = None; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    let client_id = None; // String | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     match o_auth2_api::set_o_auth2_client(&configuration, id, o_auth2_client, client_id).await {
         Ok(response) => println!("OAuth2Api::set_o_auth2_client: {:?}", response),
         Err(error) => eprintln!("Error calling OAuth2Api::set_o_auth2_client: {:?}", error),
@@ -1664,9 +1664,9 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**id** | **String** | The ID of the OAuth 2.0 client. | [required] |
+**id** | **String** | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter. | [required] |
 **o_auth2_client** | [**OAuth2Client**](OAuth2Client.md) | OAuth 2.0 Client Request Body | [required] |
-**client_id** | Option<**String**> | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. |  |
+**client_id** | Option<**String**> | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` |  |
 
 ### Return type
 
@@ -1701,8 +1701,8 @@ use ory_client::apis::o_auth2_api;
 async fn main() {
     let mut configuration = Configuration::new();
     configuration.bearer_access_token = Some("ory_pat_...".to_owned());
-    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client.
-    let client_id = None; // String | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. (optional)
+    let id = "f6b1c3a4-8d2e-4f7a-9c5b-1e3d5f7a9b2c"; // String | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
+    let client_id = None; // String | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` (optional)
     let o_auth2_client_token_lifespans = Some(Default::default()); // OAuth2ClientTokenLifespans (optional)
     match o_auth2_api::set_o_auth2_client_lifespans(&configuration, id, client_id, o_auth2_client_token_lifespans).await {
         Ok(response) => println!("OAuth2Api::set_o_auth2_client_lifespans: {:?}", response),
@@ -1716,8 +1716,8 @@ async fn main() {
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**id** | **String** | The ID of the OAuth 2.0 client. | [required] |
-**client_id** | Option<**String**> | The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. |  |
+**id** | **String** | The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter. | [required] |
+**client_id** | Option<**String**> | The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the `id` path parameter to `-` and send the client ID in this parameter. If you set `id` to another value, both must name the same client, or the request fails with `400`. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: `client_id=https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json` |  |
 **o_auth2_client_token_lifespans** | Option<[**OAuth2ClientTokenLifespans**](OAuth2ClientTokenLifespans.md)> |  |  |
 
 ### Return type

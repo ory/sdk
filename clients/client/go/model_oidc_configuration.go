@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.103
+API version: v1.22.104
 Contact: support@ory.sh
 */
 
@@ -21,79 +21,79 @@ var _ MappedNullable = &OidcConfiguration{}
 
 // OidcConfiguration Includes links to several endpoints (for example `/oauth2/token`) and exposes information on supported signature algorithms among others.
 type OidcConfiguration struct {
-	// OAuth 2.0 Authorization Endpoint URL
+	// The URL of the OAuth 2.0 authorization endpoint.
 	AuthorizationEndpoint string `json:"authorization_endpoint"`
-	// OpenID Connect Back-Channel Logout Session Supported  Boolean value specifying whether the OP can pass a sid (session ID) Claim in the Logout Token to identify the RP session with the OP. If supported, the sid Claim is also included in ID Tokens issued by the OP
+	// Whether the logout tokens that Ory sends to `backchannel_logout_uri` contain a `sid` claim that identifies the login session. If `true`, ID tokens contain `sid` too.
 	BackchannelLogoutSessionSupported *bool `json:"backchannel_logout_session_supported,omitempty"`
-	// OpenID Connect Back-Channel Logout Supported  Boolean value specifying whether the OP supports back-channel logout, with true indicating support.
+	// Whether Ory supports back-channel logout. When an end-user logs out, Ory sends a logout token to the `backchannel_logout_uri` of each client that the end-user used.
 	BackchannelLogoutSupported *bool `json:"backchannel_logout_supported,omitempty"`
-	// OpenID Connect Claims Parameter Supported  Boolean value specifying whether the OP supports use of the claims parameter, with true indicating support.
+	// Whether the authorization endpoint accepts the `claims` parameter. Ory does not support it.
 	ClaimsParameterSupported *bool `json:"claims_parameter_supported,omitempty"`
-	// OpenID Connect Supported Claims  JSON array containing a list of the Claim Names of the Claims that the OpenID Provider MAY be able to supply values for. Note that for privacy or other reasons, this might not be an exhaustive list.
+	// The claims that Ory can include in ID tokens and userinfo responses. The list can be incomplete, because the consent app can add other claims.
 	ClaimsSupported []string `json:"claims_supported,omitempty"`
 	// Whether this server resolves a client_id that is the URL of a Client ID Metadata Document, as draft-ietf-oauth-client-id-metadata-document section 6 describes. Absent when it does not.
 	ClientIdMetadataDocumentSupported *bool `json:"client_id_metadata_document_supported,omitempty"`
-	// OAuth 2.0 PKCE Supported Code Challenge Methods  JSON array containing a list of Proof Key for Code Exchange (PKCE) [RFC7636] code challenge methods supported by this authorization server. Ory Hydra supports only `S256`.
+	// The PKCE code challenge methods that the authorization endpoint accepts. `plain` is listed only if it is enabled.
 	CodeChallengeMethodsSupported []string `json:"code_challenge_methods_supported,omitempty"`
-	// OpenID Connect Verifiable Credentials Endpoint  Contains the URL of the Verifiable Credentials Endpoint.
+	// The URL of the verifiable credentials endpoint.
 	CredentialsEndpointDraft00 *string `json:"credentials_endpoint_draft_00,omitempty"`
-	// OpenID Connect Verifiable Credentials Supported  JSON array containing a list of the Verifiable Credentials supported by this authorization server.
+	// The verifiable credentials that Ory can issue.
 	CredentialsSupportedDraft00 []CredentialSupportedDraft00 `json:"credentials_supported_draft_00,omitempty"`
-	// OAuth 2.0 Device Authorization Endpoint URL
+	// The URL of the OAuth 2.0 device authorization endpoint.
 	DeviceAuthorizationEndpoint string `json:"device_authorization_endpoint"`
-	// DPoP Signing Algorithms Supported  JSON array containing a list of the JWS algorithms supported for DPoP proof JWTs (RFC 9449 Section 5.1). Present only when DPoP is enabled.
+	// The algorithms that Ory accepts for the signature of a DPoP proof. Present only when DPoP is enabled.
 	DpopSigningAlgValuesSupported []string `json:"dpop_signing_alg_values_supported,omitempty"`
-	// OpenID Connect End-Session Endpoint  URL at the OP to which an RP can perform a redirect to request that the End-User be logged out at the OP.
+	// The URL that a client redirects the end-user's browser to in order to log the end-user out.
 	EndSessionEndpoint *string `json:"end_session_endpoint,omitempty"`
-	// OpenID Connect Front-Channel Logout Session Supported  Boolean value specifying whether the OP can pass iss (issuer) and sid (session ID) query parameters to identify the RP session with the OP when the frontchannel_logout_uri is used. If supported, the sid Claim is also included in ID Tokens issued by the OP.
+	// Whether Ory adds the `iss` and `sid` query parameters to `frontchannel_logout_uri`. If `true`, ID tokens contain the `sid` claim too.
 	FrontchannelLogoutSessionSupported *bool `json:"frontchannel_logout_session_supported,omitempty"`
-	// OpenID Connect Front-Channel Logout Supported  Boolean value specifying whether the OP supports HTTP-based logout, with true indicating support.
+	// Whether Ory supports front-channel logout. When an end-user logs out, Ory loads the `frontchannel_logout_uri` of each client that the end-user used in an iframe.
 	FrontchannelLogoutSupported *bool `json:"frontchannel_logout_supported,omitempty"`
-	// OAuth 2.0 Supported Grant Types  JSON array containing a list of the OAuth 2.0 Grant Type values that this OP supports. It lists the grant types that new clients can register, and never lists `password`, even where the resource owner password credentials grant is available.
+	// The grant types that new clients can register.
 	GrantTypesSupported []string `json:"grant_types_supported,omitempty"`
-	// OpenID Connect Default ID Token Signing Algorithms  Algorithm used to sign OpenID Connect ID Tokens. This field is not part of OpenID Connect Discovery.
+	// The algorithm that Ory uses to sign ID tokens. Not part of OpenID Connect Discovery.
 	IdTokenSignedResponseAlg []string `json:"id_token_signed_response_alg"`
-	// OpenID Connect Supported ID Token Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the OP for the ID Token to encode the Claims in a JWT.
+	// The algorithms that Ory uses to sign ID tokens.
 	IdTokenSigningAlgValuesSupported []string `json:"id_token_signing_alg_values_supported"`
-	// OpenID Connect Issuer URL  A URL using the https scheme with no query or fragment component that the OP asserts as its Issuer Identifier. If issuer discovery is supported, this value MUST be identical to the issuer value returned by WebFinger. This also MUST be identical to the iss Claim value in ID Tokens issued from this issuer.
+	// The issuer identifier of Ory. It is the `iss` claim of the ID tokens that Ory issues. Clients check that it equals the issuer URL that they appended `/.well-known/openid-configuration` to.
 	Issuer string `json:"issuer"`
-	// OpenID Connect Well-Known JSON Web Keys URL  URL of the OP's JSON Web Key Set [JWK] document. This contains the signing key(s) the RP uses to validate signatures from the OP. The JWK Set MAY also contain the Server's encryption key(s), which are used by RPs to encrypt requests to the Server. When both signing and encryption keys are made available, a use (Key Use) parameter value is REQUIRED for all keys in the referenced JWK Set to indicate each key's intended usage. Although some algorithms allow the same key to be used for both signatures and encryption, doing so is NOT RECOMMENDED, as it is less secure. The JWK x5c parameter MAY be used to provide X.509 representations of keys provided. When used, the bare key values MUST still be present and MUST match those in the certificate.
+	// The URL of the JSON Web Key Set with the public keys that verify the signatures of ID tokens and other JWTs that Ory issues.
 	JwksUri string `json:"jwks_uri"`
-	// OpenID Connect Dynamic Client Registration Endpoint URL  URL of the OpenID Connect Dynamic Client Registration endpoint. Present only if a client registration URL is configured.
+	// The URL of the dynamic client registration endpoint. Present only if a client registration URL is configured.
 	RegistrationEndpoint *string `json:"registration_endpoint,omitempty"`
-	// OpenID Connect Supported Request Object Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the OP for Request Objects, which are described in Section 6.1 of OpenID Connect Core 1.0 [OpenID.Core]. These algorithms are used both when the Request Object is passed by value (using the request parameter) and when it is passed by reference (using the request_uri parameter).
+	// The algorithms that Ory accepts for the signature of a request object, passed in the `request` or `request_uri` parameter. `none` allows unsigned request objects.
 	RequestObjectSigningAlgValuesSupported []string `json:"request_object_signing_alg_values_supported,omitempty"`
-	// OpenID Connect Request Parameter Supported  Boolean value specifying whether the OP supports use of the request parameter, with true indicating support.
+	// Whether the authorization endpoint accepts a request object in the `request` parameter.
 	RequestParameterSupported *bool `json:"request_parameter_supported,omitempty"`
-	// OpenID Connect Request URI Parameter Supported  Boolean value specifying whether the OP supports use of the request_uri parameter, with true indicating support.
+	// Whether the authorization endpoint accepts a request object by reference in the `request_uri` parameter.
 	RequestUriParameterSupported *bool `json:"request_uri_parameter_supported,omitempty"`
-	// OpenID Connect Requires Request URI Registration  Boolean value specifying whether the OP requires any request_uri values used to be pre-registered using the request_uris registration parameter.
+	// Whether a client must register a `request_uri` value in its `request_uris` before it can use it.
 	RequireRequestUriRegistration *bool `json:"require_request_uri_registration,omitempty"`
-	// OAuth 2.0 Supported Response Modes  JSON array containing a list of the OAuth 2.0 response_mode values that this OP supports.
+	// The `response_mode` values that the authorization endpoint accepts.
 	ResponseModesSupported []string `json:"response_modes_supported,omitempty"`
-	// OAuth 2.0 Supported Response Types  JSON array containing a list of the OAuth 2.0 response_type values that this OP supports. It lists only `code` when the implicit grant is disabled.
+	// The `response_type` values that the authorization endpoint accepts. Only `code` is listed when the implicit grant is disabled.
 	ResponseTypesSupported []string `json:"response_types_supported"`
-	// OAuth 2.0 Token Revocation URL  URL of the authorization server's OAuth 2.0 revocation endpoint.
+	// The URL of the OAuth 2.0 token revocation endpoint.
 	RevocationEndpoint *string `json:"revocation_endpoint,omitempty"`
-	// OAuth 2.0 Revocation Endpoint Authentication Methods  JSON array containing a list of client authentication methods supported by the revocation endpoint.
+	// The client authentication methods that the revocation endpoint accepts.
 	RevocationEndpointAuthMethodsSupported []string `json:"revocation_endpoint_auth_methods_supported,omitempty"`
-	// OAuth 2.0 Revocation Endpoint Authentication Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the revocation endpoint for the signature on the JWT used to authenticate the client with the private_key_jwt method.
+	// The algorithms that the revocation endpoint accepts for the signature of a `private_key_jwt` client assertion.
 	RevocationEndpointAuthSigningAlgValuesSupported []string `json:"revocation_endpoint_auth_signing_alg_values_supported,omitempty"`
-	// OAuth 2.0 Supported Scope Values  JSON array containing a list of the OAuth 2.0 [RFC6749] scope values that this server supports. The server MUST support the openid scope value. Servers MAY choose not to advertise some supported scope values even when this parameter is used.
+	// The scopes that Ory advertises. Clients can also request other scopes that they are registered for.
 	ScopesSupported []string `json:"scopes_supported,omitempty"`
-	// OpenID Connect Supported Subject Types  JSON array containing a list of the Subject Identifier types that this OP supports. Valid types include pairwise and public.
+	// The subject identifier types that clients can register. With `public`, every client gets the same `sub` claim for an end-user. With `pairwise`, the `sub` claim depends on the client's sector: its `sector_identifier_uri`, or else the host of its redirect URI. Clients in the same sector get the same `sub`.
 	SubjectTypesSupported []string `json:"subject_types_supported"`
-	// OAuth 2.0 Token Endpoint URL
+	// The URL of the OAuth 2.0 token endpoint.
 	TokenEndpoint string `json:"token_endpoint"`
-	// OAuth 2.0 Supported Client Authentication Methods  JSON array containing a list of Client Authentication methods supported by this Token Endpoint, as described in Section 9 of OpenID Connect Core 1.0.
+	// The client authentication methods that the token endpoint accepts.
 	TokenEndpointAuthMethodsSupported []string `json:"token_endpoint_auth_methods_supported,omitempty"`
-	// OAuth 2.0 Token Endpoint Authentication Signing Algorithms  JSON array containing a list of the JWS signing algorithms (alg values) supported by the token endpoint for the signature on the JWT used to authenticate the client with the private_key_jwt method.
+	// The algorithms that the token endpoint accepts for the signature of a `private_key_jwt` client assertion.
 	TokenEndpointAuthSigningAlgValuesSupported []string `json:"token_endpoint_auth_signing_alg_values_supported,omitempty"`
-	// OpenID Connect Userinfo URL  URL of the OP's UserInfo Endpoint.
+	// The URL of the userinfo endpoint.
 	UserinfoEndpoint *string `json:"userinfo_endpoint,omitempty"`
-	// OpenID Connect Userinfo Signing Algorithm  Algorithm used to sign OpenID Connect Userinfo Responses. This field is not part of OpenID Connect Discovery.
+	// The algorithm that Ory uses to sign userinfo responses for clients that request signed responses. Not part of OpenID Connect Discovery.
 	UserinfoSignedResponseAlg []string `json:"userinfo_signed_response_alg"`
-	// OpenID Connect Supported Userinfo Signing Algorithm  JSON array containing a list of the JWS [JWS] signing algorithms (alg values) [JWA] supported by the UserInfo Endpoint to encode the Claims in a JWT [JWT].
+	// The algorithms that Ory can use to sign userinfo responses. `none` means an unsigned JSON response.
 	UserinfoSigningAlgValuesSupported []string `json:"userinfo_signing_alg_values_supported,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

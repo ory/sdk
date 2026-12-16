@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Domains** | **List&lt;string&gt;** | The list of organization&#39;s domains. | 
 **Id** | **string** | The organization&#39;s ID. | 
 **Label** | **string** | The organization&#39;s human-readable label. | 
+**MaxDomains** | **long** | The maximum number of domains the organization can have. | 
 **Providers** | **List&lt;string&gt;** |  | 
 **ActiveLink** | [**ClientOnboardingPortalLink**](ClientOnboardingPortalLink.md) |  | [optional] 
 **DefaultRegion** | **string** | DefaultRegion sets the default region for identities provisioned into this organization, when the identity does not specify a region explictly. eu-central EUCentral asia-northeast AsiaNorthEast us-east USEast us-west USWest eu EU asia Asia us US global Global | [optional] 

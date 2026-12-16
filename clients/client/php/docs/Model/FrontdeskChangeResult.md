@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**created** | [**\Ory\Client\Model\FeatureOverrideRecord**](FeatureOverrideRecord.md) |  | [optional]
+**created** | [**\Ory\Client\Model\FeatureOverrideRecord[]**](FeatureOverrideRecord.md) |  |
 **dryRun** | **bool** |  |
 **effectiveAfter** | [**\Ory\Client\Model\FrontdeskEffectiveFeatures**](FrontdeskEffectiveFeatures.md) |  |
 **effectiveBefore** | [**\Ory\Client\Model\FrontdeskEffectiveFeatures**](FrontdeskEffectiveFeatures.md) |  |

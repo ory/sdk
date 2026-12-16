@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.103
+API version: v1.22.104
 Contact: support@ory.sh
 */
 
@@ -137,7 +137,7 @@ a client that does not exist fails with `404`. The client ID stays reserved for 
 creating a client with that ID during this time fails with `409`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The ID of the OAuth 2.0 client.
+	@param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
 	@return OAuth2APIDeleteOAuth2ClientRequest
 	*/
 	DeleteOAuth2Client(ctx context.Context, id string) OAuth2APIDeleteOAuth2ClientRequest
@@ -171,7 +171,7 @@ Only clients that use the `client_secret_basic` or `client_secret_post` authenti
 secrets; for other clients, the request fails with `400`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The ID of the OAuth 2.0 client.
+	@param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
 	@return OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest
 	*/
 	DeleteRotatedOAuth2ClientSecrets(ctx context.Context, id string) OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest
@@ -201,7 +201,7 @@ created the trust relationship.
 	Get an OAuth 2.0 client by its ID. This endpoint never returns the client secret.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The ID of the OAuth 2.0 client.
+	@param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
 	@return OAuth2APIGetOAuth2ClientRequest
 	*/
 	GetOAuth2Client(ctx context.Context, id string) OAuth2APIGetOAuth2ClientRequest
@@ -378,9 +378,9 @@ parameters as a form-encoded POST request.
 
 	Starts the OAuth 2.0 device authorization grant (RFC 8628). The response contains a device code for the device and
 a user code for the end-user to enter at `verification_uri`. The device then polls the token endpoint with the
-`urn:ietf:params:oauth:grant-type:device_code` grant. Until the end-user has finished, the token endpoint returns
-`authorization_pending`, or `slow_down` if the device polls faster than `interval`. Use an OAuth 2.0 library
-instead of the Ory SDK to call this endpoint.
+`urn:ietf:params:oauth:grant-type:device_code` grant, at most once per `interval` seconds. Until the end-user has
+finished, the token endpoint returns `authorization_pending`. Use an OAuth 2.0 library instead of the Ory SDK to
+call this endpoint.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIOAuth2DeviceFlowRequest
@@ -397,6 +397,22 @@ instead of the Ory SDK to call this endpoint.
 	Use an OAuth 2.0 and OpenID Connect library for your programming language instead of the Ory SDK to call this
 endpoint. You can find libraries at https://oauth.net/code/. The SDK includes this endpoint only for technical
 reasons.
+
+The endpoint returns these errors:
+
+`error` | Status | Cause |
+--- | --- | --- |
+`invalid_request` | 400 | A parameter is missing, invalid, or repeated, or `grant_type` is unknown. |
+`invalid_client` | 401 | Client authentication failed: the client is unknown, sent wrong credentials, or used an authentication method it is not registered for. |
+`invalid_grant` | 400 | The authorization code, refresh token, device code, or assertion is invalid, expired, revoked, already used, or was issued to another client, or `redirect_uri` does not match the authorization request. |
+`unauthorized_client` | 400 | The client is not registered for the grant type. |
+`invalid_scope` | 400 | The client is not allowed to request a scope in `scope`. |
+`invalid_target` | 400 | The client is not allowed to request a `resource`. |
+`authorization_pending` | 400 | The end-user has not finished the device authorization yet. Poll again after the polling interval. |
+`access_denied` | 403 | The end-user denied the device authorization, or the token webhook denied the request. |
+`scope_not_granted` | 403 | The `refresh_token` grant needs an authorization that includes the `offline_access` or `offline` scope. |
+`expired_token` | 400 | The device code expired. Start a new device authorization. |
+`server_error` | 500 | Ory could not handle the request. |
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OAuth2APIOauth2TokenExchangeRequest
@@ -421,7 +437,7 @@ Updating a client with this endpoint invalidates its registration access token f
 Registration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The ID of the OAuth 2.0 client.
+	@param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
 	@return OAuth2APIPatchOAuth2ClientRequest
 	*/
 	PatchOAuth2Client(ctx context.Context, id string) OAuth2APIPatchOAuth2ClientRequest
@@ -600,7 +616,7 @@ Only clients that use the `client_secret_basic` or `client_secret_post` authenti
 secret; for other clients, the request fails with `400`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The ID of the OAuth 2.0 client.
+	@param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
 	@return OAuth2APIRotateOAuth2ClientSecretRequest
 	*/
 	RotateOAuth2ClientSecret(ctx context.Context, id string) OAuth2APIRotateOAuth2ClientSecretRequest
@@ -623,7 +639,7 @@ Updating a client with this endpoint invalidates its registration access token f
 Registration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The ID of the OAuth 2.0 client.
+	@param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
 	@return OAuth2APISetOAuth2ClientRequest
 	*/
 	SetOAuth2Client(ctx context.Context, id string) OAuth2APISetOAuth2ClientRequest
@@ -639,7 +655,7 @@ Registration.
 lifespan. Other client fields don't change. Send at least an empty JSON object.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The ID of the OAuth 2.0 client.
+	@param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
 	@return OAuth2APISetOAuth2ClientLifespansRequest
 	*/
 	SetOAuth2ClientLifespans(ctx context.Context, id string) OAuth2APISetOAuth2ClientLifespansRequest
@@ -1165,7 +1181,7 @@ type OAuth2APIAcceptUserCodeRequestRequest struct {
 	acceptDeviceUserCodeRequest *AcceptDeviceUserCodeRequest
 }
 
-// OAuth 2.0 Device Request Challenge  The &#x60;device_challenge&#x60; query parameter that Ory appended to the device verification URL.
+// The &#x60;device_challenge&#x60; query parameter that Ory appended to the device verification URL.
 func (r OAuth2APIAcceptUserCodeRequestRequest) DeviceChallenge(deviceChallenge string) OAuth2APIAcceptUserCodeRequestRequest {
 	r.deviceChallenge = &deviceChallenge
 	return r
@@ -1472,7 +1488,7 @@ type OAuth2APIDeleteOAuth2ClientRequest struct {
 	clientId *string
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
+// The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60;
 func (r OAuth2APIDeleteOAuth2ClientRequest) ClientId(clientId string) OAuth2APIDeleteOAuth2ClientRequest {
 	r.clientId = &clientId
 	return r
@@ -1490,7 +1506,7 @@ a client that does not exist fails with `404`. The client ID stays reserved for 
 creating a client with that ID during this time fails with `409`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The ID of the OAuth 2.0 client.
+ @param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
  @return OAuth2APIDeleteOAuth2ClientRequest
 */
 func (a *OAuth2APIService) DeleteOAuth2Client(ctx context.Context, id string) OAuth2APIDeleteOAuth2ClientRequest {
@@ -1727,7 +1743,7 @@ type OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest struct {
 	clientId *string
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
+// The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60;
 func (r OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest) ClientId(clientId string) OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest {
 	r.clientId = &clientId
 	return r
@@ -1747,7 +1763,7 @@ Only clients that use the `client_secret_basic` or `client_secret_post` authenti
 secrets; for other clients, the request fails with `400`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The ID of the OAuth 2.0 client.
+ @param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
  @return OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest
 */
 func (a *OAuth2APIService) DeleteRotatedOAuth2ClientSecrets(ctx context.Context, id string) OAuth2APIDeleteRotatedOAuth2ClientSecretsRequest {
@@ -1997,7 +2013,7 @@ type OAuth2APIGetOAuth2ClientRequest struct {
 	clientId *string
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
+// The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60;
 func (r OAuth2APIGetOAuth2ClientRequest) ClientId(clientId string) OAuth2APIGetOAuth2ClientRequest {
 	r.clientId = &clientId
 	return r
@@ -2013,7 +2029,7 @@ GetOAuth2Client Get an OAuth 2.0 Client
 Get an OAuth 2.0 client by its ID. This endpoint never returns the client secret.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The ID of the OAuth 2.0 client.
+ @param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
  @return OAuth2APIGetOAuth2ClientRequest
 */
 func (a *OAuth2APIService) GetOAuth2Client(ctx context.Context, id string) OAuth2APIGetOAuth2ClientRequest {
@@ -2886,19 +2902,19 @@ type OAuth2APIListOAuth2ClientsRequest struct {
 	owner *string
 }
 
-// Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+// The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListOAuth2ClientsRequest) PageSize(pageSize int64) OAuth2APIListOAuth2ClientsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page.
+// The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page.
 func (r OAuth2APIListOAuth2ClientsRequest) PageToken(pageToken string) OAuth2APIListOAuth2ClientsRequest {
 	r.pageToken = &pageToken
 	return r
 }
 
-// Only return clients whose &#x60;client_name&#x60; is exactly this value.
+// Only return clients whose &#x60;client_name&#x60; is exactly this value.  URL-encoded in the query: &#x60;client_name&#x3D;Example%20App&#x60;
 func (r OAuth2APIListOAuth2ClientsRequest) ClientName(clientName string) OAuth2APIListOAuth2ClientsRequest {
 	r.clientName = &clientName
 	return r
@@ -3057,13 +3073,13 @@ func (r OAuth2APIListOAuth2ConsentSessionsRequest) Subject(subject string) OAuth
 	return r
 }
 
-// Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+// The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListOAuth2ConsentSessionsRequest) PageSize(pageSize int64) OAuth2APIListOAuth2ConsentSessionsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page.
+// The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page.
 func (r OAuth2APIListOAuth2ConsentSessionsRequest) PageToken(pageToken string) OAuth2APIListOAuth2ConsentSessionsRequest {
 	r.pageToken = &pageToken
 	return r
@@ -3219,19 +3235,19 @@ type OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest struct {
 	issuer *string
 }
 
-// Items per Page  The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
+// The number of items per page. Values above the maximum are reduced to the maximum. For details on pagination, see the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
 func (r OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest) PageSize(pageSize int64) OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Next Page Token  The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page.
+// The &#x60;page_token&#x60; of the &#x60;next&#x60; link in the &#x60;Link&#x60; header of the previous page. Omit it to get the first page.
 func (r OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest) PageToken(pageToken string) OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest {
 	r.pageToken = &pageToken
 	return r
 }
 
-// If set, only trust relationships with this issuer are returned.
+// If set, only trust relationships with this issuer are returned.  URL-encoded in the query: &#x60;issuer&#x3D;https%3A%2F%2Fjwt-idp.example.com&#x60;
 func (r OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest) Issuer(issuer string) OAuth2APIListTrustedOAuth2JwtGrantIssuersRequest {
 	r.issuer = &issuer
 	return r
@@ -3390,7 +3406,7 @@ type OAuth2APIOAuth2AuthorizeRequest struct {
 	identitySchema *string
 }
 
-// An RFC 8707 resource indicator, repeated for several resources. When resource indicators are enabled (&#x60;feature_flags.resource_indicators_enabled&#x60;), each value must be an absolute URI without a fragment that exactly matches an entry in the client&#39;s &#x60;audience&#x60; list; otherwise, the request fails with &#x60;invalid_target&#x60;. The consent request lists the requested resources. When resource indicators are disabled, the parameter is ignored.
+// An RFC 8707 resource indicator, repeated for several resources. When resource indicators are enabled (&#x60;feature_flags.resource_indicators_enabled&#x60;), each value must be an absolute URI without a fragment that exactly matches an entry in the client&#39;s &#x60;audience&#x60; list; otherwise, the request fails with &#x60;invalid_target&#x60;. The consent request lists the requested resources. When resource indicators are disabled, the parameter is ignored.  URL-encoded in the query: &#x60;resource&#x3D;https%3A%2F%2Fapi.example.com&#x60;
 func (r OAuth2APIOAuth2AuthorizeRequest) Resource(resource []string) OAuth2APIOAuth2AuthorizeRequest {
 	r.resource = &resource
 	return r
@@ -3408,13 +3424,13 @@ func (r OAuth2APIOAuth2AuthorizeRequest) ClientId(clientId string) OAuth2APIOAut
 	return r
 }
 
-// The URL to send the authorization response to. It must exactly match one of the client&#39;s &#x60;redirect_uris&#x60;. Required for OpenID Connect requests and for clients with more than one redirect URI. A loopback redirect URI (&#x60;http://127.0.0.1&#x60; or &#x60;http://[::1]&#x60;) matches any port.
+// The URL to send the authorization response to. It must exactly match one of the client&#39;s &#x60;redirect_uris&#x60;. Required for OpenID Connect requests and for clients with more than one redirect URI. A loopback redirect URI (&#x60;http://127.0.0.1&#x60; or &#x60;http://[::1]&#x60;) matches any port.  URL-encoded in the query: &#x60;redirect_uri&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fcallback&#x60;
 func (r OAuth2APIOAuth2AuthorizeRequest) RedirectUri(redirectUri string) OAuth2APIOAuth2AuthorizeRequest {
 	r.redirectUri = &redirectUri
 	return r
 }
 
-// The space-delimited scopes the client requests. Each scope must be allowed for the client. &#x60;openid&#x60; makes the request an OpenID Connect request, and &#x60;offline_access&#x60; or &#x60;offline&#x60; requests a refresh token.
+// The space-delimited scopes the client requests. Each scope must be allowed for the client. &#x60;openid&#x60; makes the request an OpenID Connect request, and &#x60;offline_access&#x60; or &#x60;offline&#x60; requests a refresh token.  URL-encoded in the query: &#x60;scope&#x3D;openid%20offline_access&#x60;
 func (r OAuth2APIOAuth2AuthorizeRequest) Scope(scope string) OAuth2APIOAuth2AuthorizeRequest {
 	r.scope = &scope
 	return r
@@ -3432,13 +3448,13 @@ func (r OAuth2APIOAuth2AuthorizeRequest) Nonce(nonce string) OAuth2APIOAuth2Auth
 	return r
 }
 
-// The PKCE code challenge (RFC 7636): the base64url-encoded SHA-256 hash of the &#x60;code_verifier&#x60; that the client sends to the token endpoint. Required when the server or the client enforces PKCE.
+// The PKCE code challenge (RFC 7636), derived from the &#x60;code_verifier&#x60; that the client sends to the token endpoint. With &#x60;S256&#x60;, it is the SHA-256 hash of the verifier, base64url-encoded without padding. With &#x60;plain&#x60;, it is the verifier itself. Required when the server or the client enforces PKCE.
 func (r OAuth2APIOAuth2AuthorizeRequest) CodeChallenge(codeChallenge string) OAuth2APIOAuth2AuthorizeRequest {
 	r.codeChallenge = &codeChallenge
 	return r
 }
 
-// The PKCE code challenge method. It must be &#x60;S256&#x60; when &#x60;code_challenge&#x60; is set.
+// The PKCE code challenge method. Use &#x60;S256&#x60;. &#x60;plain&#x60; works only if the server allows it, as &#x60;code_challenge_methods_supported&#x60; in the discovery document shows.
 func (r OAuth2APIOAuth2AuthorizeRequest) CodeChallengeMethod(codeChallengeMethod string) OAuth2APIOAuth2AuthorizeRequest {
 	r.codeChallengeMethod = &codeChallengeMethod
 	return r
@@ -3450,7 +3466,7 @@ func (r OAuth2APIOAuth2AuthorizeRequest) ResponseMode(responseMode string) OAuth
 	return r
 }
 
-// The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client&#39;s &#x60;audience&#x60; list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path.
+// The audiences the client requests for the access token, space-delimited or as a repeated parameter. Each audience must match an entry in the client&#39;s &#x60;audience&#x60; list. A URL also matches an entry with the same scheme and host whose path is a prefix of its path.  URL-encoded in the query: &#x60;audience&#x3D;https%3A%2F%2Fapi.example.com&#x60;
 func (r OAuth2APIOAuth2AuthorizeRequest) Audience(audience string) OAuth2APIOAuth2AuthorizeRequest {
 	r.audience = &audience
 	return r
@@ -3474,7 +3490,7 @@ func (r OAuth2APIOAuth2AuthorizeRequest) IdTokenHint(idTokenHint string) OAuth2A
 	return r
 }
 
-// A hint about the end-user&#39;s login identifier, such as an email address. The login UI receives it in the login request&#39;s &#x60;oidc_context&#x60;.
+// A hint about the end-user&#39;s login identifier, such as an email address. The login UI receives it in the login request&#39;s &#x60;oidc_context&#x60;.  URL-encoded in the query: &#x60;login_hint&#x3D;jane.doe%40example.com&#x60;
 func (r OAuth2APIOAuth2AuthorizeRequest) LoginHint(loginHint string) OAuth2APIOAuth2AuthorizeRequest {
 	r.loginHint = &loginHint
 	return r
@@ -3486,7 +3502,7 @@ func (r OAuth2APIOAuth2AuthorizeRequest) AcrValues(acrValues string) OAuth2APIOA
 	return r
 }
 
-// The end-user&#39;s preferred languages for the login and consent screens, as space-delimited BCP 47 language tags in order of preference. The login UI receives them in the login request&#39;s &#x60;oidc_context&#x60;.
+// The end-user&#39;s preferred languages for the login and consent screens, as space-delimited BCP 47 language tags in order of preference. The login UI receives them in the login request&#39;s &#x60;oidc_context&#x60;.  URL-encoded in the query: &#x60;ui_locales&#x3D;de-DE%20en&#x60;
 func (r OAuth2APIOAuth2AuthorizeRequest) UiLocales(uiLocales string) OAuth2APIOAuth2AuthorizeRequest {
 	r.uiLocales = &uiLocales
 	return r
@@ -3504,7 +3520,7 @@ func (r OAuth2APIOAuth2AuthorizeRequest) Request(request string) OAuth2APIOAuth2
 	return r
 }
 
-// The URL of a request object, which Ory fetches. It must be one of the client&#39;s &#x60;request_uris&#x60;, and it is used only if &#x60;scope&#x60; contains &#x60;openid&#x60;.
+// The URL of a request object, which Ory fetches. It must be one of the client&#39;s &#x60;request_uris&#x60;, and it is used only if &#x60;scope&#x60; contains &#x60;openid&#x60;.  URL-encoded in the query: &#x60;request_uri&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Frequest.jwt&#x60;
 func (r OAuth2APIOAuth2AuthorizeRequest) RequestUri(requestUri string) OAuth2APIOAuth2AuthorizeRequest {
 	r.requestUri = &requestUri
 	return r
@@ -3750,9 +3766,9 @@ OAuth2DeviceFlow OAuth 2.0 Device Authorization Endpoint
 
 Starts the OAuth 2.0 device authorization grant (RFC 8628). The response contains a device code for the device and
 a user code for the end-user to enter at `verification_uri`. The device then polls the token endpoint with the
-`urn:ietf:params:oauth:grant-type:device_code` grant. Until the end-user has finished, the token endpoint returns
-`authorization_pending`, or `slow_down` if the device polls faster than `interval`. Use an OAuth 2.0 library
-instead of the Ory SDK to call this endpoint.
+`urn:ietf:params:oauth:grant-type:device_code` grant, at most once per `interval` seconds. Until the end-user has
+finished, the token endpoint returns `authorization_pending`. Use an OAuth 2.0 library instead of the Ory SDK to
+call this endpoint.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIOAuth2DeviceFlowRequest
@@ -3967,7 +3983,7 @@ func (r OAuth2APIOauth2TokenExchangeRequest) Code(code string) OAuth2APIOauth2To
 	return r
 }
 
-// The PKCE code verifier (RFC 7636): the secret whose hash the client sent as &#x60;code_challenge&#x60; in the authorization request. Required for the &#x60;authorization_code&#x60; grant when the authorization request contained a code challenge.
+// The PKCE code verifier (RFC 7636): the secret from which the client derived the &#x60;code_challenge&#x60; of the authorization request. Required for the &#x60;authorization_code&#x60; grant when the authorization request contained a code challenge.
 func (r OAuth2APIOauth2TokenExchangeRequest) CodeVerifier(codeVerifier string) OAuth2APIOauth2TokenExchangeRequest {
 	r.codeVerifier = &codeVerifier
 	return r
@@ -4025,6 +4041,22 @@ Oauth2TokenExchange The OAuth 2.0 Token Endpoint
 Use an OAuth 2.0 and OpenID Connect library for your programming language instead of the Ory SDK to call this
 endpoint. You can find libraries at https://oauth.net/code/. The SDK includes this endpoint only for technical
 reasons.
+
+The endpoint returns these errors:
+
+`error` | Status | Cause |
+--- | --- | --- |
+`invalid_request` | 400 | A parameter is missing, invalid, or repeated, or `grant_type` is unknown. |
+`invalid_client` | 401 | Client authentication failed: the client is unknown, sent wrong credentials, or used an authentication method it is not registered for. |
+`invalid_grant` | 400 | The authorization code, refresh token, device code, or assertion is invalid, expired, revoked, already used, or was issued to another client, or `redirect_uri` does not match the authorization request. |
+`unauthorized_client` | 400 | The client is not registered for the grant type. |
+`invalid_scope` | 400 | The client is not allowed to request a scope in `scope`. |
+`invalid_target` | 400 | The client is not allowed to request a `resource`. |
+`authorization_pending` | 400 | The end-user has not finished the device authorization yet. Poll again after the polling interval. |
+`access_denied` | 403 | The end-user denied the device authorization, or the token webhook denied the request. |
+`scope_not_granted` | 403 | The `refresh_token` grant needs an authorization that includes the `offline_access` or `offline` scope. |
+`expired_token` | 400 | The device code expired. Start a new device authorization. |
+`server_error` | 500 | Ory could not handle the request. |
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return OAuth2APIOauth2TokenExchangeRequest
@@ -4170,6 +4202,17 @@ func (a *OAuth2APIService) Oauth2TokenExchangeExecute(r OAuth2APIOauth2TokenExch
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorOAuth2
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 			var v ErrorOAuth2
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -4207,7 +4250,7 @@ func (r OAuth2APIPatchOAuth2ClientRequest) JsonPatch(jsonPatch []JsonPatch) OAut
 	return r
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
+// The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60;
 func (r OAuth2APIPatchOAuth2ClientRequest) ClientId(clientId string) OAuth2APIPatchOAuth2ClientRequest {
 	r.clientId = &clientId
 	return r
@@ -4231,7 +4274,7 @@ Updating a client with this endpoint invalidates its registration access token f
 Registration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The ID of the OAuth 2.0 client.
+ @param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
  @return OAuth2APIPatchOAuth2ClientRequest
 */
 func (a *OAuth2APIService) PatchOAuth2Client(ctx context.Context, id string) OAuth2APIPatchOAuth2ClientRequest {
@@ -4979,25 +5022,25 @@ type OAuth2APIRevokeOAuth2ConsentSessionsRequest struct {
 	all *bool
 }
 
-// OAuth 2.0 Consent Subject  The subject whose consent sessions should be deleted.
+// The subject whose consent sessions should be deleted.
 func (r OAuth2APIRevokeOAuth2ConsentSessionsRequest) Subject(subject string) OAuth2APIRevokeOAuth2ConsentSessionsRequest {
 	r.subject = &subject
 	return r
 }
 
-// OAuth 2.0 Client ID  If set, deletes only those consent sessions that have been granted to the specified OAuth 2.0 Client ID.
+// If set, deletes only those consent sessions that have been granted to the specified OAuth 2.0 Client ID.
 func (r OAuth2APIRevokeOAuth2ConsentSessionsRequest) Client(client string) OAuth2APIRevokeOAuth2ConsentSessionsRequest {
 	r.client = &client
 	return r
 }
 
-// Consent Request ID  If set, revoke all token chains derived from this particular consent request ID.
+// If set, revoke all token chains derived from this particular consent request ID.
 func (r OAuth2APIRevokeOAuth2ConsentSessionsRequest) ConsentRequestId(consentRequestId string) OAuth2APIRevokeOAuth2ConsentSessionsRequest {
 	r.consentRequestId = &consentRequestId
 	return r
 }
 
-// Revoke All Consent Sessions  If set to &#x60;true&#x60; deletes all consent sessions by the Subject that have been granted.
+// If set to &#x60;true&#x60; deletes all consent sessions by the Subject that have been granted.
 func (r OAuth2APIRevokeOAuth2ConsentSessionsRequest) All(all bool) OAuth2APIRevokeOAuth2ConsentSessionsRequest {
 	r.all = &all
 	return r
@@ -5136,13 +5179,13 @@ type OAuth2APIRevokeOAuth2LoginSessionsRequest struct {
 	sid *string
 }
 
-// OAuth 2.0 Subject  The subject to revoke authentication sessions for.
+// The subject to revoke authentication sessions for.
 func (r OAuth2APIRevokeOAuth2LoginSessionsRequest) Subject(subject string) OAuth2APIRevokeOAuth2LoginSessionsRequest {
 	r.subject = &subject
 	return r
 }
 
-// Login Session ID  The login session to revoke.
+// The login session to revoke.
 func (r OAuth2APIRevokeOAuth2LoginSessionsRequest) Sid(sid string) OAuth2APIRevokeOAuth2LoginSessionsRequest {
 	r.sid = &sid
 	return r
@@ -5472,7 +5515,7 @@ type OAuth2APIRotateOAuth2ClientSecretRequest struct {
 	rotateOAuth2ClientSecretBody *RotateOAuth2ClientSecretBody
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
+// The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60;
 func (r OAuth2APIRotateOAuth2ClientSecretRequest) ClientId(clientId string) OAuth2APIRotateOAuth2ClientSecretRequest {
 	r.clientId = &clientId
 	return r
@@ -5505,7 +5548,7 @@ Only clients that use the `client_secret_basic` or `client_secret_post` authenti
 secret; for other clients, the request fails with `400`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The ID of the OAuth 2.0 client.
+ @param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
  @return OAuth2APIRotateOAuth2ClientSecretRequest
 */
 func (a *OAuth2APIService) RotateOAuth2ClientSecret(ctx context.Context, id string) OAuth2APIRotateOAuth2ClientSecretRequest {
@@ -5652,7 +5695,7 @@ func (r OAuth2APISetOAuth2ClientRequest) OAuth2Client(oAuth2Client OAuth2Client)
 	return r
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
+// The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60;
 func (r OAuth2APISetOAuth2ClientRequest) ClientId(clientId string) OAuth2APISetOAuth2ClientRequest {
 	r.clientId = &clientId
 	return r
@@ -5676,7 +5719,7 @@ Updating a client with this endpoint invalidates its registration access token f
 Registration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The ID of the OAuth 2.0 client.
+ @param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
  @return OAuth2APISetOAuth2ClientRequest
 */
 func (a *OAuth2APIService) SetOAuth2Client(ctx context.Context, id string) OAuth2APISetOAuth2ClientRequest {
@@ -5809,7 +5852,7 @@ type OAuth2APISetOAuth2ClientLifespansRequest struct {
 	oAuth2ClientTokenLifespans *OAuth2ClientTokenLifespans
 }
 
-// The ID of the OAuth 2.0 Client, for client IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;.
+// The ID of the OAuth 2.0 client, for IDs with special characters, such as URLs, that proxies may reject when they are encoded in the URL path. Set the &#x60;id&#x60; path parameter to &#x60;-&#x60; and send the client ID in this parameter. If you set &#x60;id&#x60; to another value, both must name the same client, or the request fails with &#x60;400&#x60;. See [Address a client whose ID is a URL](https://www.ory.com/docs/hydra/guides/oauth2-clients#address-a-client-whose-id-is-a-url).  URL-encoded in the query: &#x60;client_id&#x3D;https%3A%2F%2Fapp.example.com%2Foauth2%2Fclient-metadata.json&#x60;
 func (r OAuth2APISetOAuth2ClientLifespansRequest) ClientId(clientId string) OAuth2APISetOAuth2ClientLifespansRequest {
 	r.clientId = &clientId
 	return r
@@ -5831,7 +5874,7 @@ Replaces the token lifespans of an OAuth 2.0 client. Lifespans you omit or set t
 lifespan. Other client fields don't change. Send at least an empty JSON object.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The ID of the OAuth 2.0 client.
+ @param id The ID of the OAuth 2.0 client. For an ID that is a URL or has other special characters, set this to `-` and send the ID in the `client_id` query parameter.
  @return OAuth2APISetOAuth2ClientLifespansRequest
 */
 func (a *OAuth2APIService) SetOAuth2ClientLifespans(ctx context.Context, id string) OAuth2APISetOAuth2ClientLifespansRequest {

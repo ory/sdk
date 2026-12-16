@@ -7,7 +7,6 @@ Method | HTTP request | Description
 [**create_oidc_dynamic_client**](OidcApi.md#create_oidc_dynamic_client) | **POST** /oauth2/register | Register OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 [**create_verifiable_credential**](OidcApi.md#create_verifiable_credential) | **POST** /credentials | Issues a Verifiable Credential
 [**delete_oidc_dynamic_client**](OidcApi.md#delete_oidc_dynamic_client) | **DELETE** /oauth2/register/{id} | Delete OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
-[**discover_oidc_configuration**](OidcApi.md#discover_oidc_configuration) | **GET** /.well-known/openid-configuration | OpenID Connect Discovery
 [**get_oidc_dynamic_client**](OidcApi.md#get_oidc_dynamic_client) | **GET** /oauth2/register/{id} | Get OAuth 2.0 Client using OpenID Connect Dynamic Client Registration
 [**get_oidc_user_info**](OidcApi.md#get_oidc_user_info) | **GET** /userinfo | OpenID Connect Userinfo
 [**revoke_oidc_session**](OidcApi.md#revoke_oidc_session) | **GET** /oauth2/sessions/logout | OpenID Connect Front- and Back-channel Enabled Logout
@@ -158,49 +157,6 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## discover_oidc_configuration
-
-> models::OidcConfiguration discover_oidc_configuration()
-OpenID Connect Discovery
-
-Returns the OpenID Connect discovery document. It contains the endpoint URLs, the supported grant types, and the supported signing algorithms that a client needs to interact with Ory Hydra. The same document is also served at `/.well-known/oauth-authorization-server` (RFC 8414). Use a certified OpenID Connect client library to consume it: https://openid.net/developers/certified/
-
-### Example
-
-```rust
-use ory_client::apis::configuration::Configuration;
-use ory_client::apis::oidc_api;
-
-#[tokio::main]
-async fn main() {
-    let mut configuration = Configuration::new();
-    match oidc_api::discover_oidc_configuration(&configuration).await {
-        Ok(response) => println!("OidcApi::discover_oidc_configuration: {:?}", response),
-        Err(error) => eprintln!("Error calling OidcApi::discover_oidc_configuration: {:?}", error),
-    }
-}
-```
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-[**models::OidcConfiguration**](oidcConfiguration.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
 ## get_oidc_dynamic_client
 
 > models::OAuth2Client get_oidc_dynamic_client(id)
@@ -314,7 +270,7 @@ use ory_client::apis::oidc_api;
 async fn main() {
     let mut configuration = Configuration::new();
     let id_token_hint = None; // String | A previously issued ID token of the logged-in end-user. It identifies the end-user and the OAuth 2.0 client that requests the logout. Without it, the logout is treated as initiated by the OpenID provider, which does not allow `post_logout_redirect_uri` and `state`. An expired ID token is accepted, but it must contain the `sid` claim. (optional)
-    let post_logout_redirect_uri = None; // String | The URL to redirect the end-user to after the logout. It must exactly match one of the `post_logout_redirect_uris` of the OAuth 2.0 client named in `id_token_hint`. Requires `id_token_hint`. Without it, the end-user is redirected to the configured default post-logout URL. (optional)
+    let post_logout_redirect_uri = None; // String | The URL to redirect the end-user to after the logout. It must exactly match one of the `post_logout_redirect_uris` of the OAuth 2.0 client named in `id_token_hint`. Requires `id_token_hint`. Without it, the end-user is redirected to the configured default post-logout URL.  URL-encoded in the query: `post_logout_redirect_uri=https%3A%2F%2Fapp.example.com%2Flogout%2Fcallback` (optional)
     let state = None; // String | An opaque value that is appended to `post_logout_redirect_uri`, so the client can restore its state after the logout. Requires `id_token_hint`. (optional)
     let logout_verifier = None; // String | The logout verifier. Ory adds it to the URL when the logout UI accepts the logout request. Do not set it yourself. (optional)
     match oidc_api::revoke_oidc_session(&configuration, id_token_hint, post_logout_redirect_uri, state, logout_verifier).await {
@@ -330,7 +286,7 @@ async fn main() {
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id_token_hint** | Option<**String**> | A previously issued ID token of the logged-in end-user. It identifies the end-user and the OAuth 2.0 client that requests the logout. Without it, the logout is treated as initiated by the OpenID provider, which does not allow `post_logout_redirect_uri` and `state`. An expired ID token is accepted, but it must contain the `sid` claim. |  |
-**post_logout_redirect_uri** | Option<**String**> | The URL to redirect the end-user to after the logout. It must exactly match one of the `post_logout_redirect_uris` of the OAuth 2.0 client named in `id_token_hint`. Requires `id_token_hint`. Without it, the end-user is redirected to the configured default post-logout URL. |  |
+**post_logout_redirect_uri** | Option<**String**> | The URL to redirect the end-user to after the logout. It must exactly match one of the `post_logout_redirect_uris` of the OAuth 2.0 client named in `id_token_hint`. Requires `id_token_hint`. Without it, the end-user is redirected to the configured default post-logout URL.  URL-encoded in the query: `post_logout_redirect_uri=https%3A%2F%2Fapp.example.com%2Flogout%2Fcallback` |  |
 **state** | Option<**String**> | An opaque value that is appended to `post_logout_redirect_uri`, so the client can restore its state after the logout. Requires `id_token_hint`. |  |
 **logout_verifier** | Option<**String**> | The logout verifier. Ory adds it to the URL when the logout UI accepts the logout request. Do not set it yourself. |  |
 

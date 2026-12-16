@@ -5,6 +5,7 @@ All URIs are relative to *https://playground.projects.oryapis.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**discover_json_web_keys**](WellknownApi.md#discover_json_web_keys) | **GET** /.well-known/jwks.json | Discover Well-Known JSON Web Keys
+[**discover_oidc_configuration**](WellknownApi.md#discover_oidc_configuration) | **GET** /.well-known/openid-configuration | OpenID Connect Discovery
 
 
 
@@ -38,6 +39,49 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**models::JsonWebKeySet**](jsonWebKeySet.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## discover_oidc_configuration
+
+> models::OidcConfiguration discover_oidc_configuration()
+OpenID Connect Discovery
+
+Returns the OpenID Connect discovery document. It contains the endpoint URLs, the supported grant types, and the supported signing algorithms that a client needs to interact with Ory Hydra. The same document is also served at `/.well-known/oauth-authorization-server` (RFC 8414). Use a certified OpenID Connect client library to consume it: https://openid.net/developers/certified/
+
+### Example
+
+```rust
+use ory_client::apis::configuration::Configuration;
+use ory_client::apis::wellknown_api;
+
+#[tokio::main]
+async fn main() {
+    let mut configuration = Configuration::new();
+    match wellknown_api::discover_oidc_configuration(&configuration).await {
+        Ok(response) => println!("WellknownApi::discover_oidc_configuration: {:?}", response),
+        Err(error) => eprintln!("Error calling WellknownApi::discover_oidc_configuration: {:?}", error),
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::OidcConfiguration**](oidcConfiguration.md)
 
 ### Authorization
 
