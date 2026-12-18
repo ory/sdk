@@ -336,6 +336,12 @@ elixir () {
   sed -i "s#\"openapi-generator - [^\"]* - elixir\"#\"${SDK_USER_AGENT_BASE}-elixir/${VERSION}\"#" "${connection_ex}"
   grep -q "${SDK_USER_AGENT_BASE}-elixir/${VERSION}" "${connection_ex}" # fail loudly if the injection point moved
 
+  # ex_doc 0.40.5 and later call Code.ensure_all_loaded/1, which needs Elixir
+  # 1.15. oryd/sdk:latest still has Elixir 1.14, so `mix hex.publish` fails
+  # while it builds the docs. Drop this pin once that image has Elixir 1.15+.
+  sed -i 's/{:ex_doc, "[^"]*"/{:ex_doc, "== 0.40.4"/' "${file}"
+  grep -q '{:ex_doc, "== 0.40.4"' "${file}" # fail loudly if the generator's deps line changed
+
   cp "LICENSE" "clients/${PROJECT}/elixir"
 }
 
