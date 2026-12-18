@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **AcsUrl** | Pointer to **NullableString** |  | [optional] 
 **AdditionalAcsUrls** | Pointer to **[]string** | Further ACS URLs that the provider&#39;s Polis connection accepts as the Recipient, at most 10. Polis checks them only on the provider&#39;s own ACS URL route, so they apply only to a provider with a connection-specific ACS URL.  A save that leaves the field out, or sends null, keeps the provider&#39;s stored list, and an empty list removes it. A JSON Patch remove of the field removes the list, like an empty list. Switching the provider to the native engine removes its list. The onboarding portal keeps a provider&#39;s stored list. | [optional] 
 **AllowedDigestAlgorithms** | Pointer to **[]string** | The digest algorithms accepted when validating signed SAML messages; empty means engine defaults (native engine only). | [optional] 
+**AllowedEncryptionAlgorithms** | Pointer to **[]string** | The content-encryption algorithms accepted for an encrypted assertion or NameID; empty means AES-GCM only (native engine only). | [optional] 
 **AllowedNameIdFormats** | Pointer to **[]string** | The NameID formats accepted from the IdP; empty means any (native engine only). | [optional] 
 **AllowedSignatureAlgorithms** | Pointer to **[]string** | The signature algorithms accepted when validating signed SAML messages; empty means engine defaults (native engine only). | [optional] 
 **AudienceOverrideBaseUrl** | Pointer to **NullableString** |  | [optional] 
@@ -139,6 +140,31 @@ SetAllowedDigestAlgorithms sets AllowedDigestAlgorithms field to given value.
 `func (o *NormalizedProjectRevisionSAMLProvider) HasAllowedDigestAlgorithms() bool`
 
 HasAllowedDigestAlgorithms returns a boolean if a field has been set.
+
+### GetAllowedEncryptionAlgorithms
+
+`func (o *NormalizedProjectRevisionSAMLProvider) GetAllowedEncryptionAlgorithms() []string`
+
+GetAllowedEncryptionAlgorithms returns the AllowedEncryptionAlgorithms field if non-nil, zero value otherwise.
+
+### GetAllowedEncryptionAlgorithmsOk
+
+`func (o *NormalizedProjectRevisionSAMLProvider) GetAllowedEncryptionAlgorithmsOk() (*[]string, bool)`
+
+GetAllowedEncryptionAlgorithmsOk returns a tuple with the AllowedEncryptionAlgorithms field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAllowedEncryptionAlgorithms
+
+`func (o *NormalizedProjectRevisionSAMLProvider) SetAllowedEncryptionAlgorithms(v []string)`
+
+SetAllowedEncryptionAlgorithms sets AllowedEncryptionAlgorithms field to given value.
+
+### HasAllowedEncryptionAlgorithms
+
+`func (o *NormalizedProjectRevisionSAMLProvider) HasAllowedEncryptionAlgorithms() bool`
+
+HasAllowedEncryptionAlgorithms returns a boolean if a field has been set.
 
 ### GetAllowedNameIdFormats
 

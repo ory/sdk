@@ -9,6 +9,7 @@ Name | Type
 `acs_url` | string
 `additional_acs_urls` | Array&lt;string&gt;
 `allowed_digest_algorithms` | Array&lt;string&gt;
+`allowed_encryption_algorithms` | Array&lt;string&gt;
 `allowed_name_id_formats` | Array&lt;string&gt;
 `allowed_signature_algorithms` | Array&lt;string&gt;
 `audience_override_base_url` | string
@@ -48,6 +49,7 @@ const example = {
   "acs_url": null,
   "additional_acs_urls": null,
   "allowed_digest_algorithms": null,
+  "allowed_encryption_algorithms": null,
   "allowed_name_id_formats": null,
   "allowed_signature_algorithms": null,
   "audience_override_base_url": null,

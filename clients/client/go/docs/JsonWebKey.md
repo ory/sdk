@@ -4,32 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Alg** | **string** | The algorithm that the key is used with, such as &#x60;RS256&#x60; or &#x60;ES256&#x60;. | 
-**Crv** | Pointer to **string** | The curve of an EC key (&#x60;P-256&#x60;, &#x60;P-384&#x60;, or &#x60;P-521&#x60;) or of an OKP key (&#x60;Ed25519&#x60;). | [optional] 
-**D** | Pointer to **string** | The private exponent of an RSA key, or the private key of an EC or OKP key, base64url-encoded. Present only in private keys. | [optional] 
-**Dp** | Pointer to **string** | The first factor CRT exponent of an RSA private key, base64url-encoded. | [optional] 
-**Dq** | Pointer to **string** | The second factor CRT exponent of an RSA private key, base64url-encoded. | [optional] 
-**E** | Pointer to **string** | The exponent of an RSA public key, base64url-encoded. | [optional] 
-**K** | Pointer to **string** | The secret of a symmetric (&#x60;oct&#x60;) key, base64url-encoded. | [optional] 
-**Kid** | **string** | The key ID. A JWT names the key that signed it in its &#x60;kid&#x60; header, so that the verifier picks the right key from a key set, for example while keys rotate. | 
-**Kty** | **string** | The key type: &#x60;RSA&#x60;, &#x60;EC&#x60;, &#x60;OKP&#x60; for EdDSA, or &#x60;oct&#x60; for symmetric keys. The value is case-sensitive. | 
-**N** | Pointer to **string** | The modulus of an RSA public key, base64url-encoded. | [optional] 
-**P** | Pointer to **string** | The first prime factor of an RSA private key, base64url-encoded. | [optional] 
-**Q** | Pointer to **string** | The second prime factor of an RSA private key, base64url-encoded. | [optional] 
-**Qi** | Pointer to **string** | The first CRT coefficient of an RSA private key, base64url-encoded. | [optional] 
-**Use** | **string** | What the key is for: &#x60;sig&#x60; to sign data and verify signatures, or &#x60;enc&#x60; to encrypt data. | 
-**X** | Pointer to **string** | The x coordinate of an EC public key, or the public key of an OKP key, base64url-encoded. | [optional] 
-**X5c** | Pointer to **[]string** | The X.509 certificate chain of the key, as base64-encoded DER certificates. They use standard base64, not base64url. The first certificate contains the key. | [optional] 
-**X5t** | Pointer to **string** | The base64url-encoded SHA-1 thumbprint of the X.509 certificate of the key. | [optional] 
-**X5tS256** | Pointer to **string** | The base64url-encoded SHA-256 thumbprint of the X.509 certificate of the key. | [optional] 
-**X5u** | Pointer to **string** | The URL of the X.509 certificate chain of the key. | [optional] 
-**Y** | Pointer to **string** | The y coordinate of an EC public key, base64url-encoded. | [optional] 
+**Alg** | Pointer to **string** | The algorithm that the key is used with, such as &#x60;RS256&#x60; or &#x60;ES256&#x60;. | [optional] 
+**Kid** | Pointer to **string** | The key ID. A JWT names the key that signed it in its &#x60;kid&#x60; header, so that the verifier picks the right key from a key set, for example while keys rotate. | [optional] 
+**Kty** | **string** | The key type: &#x60;RSA&#x60;, &#x60;EC&#x60;, &#x60;OKP&#x60; for EdDSA, &#x60;AKP&#x60; for ML-DSA, or &#x60;oct&#x60; for symmetric keys. The value is case-sensitive. | 
+**Use** | Pointer to **string** | What the key is for: &#x60;sig&#x60; to sign data and verify signatures, or &#x60;enc&#x60; to encrypt data. | [optional] 
 
 ## Methods
 
 ### NewJsonWebKey
 
-`func NewJsonWebKey(alg string, kid string, kty string, use string, ) *JsonWebKey`
+`func NewJsonWebKey(kty string, ) *JsonWebKey`
 
 NewJsonWebKey instantiates a new JsonWebKey object
 This constructor will assign default values to properties that have it defined,
@@ -63,156 +47,11 @@ and a boolean to check if the value has been set.
 
 SetAlg sets Alg field to given value.
 
+### HasAlg
 
-### GetCrv
+`func (o *JsonWebKey) HasAlg() bool`
 
-`func (o *JsonWebKey) GetCrv() string`
-
-GetCrv returns the Crv field if non-nil, zero value otherwise.
-
-### GetCrvOk
-
-`func (o *JsonWebKey) GetCrvOk() (*string, bool)`
-
-GetCrvOk returns a tuple with the Crv field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCrv
-
-`func (o *JsonWebKey) SetCrv(v string)`
-
-SetCrv sets Crv field to given value.
-
-### HasCrv
-
-`func (o *JsonWebKey) HasCrv() bool`
-
-HasCrv returns a boolean if a field has been set.
-
-### GetD
-
-`func (o *JsonWebKey) GetD() string`
-
-GetD returns the D field if non-nil, zero value otherwise.
-
-### GetDOk
-
-`func (o *JsonWebKey) GetDOk() (*string, bool)`
-
-GetDOk returns a tuple with the D field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetD
-
-`func (o *JsonWebKey) SetD(v string)`
-
-SetD sets D field to given value.
-
-### HasD
-
-`func (o *JsonWebKey) HasD() bool`
-
-HasD returns a boolean if a field has been set.
-
-### GetDp
-
-`func (o *JsonWebKey) GetDp() string`
-
-GetDp returns the Dp field if non-nil, zero value otherwise.
-
-### GetDpOk
-
-`func (o *JsonWebKey) GetDpOk() (*string, bool)`
-
-GetDpOk returns a tuple with the Dp field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDp
-
-`func (o *JsonWebKey) SetDp(v string)`
-
-SetDp sets Dp field to given value.
-
-### HasDp
-
-`func (o *JsonWebKey) HasDp() bool`
-
-HasDp returns a boolean if a field has been set.
-
-### GetDq
-
-`func (o *JsonWebKey) GetDq() string`
-
-GetDq returns the Dq field if non-nil, zero value otherwise.
-
-### GetDqOk
-
-`func (o *JsonWebKey) GetDqOk() (*string, bool)`
-
-GetDqOk returns a tuple with the Dq field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDq
-
-`func (o *JsonWebKey) SetDq(v string)`
-
-SetDq sets Dq field to given value.
-
-### HasDq
-
-`func (o *JsonWebKey) HasDq() bool`
-
-HasDq returns a boolean if a field has been set.
-
-### GetE
-
-`func (o *JsonWebKey) GetE() string`
-
-GetE returns the E field if non-nil, zero value otherwise.
-
-### GetEOk
-
-`func (o *JsonWebKey) GetEOk() (*string, bool)`
-
-GetEOk returns a tuple with the E field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetE
-
-`func (o *JsonWebKey) SetE(v string)`
-
-SetE sets E field to given value.
-
-### HasE
-
-`func (o *JsonWebKey) HasE() bool`
-
-HasE returns a boolean if a field has been set.
-
-### GetK
-
-`func (o *JsonWebKey) GetK() string`
-
-GetK returns the K field if non-nil, zero value otherwise.
-
-### GetKOk
-
-`func (o *JsonWebKey) GetKOk() (*string, bool)`
-
-GetKOk returns a tuple with the K field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetK
-
-`func (o *JsonWebKey) SetK(v string)`
-
-SetK sets K field to given value.
-
-### HasK
-
-`func (o *JsonWebKey) HasK() bool`
-
-HasK returns a boolean if a field has been set.
+HasAlg returns a boolean if a field has been set.
 
 ### GetKid
 
@@ -233,6 +72,11 @@ and a boolean to check if the value has been set.
 
 SetKid sets Kid field to given value.
 
+### HasKid
+
+`func (o *JsonWebKey) HasKid() bool`
+
+HasKid returns a boolean if a field has been set.
 
 ### GetKty
 
@@ -254,106 +98,6 @@ and a boolean to check if the value has been set.
 SetKty sets Kty field to given value.
 
 
-### GetN
-
-`func (o *JsonWebKey) GetN() string`
-
-GetN returns the N field if non-nil, zero value otherwise.
-
-### GetNOk
-
-`func (o *JsonWebKey) GetNOk() (*string, bool)`
-
-GetNOk returns a tuple with the N field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetN
-
-`func (o *JsonWebKey) SetN(v string)`
-
-SetN sets N field to given value.
-
-### HasN
-
-`func (o *JsonWebKey) HasN() bool`
-
-HasN returns a boolean if a field has been set.
-
-### GetP
-
-`func (o *JsonWebKey) GetP() string`
-
-GetP returns the P field if non-nil, zero value otherwise.
-
-### GetPOk
-
-`func (o *JsonWebKey) GetPOk() (*string, bool)`
-
-GetPOk returns a tuple with the P field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetP
-
-`func (o *JsonWebKey) SetP(v string)`
-
-SetP sets P field to given value.
-
-### HasP
-
-`func (o *JsonWebKey) HasP() bool`
-
-HasP returns a boolean if a field has been set.
-
-### GetQ
-
-`func (o *JsonWebKey) GetQ() string`
-
-GetQ returns the Q field if non-nil, zero value otherwise.
-
-### GetQOk
-
-`func (o *JsonWebKey) GetQOk() (*string, bool)`
-
-GetQOk returns a tuple with the Q field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetQ
-
-`func (o *JsonWebKey) SetQ(v string)`
-
-SetQ sets Q field to given value.
-
-### HasQ
-
-`func (o *JsonWebKey) HasQ() bool`
-
-HasQ returns a boolean if a field has been set.
-
-### GetQi
-
-`func (o *JsonWebKey) GetQi() string`
-
-GetQi returns the Qi field if non-nil, zero value otherwise.
-
-### GetQiOk
-
-`func (o *JsonWebKey) GetQiOk() (*string, bool)`
-
-GetQiOk returns a tuple with the Qi field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetQi
-
-`func (o *JsonWebKey) SetQi(v string)`
-
-SetQi sets Qi field to given value.
-
-### HasQi
-
-`func (o *JsonWebKey) HasQi() bool`
-
-HasQi returns a boolean if a field has been set.
-
 ### GetUse
 
 `func (o *JsonWebKey) GetUse() string`
@@ -373,156 +117,11 @@ and a boolean to check if the value has been set.
 
 SetUse sets Use field to given value.
 
+### HasUse
 
-### GetX
+`func (o *JsonWebKey) HasUse() bool`
 
-`func (o *JsonWebKey) GetX() string`
-
-GetX returns the X field if non-nil, zero value otherwise.
-
-### GetXOk
-
-`func (o *JsonWebKey) GetXOk() (*string, bool)`
-
-GetXOk returns a tuple with the X field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetX
-
-`func (o *JsonWebKey) SetX(v string)`
-
-SetX sets X field to given value.
-
-### HasX
-
-`func (o *JsonWebKey) HasX() bool`
-
-HasX returns a boolean if a field has been set.
-
-### GetX5c
-
-`func (o *JsonWebKey) GetX5c() []string`
-
-GetX5c returns the X5c field if non-nil, zero value otherwise.
-
-### GetX5cOk
-
-`func (o *JsonWebKey) GetX5cOk() (*[]string, bool)`
-
-GetX5cOk returns a tuple with the X5c field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetX5c
-
-`func (o *JsonWebKey) SetX5c(v []string)`
-
-SetX5c sets X5c field to given value.
-
-### HasX5c
-
-`func (o *JsonWebKey) HasX5c() bool`
-
-HasX5c returns a boolean if a field has been set.
-
-### GetX5t
-
-`func (o *JsonWebKey) GetX5t() string`
-
-GetX5t returns the X5t field if non-nil, zero value otherwise.
-
-### GetX5tOk
-
-`func (o *JsonWebKey) GetX5tOk() (*string, bool)`
-
-GetX5tOk returns a tuple with the X5t field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetX5t
-
-`func (o *JsonWebKey) SetX5t(v string)`
-
-SetX5t sets X5t field to given value.
-
-### HasX5t
-
-`func (o *JsonWebKey) HasX5t() bool`
-
-HasX5t returns a boolean if a field has been set.
-
-### GetX5tS256
-
-`func (o *JsonWebKey) GetX5tS256() string`
-
-GetX5tS256 returns the X5tS256 field if non-nil, zero value otherwise.
-
-### GetX5tS256Ok
-
-`func (o *JsonWebKey) GetX5tS256Ok() (*string, bool)`
-
-GetX5tS256Ok returns a tuple with the X5tS256 field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetX5tS256
-
-`func (o *JsonWebKey) SetX5tS256(v string)`
-
-SetX5tS256 sets X5tS256 field to given value.
-
-### HasX5tS256
-
-`func (o *JsonWebKey) HasX5tS256() bool`
-
-HasX5tS256 returns a boolean if a field has been set.
-
-### GetX5u
-
-`func (o *JsonWebKey) GetX5u() string`
-
-GetX5u returns the X5u field if non-nil, zero value otherwise.
-
-### GetX5uOk
-
-`func (o *JsonWebKey) GetX5uOk() (*string, bool)`
-
-GetX5uOk returns a tuple with the X5u field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetX5u
-
-`func (o *JsonWebKey) SetX5u(v string)`
-
-SetX5u sets X5u field to given value.
-
-### HasX5u
-
-`func (o *JsonWebKey) HasX5u() bool`
-
-HasX5u returns a boolean if a field has been set.
-
-### GetY
-
-`func (o *JsonWebKey) GetY() string`
-
-GetY returns the Y field if non-nil, zero value otherwise.
-
-### GetYOk
-
-`func (o *JsonWebKey) GetYOk() (*string, bool)`
-
-GetYOk returns a tuple with the Y field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetY
-
-`func (o *JsonWebKey) SetY(v string)`
-
-SetY sets Y field to given value.
-
-### HasY
-
-`func (o *JsonWebKey) HasY() bool`
-
-HasY returns a boolean if a field has been set.
+HasUse returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

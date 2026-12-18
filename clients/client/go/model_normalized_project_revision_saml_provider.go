@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.104
+API version: v1.22.105
 Contact: support@ory.sh
 */
 
@@ -26,6 +26,8 @@ type NormalizedProjectRevisionSAMLProvider struct {
 	AdditionalAcsUrls []string `json:"additional_acs_urls,omitempty"`
 	// The digest algorithms accepted when validating signed SAML messages; empty means engine defaults (native engine only).
 	AllowedDigestAlgorithms []string `json:"allowed_digest_algorithms,omitempty"`
+	// The content-encryption algorithms accepted for an encrypted assertion or NameID; empty means AES-GCM only (native engine only).
+	AllowedEncryptionAlgorithms []string `json:"allowed_encryption_algorithms,omitempty"`
 	// The NameID formats accepted from the IdP; empty means any (native engine only).
 	AllowedNameIdFormats []string `json:"allowed_name_id_formats,omitempty"`
 	// The signature algorithms accepted when validating signed SAML messages; empty means engine defaults (native engine only).
@@ -200,6 +202,38 @@ func (o *NormalizedProjectRevisionSAMLProvider) HasAllowedDigestAlgorithms() boo
 // SetAllowedDigestAlgorithms gets a reference to the given []string and assigns it to the AllowedDigestAlgorithms field.
 func (o *NormalizedProjectRevisionSAMLProvider) SetAllowedDigestAlgorithms(v []string) {
 	o.AllowedDigestAlgorithms = v
+}
+
+// GetAllowedEncryptionAlgorithms returns the AllowedEncryptionAlgorithms field value if set, zero value otherwise.
+func (o *NormalizedProjectRevisionSAMLProvider) GetAllowedEncryptionAlgorithms() []string {
+	if o == nil || IsNil(o.AllowedEncryptionAlgorithms) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedEncryptionAlgorithms
+}
+
+// GetAllowedEncryptionAlgorithmsOk returns a tuple with the AllowedEncryptionAlgorithms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) GetAllowedEncryptionAlgorithmsOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedEncryptionAlgorithms) {
+		return nil, false
+	}
+	return o.AllowedEncryptionAlgorithms, true
+}
+
+// HasAllowedEncryptionAlgorithms returns a boolean if a field has been set.
+func (o *NormalizedProjectRevisionSAMLProvider) HasAllowedEncryptionAlgorithms() bool {
+	if o != nil && !IsNil(o.AllowedEncryptionAlgorithms) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedEncryptionAlgorithms gets a reference to the given []string and assigns it to the AllowedEncryptionAlgorithms field.
+func (o *NormalizedProjectRevisionSAMLProvider) SetAllowedEncryptionAlgorithms(v []string) {
+	o.AllowedEncryptionAlgorithms = v
 }
 
 // GetAllowedNameIdFormats returns the AllowedNameIdFormats field value if set, zero value otherwise.
@@ -1207,6 +1241,9 @@ func (o NormalizedProjectRevisionSAMLProvider) ToMap() (map[string]interface{}, 
 	if !IsNil(o.AllowedDigestAlgorithms) {
 		toSerialize["allowed_digest_algorithms"] = o.AllowedDigestAlgorithms
 	}
+	if !IsNil(o.AllowedEncryptionAlgorithms) {
+		toSerialize["allowed_encryption_algorithms"] = o.AllowedEncryptionAlgorithms
+	}
 	if !IsNil(o.AllowedNameIdFormats) {
 		toSerialize["allowed_name_id_formats"] = o.AllowedNameIdFormats
 	}
@@ -1316,6 +1353,7 @@ func (o *NormalizedProjectRevisionSAMLProvider) UnmarshalJSON(data []byte) (err 
 		delete(additionalProperties, "acs_url")
 		delete(additionalProperties, "additional_acs_urls")
 		delete(additionalProperties, "allowed_digest_algorithms")
+		delete(additionalProperties, "allowed_encryption_algorithms")
 		delete(additionalProperties, "allowed_name_id_formats")
 		delete(additionalProperties, "allowed_signature_algorithms")
 		delete(additionalProperties, "audience_override_base_url")

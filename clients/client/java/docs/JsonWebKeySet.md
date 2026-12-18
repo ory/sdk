@@ -8,7 +8,7 @@ JSON Web Key Set
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**keys** | [**List&lt;JsonWebKey&gt;**](JsonWebKey.md) | The JSON Web Keys of the set. |  [optional] |
+|**keys** | **List&lt;JsonWebKey&gt;** | The JSON Web Keys of the set. |  [optional] |
 
 
 

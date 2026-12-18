@@ -36,7 +36,7 @@ All URIs are relative to https://playground.projects.oryapis.com, except if the 
 createOrganization($projectId, $organizationBody): \Ory\Client\Model\Organization
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Create an Enterprise SSO Organization
 
 Deprecated: use setProject or patchProjectWithRevision instead  Creates an Enterprise SSO Organization in a project.
@@ -105,7 +105,7 @@ try {
 createOrganizationOnboardingPortalLink($projectId, $organizationId, $createOrganizationOnboardingPortalLinkBody): \Ory\Client\Model\OnboardingPortalLink
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Create organization onboarding portal link
 
 Create a onboarding portal link for an organization.
@@ -176,7 +176,7 @@ try {
 createProject($createProjectBody): \Ory\Client\Model\Project
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Create a Project
 
 Creates a new project.
@@ -243,7 +243,7 @@ try {
 createProjectApiKey($project, $createProjectApiKeyBody): \Ory\Client\Model\ProjectApiKey
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Create project API key
 
 Create an API key for a project.
@@ -312,7 +312,7 @@ try {
 deleteOrganization($projectId, $organizationId)
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Delete Enterprise SSO Organization
 
 Deprecated: use setProject or patchProjectWithRevision instead  Irrecoverably deletes an Enterprise SSO Organization in a project by its ID.
@@ -380,7 +380,7 @@ void (empty response body)
 deleteOrganizationOnboardingPortalLink($projectId, $organizationId, $onboardingPortalLinkId)
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Delete an organization onboarding portal link
 
 Deletes a onboarding portal link for an organization.
@@ -450,7 +450,7 @@ void (empty response body)
 deleteProjectApiKey($project, $tokenId)
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Delete project API key
 
 Deletes an API key and immediately removes it.
@@ -518,7 +518,7 @@ void (empty response body)
 getOrganization($projectId, $organizationId): \Ory\Client\Model\GetOrganizationResponse
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Get Enterprise SSO Organization by ID
 
 Deprecated: use getProject instead  Retrieves an Enterprise SSO Organization for a project by its ID
@@ -587,7 +587,7 @@ try {
 getOrganizationOnboardingPortalLinks($projectId, $organizationId): \Ory\Client\Model\OrganizationOnboardingPortalLinksResponse
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Get the organization onboarding portal links
 
 Retrieves the organization onboarding portal links.
@@ -656,7 +656,7 @@ try {
 getProject($projectId): \Ory\Client\Model\Project
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Get an Ory Network Project Configuration
 
 Returns the project rendered into the configuration format the open source projects use (e.g. Ory Kratos for Identity, Ory Keto for Permissions), including the values Ory fills in for the project, such as the resolved base URLs.  The rendered configuration does not carry the operational configuration items (e.g. port, tracing, logging) available in the open source.
@@ -723,7 +723,7 @@ try {
 getProjectMembers($project): \Ory\Client\Model\ProjectMember[]
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Get all members associated with this project
 
 This endpoint requires the user to be a member of the project with the role `OWNER` or `DEVELOPER`.
@@ -790,7 +790,7 @@ try {
 listOrganizations($projectId, $pageSize, $pageToken, $domain): \Ory\Client\Model\ListOrganizationsResponse
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 List all Enterprise SSO organizations
 
 Deprecated: use getProject instead  Lists all Enterprise SSO organizations in a project.
@@ -863,7 +863,7 @@ try {
 listProjectApiKeys($project): \Ory\Client\Model\ProjectApiKey[]
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 List a project's API keys
 
 A list of all the project's API keys.
@@ -930,7 +930,7 @@ try {
 listProjects(): \Ory\Client\Model\ProjectMetadata[]
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 List All Projects
 
 Lists all projects you have access to.
@@ -994,7 +994,7 @@ This endpoint does not need any parameter.
 patchProject($projectId, $jsonPatch): \Ory\Client\Model\SuccessfulProjectUpdate
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Patch an Ory Network Project Configuration
 
 Deprecated: Use the `patchProjectWithRevision` endpoint instead to specify the exact revision the patch was generated for.  This endpoints allows you to patch individual Ory Network project configuration keys for Ory's services (identity, permission, ...). The configuration format is fully compatible with the open source projects for the respective services (e.g. Ory Kratos for Identity, Ory Keto for Permissions).  This endpoint expects the `version` key to be set in the payload. If it is unset, it will try to import the config as if it is from the most recent version.  If you have an older version of a configuration, you should set the version key in the payload!  While this endpoint is able to process all configuration items related to features (e.g. password reset), it does not support operational configuration items (e.g. port, tracing, logging) otherwise available in the open source.  For configuration items that can not be translated to the Ory Network, this endpoint will return a list of warnings to help you understand which parts of your config could not be processed.
@@ -1063,7 +1063,7 @@ try {
 patchProjectWithRevision($projectId, $revisionId, $jsonPatch): \Ory\Client\Model\SuccessfulProjectUpdate
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Patch an Ory Network Project Configuration based on a revision ID
 
 This endpoints allows you to patch individual Ory Network Project configuration keys for Ory's services (identity, permission, ...). The configuration format is fully compatible with the open source projects for the respective services (e.g. Ory Kratos for Identity, Ory Keto for Permissions).  This endpoint expects the `version` key to be set in the payload. If it is unset, it will try to import the config as if it is from the most recent version.  If you have an older version of a configuration, you should set the version key in the payload!  While this endpoint is able to process all configuration items related to features (e.g. password reset), it does not support operational configuration items (e.g. port, tracing, logging) otherwise available in the open source.  For configuration items that can not be translated to the Ory Network, this endpoint will return a list of warnings to help you understand which parts of your config could not be processed.
@@ -1134,7 +1134,7 @@ try {
 purgeProject($projectId)
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Irrecoverably purge a project
 
 !! Use with extreme caution !!  Using this API endpoint you can purge (completely delete) a project and its data. This action can not be undone and will delete ALL your data.  Calling this endpoint will additionally delete custom domains and other related data.  If the project is linked to a subscription, the subscription needs to be unlinked first.
@@ -1200,7 +1200,7 @@ void (empty response body)
 removeProjectMember($project, $member)
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Remove a member associated with this project
 
 This also closes their open invites to this project: accepted invites become `removed` and pending invites become `cancelled`. This endpoint requires the user to be a member of the project with the role `OWNER`.
@@ -1268,7 +1268,7 @@ void (empty response body)
 setProject($projectId, $setProject): \Ory\Client\Model\SuccessfulProjectUpdate
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Update an Ory Network Project Configuration
 
 This endpoints allows you to update the Ory Network project configuration for individual services (identity, permission, ...). The configuration is fully compatible with the open source projects for the respective services (e.g. Ory Kratos for Identity, Ory Keto for Permissions).  This endpoint expects the `version` key to be set in the payload. If it is unset, it will try to import the config as if it is from the most recent version.  If you have an older version of a configuration, you should set the version key in the payload!  While this endpoint is able to process all configuration items related to features (e.g. password reset), it does not support operational configuration items (e.g. port, tracing, logging) otherwise available in the open source.  For configuration items that can not be translated to the Ory Network, this endpoint will return a list of warnings to help you understand which parts of your config could not be processed.  Be aware that updating any service's configuration will completely override your current configuration for that service!
@@ -1337,7 +1337,7 @@ try {
 updateOrganization($projectId, $organizationId, $organizationBody): \Ory\Client\Model\Organization
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Update an Enterprise SSO Organization
 
 Deprecated: use setProject or patchProjectWithRevision instead  Updates an Enterprise SSO Organization in a project by its ID.
@@ -1408,7 +1408,7 @@ try {
 updateOrganizationOnboardingPortalLink($projectId, $organizationId, $onboardingPortalLinkId, $updateOrganizationOnboardingPortalLinkBody): \Ory\Client\Model\OnboardingPortalLink
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Update organization onboarding portal link
 
 Update a onboarding portal link for an organization.
@@ -1481,7 +1481,7 @@ try {
 validateOpl($projectId, $body): \Ory\Client\Model\OplValidateResult
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Validate an Ory Permission Language document
 
 Parses an OPL document using the same product limits and subscription entitlements applied when the project's configuration is saved.

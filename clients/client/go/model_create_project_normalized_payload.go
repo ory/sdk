@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.104
+API version: v1.22.105
 Contact: support@ory.sh
 */
 
@@ -391,6 +391,14 @@ type CreateProjectNormalizedPayload struct {
 	KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures *int64 `json:"kratos_selfservice_flows_login_brute_force_protection_ip_max_failures,omitempty"`
 	// Configures how long the failure count of a client IP lives after its first failure, for example \"1m\"  This governs the \"selfservice.flows.login.brute_force_protection.ip.window\" setting.
 	KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow *string `json:"kratos_selfservice_flows_login_brute_force_protection_ip_window,omitempty"`
+	// Configures the first second-factor delay for an identity once its threshold is exceeded, for example \"1s\"  The delay doubles with every further failure.  This governs the \"selfservice.flows.login.brute_force_protection.second_factor.exponential_backoff.initial\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial *string `json:"kratos_selfservice_flows_login_brute_force_protection_second_factor_exponential_backoff_initial,omitempty"`
+	// Configures the longest second-factor delay for an identity, for example \"15m\", at most \"8760h\"  This governs the \"selfservice.flows.login.brute_force_protection.second_factor.exponential_backoff.max\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax *string `json:"kratos_selfservice_flows_login_brute_force_protection_second_factor_exponential_backoff_max,omitempty"`
+	// Configures how many failed TOTP codes and lookup secrets per identity the window tolerates before delays start  TOTP codes and lookup secrets share one count.  This governs the \"selfservice.flows.login.brute_force_protection.second_factor.max_failures\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures *int64 `json:"kratos_selfservice_flows_login_brute_force_protection_second_factor_max_failures,omitempty"`
+	// Configures how long the second-factor failure count of an identity lives after its first failure, for example \"5m\"  This governs the \"selfservice.flows.login.brute_force_protection.second_factor.window\" setting.
+	KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow *string `json:"kratos_selfservice_flows_login_brute_force_protection_second_factor_window,omitempty"`
 	// Configures the Ory Kratos Login Lifespan  This governs the \"selfservice.flows.login.lifespan\" setting.
 	KratosSelfserviceFlowsLoginLifespan *string `json:"kratos_selfservice_flows_login_lifespan,omitempty"`
 	// Configures the Ory Kratos Login Flow Style  This governs the \"selfservice.flows.login.style\" setting. Possible values are \"unified\" and \"identifier_first\".
@@ -6682,6 +6690,134 @@ func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForc
 	o.KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow = &v
 }
 
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial returns the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial() string {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitialOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitialOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial gets a reference to the given string and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial(v string) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial = &v
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax returns the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax() string {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMaxOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMaxOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax gets a reference to the given string and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax(v string) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax = &v
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures returns the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures() int64 {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures) {
+		var ret int64
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailuresOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailuresOk() (*int64, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures gets a reference to the given int64 and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures(v int64) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures = &v
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow returns the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow field value if set, zero value otherwise.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow() string {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow) {
+		var ret string
+		return ret
+	}
+	return *o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow
+}
+
+// GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindowOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindowOk() (*string, bool) {
+	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow) {
+		return nil, false
+	}
+	return o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow, true
+}
+
+// HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow returns a boolean if a field has been set.
+func (o *CreateProjectNormalizedPayload) HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow() bool {
+	if o != nil && !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow) {
+		return true
+	}
+
+	return false
+}
+
+// SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow gets a reference to the given string and assigns it to the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow field.
+func (o *CreateProjectNormalizedPayload) SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow(v string) {
+	o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow = &v
+}
+
 // GetKratosSelfserviceFlowsLoginLifespan returns the KratosSelfserviceFlowsLoginLifespan field value if set, zero value otherwise.
 func (o *CreateProjectNormalizedPayload) GetKratosSelfserviceFlowsLoginLifespan() string {
 	if o == nil || IsNil(o.KratosSelfserviceFlowsLoginLifespan) {
@@ -11752,6 +11888,18 @@ func (o CreateProjectNormalizedPayload) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow) {
 		toSerialize["kratos_selfservice_flows_login_brute_force_protection_ip_window"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow
 	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_second_factor_exponential_backoff_initial"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_second_factor_exponential_backoff_max"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_second_factor_max_failures"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures
+	}
+	if !IsNil(o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow) {
+		toSerialize["kratos_selfservice_flows_login_brute_force_protection_second_factor_window"] = o.KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow
+	}
 	if !IsNil(o.KratosSelfserviceFlowsLoginLifespan) {
 		toSerialize["kratos_selfservice_flows_login_lifespan"] = o.KratosSelfserviceFlowsLoginLifespan
 	}
@@ -12403,6 +12551,10 @@ func (o *CreateProjectNormalizedPayload) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_ip_exponential_backoff_max")
 		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_ip_max_failures")
 		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_ip_window")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_second_factor_exponential_backoff_initial")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_second_factor_exponential_backoff_max")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_second_factor_max_failures")
+		delete(additionalProperties, "kratos_selfservice_flows_login_brute_force_protection_second_factor_window")
 		delete(additionalProperties, "kratos_selfservice_flows_login_lifespan")
 		delete(additionalProperties, "kratos_selfservice_flows_login_style")
 		delete(additionalProperties, "kratos_selfservice_flows_login_ui_url")

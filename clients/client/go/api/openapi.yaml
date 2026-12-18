@@ -39,14 +39,14 @@ info:
     url: https://www.apache.org/licenses/LICENSE-2.0.html
   termsOfService: /tos
   title: Ory APIs
-  version: v1.22.104
+  version: v1.22.105
 servers:
 - url: "https://{project_slug}.projects.oryapis.com/"
   variables:
     project_slug:
       default: playground
       description: "Your Ory Network Project slug. You can find it in the [Ory Network\
-        \ Console](https://console.ory.sh/projects/current/get-started)."
+        \ Console](https://console.ory.com/projects/current/get-started)."
 tags:
 - description: APIs for managing identities.
   name: identity
@@ -2255,7 +2255,7 @@ paths:
       x-ory-ratelimit-bucket: hydra-admin-medium
     post:
       description: |-
-        This endpoint generates an RSA, ECDSA, or EdDSA key and adds it to a JSON Web Key Set. The `alg` field selects the algorithm. If the specified JSON Web Key Set does not exist, it will be created.
+        This endpoint generates an RSA, ECDSA, EdDSA, or ML-DSA key and adds it to a JSON Web Key Set. The `alg` field selects the algorithm. If the specified JSON Web Key Set does not exist, it will be created.
 
         If the set already exists, the newly generated key is added to it and all existing keys are kept. This allows you to rotate keys: tokens signed with an older key in the set remain verifiable. Exception: when Ory Hydra is configured to use a Hardware Security Module (HSM), generating a key replaces the set, which then contains only the new key. To replace a set and all of its keys instead, use the `setJsonWebKeySet` operation (`PUT /admin/keys/{set}`).
 
@@ -5480,9 +5480,10 @@ paths:
           parameters of the same name. It is used only if `scope` in the query
           contains `openid`, and the client must have `jwks` or `jwks_uri` set. It
           must be signed with the client's key using RS256, RS384, RS512, PS256,
-          PS384, PS512, ES256, ES384, or ES512, or the algorithm in the client's
-          `request_object_signing_alg`. `none` is accepted for unsigned request
-          objects.
+          PS384, PS512, ES256, ES384, ES512, ML-DSA-44, ML-DSA-65, or ML-DSA-87,
+          or the algorithm in the client's `request_object_signing_alg`. A build
+          with the FIPS 140-3 Go Cryptographic Module v1.0.0 does not support
+          ML-DSA. `none` is accepted for unsigned request objects.
         example: eyJhbGciOiJSUzI1NiIsImtpZCI6ImMxZTNh…
         explode: true
         in: query
@@ -6596,7 +6597,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: List All Projects
       tags:
       - project
@@ -6652,7 +6653,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Create a Project
       tags:
       - project
@@ -6713,7 +6714,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Irrecoverably purge a project
       tags:
       - project
@@ -6775,7 +6776,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Get an Ory Network Project Configuration
       tags:
       - project
@@ -6862,7 +6863,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Patch an Ory Network Project Configuration
       tags:
       - project
@@ -6948,7 +6949,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Update an Ory Network Project Configuration
       tags:
       - project
@@ -6998,7 +6999,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: List all event streams for the project. This endpoint is not paginated.
       tags:
       - events
@@ -7060,7 +7061,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Create an event stream for your project.
       tags:
       - events
@@ -7124,7 +7125,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Remove an event stream from a project
       tags:
       - events
@@ -7196,7 +7197,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Update an event stream for a project.
       tags:
       - events
@@ -7264,7 +7265,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Validate an Ory Permission Language document
       tags:
       - project
@@ -7357,7 +7358,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: List all Enterprise SSO organizations
       tags:
       - project
@@ -7422,7 +7423,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Create an Enterprise SSO Organization
       tags:
       - project
@@ -7495,7 +7496,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Delete Enterprise SSO Organization
       tags:
       - project
@@ -7565,7 +7566,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Get Enterprise SSO Organization by ID
       tags:
       - project
@@ -7647,7 +7648,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Update an Enterprise SSO Organization
       tags:
       - project
@@ -7709,7 +7710,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Get the organization onboarding portal links
       tags:
       - project
@@ -7764,7 +7765,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Create organization onboarding portal link
       tags:
       - project
@@ -7821,7 +7822,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Delete an organization onboarding portal link
       tags:
       - project
@@ -7883,7 +7884,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Update organization onboarding portal link
       tags:
       - project
@@ -7986,7 +7987,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Patch an Ory Network Project Configuration based on a revision ID
       tags:
       - project
@@ -8034,7 +8035,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Get all members associated with this project
       tags:
       - project
@@ -8086,7 +8087,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Remove a member associated with this project
       tags:
       - project
@@ -8122,7 +8123,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: List a project's API keys
       tags:
       - project
@@ -8163,7 +8164,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Create project API key
       tags:
       - project
@@ -8203,7 +8204,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Delete project API key
       tags:
       - project
@@ -11881,9 +11882,9 @@ paths:
         This endpoint returns the payload of the ID Token, including `session.id_token` values, of
         the provided OAuth 2.0 Access Token's consent request.
 
-        If the OAuth 2.0 client's `userinfo_signed_response_alg` is `RS256`, the response is a JWT with the content type
-        `application/jwt` instead of a JSON object, signed with the key that signs ID tokens. The endpoint also accepts
-        POST requests, and the access token in the `access_token` parameter.
+        If the OAuth 2.0 client's `userinfo_signed_response_alg` is set to a value other than `none`, the response is a JWT
+        with the content type `application/jwt` instead of a JSON object, signed with the key that signs ID tokens. The
+        endpoint also accepts POST requests, and the access token in the `access_token` parameter.
 
         In the case of authentication error, a WWW-Authenticate header might be set in the response
         with more information about the error. See [the spec](https://datatracker.ietf.org/doc/html/rfc6750#section-3)
@@ -11916,7 +11917,7 @@ paths:
               schema:
                 description: "The userinfo claims as a JWT signed with the key that\
                   \ signs ID tokens, for clients whose `userinfo_signed_response_alg`\
-                  \ is `RS256`."
+                  \ is set to a value other than `none`."
                 example: eyJhbGciOiJSUzI1NiIsImtpZCI6ImIyYjZj…
                 type: string
           description: OpenID Connect Userinfo
@@ -12945,7 +12946,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: List workspaces the user is a member of
       tags:
       - workspace
@@ -13000,7 +13001,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Create a new workspace
       tags:
       - workspace
@@ -13059,7 +13060,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Get a workspace
       tags:
       - workspace
@@ -13123,7 +13124,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Update an workspace
       tags:
       - workspace
@@ -13182,7 +13183,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: List all projects of a workspace
       tags:
       - workspace
@@ -13218,7 +13219,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: List a workspace's API keys
       tags:
       - workspace
@@ -13259,7 +13260,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Create workspace API key
       tags:
       - workspace
@@ -13299,7 +13300,7 @@ paths:
       servers:
       - description: The Ory Network control plane API which is used to manage your
           Ory Network projects and workspaces.
-        url: https://api.console.ory.sh
+        url: https://api.console.ory.com
       summary: Delete workspace API key
       tags:
       - workspace
@@ -15784,6 +15785,35 @@ components:
             Configures how long the failure count of a client IP lives after its first failure, for example "1m"
 
             This governs the "selfservice.flows.login.brute_force_protection.ip.window" setting.
+          type: string
+        kratos_selfservice_flows_login_brute_force_protection_second_factor_exponential_backoff_initial:
+          description: |-
+            Configures the first second-factor delay for an identity once its threshold is exceeded, for example "1s"
+
+            The delay doubles with every further failure.
+
+            This governs the "selfservice.flows.login.brute_force_protection.second_factor.exponential_backoff.initial" setting.
+          type: string
+        kratos_selfservice_flows_login_brute_force_protection_second_factor_exponential_backoff_max:
+          description: |-
+            Configures the longest second-factor delay for an identity, for example "15m", at most "8760h"
+
+            This governs the "selfservice.flows.login.brute_force_protection.second_factor.exponential_backoff.max" setting.
+          type: string
+        kratos_selfservice_flows_login_brute_force_protection_second_factor_max_failures:
+          description: |-
+            Configures how many failed TOTP codes and lookup secrets per identity the window tolerates before delays start
+
+            TOTP codes and lookup secrets share one count.
+
+            This governs the "selfservice.flows.login.brute_force_protection.second_factor.max_failures" setting.
+          format: int64
+          type: integer
+        kratos_selfservice_flows_login_brute_force_protection_second_factor_window:
+          description: |-
+            Configures how long the second-factor failure count of an identity lives after its first failure, for example "5m"
+
+            This governs the "selfservice.flows.login.brute_force_protection.second_factor.window" setting.
           type: string
         kratos_selfservice_flows_login_lifespan:
           description: |-
@@ -19873,8 +19903,9 @@ components:
         alg:
           description: |-
             The algorithm of the key to generate: `RS256`, `RS384`, `RS512` (4096-bit RSA), `PS256`, `PS384`, `PS512`
-            (2048-bit RSA), `ES256` (P-256), `ES384` (P-384), `ES512` (P-521), or `EdDSA` (Ed25519). A Hardware Security
-            Module (HSM) supports only `RS256`, `ES256`, and `ES512`.
+            (2048-bit RSA), `ES256` (P-256), `ES384` (P-384), `ES512` (P-521), `EdDSA` (Ed25519), `ML-DSA-44`,
+            `ML-DSA-65`, or `ML-DSA-87`. A Hardware Security Module (HSM) supports only `RS256`, `ES256`, and `ES512`. A
+            build with the FIPS 140-3 Go Cryptographic Module v1.0.0 does not support ML-DSA.
           example: RS256
           type: string
         kid:
@@ -20303,6 +20334,9 @@ components:
         - RS512
         - ES512
         - EdDSA
+        - ML-DSA-44
+        - ML-DSA-65
+        - ML-DSA-87
         cryptographic_binding_methods_supported:
         - jwk
         format: jwt_vc_json
@@ -20328,6 +20362,9 @@ components:
           - RS512
           - ES512
           - EdDSA
+          - ML-DSA-44
+          - ML-DSA-65
+          - ML-DSA-87
           items:
             type: string
           type: array
@@ -23722,6 +23759,27 @@ components:
         $ref: "#/components/schemas/jsonPatch"
       type: array
     jsonWebKey:
+      additionalProperties: true
+      description: |-
+        A JSON Web Key (RFC 7517). Besides the members below, a key carries members for its key material, which depend on its key type:
+
+        | Member | Key type | Description |
+        |---|---|---|
+        | `crv` | `EC`, `OKP` | The curve: `P-256`, `P-384`, or `P-521` for `EC`, and `Ed25519` for `OKP`. |
+        | `x` | `EC`, `OKP` | The x coordinate of an EC public key, or the public key of an OKP key. |
+        | `y` | `EC` | The y coordinate of an EC public key. |
+        | `n`, `e` | `RSA` | The modulus and the exponent of an RSA public key. |
+        | `d` | `RSA`, `EC`, `OKP` | The private exponent of an RSA key, or the private key of an EC or OKP key. |
+        | `p`, `q` | `RSA` | The prime factors of an RSA private key. |
+        | `dp`, `dq`, `qi` | `RSA` | The CRT exponents and the CRT coefficient of an RSA private key. |
+        | `k` | `oct` | The secret of a symmetric key. |
+        | `pub` | `AKP` | The public key of an ML-DSA key (RFC 9964). |
+        | `priv` | `AKP` | The private seed of an ML-DSA key (RFC 9964). |
+        | `x5c` | Any | The X.509 certificate chain of the key. The first certificate contains the key. |
+        | `x5u` | Any | The URL of the X.509 certificate chain of the key. |
+        | `x5t`, `x5t#S256` | Any | The SHA-1 and the SHA-256 thumbprint of the X.509 certificate of the key. |
+
+        The values are base64url-encoded, except `x5u`, and `x5c`, whose DER certificates use standard base64. Private members appear only in private keys.
       example:
         alg: RS256
         e: AQAB
@@ -23735,29 +23793,6 @@ components:
             \ `ES256`."
           example: RS256
           type: string
-        crv:
-          description: "The curve of an EC key (`P-256`, `P-384`, or `P-521`) or of\
-            \ an OKP key (`Ed25519`)."
-          example: P-256
-          type: string
-        d:
-          description: |-
-            The private exponent of an RSA key, or the private key of an EC or OKP key, base64url-encoded. Present only in
-            private keys.
-          type: string
-        dp:
-          description: "The first factor CRT exponent of an RSA private key, base64url-encoded."
-          type: string
-        dq:
-          description: "The second factor CRT exponent of an RSA private key, base64url-encoded."
-          type: string
-        e:
-          description: "The exponent of an RSA public key, base64url-encoded."
-          example: AQAB
-          type: string
-        k:
-          description: "The secret of a symmetric (`oct`) key, base64url-encoded."
-          type: string
         kid:
           description: |-
             The key ID. A JWT names the key that signed it in its `kid` header, so that the verifier picks the right key
@@ -23765,67 +23800,21 @@ components:
           example: b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15
           type: string
         kty:
-          description: "The key type: `RSA`, `EC`, `OKP` for EdDSA, or `oct` for symmetric\
-            \ keys. The value is case-sensitive."
+          description: |-
+            The key type: `RSA`, `EC`, `OKP` for EdDSA, `AKP` for ML-DSA, or `oct` for symmetric keys. The value is
+            case-sensitive.
           example: RSA
-          type: string
-        "n":
-          description: "The modulus of an RSA public key, base64url-encoded."
-          example: vTqrxUyQPl_20aqf5kXHwDZrel-KovIp8s7ewJod2EXHl8tWlRB3_Rem34KwBfqlKQGp1nqah-51H4Jzruqe0cFP58hPEIt6WqrvnmJCXxnNuIB53iX_uUUXXHDHBeaPCSRoNJzNysjoJ30TIUsKBiirhBa7f235PXbKiHducLevV6PcKxJ5cY8zO286qJLBWSPm-OIevwqsIsSIH44Qtm9sioFikhkbLwoqwWORGAY0nl6XvVOlhADdLjBSqSAeT1FPuCDCnXwzCDR8N9IFB_IjdStFkC-rVt2K5BYfPd0c3yFp_vHR15eRd0zJ8XQ7woBC8Vnsac6Et1pKS59pX6256DPWu8UDdEOolKAPgcd_g2NpA76cAaF_jcT80j9KrEzw8Tv0nJBGesuCjPNjGs_KzdkWTUXt23Hn9QJsdc1MZuaW0iqXBepHYfYoqNelzVte117t4BwVp0kUM6we0IqyXClaZgOI8S-WDBw2_Ovdm8e5NmhYAblEVoygcX8Y46oH6bKiaCQfKCFDMcRgChme7AoE1yZZYsPbaG_3IjPrC4LBMHQw8rM9dWjJ8ImjicvZ1pAm0dx-KHCP3y5PVKrxBDf1zSOsBRkOSjB8TPODnJMz6-jd5hTtZxpZPwPoIdCanTZ3ZD6uRBpTmDwtpRGm63UQs1m5FWPwb0T2IF0
-          type: string
-        p:
-          description: "The first prime factor of an RSA private key, base64url-encoded."
-          type: string
-        q:
-          description: "The second prime factor of an RSA private key, base64url-encoded."
-          type: string
-        qi:
-          description: "The first CRT coefficient of an RSA private key, base64url-encoded."
           type: string
         use:
           description: "What the key is for: `sig` to sign data and verify signatures,\
             \ or `enc` to encrypt data."
           example: sig
           type: string
-        x:
-          description: "The x coordinate of an EC public key, or the public key of\
-            \ an OKP key, base64url-encoded."
-          example: f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU
-          type: string
-        x5c:
-          description: |-
-            The X.509 certificate chain of the key, as base64-encoded DER certificates. They use standard base64, not
-            base64url. The first certificate contains the key.
-          example:
-          - MIIFDTCCAvWgAwIBAgIUczZEJwAiXxL9BB9a6QlUbE4qS9EwDQYJKoZIhvcNAQELBQAwFjEUMBIGA1UEAwwLRXhhbXBsZSBBcHAwHhcNMjYxMjA4MTg0NDM5WhcNMjcxMjA4MTg0NDM5WjAWMRQwEgYDVQQDDAtFeGFtcGxlIEFwcDCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAL06q8VMkD5f9tGqn+ZFx8A2a3pfiqLyKfLO3sCaHdhFx5fLVpUQd/0Xpt+CsAX6pSkBqdZ6mofudR+Cc67qntHBT+fITxCLelqq755iQl8ZzbiAed4l/7lFF1xwxwXmjwkkaDSczcrI6Cd9EyFLCgYoq4QWu39t+T12yoh3bnC3r1ej3CsSeXGPMztvOqiSwVkj5vjiHr8KrCLEiB+OELZvbIqBYpIZGy8KKsFjkRgGNJ5el71TpYQA3S4wUqkgHk9RT7ggwp18Mwg0fDfSBQfyI3UrRZAvq1bdiuQWHz3dHN8haf7x0deXkXdMyfF0O8KAQvFZ7GnOhLdaSkufaV+tuegz1rvFA3RDqJSgD4HHf4NjaQO+nAGhf43E/NI/SqxM8PE79JyQRnrLgozzYxrPys3ZFk1F7dtx5/UCbHXNTGbmltIqlwXqR2H2KKjXpc1bXtde7eAcFadJFDOsHtCKslwpWmYDiPEvlgwcNvzr3ZvHuTZoWAG5RFaMoHF/GOOqB+myomgkHyghQzHEYAoZnuwKBNcmWWLD22hv9yIz6wuCwTB0MPKzPXVoyfCJo4nL2daQJtHcfihwj98uT1Sq8QQ39c0jrAUZDkowfEzzg5yTM+vo3eYU7WcaWT8D6CHQmp02d2Q+rkQaU5g8LaURput1ELNZuRVj8G9E9iBdAgMBAAGjUzBRMB0GA1UdDgQWBBTbYqi4gTHISJmN9WScBwngOu5+iTAfBgNVHSMEGDAWgBTbYqi4gTHISJmN9WScBwngOu5+iTAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4ICAQBRvmM3vsGWGxZtOw16XYXxkCXEeLwdDInQoUtFDUC1H/rAZ+bIK5VsD9XRTINwP91Ii2VrFsP3NkKVuQS6f4aJLdWn6w5Gz1ECkhYCxibs8B0IwZZTJ74wPhYVupwokHlY+b+ZoFY+xBuDwJxmjuk/HTiMpiUsziOvzqymG5M7D3flTpG0iF17/aqo2SosrU/Y7ehJEEyudJRJspscAOyyL0hmISJpAQsAdUkxzz5UH3lSd6lLLM0aeJJOxmdnXdZZwJuGpq8stUU/3ozhC1XqUVjB72WUgBtoB+3Bpl0fHClycp7nwrFrL3gpPcZFf4PoIYD/HfIyJ+Rvzw/wAUZpNKtQf7E7/lVtwINSn/KdmvLHuTSj3rWk1TNjfK3+gSK+mgEaiGPeAGZ3j/jqlZL83K9mDTCseQcFH9fZzhgGEwoFyz7pTqdJG0SQSjyzazaky2wI+8t6sEOO1GWjAK8KK74DmS96ULvhkRjpOyxJLTt3IA82DXYneIkD5hpgn7Xqd++XSS5PB0JUulBKTdoBngyLHfGdPbzCcokoGd2Yr024ucVhiB5UUXUoDQ0r+0LwqcXUEX4d4GQhj5QlOphiMwGG3Xk80CtpScIeb9CA7LHspCvzqlp/pl2rGszlHmcsRP476GuDANooXCAttvT9FPKXVJVWFFHd+wcM8z1t+A==
-          items:
-            type: string
-          type: array
-        x5t:
-          description: The base64url-encoded SHA-1 thumbprint of the X.509 certificate
-            of the key.
-          example: t3Jm_wH8qL7jiALBGyFbHT965R4
-          type: string
-        x5t#S256:
-          description: The base64url-encoded SHA-256 thumbprint of the X.509 certificate
-            of the key.
-          example: v9Blqs4b95zKtejoZ_ZeShVdwGJalInW-rH-3miqTQ8
-          type: string
-        x5u:
-          description: The URL of the X.509 certificate chain of the key.
-          example: https://app.example.com/.well-known/x509-chain.pem
-          type: string
-        "y":
-          description: "The y coordinate of an EC public key, base64url-encoded."
-          example: x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0
-          type: string
       required:
-      - alg
-      - kid
       - kty
-      - use
       type: object
     jsonWebKeySet:
+      additionalProperties: true
       description: JSON Web Key Set
       example:
         keys:
@@ -26523,6 +26512,35 @@ components:
 
             This governs the "selfservice.flows.login.brute_force_protection.ip.window" setting.
           type: string
+        kratos_selfservice_flows_login_brute_force_protection_second_factor_exponential_backoff_initial:
+          description: |-
+            Configures the first second-factor delay for an identity once its threshold is exceeded, for example "1s"
+
+            The delay doubles with every further failure.
+
+            This governs the "selfservice.flows.login.brute_force_protection.second_factor.exponential_backoff.initial" setting.
+          type: string
+        kratos_selfservice_flows_login_brute_force_protection_second_factor_exponential_backoff_max:
+          description: |-
+            Configures the longest second-factor delay for an identity, for example "15m", at most "8760h"
+
+            This governs the "selfservice.flows.login.brute_force_protection.second_factor.exponential_backoff.max" setting.
+          type: string
+        kratos_selfservice_flows_login_brute_force_protection_second_factor_max_failures:
+          description: |-
+            Configures how many failed TOTP codes and lookup secrets per identity the window tolerates before delays start
+
+            TOTP codes and lookup secrets share one count.
+
+            This governs the "selfservice.flows.login.brute_force_protection.second_factor.max_failures" setting.
+          format: int64
+          type: integer
+        kratos_selfservice_flows_login_brute_force_protection_second_factor_window:
+          description: |-
+            Configures how long the second-factor failure count of an identity lives after its first failure, for example "5m"
+
+            This governs the "selfservice.flows.login.brute_force_protection.second_factor.window" setting.
+          type: string
         kratos_selfservice_flows_login_lifespan:
           description: |-
             Configures the Ory Kratos Login Lifespan
@@ -27705,6 +27723,12 @@ components:
           items:
             type: string
           type: array
+        allowed_encryption_algorithms:
+          description: The content-encryption algorithms accepted for an encrypted
+            assertion or NameID; empty means AES-GCM only (native engine only).
+          items:
+            type: string
+          type: array
         allowed_name_id_formats:
           description: The NameID formats accepted from the IdP; empty means any (native
             engine only).
@@ -28750,8 +28774,9 @@ components:
           description: |-
             Requested Client Authentication signing algorithm for the Token Endpoint, used with the `private_key_jwt`
             authentication method. Supported values are `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`,
-            `ES384`, and `ES512`. Ory rejects client assertions signed with any other algorithm. If you omit this field,
-            Ory requires `RS256`.
+            `ES384`, `ES512`, `ML-DSA-44`, `ML-DSA-65`, and `ML-DSA-87`. A build with the FIPS 140-3 Go Cryptographic Module
+            v1.0.0 does not support ML-DSA. Ory rejects client assertions signed with any other algorithm. If you omit this
+            field, Ory requires `RS256`.
           example: RS256
           type: string
         tos_uri:
@@ -28769,9 +28794,10 @@ components:
           type: string
         userinfo_signed_response_alg:
           description: |-
-            The algorithm for signing userinfo responses. With `RS256`, the userinfo endpoint returns a signed JWT. With
-            `none`, the default, it returns the claims as a JSON object with the `application/json` content type.
-            Supported values are `none` and `RS256`.
+            The algorithm for signing userinfo responses. With `none`, the default, the userinfo endpoint returns the claims
+            as a JSON object with the `application/json` content type. With any other value, it returns a JWT signed with
+            the key that signs ID tokens. When a client is created, or this value changes, it must be `none` or the
+            algorithm of that key, which the discovery document lists in `userinfo_signing_alg_values_supported`.
           example: none
           type: string
       title: OAuth 2.0 Client
@@ -29786,6 +29812,9 @@ components:
         - ES256
         - ES384
         - ES512
+        - ML-DSA-44
+        - ML-DSA-65
+        - ML-DSA-87
         dpop_signing_alg_values_supported:
         - ES256
         - EdDSA
@@ -29817,6 +29846,9 @@ components:
         - ES256
         - ES384
         - ES512
+        - ML-DSA-44
+        - ML-DSA-65
+        - ML-DSA-87
         require_request_uri_registration: true
         code_challenge_methods_supported:
         - S256
@@ -29838,6 +29870,9 @@ components:
           - RS512
           - ES512
           - EdDSA
+          - ML-DSA-44
+          - ML-DSA-65
+          - ML-DSA-87
           cryptographic_binding_methods_supported:
           - jwk
           format: jwt_vc_json
@@ -29855,6 +29890,9 @@ components:
           - RS512
           - ES512
           - EdDSA
+          - ML-DSA-44
+          - ML-DSA-65
+          - ML-DSA-87
           cryptographic_binding_methods_supported:
           - jwk
           format: jwt_vc_json
@@ -29867,7 +29905,17 @@ components:
         request_object_signing_alg_values_supported:
         - none
         - RS256
+        - RS384
+        - RS512
+        - PS256
+        - PS384
+        - PS512
         - ES256
+        - ES384
+        - ES512
+        - ML-DSA-44
+        - ML-DSA-65
+        - ML-DSA-87
       properties:
         authorization_endpoint:
           description: The URL of the OAuth 2.0 authorization endpoint.
@@ -30009,7 +30057,17 @@ components:
           example:
           - none
           - RS256
+          - RS384
+          - RS512
+          - PS256
+          - PS384
+          - PS512
           - ES256
+          - ES384
+          - ES512
+          - ML-DSA-44
+          - ML-DSA-65
+          - ML-DSA-87
           items:
             type: string
           type: array
@@ -30081,6 +30139,9 @@ components:
           - ES256
           - ES384
           - ES512
+          - ML-DSA-44
+          - ML-DSA-65
+          - ML-DSA-87
           items:
             type: string
           type: array
@@ -30134,6 +30195,9 @@ components:
           - ES256
           - ES384
           - ES512
+          - ML-DSA-44
+          - ML-DSA-65
+          - ML-DSA-87
           items:
             type: string
           type: array

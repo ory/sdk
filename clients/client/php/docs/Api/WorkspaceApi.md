@@ -22,7 +22,7 @@ All URIs are relative to https://playground.projects.oryapis.com, except if the 
 createWorkspace($createWorkspaceBody): \Ory\Client\Model\Workspace
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Create a new workspace
 
 ### Example
@@ -87,7 +87,7 @@ try {
 createWorkspaceApiKey($workspace, $createWorkspaceApiKeyBody): \Ory\Client\Model\WorkspaceApiKey
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Create workspace API key
 
 Create an API key for a workspace.
@@ -156,7 +156,7 @@ try {
 deleteWorkspaceApiKey($workspace, $tokenId)
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Delete workspace API key
 
 Deletes an API key and immediately removes it.
@@ -224,7 +224,7 @@ void (empty response body)
 getWorkspace($workspace): \Ory\Client\Model\Workspace
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Get a workspace
 
 Any workspace member can access this endpoint.
@@ -291,7 +291,7 @@ try {
 listWorkspaceApiKeys($workspace): \Ory\Client\Model\WorkspaceApiKey[]
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 List a workspace's API keys
 
 A list of all the workspace's API keys.
@@ -358,7 +358,7 @@ try {
 listWorkspaceProjects($workspace): \Ory\Client\Model\ListWorkspaceProjects
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 List all projects of a workspace
 
 Any workspace member can access this endpoint.
@@ -425,7 +425,7 @@ try {
 listWorkspaces($pageSize, $pageToken): \Ory\Client\Model\ListWorkspaces
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 List workspaces the user is a member of
 
 ### Example
@@ -492,7 +492,7 @@ try {
 updateWorkspace($workspace, $updateWorkspaceBody): \Ory\Client\Model\Workspace
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Update an workspace
 
 Workspace members with the role `OWNER` can access this endpoint.

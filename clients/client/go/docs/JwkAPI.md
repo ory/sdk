@@ -391,7 +391,7 @@ import (
 func main() {
 	set := "hydra.openid.id-token" // string | The ID of the JSON Web Key Set.
 	kid := "b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15" // string | The key ID (`kid`) of the JSON Web Key.
-	jsonWebKey := *openapiclient.NewJsonWebKey("RS256", "b2b6c3f1-6e0a-4c4f-8a43-1f8c2d9e7a15", "RSA", "sig") // JsonWebKey |  (optional)
+	jsonWebKey := *openapiclient.NewJsonWebKey("RSA") // JsonWebKey |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

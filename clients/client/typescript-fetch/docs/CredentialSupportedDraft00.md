@@ -20,7 +20,7 @@ import type { CredentialSupportedDraft00 } from '@ory/client-fetch'
 // TODO: Update the object below with actual values
 const example = {
   "cryptographic_binding_methods_supported": ["jwk"],
-  "cryptographic_suites_supported": ["PS256","RS256","ES256","PS384","RS384","ES384","PS512","RS512","ES512","EdDSA"],
+  "cryptographic_suites_supported": ["PS256","RS256","ES256","PS384","RS384","ES384","PS512","RS512","ES512","EdDSA","ML-DSA-44","ML-DSA-65","ML-DSA-87"],
   "format": jwt_vc_json,
   "types": ["VerifiableCredential","UserInfoCredential"],
 } satisfies CredentialSupportedDraft00

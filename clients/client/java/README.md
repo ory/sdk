@@ -1,8 +1,8 @@
 # client
 
 Ory APIs
-- API version: v1.22.104
-  - Build date: 2026-12-16T11:33:40.674515458Z[Etc/UTC]
+- API version: v1.22.105
+  - Build date: 2026-12-18T10:29:58.908806578Z[Etc/UTC]
   - Generator version: 7.7.0
 
 # Introduction
@@ -61,7 +61,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>sh.ory</groupId>
   <artifactId>client</artifactId>
-  <version>v1.22.104</version>
+  <version>v1.22.105</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -77,7 +77,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "sh.ory:client:v1.22.104"
+     implementation "sh.ory:client:v1.22.105"
   }
 ```
 
@@ -91,7 +91,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-* `target/client-v1.22.104.jar`
+* `target/client-v1.22.105.jar`
 * `target/lib/*.jar`
 
 ## Getting Started

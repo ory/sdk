@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.104
+API version: v1.22.105
 Contact: support@ory.sh
 */
 
@@ -19,48 +19,16 @@ import (
 // checks if the JsonWebKey type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &JsonWebKey{}
 
-// JsonWebKey struct for JsonWebKey
+// JsonWebKey A JSON Web Key (RFC 7517). Besides the members below, a key carries members for its key material, which depend on its key type:  | Member | Key type | Description | |---|---|---| | `crv` | `EC`, `OKP` | The curve: `P-256`, `P-384`, or `P-521` for `EC`, and `Ed25519` for `OKP`. | | `x` | `EC`, `OKP` | The x coordinate of an EC public key, or the public key of an OKP key. | | `y` | `EC` | The y coordinate of an EC public key. | | `n`, `e` | `RSA` | The modulus and the exponent of an RSA public key. | | `d` | `RSA`, `EC`, `OKP` | The private exponent of an RSA key, or the private key of an EC or OKP key. | | `p`, `q` | `RSA` | The prime factors of an RSA private key. | | `dp`, `dq`, `qi` | `RSA` | The CRT exponents and the CRT coefficient of an RSA private key. | | `k` | `oct` | The secret of a symmetric key. | | `pub` | `AKP` | The public key of an ML-DSA key (RFC 9964). | | `priv` | `AKP` | The private seed of an ML-DSA key (RFC 9964). | | `x5c` | Any | The X.509 certificate chain of the key. The first certificate contains the key. | | `x5u` | Any | The URL of the X.509 certificate chain of the key. | | `x5t`, `x5t#S256` | Any | The SHA-1 and the SHA-256 thumbprint of the X.509 certificate of the key. |  The values are base64url-encoded, except `x5u`, and `x5c`, whose DER certificates use standard base64. Private members appear only in private keys.
 type JsonWebKey struct {
 	// The algorithm that the key is used with, such as `RS256` or `ES256`.
-	Alg string `json:"alg"`
-	// The curve of an EC key (`P-256`, `P-384`, or `P-521`) or of an OKP key (`Ed25519`).
-	Crv *string `json:"crv,omitempty"`
-	// The private exponent of an RSA key, or the private key of an EC or OKP key, base64url-encoded. Present only in private keys.
-	D *string `json:"d,omitempty"`
-	// The first factor CRT exponent of an RSA private key, base64url-encoded.
-	Dp *string `json:"dp,omitempty"`
-	// The second factor CRT exponent of an RSA private key, base64url-encoded.
-	Dq *string `json:"dq,omitempty"`
-	// The exponent of an RSA public key, base64url-encoded.
-	E *string `json:"e,omitempty"`
-	// The secret of a symmetric (`oct`) key, base64url-encoded.
-	K *string `json:"k,omitempty"`
+	Alg *string `json:"alg,omitempty"`
 	// The key ID. A JWT names the key that signed it in its `kid` header, so that the verifier picks the right key from a key set, for example while keys rotate.
-	Kid string `json:"kid"`
-	// The key type: `RSA`, `EC`, `OKP` for EdDSA, or `oct` for symmetric keys. The value is case-sensitive.
+	Kid *string `json:"kid,omitempty"`
+	// The key type: `RSA`, `EC`, `OKP` for EdDSA, `AKP` for ML-DSA, or `oct` for symmetric keys. The value is case-sensitive.
 	Kty string `json:"kty"`
-	// The modulus of an RSA public key, base64url-encoded.
-	N *string `json:"n,omitempty"`
-	// The first prime factor of an RSA private key, base64url-encoded.
-	P *string `json:"p,omitempty"`
-	// The second prime factor of an RSA private key, base64url-encoded.
-	Q *string `json:"q,omitempty"`
-	// The first CRT coefficient of an RSA private key, base64url-encoded.
-	Qi *string `json:"qi,omitempty"`
 	// What the key is for: `sig` to sign data and verify signatures, or `enc` to encrypt data.
-	Use string `json:"use"`
-	// The x coordinate of an EC public key, or the public key of an OKP key, base64url-encoded.
-	X *string `json:"x,omitempty"`
-	// The X.509 certificate chain of the key, as base64-encoded DER certificates. They use standard base64, not base64url. The first certificate contains the key.
-	X5c []string `json:"x5c,omitempty"`
-	// The base64url-encoded SHA-1 thumbprint of the X.509 certificate of the key.
-	X5t *string `json:"x5t,omitempty"`
-	// The base64url-encoded SHA-256 thumbprint of the X.509 certificate of the key.
-	X5tS256 *string `json:"x5t#S256,omitempty"`
-	// The URL of the X.509 certificate chain of the key.
-	X5u *string `json:"x5u,omitempty"`
-	// The y coordinate of an EC public key, base64url-encoded.
-	Y *string `json:"y,omitempty"`
+	Use *string `json:"use,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -70,12 +38,9 @@ type _JsonWebKey JsonWebKey
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewJsonWebKey(alg string, kid string, kty string, use string) *JsonWebKey {
+func NewJsonWebKey(kty string) *JsonWebKey {
 	this := JsonWebKey{}
-	this.Alg = alg
-	this.Kid = kid
 	this.Kty = kty
-	this.Use = use
 	return &this
 }
 
@@ -87,244 +52,68 @@ func NewJsonWebKeyWithDefaults() *JsonWebKey {
 	return &this
 }
 
-// GetAlg returns the Alg field value
+// GetAlg returns the Alg field value if set, zero value otherwise.
 func (o *JsonWebKey) GetAlg() string {
-	if o == nil {
+	if o == nil || IsNil(o.Alg) {
 		var ret string
 		return ret
 	}
-
-	return o.Alg
+	return *o.Alg
 }
 
-// GetAlgOk returns a tuple with the Alg field value
+// GetAlgOk returns a tuple with the Alg field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *JsonWebKey) GetAlgOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Alg) {
 		return nil, false
 	}
-	return &o.Alg, true
+	return o.Alg, true
 }
 
-// SetAlg sets field value
+// HasAlg returns a boolean if a field has been set.
+func (o *JsonWebKey) HasAlg() bool {
+	if o != nil && !IsNil(o.Alg) {
+		return true
+	}
+
+	return false
+}
+
+// SetAlg gets a reference to the given string and assigns it to the Alg field.
 func (o *JsonWebKey) SetAlg(v string) {
-	o.Alg = v
+	o.Alg = &v
 }
 
-// GetCrv returns the Crv field value if set, zero value otherwise.
-func (o *JsonWebKey) GetCrv() string {
-	if o == nil || IsNil(o.Crv) {
-		var ret string
-		return ret
-	}
-	return *o.Crv
-}
-
-// GetCrvOk returns a tuple with the Crv field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetCrvOk() (*string, bool) {
-	if o == nil || IsNil(o.Crv) {
-		return nil, false
-	}
-	return o.Crv, true
-}
-
-// HasCrv returns a boolean if a field has been set.
-func (o *JsonWebKey) HasCrv() bool {
-	if o != nil && !IsNil(o.Crv) {
-		return true
-	}
-
-	return false
-}
-
-// SetCrv gets a reference to the given string and assigns it to the Crv field.
-func (o *JsonWebKey) SetCrv(v string) {
-	o.Crv = &v
-}
-
-// GetD returns the D field value if set, zero value otherwise.
-func (o *JsonWebKey) GetD() string {
-	if o == nil || IsNil(o.D) {
-		var ret string
-		return ret
-	}
-	return *o.D
-}
-
-// GetDOk returns a tuple with the D field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetDOk() (*string, bool) {
-	if o == nil || IsNil(o.D) {
-		return nil, false
-	}
-	return o.D, true
-}
-
-// HasD returns a boolean if a field has been set.
-func (o *JsonWebKey) HasD() bool {
-	if o != nil && !IsNil(o.D) {
-		return true
-	}
-
-	return false
-}
-
-// SetD gets a reference to the given string and assigns it to the D field.
-func (o *JsonWebKey) SetD(v string) {
-	o.D = &v
-}
-
-// GetDp returns the Dp field value if set, zero value otherwise.
-func (o *JsonWebKey) GetDp() string {
-	if o == nil || IsNil(o.Dp) {
-		var ret string
-		return ret
-	}
-	return *o.Dp
-}
-
-// GetDpOk returns a tuple with the Dp field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetDpOk() (*string, bool) {
-	if o == nil || IsNil(o.Dp) {
-		return nil, false
-	}
-	return o.Dp, true
-}
-
-// HasDp returns a boolean if a field has been set.
-func (o *JsonWebKey) HasDp() bool {
-	if o != nil && !IsNil(o.Dp) {
-		return true
-	}
-
-	return false
-}
-
-// SetDp gets a reference to the given string and assigns it to the Dp field.
-func (o *JsonWebKey) SetDp(v string) {
-	o.Dp = &v
-}
-
-// GetDq returns the Dq field value if set, zero value otherwise.
-func (o *JsonWebKey) GetDq() string {
-	if o == nil || IsNil(o.Dq) {
-		var ret string
-		return ret
-	}
-	return *o.Dq
-}
-
-// GetDqOk returns a tuple with the Dq field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetDqOk() (*string, bool) {
-	if o == nil || IsNil(o.Dq) {
-		return nil, false
-	}
-	return o.Dq, true
-}
-
-// HasDq returns a boolean if a field has been set.
-func (o *JsonWebKey) HasDq() bool {
-	if o != nil && !IsNil(o.Dq) {
-		return true
-	}
-
-	return false
-}
-
-// SetDq gets a reference to the given string and assigns it to the Dq field.
-func (o *JsonWebKey) SetDq(v string) {
-	o.Dq = &v
-}
-
-// GetE returns the E field value if set, zero value otherwise.
-func (o *JsonWebKey) GetE() string {
-	if o == nil || IsNil(o.E) {
-		var ret string
-		return ret
-	}
-	return *o.E
-}
-
-// GetEOk returns a tuple with the E field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetEOk() (*string, bool) {
-	if o == nil || IsNil(o.E) {
-		return nil, false
-	}
-	return o.E, true
-}
-
-// HasE returns a boolean if a field has been set.
-func (o *JsonWebKey) HasE() bool {
-	if o != nil && !IsNil(o.E) {
-		return true
-	}
-
-	return false
-}
-
-// SetE gets a reference to the given string and assigns it to the E field.
-func (o *JsonWebKey) SetE(v string) {
-	o.E = &v
-}
-
-// GetK returns the K field value if set, zero value otherwise.
-func (o *JsonWebKey) GetK() string {
-	if o == nil || IsNil(o.K) {
-		var ret string
-		return ret
-	}
-	return *o.K
-}
-
-// GetKOk returns a tuple with the K field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetKOk() (*string, bool) {
-	if o == nil || IsNil(o.K) {
-		return nil, false
-	}
-	return o.K, true
-}
-
-// HasK returns a boolean if a field has been set.
-func (o *JsonWebKey) HasK() bool {
-	if o != nil && !IsNil(o.K) {
-		return true
-	}
-
-	return false
-}
-
-// SetK gets a reference to the given string and assigns it to the K field.
-func (o *JsonWebKey) SetK(v string) {
-	o.K = &v
-}
-
-// GetKid returns the Kid field value
+// GetKid returns the Kid field value if set, zero value otherwise.
 func (o *JsonWebKey) GetKid() string {
-	if o == nil {
+	if o == nil || IsNil(o.Kid) {
 		var ret string
 		return ret
 	}
-
-	return o.Kid
+	return *o.Kid
 }
 
-// GetKidOk returns a tuple with the Kid field value
+// GetKidOk returns a tuple with the Kid field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *JsonWebKey) GetKidOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Kid) {
 		return nil, false
 	}
-	return &o.Kid, true
+	return o.Kid, true
 }
 
-// SetKid sets field value
+// HasKid returns a boolean if a field has been set.
+func (o *JsonWebKey) HasKid() bool {
+	if o != nil && !IsNil(o.Kid) {
+		return true
+	}
+
+	return false
+}
+
+// SetKid gets a reference to the given string and assigns it to the Kid field.
 func (o *JsonWebKey) SetKid(v string) {
-	o.Kid = v
+	o.Kid = &v
 }
 
 // GetKty returns the Kty field value
@@ -351,348 +140,36 @@ func (o *JsonWebKey) SetKty(v string) {
 	o.Kty = v
 }
 
-// GetN returns the N field value if set, zero value otherwise.
-func (o *JsonWebKey) GetN() string {
-	if o == nil || IsNil(o.N) {
-		var ret string
-		return ret
-	}
-	return *o.N
-}
-
-// GetNOk returns a tuple with the N field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetNOk() (*string, bool) {
-	if o == nil || IsNil(o.N) {
-		return nil, false
-	}
-	return o.N, true
-}
-
-// HasN returns a boolean if a field has been set.
-func (o *JsonWebKey) HasN() bool {
-	if o != nil && !IsNil(o.N) {
-		return true
-	}
-
-	return false
-}
-
-// SetN gets a reference to the given string and assigns it to the N field.
-func (o *JsonWebKey) SetN(v string) {
-	o.N = &v
-}
-
-// GetP returns the P field value if set, zero value otherwise.
-func (o *JsonWebKey) GetP() string {
-	if o == nil || IsNil(o.P) {
-		var ret string
-		return ret
-	}
-	return *o.P
-}
-
-// GetPOk returns a tuple with the P field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetPOk() (*string, bool) {
-	if o == nil || IsNil(o.P) {
-		return nil, false
-	}
-	return o.P, true
-}
-
-// HasP returns a boolean if a field has been set.
-func (o *JsonWebKey) HasP() bool {
-	if o != nil && !IsNil(o.P) {
-		return true
-	}
-
-	return false
-}
-
-// SetP gets a reference to the given string and assigns it to the P field.
-func (o *JsonWebKey) SetP(v string) {
-	o.P = &v
-}
-
-// GetQ returns the Q field value if set, zero value otherwise.
-func (o *JsonWebKey) GetQ() string {
-	if o == nil || IsNil(o.Q) {
-		var ret string
-		return ret
-	}
-	return *o.Q
-}
-
-// GetQOk returns a tuple with the Q field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetQOk() (*string, bool) {
-	if o == nil || IsNil(o.Q) {
-		return nil, false
-	}
-	return o.Q, true
-}
-
-// HasQ returns a boolean if a field has been set.
-func (o *JsonWebKey) HasQ() bool {
-	if o != nil && !IsNil(o.Q) {
-		return true
-	}
-
-	return false
-}
-
-// SetQ gets a reference to the given string and assigns it to the Q field.
-func (o *JsonWebKey) SetQ(v string) {
-	o.Q = &v
-}
-
-// GetQi returns the Qi field value if set, zero value otherwise.
-func (o *JsonWebKey) GetQi() string {
-	if o == nil || IsNil(o.Qi) {
-		var ret string
-		return ret
-	}
-	return *o.Qi
-}
-
-// GetQiOk returns a tuple with the Qi field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetQiOk() (*string, bool) {
-	if o == nil || IsNil(o.Qi) {
-		return nil, false
-	}
-	return o.Qi, true
-}
-
-// HasQi returns a boolean if a field has been set.
-func (o *JsonWebKey) HasQi() bool {
-	if o != nil && !IsNil(o.Qi) {
-		return true
-	}
-
-	return false
-}
-
-// SetQi gets a reference to the given string and assigns it to the Qi field.
-func (o *JsonWebKey) SetQi(v string) {
-	o.Qi = &v
-}
-
-// GetUse returns the Use field value
+// GetUse returns the Use field value if set, zero value otherwise.
 func (o *JsonWebKey) GetUse() string {
-	if o == nil {
+	if o == nil || IsNil(o.Use) {
 		var ret string
 		return ret
 	}
-
-	return o.Use
+	return *o.Use
 }
 
-// GetUseOk returns a tuple with the Use field value
+// GetUseOk returns a tuple with the Use field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *JsonWebKey) GetUseOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Use) {
 		return nil, false
 	}
-	return &o.Use, true
+	return o.Use, true
 }
 
-// SetUse sets field value
+// HasUse returns a boolean if a field has been set.
+func (o *JsonWebKey) HasUse() bool {
+	if o != nil && !IsNil(o.Use) {
+		return true
+	}
+
+	return false
+}
+
+// SetUse gets a reference to the given string and assigns it to the Use field.
 func (o *JsonWebKey) SetUse(v string) {
-	o.Use = v
-}
-
-// GetX returns the X field value if set, zero value otherwise.
-func (o *JsonWebKey) GetX() string {
-	if o == nil || IsNil(o.X) {
-		var ret string
-		return ret
-	}
-	return *o.X
-}
-
-// GetXOk returns a tuple with the X field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetXOk() (*string, bool) {
-	if o == nil || IsNil(o.X) {
-		return nil, false
-	}
-	return o.X, true
-}
-
-// HasX returns a boolean if a field has been set.
-func (o *JsonWebKey) HasX() bool {
-	if o != nil && !IsNil(o.X) {
-		return true
-	}
-
-	return false
-}
-
-// SetX gets a reference to the given string and assigns it to the X field.
-func (o *JsonWebKey) SetX(v string) {
-	o.X = &v
-}
-
-// GetX5c returns the X5c field value if set, zero value otherwise.
-func (o *JsonWebKey) GetX5c() []string {
-	if o == nil || IsNil(o.X5c) {
-		var ret []string
-		return ret
-	}
-	return o.X5c
-}
-
-// GetX5cOk returns a tuple with the X5c field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetX5cOk() ([]string, bool) {
-	if o == nil || IsNil(o.X5c) {
-		return nil, false
-	}
-	return o.X5c, true
-}
-
-// HasX5c returns a boolean if a field has been set.
-func (o *JsonWebKey) HasX5c() bool {
-	if o != nil && !IsNil(o.X5c) {
-		return true
-	}
-
-	return false
-}
-
-// SetX5c gets a reference to the given []string and assigns it to the X5c field.
-func (o *JsonWebKey) SetX5c(v []string) {
-	o.X5c = v
-}
-
-// GetX5t returns the X5t field value if set, zero value otherwise.
-func (o *JsonWebKey) GetX5t() string {
-	if o == nil || IsNil(o.X5t) {
-		var ret string
-		return ret
-	}
-	return *o.X5t
-}
-
-// GetX5tOk returns a tuple with the X5t field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetX5tOk() (*string, bool) {
-	if o == nil || IsNil(o.X5t) {
-		return nil, false
-	}
-	return o.X5t, true
-}
-
-// HasX5t returns a boolean if a field has been set.
-func (o *JsonWebKey) HasX5t() bool {
-	if o != nil && !IsNil(o.X5t) {
-		return true
-	}
-
-	return false
-}
-
-// SetX5t gets a reference to the given string and assigns it to the X5t field.
-func (o *JsonWebKey) SetX5t(v string) {
-	o.X5t = &v
-}
-
-// GetX5tS256 returns the X5tS256 field value if set, zero value otherwise.
-func (o *JsonWebKey) GetX5tS256() string {
-	if o == nil || IsNil(o.X5tS256) {
-		var ret string
-		return ret
-	}
-	return *o.X5tS256
-}
-
-// GetX5tS256Ok returns a tuple with the X5tS256 field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetX5tS256Ok() (*string, bool) {
-	if o == nil || IsNil(o.X5tS256) {
-		return nil, false
-	}
-	return o.X5tS256, true
-}
-
-// HasX5tS256 returns a boolean if a field has been set.
-func (o *JsonWebKey) HasX5tS256() bool {
-	if o != nil && !IsNil(o.X5tS256) {
-		return true
-	}
-
-	return false
-}
-
-// SetX5tS256 gets a reference to the given string and assigns it to the X5tS256 field.
-func (o *JsonWebKey) SetX5tS256(v string) {
-	o.X5tS256 = &v
-}
-
-// GetX5u returns the X5u field value if set, zero value otherwise.
-func (o *JsonWebKey) GetX5u() string {
-	if o == nil || IsNil(o.X5u) {
-		var ret string
-		return ret
-	}
-	return *o.X5u
-}
-
-// GetX5uOk returns a tuple with the X5u field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetX5uOk() (*string, bool) {
-	if o == nil || IsNil(o.X5u) {
-		return nil, false
-	}
-	return o.X5u, true
-}
-
-// HasX5u returns a boolean if a field has been set.
-func (o *JsonWebKey) HasX5u() bool {
-	if o != nil && !IsNil(o.X5u) {
-		return true
-	}
-
-	return false
-}
-
-// SetX5u gets a reference to the given string and assigns it to the X5u field.
-func (o *JsonWebKey) SetX5u(v string) {
-	o.X5u = &v
-}
-
-// GetY returns the Y field value if set, zero value otherwise.
-func (o *JsonWebKey) GetY() string {
-	if o == nil || IsNil(o.Y) {
-		var ret string
-		return ret
-	}
-	return *o.Y
-}
-
-// GetYOk returns a tuple with the Y field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *JsonWebKey) GetYOk() (*string, bool) {
-	if o == nil || IsNil(o.Y) {
-		return nil, false
-	}
-	return o.Y, true
-}
-
-// HasY returns a boolean if a field has been set.
-func (o *JsonWebKey) HasY() bool {
-	if o != nil && !IsNil(o.Y) {
-		return true
-	}
-
-	return false
-}
-
-// SetY gets a reference to the given string and assigns it to the Y field.
-func (o *JsonWebKey) SetY(v string) {
-	o.Y = &v
+	o.Use = &v
 }
 
 func (o JsonWebKey) MarshalJSON() ([]byte, error) {
@@ -705,57 +182,15 @@ func (o JsonWebKey) MarshalJSON() ([]byte, error) {
 
 func (o JsonWebKey) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["alg"] = o.Alg
-	if !IsNil(o.Crv) {
-		toSerialize["crv"] = o.Crv
+	if !IsNil(o.Alg) {
+		toSerialize["alg"] = o.Alg
 	}
-	if !IsNil(o.D) {
-		toSerialize["d"] = o.D
+	if !IsNil(o.Kid) {
+		toSerialize["kid"] = o.Kid
 	}
-	if !IsNil(o.Dp) {
-		toSerialize["dp"] = o.Dp
-	}
-	if !IsNil(o.Dq) {
-		toSerialize["dq"] = o.Dq
-	}
-	if !IsNil(o.E) {
-		toSerialize["e"] = o.E
-	}
-	if !IsNil(o.K) {
-		toSerialize["k"] = o.K
-	}
-	toSerialize["kid"] = o.Kid
 	toSerialize["kty"] = o.Kty
-	if !IsNil(o.N) {
-		toSerialize["n"] = o.N
-	}
-	if !IsNil(o.P) {
-		toSerialize["p"] = o.P
-	}
-	if !IsNil(o.Q) {
-		toSerialize["q"] = o.Q
-	}
-	if !IsNil(o.Qi) {
-		toSerialize["qi"] = o.Qi
-	}
-	toSerialize["use"] = o.Use
-	if !IsNil(o.X) {
-		toSerialize["x"] = o.X
-	}
-	if !IsNil(o.X5c) {
-		toSerialize["x5c"] = o.X5c
-	}
-	if !IsNil(o.X5t) {
-		toSerialize["x5t"] = o.X5t
-	}
-	if !IsNil(o.X5tS256) {
-		toSerialize["x5t#S256"] = o.X5tS256
-	}
-	if !IsNil(o.X5u) {
-		toSerialize["x5u"] = o.X5u
-	}
-	if !IsNil(o.Y) {
-		toSerialize["y"] = o.Y
+	if !IsNil(o.Use) {
+		toSerialize["use"] = o.Use
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -770,10 +205,7 @@ func (o *JsonWebKey) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"alg",
-		"kid",
 		"kty",
-		"use",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -804,25 +236,9 @@ func (o *JsonWebKey) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "alg")
-		delete(additionalProperties, "crv")
-		delete(additionalProperties, "d")
-		delete(additionalProperties, "dp")
-		delete(additionalProperties, "dq")
-		delete(additionalProperties, "e")
-		delete(additionalProperties, "k")
 		delete(additionalProperties, "kid")
 		delete(additionalProperties, "kty")
-		delete(additionalProperties, "n")
-		delete(additionalProperties, "p")
-		delete(additionalProperties, "q")
-		delete(additionalProperties, "qi")
 		delete(additionalProperties, "use")
-		delete(additionalProperties, "x")
-		delete(additionalProperties, "x5c")
-		delete(additionalProperties, "x5t")
-		delete(additionalProperties, "x5t#S256")
-		delete(additionalProperties, "x5u")
-		delete(additionalProperties, "y")
 		o.AdditionalProperties = additionalProperties
 	}
 

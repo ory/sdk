@@ -18,7 +18,7 @@ All URIs are relative to https://playground.projects.oryapis.com, except if the 
 createEventStream($projectId, $createEventStreamBody): \Ory\Client\Model\EventStream
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Create an event stream for your project.
 
 ### Example
@@ -85,7 +85,7 @@ try {
 deleteEventStream($projectId, $eventStreamId)
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Remove an event stream from a project
 
 Remove an event stream from a project.
@@ -153,7 +153,7 @@ void (empty response body)
 listEventStreams($projectId): \Ory\Client\Model\ListEventStreams
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 List all event streams for the project. This endpoint is not paginated.
 
 ### Example
@@ -218,7 +218,7 @@ try {
 setEventStream($projectId, $eventStreamId, $setEventStreamBody): \Ory\Client\Model\EventStream
 ```
 ### URI(s):
-- https://api.console.ory.sh The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
+- https://api.console.ory.com The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.
 Update an event stream for a project.
 
 ### Example

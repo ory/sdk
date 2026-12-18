@@ -188,6 +188,10 @@ Name | Type | Description | Notes
 **KratosSelfserviceFlowsLoginBruteForceProtectionIpExponentialBackoffMax** | Pointer to **string** | Configures the longest delay for a client IP, for example \&quot;15m\&quot;, at most \&quot;8760h\&quot;  This governs the \&quot;selfservice.flows.login.brute_force_protection.ip.exponential_backoff.max\&quot; setting. | [optional] 
 **KratosSelfserviceFlowsLoginBruteForceProtectionIpMaxFailures** | Pointer to **int64** | Configures how many failed sign-ins per client IP the window tolerates before delays start  This governs the \&quot;selfservice.flows.login.brute_force_protection.ip.max_failures\&quot; setting. | [optional] 
 **KratosSelfserviceFlowsLoginBruteForceProtectionIpWindow** | Pointer to **string** | Configures how long the failure count of a client IP lives after its first failure, for example \&quot;1m\&quot;  This governs the \&quot;selfservice.flows.login.brute_force_protection.ip.window\&quot; setting. | [optional] 
+**KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial** | Pointer to **string** | Configures the first second-factor delay for an identity once its threshold is exceeded, for example \&quot;1s\&quot;  The delay doubles with every further failure.  This governs the \&quot;selfservice.flows.login.brute_force_protection.second_factor.exponential_backoff.initial\&quot; setting. | [optional] 
+**KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax** | Pointer to **string** | Configures the longest second-factor delay for an identity, for example \&quot;15m\&quot;, at most \&quot;8760h\&quot;  This governs the \&quot;selfservice.flows.login.brute_force_protection.second_factor.exponential_backoff.max\&quot; setting. | [optional] 
+**KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures** | Pointer to **int64** | Configures how many failed TOTP codes and lookup secrets per identity the window tolerates before delays start  TOTP codes and lookup secrets share one count.  This governs the \&quot;selfservice.flows.login.brute_force_protection.second_factor.max_failures\&quot; setting. | [optional] 
+**KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow** | Pointer to **string** | Configures how long the second-factor failure count of an identity lives after its first failure, for example \&quot;5m\&quot;  This governs the \&quot;selfservice.flows.login.brute_force_protection.second_factor.window\&quot; setting. | [optional] 
 **KratosSelfserviceFlowsLoginLifespan** | Pointer to **string** | Configures the Ory Kratos Login Lifespan  This governs the \&quot;selfservice.flows.login.lifespan\&quot; setting. | [optional] 
 **KratosSelfserviceFlowsLoginStyle** | Pointer to **string** | Configures the Ory Kratos Login Flow Style  This governs the \&quot;selfservice.flows.login.style\&quot; setting. Possible values are \&quot;unified\&quot; and \&quot;identifier_first\&quot;. | [optional] 
 **KratosSelfserviceFlowsLoginUiUrl** | Pointer to **string** | Configures the Ory Kratos Login UI URL  This governs the \&quot;selfservice.flows.login.ui_url\&quot; setting. | [optional] 
@@ -4947,6 +4951,106 @@ SetKratosSelfserviceFlowsLoginBruteForceProtectionIpWindow sets KratosSelfservic
 `func (o *NormalizedProjectRevision) HasKratosSelfserviceFlowsLoginBruteForceProtectionIpWindow() bool`
 
 HasKratosSelfserviceFlowsLoginBruteForceProtectionIpWindow returns a boolean if a field has been set.
+
+### GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial
+
+`func (o *NormalizedProjectRevision) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial() string`
+
+GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial returns the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial field if non-nil, zero value otherwise.
+
+### GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitialOk
+
+`func (o *NormalizedProjectRevision) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitialOk() (*string, bool)`
+
+GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitialOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial
+
+`func (o *NormalizedProjectRevision) SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial(v string)`
+
+SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial sets KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial field to given value.
+
+### HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial
+
+`func (o *NormalizedProjectRevision) HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial() bool`
+
+HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffInitial returns a boolean if a field has been set.
+
+### GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax
+
+`func (o *NormalizedProjectRevision) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax() string`
+
+GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax returns the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax field if non-nil, zero value otherwise.
+
+### GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMaxOk
+
+`func (o *NormalizedProjectRevision) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMaxOk() (*string, bool)`
+
+GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMaxOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax
+
+`func (o *NormalizedProjectRevision) SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax(v string)`
+
+SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax sets KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax field to given value.
+
+### HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax
+
+`func (o *NormalizedProjectRevision) HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax() bool`
+
+HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorExponentialBackoffMax returns a boolean if a field has been set.
+
+### GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures
+
+`func (o *NormalizedProjectRevision) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures() int64`
+
+GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures returns the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures field if non-nil, zero value otherwise.
+
+### GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailuresOk
+
+`func (o *NormalizedProjectRevision) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailuresOk() (*int64, bool)`
+
+GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailuresOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures
+
+`func (o *NormalizedProjectRevision) SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures(v int64)`
+
+SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures sets KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures field to given value.
+
+### HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures
+
+`func (o *NormalizedProjectRevision) HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures() bool`
+
+HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorMaxFailures returns a boolean if a field has been set.
+
+### GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow
+
+`func (o *NormalizedProjectRevision) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow() string`
+
+GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow returns the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow field if non-nil, zero value otherwise.
+
+### GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindowOk
+
+`func (o *NormalizedProjectRevision) GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindowOk() (*string, bool)`
+
+GetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindowOk returns a tuple with the KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow
+
+`func (o *NormalizedProjectRevision) SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow(v string)`
+
+SetKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow sets KratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow field to given value.
+
+### HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow
+
+`func (o *NormalizedProjectRevision) HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow() bool`
+
+HasKratosSelfserviceFlowsLoginBruteForceProtectionSecondFactorWindow returns a boolean if a field has been set.
 
 ### GetKratosSelfserviceFlowsLoginLifespan
 
