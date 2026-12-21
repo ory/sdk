@@ -101,14 +101,24 @@ elixir () {
   (cd "${dir}"; mix test)
 }
 
-elixir
-typescript
-typescript_fetch
-rust
-golang
-java
-php
-python
-ruby
-# dartpub
-csharp
+if [ -z "$1" ]; then
+  elixir
+  typescript
+  typescript_fetch
+  rust
+  golang
+  java
+  php
+  python
+  ruby
+  # dartpub
+  csharp
+else
+  if [ "$1" == "dart" ]; then
+    dartpub
+  elif [ "$1" == "dotnet" ]; then
+    csharp
+  else
+    $1
+  fi
+fi

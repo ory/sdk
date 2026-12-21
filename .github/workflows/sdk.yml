@@ -1,0 +1,169 @@
+name: SDK Generation and Release
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Project name (e.g. kratos)'
+        required: true
+      version:
+        description: 'Version (e.g. v0.0.1)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    outputs:
+      project: ${{ steps.extract.outputs.project }}
+      version: ${{ steps.extract.outputs.version }}
+      should_run: ${{ steps.extract.outputs.should_run }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Extract Project and Version
+        id: extract
+        env:
+          FORCE_PROJECT: ${{ github.event.inputs.project }}
+          FORCE_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          SUBJECT=$(git log -1 --pretty=%s)
+          if [ -n "$FORCE_PROJECT" ] && [ -n "$FORCE_VERSION" ]; then
+            PROJECT=$FORCE_PROJECT
+            VERSION=$FORCE_VERSION
+          elif [[ "$SUBJECT" =~ ^Add\ spec\ for\ ([^:]+):(.+)$ ]]; then
+            PROJECT=${BASH_REMATCH[1]}
+            VERSION=${BASH_REMATCH[2]}
+            if [[ "$VERSION" == *.pre.* ]]; then
+              echo "should_run=false" >> $GITHUB_OUTPUT
+              exit 0
+            fi
+          elif [ "$GITHUB_EVENT_NAME" == "pull_request" ]; then
+            PROJECT="client"
+            VERSION=$(cat spec/$PROJECT/latest)
+          else
+            echo "should_run=false" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          if ! [[ "$PROJECT" =~ ^[a-z0-9_-]+$ && "$VERSION" =~ ^v?[0-9][0-9A-Za-z.+-]*$ ]]; then
+            echo "Invalid project or version: '$PROJECT' '$VERSION'"
+            exit 1
+          fi
+
+          echo "project=$PROJECT" >> $GITHUB_OUTPUT
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "should_run=true" >> $GITHUB_OUTPUT
+
+  sdk:
+    needs: preflight
+    if: needs.preflight.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [typescript, typescript_fetch, java, php, python, ruby, golang, dotnet, rust, elixir]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.0'
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+      
+      - name: Setup Dotnet
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      
+      - name: Setup Dart
+        uses: dart-lang/setup-dart@v1
+      
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+      
+      - name: Setup Elixir
+        uses: erlef/setup-beam@v1
+        with:
+          elixir-version: '1.18'
+          otp-version: '27'
+
+      - name: Install Dependencies (System)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext-base fail2ban- gnupg
+
+
+      - name: Generate SDK
+        env:
+          PROJECT: ${{ needs.preflight.outputs.project }}
+          VERSION: ${{ needs.preflight.outputs.version }}
+          LANGUAGE: ${{ matrix.language }}
+        run: make generate
+
+      - name: Test SDK
+        env:
+          PROJECT: ${{ needs.preflight.outputs.project }}
+          VERSION: ${{ needs.preflight.outputs.version }}
+          LANGUAGE: ${{ matrix.language }}
+        run: make test
+
+      - name: Release SDK
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        env:
+          PROJECT: ${{ needs.preflight.outputs.project }}
+          VERSION: ${{ needs.preflight.outputs.version }}
+          LANGUAGE: ${{ matrix.language }}
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          CARGO_TOKEN: ${{ secrets.CARGO_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          RUBYGEMS_TOKEN: ${{ secrets.RUBYGEMS_TOKEN }}
+          MVN_CENTRAL_USERNAME: ${{ secrets.MVN_CENTRAL_USERNAME }}
+          MVN_CENTRAL_PASSWORD: ${{ secrets.MVN_CENTRAL_PASSWORD }}
+          MVN_PGP_KEY_ID: ${{ secrets.MVN_PGP_KEY_ID }}
+          MVN_PGP_PASSPHRASE: ${{ secrets.MVN_PGP_PASSPHRASE }}
+          MVN_GPG_ASC_BASE64: ${{ secrets.MVN_GPG_ASC_BASE64 }}
+        run: |
+          ./scripts/init.sh
+          make release
